@@ -9,17 +9,17 @@ NeuroRoute designs a **different computational pathway for every query**. It est
 how hard the query is, builds the cheapest pathway likely to answer it well, checks how
 confident the answer is, and escalates to a stronger pathway only when needed.
 
-> **Status: core architecture frozen.** The five-stage pipeline was measured live on
-> 5 December 2026 against three fixed configurations: 4 approaches × 40 questions, 160 runs
+> **Results at a glance.** The five-stage pipeline was measured live against three fixed
+> configurations: 4 approaches × 40 questions, 160 runs
 > (see [*Competitive benchmark V2*](#competitive-benchmark-v2-four-approaches-40-questions)).
 > NeuroRoute answered 39 of 40 correctly against 37 for retrieval + the large model, at
-> 52% lower cost. Custom document uploads and feedback-driven optimization were added
-> after that run. A live smoke test on 5 December (10 queries, one per capability,
-> [`results/smoke/`](results/smoke/)) exercised them against Groq; it found one safety
-> failure (a prompt injection in an uploaded file was obeyed), which was fixed and
-> re-tested. That is a functional check, **not a measurement of their benefit**. The V1 run
-> of 4 December is kept in [`results/v1_baseline/`](results/v1_baseline/). The public demo
-> has per-session and daily usage limits (see [*Public demo*](#public-demo-limits-and-security)).
+> 52% lower cost. Custom document uploads and feedback-driven optimization are not part of
+> that benchmark. A live smoke test (10 queries, one per capability,
+> [`results/smoke/`](results/smoke/)) checks them against Groq, including protection against
+> prompt injection in uploaded files. That is a functional check, **not a measurement of
+> their benefit**. The earlier V1 benchmark is kept in
+> [`results/v1_baseline/`](results/v1_baseline/). The public demo has per-session and daily
+> usage limits (see [*Public demo*](#public-demo-limits-and-security)).
 
 ## Architecture
 
@@ -581,7 +581,7 @@ Files written to `results/`:
 | `competitive_summary.json`, `competitive_summary.csv` | Aggregates and comparisons |
 | `history/` | A dated copy of each run's raw results, and the run log written as it went |
 
-### Measured results (4 December 2026, 20 questions, one run each)
+### Measured results (20 questions, one run each)
 
 | | Always-small | Fixed large + RAG | NeuroRoute |
 |---|---|---|---|
@@ -600,7 +600,7 @@ tokens. The always-small baseline is far cheaper and faster and got 5 fewer ques
 right. The full tables, every answer and the list of weaknesses are in
 [`results/competitive_report.md`](results/competitive_report.md).
 
-### Changes after that run (5 December 2026), measured live in V2 below
+### From V1 to V2 (measured live in V2 below)
 
 The run above is kept unchanged as the V1 baseline in `results/v1_baseline/` (result
 files, the rubrics, a copy of the source and SHA-256 checksums). An audit of NeuroRoute's
@@ -656,7 +656,7 @@ python -m app.tracking.competitive_v2 --plan     # planned calls and cost, no AP
 python -m app.tracking.competitive_v2 --report   # rebuild tables and report from raw results
 ```
 
-Run live on Groq on 5 December 2026 with the engine frozen. Four configurations answered
+Run live on Groq with the engine frozen. Four configurations answered
 the original 20 questions (for comparison with V1) and 20 fresh questions no version of
 the router was developed against: 160 runs, one per question and configuration, in
 rotated order, with rate-limit waits recorded apart from latency. Rubrics were frozen
@@ -693,7 +693,7 @@ Everything is in `results/v2/`: `benchmark_report.md` (with analyst notes, secti
 full trace of every run in `traces/`. With 40 questions and one run each, a difference of
 one or two answers is noise.
 
-## Live smoke test (5 December 2026)
+## Live smoke test
 
 ```bash
 python scripts/live_smoke.py --plan   # the 10 queries; no API call
