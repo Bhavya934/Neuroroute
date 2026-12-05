@@ -2,6 +2,9 @@
 
 **A self-optimizing AI inference architecture.** A personal project.
 
+**Live demo:** [neuroroute-ex92.onrender.com](https://neuroroute-ex92.onrender.com)
+(free hosting, so the first visit after a quiet spell can take up to a minute to load)
+
 Most AI systems send every request down the same fixed path, so a simple question wastes a
 large model and a hard one gets no extra help. NeuroRoute builds a **new pathway for every
 query**: the cheapest mix of models, retrieval, tools and verification that still clears a
