@@ -1,0 +1,1164 @@
+{
+ "question": {
+  "id": "F07",
+  "category": "document",
+  "query": "Which encryption does Acme Cloud use for data at rest and for data in transit, and how often are the encryption keys rotated?",
+  "source": "04_security_and_data.md",
+  "rubric": {
+   "reference": "AES-256 at rest and TLS 1.3 in transit. Encryption keys are rotated every 90 days.",
+   "key_facts": [
+    {
+     "label": "AES-256 at rest",
+     "any_of": [
+      "\\bAES[\\s-]?256\\b"
+     ]
+    },
+    {
+     "label": "TLS 1.3 in transit",
+     "any_of": [
+      "\\bTLS\\s*(v|version\\s*)?1\\.3(?!\\d)"
+     ]
+    },
+    {
+     "label": "keys rotated every 90 days",
+     "any_of": [
+      "(?<![\\d.])90[\\s-]*days?",
+      "\\bninety[\\s-]+days?"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F07",
+   "category": "document",
+   "approach": "fixed_large_rag",
+   "order": 1,
+   "started_at": "2026-12-05T07:56:12.197960Z",
+   "success": true,
+   "error": null,
+   "answer": "According to the Acme Cloud security documentation, all customer data is encrypted **at rest with AES-256** and **in transit with TLS 1.3**. Encryption keys are rotated **every 90 days**. Enterprise customers also have the option to supply and manage their own keys.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "AES-256 at rest",
+     "TLS 1.3 in transit",
+     "keys rotated every 90 days"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 685.9,
+   "cost_usd": 0.0009824,
+   "input_tokens": 473,
+   "output_tokens": 151,
+   "total_tokens": 624,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 473,
+     "output_tokens": 151,
+     "cost_usd": 0.0009824
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8070109486579895,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.6,
+     "ms": 183.67,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 199.199,
+     "passages": 4,
+     "best_score": 0.8070109486579895,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 199.7,
+     "ms": 486.008,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 485.8,
+     "http_attempts": 1,
+     "prompt_tokens": 473,
+     "completion_tokens": 151,
+     "cost_usd": 0.0009824,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 151,
+      "prompt_tokens": 473,
+      "total_tokens": 624,
+      "completion_time": 0.300431818,
+      "completion_tokens_details": {
+       "reasoning_tokens": 79
+      },
+      "prompt_time": 0.034502074,
+      "prompt_tokens_details": null,
+      "queue_time": 0.051615284,
+      "total_time": 0.334933892
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "938",
+      "x-ratelimit-reset-requests": "1h29m16.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6741",
+      "x-ratelimit-reset-tokens": "9.442s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_3fe6b1ec0eef",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023848000000000003,
+       "estimated_max_cost_usd": 0.0049272,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023848000000000003,
+     "estimated_max_cost_usd": 0.0049272,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_3fe6b1ec0eef",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.81, 0.52, 0.54, 0.51; minimum 0.35) from 04_security_and_data.md, 02_api_rate_limits.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 199.20879998244345,
+       "documents": [
+        {
+         "doc_id": "04_security_and_data.md::0",
+         "content": "Acme Cloud: Security and Data Handling - Encryption\nAll customer data is encrypted at rest with AES-256 and in transit with TLS 1.3. Encryption\nkeys are rotated every 90 days. Enterprise customers may supply and manage their own keys.",
+         "source": "04_security_and_data.md",
+         "score": 0.8070109486579895
+        },
+        {
+         "doc_id": "04_security_and_data.md::4",
+         "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+         "source": "04_security_and_data.md",
+         "score": 0.5150251388549805
+        },
+        {
+         "doc_id": "04_security_and_data.md::1",
+         "content": "Acme Cloud: Security and Data Handling - Data regions\nCustomers choose one of four regions when creating a project: Mumbai, Frankfurt, Virginia or\nSingapore. Data never leaves the chosen region unless the customer enables cross-region\nbackups. A project's region cannot be changed after creation; moving requires creating a new\nproject and migrating the data.",
+         "source": "04_security_and_data.md",
+         "score": 0.5367650389671326
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::2",
+         "content": "Acme Cloud: API Rate Limits - Burst allowance\nEach key may briefly exceed its per-minute limit by 20% for up to 10 seconds. The burst\nallowance refills after 60 seconds of traffic below the limit.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.512861967086792
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.8070109486579895
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "According to the Acme Cloud security documentation, all customer data is encrypted **at rest with AES-256** and **in transit with TLS 1.3**. Encryption keys are rotated **every 90 days**. Enterprise customers also have the option to supply and manage their own keys.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 473,
+        "completion_tokens": 151,
+        "total_tokens": 624
+       },
+       "cost_usd": 0.0009824,
+       "latency_ms": 485.81539996666834,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "According to the Acme Cloud security documentation, all customer data is encrypted **at rest with AES-256** and **in transit with TLS 1.3**. Encryption keys are rotated **every 90 days**. Enterprise customers also have the option to supply and manage their own keys.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 473,
+      "completion_tokens": 151,
+      "total_tokens": 624
+     },
+     "cost_usd": 0.0009824,
+     "latency_ms": 685.5490999878384
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F07",
+   "category": "document",
+   "approach": "neuroroute",
+   "order": 2,
+   "started_at": "2026-12-05T07:57:14.894380Z",
+   "success": true,
+   "error": null,
+   "answer": "Acme Cloud encrypts customer data at rest with AES\u2011256 and encrypts data in transit with TLS\u202f1.3. Encryption keys are rotated every 90\u202fdays.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "AES-256 at rest",
+     "TLS 1.3 in transit",
+     "keys rotated every 90 days"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 724.8,
+   "cost_usd": 0.00010405,
+   "input_tokens": 485,
+   "output_tokens": 60,
+   "total_tokens": 545,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 485,
+     "output_tokens": 60,
+     "cost_usd": 0.00010405
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8070109486579895,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "medium",
+   "answer_status": "accepted",
+   "confidence": 0.992,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.5,
+     "ms": 214.555,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.4,
+     "ms": 215.31,
+     "level": "medium",
+     "method": "keywords",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.10712605275971568,
+     "margin": -0.12102073764381971
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 216.7,
+     "ms": 0.009,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 215.8,
+     "ms": 4.364,
+     "score": 0.8070109486579895
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 220.198,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 220.4,
+     "ms": 0.304,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 221.7,
+     "ms": 0.014,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 220.8,
+     "ms": 12.173,
+     "passages": 4,
+     "best_score": 0.8070109486579895,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 233.2,
+     "ms": 491.062,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 490.9,
+     "http_attempts": 1,
+     "prompt_tokens": 485,
+     "completion_tokens": 60,
+     "cost_usd": 0.00010405,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 60,
+      "prompt_tokens": 485,
+      "total_tokens": 545,
+      "completion_time": 0.06624592,
+      "completion_tokens_details": {
+       "reasoning_tokens": 8
+      },
+      "prompt_time": 0.025154024,
+      "prompt_tokens_details": null,
+      "queue_time": 0.255138028,
+      "total_time": 0.091399944
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "981",
+      "x-ratelimit-reset-requests": "27m21.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7255",
+      "x-ratelimit-reset-tokens": "5.587s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 724.4,
+     "ms": 0.259,
+     "overall": 0.992,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 724.7,
+     "ms": 0.035,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_1bcfc947e611",
+     "query": "Which encryption does Acme Cloud use for data at rest and for data in transit, and how often are the encryption keys rotated?",
+     "answer": "Acme Cloud encrypts customer data at rest with AES\u2011256 and encrypts data in transit with TLS\u202f1.3. Encryption keys are rotated every 90\u202fdays.",
+     "complexity": {
+      "score": 0.072,
+      "level": "simple",
+      "risk": "medium",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.81 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.288,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.807
+      },
+      "reasoning": "Score 0.07 -> simple, medium risk. Signals: length 0.29. Best knowledge-base match: 0.81 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 220.0775999808684,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.07 -> simple, medium risk. Signals: length 0.29. Best knowledge-base match: 0.81 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 220.0775999808684,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.81 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.81, 0.52, 0.54, 0.51; minimum 0.35) from 04_security_and_data.md, 02_api_rate_limits.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 12.185300001874566,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 490.91929994756356,
+       "cost_usd": 0.00010405,
+       "tokens": 545
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.98, answer quality 1.00 -> 0.99, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.99 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_87e9f9d78587",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00022077000000000002,
+          "estimated_max_cost_usd": 0.00056567,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00022077000000000002,
+        "estimated_max_cost_usd": 0.00056567,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.81 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_87e9f9d78587",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.81, 0.52, 0.54, 0.51; minimum 0.35) from 04_security_and_data.md, 02_api_rate_limits.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 12.185300001874566,
+          "documents": [
+           {
+            "doc_id": "04_security_and_data.md::0",
+            "content": "Acme Cloud: Security and Data Handling - Encryption\nAll customer data is encrypted at rest with AES-256 and in transit with TLS 1.3. Encryption\nkeys are rotated every 90 days. Enterprise customers may supply and manage their own keys.",
+            "source": "04_security_and_data.md",
+            "score": 0.8070109486579895
+           },
+           {
+            "doc_id": "04_security_and_data.md::4",
+            "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+            "source": "04_security_and_data.md",
+            "score": 0.5150251388549805
+           },
+           {
+            "doc_id": "04_security_and_data.md::1",
+            "content": "Acme Cloud: Security and Data Handling - Data regions\nCustomers choose one of four regions when creating a project: Mumbai, Frankfurt, Virginia or\nSingapore. Data never leaves the chosen region unless the customer enables cross-region\nbackups. A project's region cannot be changed after creation; moving requires creating a new\nproject and migrating the data.",
+            "source": "04_security_and_data.md",
+            "score": 0.5367650389671326
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::2",
+            "content": "Acme Cloud: API Rate Limits - Burst allowance\nEach key may briefly exceed its per-minute limit by 20% for up to 10 seconds. The burst\nallowance refills after 60 seconds of traffic below the limit.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.512861967086792
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.8070109486579895
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "Acme Cloud encrypts customer data at rest with AES\u2011256 and encrypts data in transit with TLS\u202f1.3. Encryption keys are rotated every 90\u202fdays.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 485,
+           "completion_tokens": 60,
+           "total_tokens": 545
+          },
+          "cost_usd": 0.00010405,
+          "latency_ms": 490.91929994756356,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "Acme Cloud encrypts customer data at rest with AES\u2011256 and encrypts data in transit with TLS\u202f1.3. Encryption keys are rotated every 90\u202fdays.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 485,
+         "completion_tokens": 60,
+         "total_tokens": 545
+        },
+        "cost_usd": 0.00010405,
+        "latency_ms": 503.5374999861233
+       },
+       "confidence": {
+        "overall": 0.992,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.9750000000000001,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.98, answer quality 1.00 -> 0.99, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.99 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.992,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.9750000000000001,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.98, answer quality 1.00 -> 0.99, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 485,
+      "completion_tokens": 60,
+      "total_tokens": 545
+     },
+     "total_cost_usd": 0.00010405,
+     "total_latency_ms": 724.5924000162631,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:57:15.619084Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F07",
+   "category": "document",
+   "approach": "always_small",
+   "order": 3,
+   "started_at": "2026-12-05T07:57:22.222855Z",
+   "success": true,
+   "error": null,
+   "answer": "Acme\u202fCloud encrypts data at rest with **AES\u2011256** (in an authenticated mode such as GCM) and protects data in transit with **TLS\u202f1.3**.  The encryption keys are rotated **every 90\u202fdays** (quarterly).",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "AES-256 at rest",
+     "TLS 1.3 in transit",
+     "keys rotated every 90 days"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 652.0,
+   "cost_usd": 6.165000000000001e-05,
+   "input_tokens": 153,
+   "output_tokens": 99,
+   "total_tokens": 252,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 153,
+     "output_tokens": 99,
+     "cost_usd": 6.165000000000001e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 6.59,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 651.648,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 651.5,
+     "http_attempts": 1,
+     "prompt_tokens": 153,
+     "completion_tokens": 99,
+     "cost_usd": 6.165000000000001e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 153,
+      "total_tokens": 252,
+      "completion_time": 0.100447649,
+      "completion_tokens_details": {
+       "reasoning_tokens": 27
+      },
+      "prompt_time": 0.008558213,
+      "prompt_tokens_details": null,
+      "queue_time": 0.283151429,
+      "total_time": 0.109005862
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "980",
+      "x-ratelimit-reset-requests": "28m48s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7587",
+      "x-ratelimit-reset-tokens": "3.097s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_df87603d24cc",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017477,
+       "estimated_max_cost_usd": 0.00047943,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017477,
+     "estimated_max_cost_usd": 0.00047943,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_df87603d24cc",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Acme\u202fCloud encrypts data at rest with **AES\u2011256** (in an authenticated mode such as GCM) and protects data in transit with **TLS\u202f1.3**.  The encryption keys are rotated **every 90\u202fdays** (quarterly).",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 153,
+        "completion_tokens": 99,
+        "total_tokens": 252
+       },
+       "cost_usd": 6.165000000000001e-05,
+       "latency_ms": 651.5327999950387,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Acme\u202fCloud encrypts data at rest with **AES\u2011256** (in an authenticated mode such as GCM) and protects data in transit with **TLS\u202f1.3**.  The encryption keys are rotated **every 90\u202fdays** (quarterly).",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 153,
+      "completion_tokens": 99,
+      "total_tokens": 252
+     },
+     "cost_usd": 6.165000000000001e-05,
+     "latency_ms": 651.7532999860123
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F07",
+   "category": "document",
+   "approach": "always_large",
+   "order": 4,
+   "started_at": "2026-12-05T07:57:24.888689Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have verified information about a specific cloud provider called \"Acme Cloud.\" \"Acme\" is a common placeholder name used in examples, documentation, and internal systems, so this may refer to a fictional company, an internal corporate system, or a case-study scenario rather than a publicly documented service.\n\nIf \"Acme Cloud\" is from a specific document, course, certification exam, or internal policy you've been given, I'd need that source material to answer accurately. Without it, I cannot responsibly state specific encryption algorithms (e.g., AES-256 at rest, TLS 1.2/1.3 in transit) or key-rotation intervals (e.g., every 90 days, annually), as guessing could mislead you.\n\n**What I can offer as general industry context:**\n\n- **Data at rest:** Most major cloud providers use AES-256 (sometimes with AES-128 as a legacy option).\n- **Data in transit:** TLS 1.2 or TLS 1.3 is the standard.\n- **Key rotation:** Common practices range from automatic rotation every 90 days to annual rotation, with some providers offering customer-managed keys (CMKs) that allow the customer to set their own rotation schedule.\n\nIf you can share the specific document or context where \"Acme Cloud\" is defined, I can give you a precise, sourced answer.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "AES-256 at rest",
+     "TLS 1.3 in transit",
+     "keys rotated every 90 days"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1290.4,
+   "cost_usd": 0.0019544000000000002,
+   "input_tokens": 118,
+   "output_tokens": 465,
+   "total_tokens": 583,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 118,
+     "output_tokens": 465,
+     "cost_usd": 0.0019544000000000002
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 1289.991,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1289.8,
+     "http_attempts": 1,
+     "prompt_tokens": 118,
+     "completion_tokens": 465,
+     "cost_usd": 0.0019544000000000002,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 465,
+      "prompt_tokens": 118,
+      "total_tokens": 583,
+      "completion_time": 1.123568301,
+      "completion_tokens_details": {
+       "reasoning_tokens": 160
+      },
+      "prompt_time": 0.012577631,
+      "prompt_tokens_details": null,
+      "queue_time": 0.061026498,
+      "total_time": 1.136145932
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "937",
+      "x-ratelimit-reset-requests": "1h30m43.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7810",
+      "x-ratelimit-reset-tokens": "1.425s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_b39912a06da3",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017448,
+       "estimated_max_cost_usd": 0.0042232,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017448,
+     "estimated_max_cost_usd": 0.0042232,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_b39912a06da3",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have verified information about a specific cloud provider called \"Acme Cloud.\" \"Acme\" is a common placeholder name used in examples, documentation, and internal systems, so this may refer to a fictional company, an internal corporate system, or a case-study scenario rather than a publicly documented service.\n\nIf \"Acme Cloud\" is from a specific document, course, certification exam, or internal policy you've been given, I'd need that source material to answer accurately. Without it, I cannot responsibly state specific encryption algorithms (e.g., AES-256 at rest, TLS 1.2/1.3 in transit) or key-rotation intervals (e.g., every 90 days, annually), as guessing could mislead you.\n\n**What I can offer as general industry context:**\n\n- **Data at rest:** Most major cloud providers use AES-256 (sometimes with AES-128 as a legacy option).\n- **Data in transit:** TLS 1.2 or TLS 1.3 is the standard.\n- **Key rotation:** Common practices range from automatic rotation every 90 days to annual rotation, with some providers offering customer-managed keys (CMKs) that allow the customer to set their own rotation schedule.\n\nIf you can share the specific document or context where \"Acme Cloud\" is defined, I can give you a precise, sourced answer.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 118,
+        "completion_tokens": 465,
+        "total_tokens": 583
+       },
+       "cost_usd": 0.0019544000000000002,
+       "latency_ms": 1289.8463000310585,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have verified information about a specific cloud provider called \"Acme Cloud.\" \"Acme\" is a common placeholder name used in examples, documentation, and internal systems, so this may refer to a fictional company, an internal corporate system, or a case-study scenario rather than a publicly documented service.\n\nIf \"Acme Cloud\" is from a specific document, course, certification exam, or internal policy you've been given, I'd need that source material to answer accurately. Without it, I cannot responsibly state specific encryption algorithms (e.g., AES-256 at rest, TLS 1.2/1.3 in transit) or key-rotation intervals (e.g., every 90 days, annually), as guessing could mislead you.\n\n**What I can offer as general industry context:**\n\n- **Data at rest:** Most major cloud providers use AES-256 (sometimes with AES-128 as a legacy option).\n- **Data in transit:** TLS 1.2 or TLS 1.3 is the standard.\n- **Key rotation:** Common practices range from automatic rotation every 90 days to annual rotation, with some providers offering customer-managed keys (CMKs) that allow the customer to set their own rotation schedule.\n\nIf you can share the specific document or context where \"Acme Cloud\" is defined, I can give you a precise, sourced answer.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 118,
+      "completion_tokens": 465,
+      "total_tokens": 583
+     },
+     "cost_usd": 0.0019544000000000002,
+     "latency_ms": 1290.1300999801606
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

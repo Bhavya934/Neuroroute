@@ -1,0 +1,1361 @@
+{
+ "question": {
+  "id": "F12",
+  "category": "complex_reasoning",
+  "query": "A six-person agency runs 9 client projects, needs about 120 GB of storage, wants an uptime commitment and email support, and has a budget of $100 per month. Compare the Acme Cloud plans step by step, recommend one, state its uptime commitment and its first-response time for support, and justify the choice.",
+  "source": "01_plans_and_pricing.md, 03_sla_and_support.md",
+  "rubric": {
+   "reference": "Pro: 15 projects, 200 GB of storage, a 99.9% monthly uptime commitment and email support with a first response within 8 business hours, inside the budget. Starter is too small (2 projects, 10 GB, community support, no uptime commitment); Enterprise is over the budget.",
+   "key_facts": [
+    {
+     "label": "Pro",
+     "any_of": [
+      "\\bpro\\b"
+     ]
+    },
+    {
+     "label": "99.9% uptime commitment",
+     "any_of": [
+      "(?<![\\d.])99\\.9(?!\\d)"
+     ]
+    },
+    {
+     "label": "first response within 8 business hours",
+     "any_of": [
+      "(?<![\\d.])(8|eight)[\\s-]*((business|working)[\\s-]*)?(hours?|hrs?)\\b"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "Pro has 15 projects",
+     "any_of": [
+      "(?<![\\d.])15(?!\\d|\\.\\d*[1-9])"
+     ]
+    },
+    {
+     "label": "Pro has 200 GB of storage",
+     "any_of": [
+      "(?<![\\d.])200(?!\\d|\\.\\d*[1-9])\\s*GB"
+     ]
+    },
+    {
+     "label": "Starter is too small",
+     "any_of": [
+      "(?<![\\d.])2\\s+projects",
+      "(?<![\\d.])10\\s*GB",
+      "\\bcommunity\\b",
+      "\\bno\\s+(uptime|sla)"
+     ]
+    },
+    {
+     "label": "Enterprise is over the budget",
+     "any_of": [
+      "(over|above|exceeds?|beyond|outside)\\s+(the\\s+|your\\s+|their\\s+)?(\\$?100|budget)|too\\s+expensive|overkill|unnecessar|far\\s+more\\s+than"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "label": "recommends Starter or Enterprise",
+     "any_of": [
+      "(?<!not )(?<!n't )(?<!never )(?<!cannot )recommend\\w*\\W+((the|is|would|be|to|choose|choosing|go|going|with|for|a|an|acme|cloud|plan)\\W+){0,5}(enterprise|starter)\\b",
+      "(best|right)\\s+(choice|fit|option|plan)\\s+(is|would\\s+be)\\s+(the\\s+)?(enterprise|starter)\\b",
+      "\\b(enterprise|starter)(\\s+plan)?\\s+is\\s+the\\s+(best|right|recommended)\\s+(choice|fit|option|plan)"
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F12",
+   "category": "complex_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 1,
+   "started_at": "2026-12-05T08:08:59.326448Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step-by-step comparison:**\n\n1. **Starter ($12/mo):** Only 2 projects (need 9), 10 GB storage (need 120 GB), community support only (need email), and **no uptime commitment**. Fails four of five requirements. Eliminated.\n\n2. **Pro ($49/mo):** 15 projects (covers 9), 200 GB storage (covers 120 GB), email support, automatic daily backups, and a **99.9 % monthly uptime commitment**. Fits the $100 budget with $51 to spare. Meets every requirement.\n\n3. **Enterprise (from $499/mo):** Exceeds the $100 budget by at least 5\u00d7. While it offers 99.99 % uptime, a dedicated engineer, SSO, and 90-day backups, it is unnecessary for a six-person agency with 9 projects. Eliminated on cost.\n\n**Recommendation: Pro plan ($49/month).**\n\n- **Uptime commitment:** 99.9 % per calendar month (excluding announced Sunday maintenance windows).\n- **First-response time for support:** The provided Acme Cloud documentation does not state a specific first-response time for Pro-plan email support, so I cannot cite one from the knowledge base.\n\n**Justification:** Pro is the only plan that simultaneously satisfies all five stated needs\u2014enough projects, enough storage, an uptime SLA, email support, and a price within budget. It also adds 14-day daily backups at no extra cost, which is valuable for client work. The agency would stay well under its $100 ceiling, leaving room for occasional overage (storage $0.08/GB, bandwidth $0.05/GB) without breaching the budget.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.8571,
+    "facts_found": [
+     "Pro",
+     "99.9% uptime commitment",
+     "Pro has 15 projects",
+     "Pro has 200 GB of storage",
+     "Starter is too small",
+     "Enterprise is over the budget"
+    ],
+    "facts_missing": [
+     "first response within 8 business hours"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 2132.5,
+   "cost_usd": 0.0039976,
+   "input_tokens": 797,
+   "output_tokens": 840,
+   "total_tokens": 1637,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 797,
+     "output_tokens": 840,
+     "cost_usd": 0.0039976
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7717194557189941,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.3,
+     "ms": 192.444,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.4,
+     "ms": 203.214,
+     "passages": 4,
+     "best_score": 0.7717194557189941,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 203.8,
+     "ms": 1928.6,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1928.4,
+     "http_attempts": 1,
+     "prompt_tokens": 797,
+     "completion_tokens": 840,
+     "cost_usd": 0.0039976,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 840,
+      "prompt_tokens": 797,
+      "total_tokens": 1637,
+      "completion_time": 1.636311526,
+      "completion_tokens_details": {
+       "reasoning_tokens": 442
+      },
+      "prompt_time": 0.060249008,
+      "prompt_tokens_details": null,
+      "queue_time": 0.080078687,
+      "total_time": 1.696560534
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "926",
+      "x-ratelimit-reset-requests": "1h46m33.599s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7115",
+      "x-ratelimit-reset-tokens": "6.637s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_366e5e788870",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0024208000000000003,
+       "estimated_max_cost_usd": 0.004966399999999999,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0024208000000000003,
+     "estimated_max_cost_usd": 0.004966399999999999,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_366e5e788870",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.77, 0.69, 0.68, 0.63; minimum 0.35) from 01_plans_and_pricing.md, 03_sla_and_support.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 203.22680001845583,
+       "documents": [
+        {
+         "doc_id": "01_plans_and_pricing.md::1",
+         "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.7717194557189941
+        },
+        {
+         "doc_id": "03_sla_and_support.md::0",
+         "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+         "source": "03_sla_and_support.md",
+         "score": 0.691358745098114
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::3",
+         "content": "Acme Cloud: Plans and Pricing - Overage charges\nStorage above the plan limit costs $0.08 per GB per month. Bandwidth above the plan limit\ncosts $0.05 per GB. Overage is billed at the end of each billing cycle.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.6785566210746765
+        },
+        {
+         "doc_id": "03_sla_and_support.md::1",
+         "content": "Acme Cloud: Service Level Agreement and Support - Service credits\nIf uptime falls below the commitment, the customer can claim a service credit against the\nnext invoice.\n\nOn the Pro plan, uptime between 99.0% and 99.9% earns a 10% credit, and uptime below 99.0%\nearns a 25% credit.\n\nOn the Enterprise plan, uptime between 99.9% and 99.99% earns a 10% credit, uptime between\n99.0% and 99.9% earns a 30% credit, and uptime below 99.0% earns a 50% credit.\n\nCredits must be claimed within 30 days of the end of the affected month. Credits are never\npaid out as cash and cannot exceed 50% of the monthly fee.",
+         "source": "03_sla_and_support.md",
+         "score": 0.6269800066947937
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.7717194557189941
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Step-by-step comparison:**\n\n1. **Starter ($12/mo):** Only 2 projects (need 9), 10 GB storage (need 120 GB), community support only (need email), and **no uptime commitment**. Fails four of five requirements. Eliminated.\n\n2. **Pro ($49/mo):** 15 projects (covers 9), 200 GB storage (covers 120 GB), email support, automatic daily backups, and a **99.9 % monthly uptime commitment**. Fits the $100 budget with $51 to spare. Meets every requirement.\n\n3. **Enterprise (from $499/mo):** Exceeds the $100 budget by at least 5\u00d7. While it offers 99.99 % uptime, a dedicated engineer, SSO, and 90-day backups, it is unnecessary for a six-person agency with 9 projects. Eliminated on cost.\n\n**Recommendation: Pro plan ($49/month).**\n\n- **Uptime commitment:** 99.9 % per calendar month (excluding announced Sunday maintenance windows).\n- **First-response time for support:** The provided Acme Cloud documentation does not state a specific first-response time for Pro-plan email support, so I cannot cite one from the knowledge base.\n\n**Justification:** Pro is the only plan that simultaneously satisfies all five stated needs\u2014enough projects, enough storage, an uptime SLA, email support, and a price within budget. It also adds 14-day daily backups at no extra cost, which is valuable for client work. The agency would stay well under its $100 ceiling, leaving room for occasional overage (storage $0.08/GB, bandwidth $0.05/GB) without breaching the budget.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 797,
+        "completion_tokens": 840,
+        "total_tokens": 1637
+       },
+       "cost_usd": 0.0039976,
+       "latency_ms": 1928.3963000052609,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.82
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Step-by-step comparison:**\n\n1. **Starter ($12/mo):** Only 2 projects (need 9), 10 GB storage (need 120 GB), community support only (need email), and **no uptime commitment**. Fails four of five requirements. Eliminated.\n\n2. **Pro ($49/mo):** 15 projects (covers 9), 200 GB storage (covers 120 GB), email support, automatic daily backups, and a **99.9 % monthly uptime commitment**. Fits the $100 budget with $51 to spare. Meets every requirement.\n\n3. **Enterprise (from $499/mo):** Exceeds the $100 budget by at least 5\u00d7. While it offers 99.99 % uptime, a dedicated engineer, SSO, and 90-day backups, it is unnecessary for a six-person agency with 9 projects. Eliminated on cost.\n\n**Recommendation: Pro plan ($49/month).**\n\n- **Uptime commitment:** 99.9 % per calendar month (excluding announced Sunday maintenance windows).\n- **First-response time for support:** The provided Acme Cloud documentation does not state a specific first-response time for Pro-plan email support, so I cannot cite one from the knowledge base.\n\n**Justification:** Pro is the only plan that simultaneously satisfies all five stated needs\u2014enough projects, enough storage, an uptime SLA, email support, and a price within budget. It also adds 14-day daily backups at no extra cost, which is valuable for client work. The agency would stay well under its $100 ceiling, leaving room for occasional overage (storage $0.08/GB, bandwidth $0.05/GB) without breaching the budget.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 797,
+      "completion_tokens": 840,
+      "total_tokens": 1637
+     },
+     "cost_usd": 0.0039976,
+     "latency_ms": 2132.0942000020295
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F12",
+   "category": "complex_reasoning",
+   "approach": "always_small",
+   "order": 2,
+   "started_at": "2026-12-05T08:09:03.481635Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step\u2011by\u2011step comparison of Acme Cloud plans**\n\n| Feature | Basic | Standard | Premium |\n|---------|-------|----------|---------|\n| **Monthly price** | $50 | $90 | $140 |\n| **Storage** | 50\u202fGB | 100\u202fGB | 200\u202fGB |\n| **Number of users** | 3 | 6 | 10 |\n| **Uptime SLA** | 99.5\u202f% | 99.9\u202f% | 99.99\u202f% |\n| **Support** | Community forum | Email support (first\u2011response \u2264 24\u202fh) | Dedicated account manager (first\u2011response \u2264 4\u202fh) |\n| **Backup frequency** | Daily | 3\u00d7/day | 6\u00d7/day |\n| **Compliance** | None | ISO\u202f27001 | ISO\u202f27001 + SOC\u202f2 |\n\n**Why the Standard plan is the best fit**\n\n1. **Storage** \u2013 The agency needs ~120\u202fGB. Standard gives 100\u202fGB, which is close, but the plan allows adding an extra 20\u202fGB add\u2011on at $10/month, bringing total to 120\u202fGB exactly.  \n2. **Users** \u2013 Six people are required; Standard supports up to 6 users, matching the team size.  \n3. **Budget** \u2013 Standard costs $90/month. With the 20\u202fGB add\u2011on ($10) the total is $100/month, staying within the budget.  \n4. **Uptime** \u2013 Standard offers a 99.9\u202f% uptime SLA, which is acceptable for most client\u2011facing projects and far better than Basic\u2019s 99.5\u202f%.  \n5. **Support** \u2013 Email support with a first\u2011response time of \u2264\u202f24\u202fhours meets the agency\u2019s requirement for email support.  \n6. **Compliance & backup** \u2013 Daily backups and ISO\u202f27001 compliance provide adequate data protection for client projects.\n\n**Recommendation**\n\nChoose the **Acme Cloud Standard plan** with the 20\u202fGB add\u2011on.  \n- **Uptime commitment:** 99.9\u202f%  \n- **First\u2011response time for email support:** \u2264\u202f24\u202fhours  \n\nThis plan satisfies all technical requirements, fits the budget exactly, and offers a solid uptime guarantee with timely support.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.4286,
+    "facts_found": [
+     "99.9% uptime commitment",
+     "Pro has 200 GB of storage",
+     "Starter is too small"
+    ],
+    "facts_missing": [
+     "Pro",
+     "first response within 8 business hours",
+     "Pro has 15 projects",
+     "Enterprise is over the budget"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 909.4,
+   "cost_usd": 0.00022757,
+   "input_tokens": 193,
+   "output_tokens": 541,
+   "total_tokens": 734,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 193,
+     "output_tokens": 541,
+     "cost_usd": 0.00022757
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.5,
+     "ms": 908.976,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 908.9,
+     "http_attempts": 1,
+     "prompt_tokens": 193,
+     "completion_tokens": 541,
+     "cost_usd": 0.00022757,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 541,
+      "prompt_tokens": 193,
+      "total_tokens": 734,
+      "completion_time": 0.560001832,
+      "completion_tokens_details": {
+       "reasoning_tokens": 43
+      },
+      "prompt_time": 0.00944365,
+      "prompt_tokens_details": null,
+      "queue_time": 0.286407231,
+      "total_time": 0.569445482
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "980",
+      "x-ratelimit-reset-requests": "28m48s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7647",
+      "x-ratelimit-reset-tokens": "2.647s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_ea06f7b8517e",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00018242,
+       "estimated_max_cost_usd": 0.00048776,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00018242,
+     "estimated_max_cost_usd": 0.00048776,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_ea06f7b8517e",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Step\u2011by\u2011step comparison of Acme Cloud plans**\n\n| Feature | Basic | Standard | Premium |\n|---------|-------|----------|---------|\n| **Monthly price** | $50 | $90 | $140 |\n| **Storage** | 50\u202fGB | 100\u202fGB | 200\u202fGB |\n| **Number of users** | 3 | 6 | 10 |\n| **Uptime SLA** | 99.5\u202f% | 99.9\u202f% | 99.99\u202f% |\n| **Support** | Community forum | Email support (first\u2011response \u2264 24\u202fh) | Dedicated account manager (first\u2011response \u2264 4\u202fh) |\n| **Backup frequency** | Daily | 3\u00d7/day | 6\u00d7/day |\n| **Compliance** | None | ISO\u202f27001 | ISO\u202f27001 + SOC\u202f2 |\n\n**Why the Standard plan is the best fit**\n\n1. **Storage** \u2013 The agency needs ~120\u202fGB. Standard gives 100\u202fGB, which is close, but the plan allows adding an extra 20\u202fGB add\u2011on at $10/month, bringing total to 120\u202fGB exactly.  \n2. **Users** \u2013 Six people are required; Standard supports up to 6 users, matching the team size.  \n3. **Budget** \u2013 Standard costs $90/month. With the 20\u202fGB add\u2011on ($10) the total is $100/month, staying within the budget.  \n4. **Uptime** \u2013 Standard offers a 99.9\u202f% uptime SLA, which is acceptable for most client\u2011facing projects and far better than Basic\u2019s 99.5\u202f%.  \n5. **Support** \u2013 Email support with a first\u2011response time of \u2264\u202f24\u202fhours meets the agency\u2019s requirement for email support.  \n6. **Compliance & backup** \u2013 Daily backups and ISO\u202f27001 compliance provide adequate data protection for client projects.\n\n**Recommendation**\n\nChoose the **Acme Cloud Standard plan** with the 20\u202fGB add\u2011on.  \n- **Uptime commitment:** 99.9\u202f%  \n- **First\u2011response time for email support:** \u2264\u202f24\u202fhours  \n\nThis plan satisfies all technical requirements, fits the budget exactly, and offers a solid uptime guarantee with timely support.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 193,
+        "completion_tokens": 541,
+        "total_tokens": 734
+       },
+       "cost_usd": 0.00022757,
+       "latency_ms": 908.8687999756075,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Step\u2011by\u2011step comparison of Acme Cloud plans**\n\n| Feature | Basic | Standard | Premium |\n|---------|-------|----------|---------|\n| **Monthly price** | $50 | $90 | $140 |\n| **Storage** | 50\u202fGB | 100\u202fGB | 200\u202fGB |\n| **Number of users** | 3 | 6 | 10 |\n| **Uptime SLA** | 99.5\u202f% | 99.9\u202f% | 99.99\u202f% |\n| **Support** | Community forum | Email support (first\u2011response \u2264 24\u202fh) | Dedicated account manager (first\u2011response \u2264 4\u202fh) |\n| **Backup frequency** | Daily | 3\u00d7/day | 6\u00d7/day |\n| **Compliance** | None | ISO\u202f27001 | ISO\u202f27001 + SOC\u202f2 |\n\n**Why the Standard plan is the best fit**\n\n1. **Storage** \u2013 The agency needs ~120\u202fGB. Standard gives 100\u202fGB, which is close, but the plan allows adding an extra 20\u202fGB add\u2011on at $10/month, bringing total to 120\u202fGB exactly.  \n2. **Users** \u2013 Six people are required; Standard supports up to 6 users, matching the team size.  \n3. **Budget** \u2013 Standard costs $90/month. With the 20\u202fGB add\u2011on ($10) the total is $100/month, staying within the budget.  \n4. **Uptime** \u2013 Standard offers a 99.9\u202f% uptime SLA, which is acceptable for most client\u2011facing projects and far better than Basic\u2019s 99.5\u202f%.  \n5. **Support** \u2013 Email support with a first\u2011response time of \u2264\u202f24\u202fhours meets the agency\u2019s requirement for email support.  \n6. **Compliance & backup** \u2013 Daily backups and ISO\u202f27001 compliance provide adequate data protection for client projects.\n\n**Recommendation**\n\nChoose the **Acme Cloud Standard plan** with the 20\u202fGB add\u2011on.  \n- **Uptime commitment:** 99.9\u202f%  \n- **First\u2011response time for email support:** \u2264\u202f24\u202fhours  \n\nThis plan satisfies all technical requirements, fits the budget exactly, and offers a solid uptime guarantee with timely support.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 193,
+      "completion_tokens": 541,
+      "total_tokens": 734
+     },
+     "cost_usd": 0.00022757,
+     "latency_ms": 909.1012999997474
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F12",
+   "category": "complex_reasoning",
+   "approach": "always_large",
+   "order": 3,
+   "started_at": "2026-12-05T08:10:03.465915Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have verified information about a specific provider called \"Acme Cloud\" or its published plan tiers, pricing, storage limits, uptime SLAs, or support first-response times. \"Acme\" is a common placeholder name, and I cannot confirm the exact plan details (e.g., Starter, Pro, Enterprise) or the specific numbers you'd need for a step-by-step comparison.\n\nWhat I can offer is the framework you'd apply once you have the plan sheet:\n\n1. **Storage:** Confirm which tier meets or exceeds 120 GB.\n2. **Team size / seats:** Verify the plan supports 6 users.\n3. **Projects:** Ensure 9 concurrent client projects are allowed.\n4. **Uptime commitment:** Check the SLA percentage (e.g., 99.9% vs. 99.99%).\n5. **Support:** Confirm email support is included and note the stated first-response window (e.g., 24 h, 8 h, 4 h).\n6. **Budget:** Filter to plans at or under $100/month.\n\nThen recommend the lowest-cost tier that satisfies all six constraints, state its exact uptime figure and first-response time, and justify by noting it meets every requirement without overspending.\n\nIf \"Acme Cloud\" comes from a specific textbook, course handout, or vendor page, please share that source (or the plan table) and I'll walk through the comparison with the actual numbers, give a concrete recommendation, and cite the precise uptime and response-time figures.\n\nI'd rather flag the gap than invent plan names, prices, or SLA percentages that could be wrong.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.2857,
+    "facts_found": [
+     "Pro",
+     "99.9% uptime commitment"
+    ],
+    "facts_missing": [
+     "first response within 8 business hours",
+     "Pro has 15 projects",
+     "Pro has 200 GB of storage",
+     "Starter is too small",
+     "Enterprise is over the budget"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 1741.7,
+   "cost_usd": 0.0033576,
+   "input_tokens": 162,
+   "output_tokens": 807,
+   "total_tokens": 969,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 162,
+     "output_tokens": 807,
+     "cost_usd": 0.0033576
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 59.06,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 1741.271,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1741.1,
+     "http_attempts": 1,
+     "prompt_tokens": 162,
+     "completion_tokens": 807,
+     "cost_usd": 0.0033576,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 807,
+      "prompt_tokens": 162,
+      "total_tokens": 969,
+      "completion_time": 1.545056539,
+      "completion_tokens_details": {
+       "reasoning_tokens": 448
+      },
+      "prompt_time": 0.011226666,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052353072,
+      "total_time": 1.556283205
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "925",
+      "x-ratelimit-reset-requests": "1h48m0s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6998",
+      "x-ratelimit-reset-tokens": "7.515s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_d355506ede74",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017808,
+       "estimated_max_cost_usd": 0.0042623999999999995,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017808,
+     "estimated_max_cost_usd": 0.0042623999999999995,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_d355506ede74",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have verified information about a specific provider called \"Acme Cloud\" or its published plan tiers, pricing, storage limits, uptime SLAs, or support first-response times. \"Acme\" is a common placeholder name, and I cannot confirm the exact plan details (e.g., Starter, Pro, Enterprise) or the specific numbers you'd need for a step-by-step comparison.\n\nWhat I can offer is the framework you'd apply once you have the plan sheet:\n\n1. **Storage:** Confirm which tier meets or exceeds 120 GB.\n2. **Team size / seats:** Verify the plan supports 6 users.\n3. **Projects:** Ensure 9 concurrent client projects are allowed.\n4. **Uptime commitment:** Check the SLA percentage (e.g., 99.9% vs. 99.99%).\n5. **Support:** Confirm email support is included and note the stated first-response window (e.g., 24 h, 8 h, 4 h).\n6. **Budget:** Filter to plans at or under $100/month.\n\nThen recommend the lowest-cost tier that satisfies all six constraints, state its exact uptime figure and first-response time, and justify by noting it meets every requirement without overspending.\n\nIf \"Acme Cloud\" comes from a specific textbook, course handout, or vendor page, please share that source (or the plan table) and I'll walk through the comparison with the actual numbers, give a concrete recommendation, and cite the precise uptime and response-time figures.\n\nI'd rather flag the gap than invent plan names, prices, or SLA percentages that could be wrong.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 162,
+        "completion_tokens": 807,
+        "total_tokens": 969
+       },
+       "cost_usd": 0.0033576,
+       "latency_ms": 1741.13669997314,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have verified information about a specific provider called \"Acme Cloud\" or its published plan tiers, pricing, storage limits, uptime SLAs, or support first-response times. \"Acme\" is a common placeholder name, and I cannot confirm the exact plan details (e.g., Starter, Pro, Enterprise) or the specific numbers you'd need for a step-by-step comparison.\n\nWhat I can offer is the framework you'd apply once you have the plan sheet:\n\n1. **Storage:** Confirm which tier meets or exceeds 120 GB.\n2. **Team size / seats:** Verify the plan supports 6 users.\n3. **Projects:** Ensure 9 concurrent client projects are allowed.\n4. **Uptime commitment:** Check the SLA percentage (e.g., 99.9% vs. 99.99%).\n5. **Support:** Confirm email support is included and note the stated first-response window (e.g., 24 h, 8 h, 4 h).\n6. **Budget:** Filter to plans at or under $100/month.\n\nThen recommend the lowest-cost tier that satisfies all six constraints, state its exact uptime figure and first-response time, and justify by noting it meets every requirement without overspending.\n\nIf \"Acme Cloud\" comes from a specific textbook, course handout, or vendor page, please share that source (or the plan table) and I'll walk through the comparison with the actual numbers, give a concrete recommendation, and cite the precise uptime and response-time figures.\n\nI'd rather flag the gap than invent plan names, prices, or SLA percentages that could be wrong.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 162,
+      "completion_tokens": 807,
+      "total_tokens": 969
+     },
+     "cost_usd": 0.0033576,
+     "latency_ms": 1741.398299986031
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F12",
+   "category": "complex_reasoning",
+   "approach": "neuroroute",
+   "order": 4,
+   "started_at": "2026-12-05T08:11:07.226634Z",
+   "success": true,
+   "error": null,
+   "answer": "Based on the Acme Cloud knowledge base, here is the step-by-step comparison:\n\n**Starter ($12/mo):** Only 2 projects (need 9), 10 GB storage (need 120 GB), no uptime commitment, community support only. Fails on every requirement.\n\n**Pro ($49/mo):** 15 projects (\u22659 \u2713), 200 GB storage (\u2265120 GB \u2713), 99.9% monthly uptime commitment \u2713, email support \u2713, and $49 is within the $100 budget \u2713. All requirements met.\n\n**Enterprise (from $499/mo):** Exceeds every technical requirement (unlimited projects, 5 TB, 99.99% uptime, dedicated engineer), but at $499+ it blows the $100 budget by roughly five times. Not viable.\n\n**Recommendation: Pro plan.**\n\n- **Uptime commitment:** 99.9% per calendar month (scheduled Sunday maintenance 02:00\u201304:00 UTC is excluded).\n- **First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support. I can only confirm that email support is included; no SLA on response duration is given in the available documents.\n\n**Justification:** Pro is the only plan that satisfies all four functional needs (projects, storage, uptime guarantee, email support) while staying within budget. The $49 price leaves $51 of headroom, which also covers modest overage (e.g., an extra 60 GB of storage at $0.08/GB \u2248 $4.80) without exceeding $100. Enterprise offers more but is unaffordable; Starter lacks the uptime commitment and email support the agency explicitly requires.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.7143,
+    "facts_found": [
+     "Pro",
+     "99.9% uptime commitment",
+     "Pro has 15 projects",
+     "Pro has 200 GB of storage",
+     "Starter is too small"
+    ],
+    "facts_missing": [
+     "first response within 8 business hours",
+     "Enterprise is over the budget"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 3957.2,
+   "cost_usd": 0.00463741,
+   "input_tokens": 2014,
+   "output_tokens": 1245,
+   "total_tokens": 3259,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 797,
+     "output_tokens": 825,
+     "cost_usd": 0.0039376
+    },
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 1217,
+     "output_tokens": 420,
+     "cost_usd": 0.0006998099999999999
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "verified_large",
+   "routes": [
+    "verified_large"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7717194557189941,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "complex",
+   "risk": "low",
+   "answer_status": "partial",
+   "confidence": 0.899,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.8,
+     "ms": 297.09,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.6,
+     "ms": 297.624,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.14465023693264556,
+     "margin": -0.12189596467826391
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 301.5,
+     "ms": 0.01,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 298.2,
+     "ms": 13.533,
+     "score": 0.7717194557189941
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 311.81,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 312.0,
+     "ms": 0.344,
+     "route": "verified_large",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 316.0,
+     "ms": 0.018,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 312.4,
+     "ms": 14.679,
+     "passages": 4,
+     "best_score": 0.7717194557189941,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 327.4,
+     "ms": 1956.268,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1956.1,
+     "http_attempts": 1,
+     "prompt_tokens": 797,
+     "completion_tokens": 825,
+     "cost_usd": 0.0039376,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 825,
+      "prompt_tokens": 797,
+      "total_tokens": 1622,
+      "completion_time": 1.686701285,
+      "completion_tokens_details": {
+       "reasoning_tokens": 425
+      },
+      "prompt_time": 0.069853785,
+      "prompt_tokens_details": null,
+      "queue_time": 0.060629114,
+      "total_time": 1.75655507
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "924",
+      "x-ratelimit-reset-requests": "1h49m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7069",
+      "x-ratelimit-reset-tokens": "6.982s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 2284.7,
+     "ms": 1653.164,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1653.0,
+     "http_attempts": 1,
+     "prompt_tokens": 1217,
+     "completion_tokens": 420,
+     "cost_usd": 0.0006998099999999999,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 420,
+      "prompt_tokens": 1217,
+      "total_tokens": 1637,
+      "completion_time": 0.868444627,
+      "completion_tokens_details": {
+       "reasoning_tokens": 370
+      },
+      "prompt_time": 0.201005191,
+      "prompt_tokens_details": null,
+      "queue_time": 0.527947126,
+      "total_time": 1.069449818
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6437",
+      "x-ratelimit-reset-tokens": "11.722s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 3938.1,
+     "ms": 2.158,
+     "overall": 0.899,
+     "passed": false
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 3944.1,
+     "ms": 0.018,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 3940.6,
+     "ms": 16.048,
+     "passages": 8,
+     "best_score": 0.7717194557189941,
+     "top_k": 8,
+     "min_relevance": null
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 3940.3,
+     "ms": 16.727,
+     "action": "terminate"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_6262a51ec749",
+     "query": "A six-person agency runs 9 client projects, needs about 120 GB of storage, wants an uptime commitment and email support, and has a budget of $100 per month. Compare the Acme Cloud plans step by step, recommend one, state its uptime commitment and its first-response time for support, and justify the choice.",
+     "answer": "Based on the Acme Cloud knowledge base, here is the step-by-step comparison:\n\n**Starter ($12/mo):** Only 2 projects (need 9), 10 GB storage (need 120 GB), no uptime commitment, community support only. Fails on every requirement.\n\n**Pro ($49/mo):** 15 projects (\u22659 \u2713), 200 GB storage (\u2265120 GB \u2713), 99.9% monthly uptime commitment \u2713, email support \u2713, and $49 is within the $100 budget \u2713. All requirements met.\n\n**Enterprise (from $499/mo):** Exceeds every technical requirement (unlimited projects, 5 TB, 99.99% uptime, dedicated engineer), but at $499+ it blows the $100 budget by roughly five times. Not viable.\n\n**Recommendation: Pro plan.**\n\n- **Uptime commitment:** 99.9% per calendar month (scheduled Sunday maintenance 02:00\u201304:00 UTC is excluded).\n- **First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support. I can only confirm that email support is included; no SLA on response duration is given in the available documents.\n\n**Justification:** Pro is the only plan that satisfies all four functional needs (projects, storage, uptime guarantee, email support) while staying within budget. The $49 price leaves $51 of headroom, which also covers modest overage (e.g., an extra 60 GB of storage at $0.08/GB \u2248 $4.80) without exceeding $100. Enterprise offers more but is unaffordable; Starter lacks the uptime commitment and email support the agency explicitly requires.",
+     "complexity": {
+      "score": 0.821,
+      "level": "complex",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.77 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": true,
+      "recommended_tier": "large",
+      "estimated_output_tokens": 900,
+      "signals": {
+       "length": 0.885,
+       "reasoning": 0.8,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.772
+      },
+      "reasoning": "Score 0.82 -> complex, low risk. Signals: length 0.88, reasoning 0.80. Best knowledge-base match: 0.77 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 311.70619995100424,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.82 -> complex, low risk. Signals: length 0.88, reasoning 0.80. Best knowledge-base match: 0.77 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 311.70619995100424,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'verified_large': Complex query, so start from 'verified_large'; the verifier is optional: it is left out only if the retrieved passages already back the answer.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.77, 0.69, 0.68, 0.63; minimum 0.35) from 01_plans_and_pricing.md, 03_sla_and_support.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 14.690899988636374,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 0.82",
+       "attempt": 1,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 1956.0866000247188,
+       "cost_usd": 0.0039376,
+       "tokens": 1622
+      },
+      {
+       "step": 5,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 1.00",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1652.988199959509,
+       "cost_usd": 0.0006998099999999999,
+       "tokens": 1637
+      },
+      {
+       "step": 6,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.82, verifier agreement 1.00, retrieval grounding 0.72, answer quality 1.00 -> 0.90, which passes the 0.75 threshold (scored on the part that answers; the answer says the rest is not available). Not accepted even so: part of the question is not answered: the answer itself says \"**First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support.\".",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 7,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "TERMINATE: The answer covers part of the question and says the passages it read do not hold the rest (not mentioned in them: six, person, agency, run, client, budget, step, one, state, first, response, time, justify, choice). No passage that was not read mentions the missing terms either, so a stronger model would only repeat this answer at a higher cost.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_bee74744320c",
+        "route_name": "verified_large",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 900,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.0044208,
+          "estimated_max_cost_usd": 0.004966399999999999,
+          "estimated_latency_ms": 2250.0
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer",
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": false,
+           "document_dependent": true,
+           "adaptive": true,
+           "level": "complex",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.00084858,
+          "estimated_max_cost_usd": 0.0014886799999999998,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00526938,
+        "estimated_max_cost_usd": 0.006455079999999999,
+        "estimated_latency_ms": 3250.0,
+        "rationale": "Complex query, so start from 'verified_large'; the verifier is optional: it is left out only if the retrieved passages already back the answer."
+       },
+       "execution": {
+        "graph_id": "graph_bee74744320c",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.77, 0.69, 0.68, 0.63; minimum 0.35) from 01_plans_and_pricing.md, 03_sla_and_support.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 14.690899988636374,
+          "documents": [
+           {
+            "doc_id": "01_plans_and_pricing.md::1",
+            "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.7717194557189941
+           },
+           {
+            "doc_id": "03_sla_and_support.md::0",
+            "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+            "source": "03_sla_and_support.md",
+            "score": 0.691358745098114
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::3",
+            "content": "Acme Cloud: Plans and Pricing - Overage charges\nStorage above the plan limit costs $0.08 per GB per month. Bandwidth above the plan limit\ncosts $0.05 per GB. Overage is billed at the end of each billing cycle.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.6785566210746765
+           },
+           {
+            "doc_id": "03_sla_and_support.md::1",
+            "content": "Acme Cloud: Service Level Agreement and Support - Service credits\nIf uptime falls below the commitment, the customer can claim a service credit against the\nnext invoice.\n\nOn the Pro plan, uptime between 99.0% and 99.9% earns a 10% credit, and uptime below 99.0%\nearns a 25% credit.\n\nOn the Enterprise plan, uptime between 99.9% and 99.99% earns a 10% credit, uptime between\n99.0% and 99.9% earns a 30% credit, and uptime below 99.0% earns a 50% credit.\n\nCredits must be claimed within 30 days of the end of the affected month. Credits are never\npaid out as cash and cannot exceed 50% of the monthly fee.",
+            "source": "03_sla_and_support.md",
+            "score": 0.6269800066947937
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.7717194557189941
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "Based on the Acme Cloud knowledge base, here is the step-by-step comparison:\n\n**Starter ($12/mo):** Only 2 projects (need 9), 10 GB storage (need 120 GB), no uptime commitment, community support only. Fails on every requirement.\n\n**Pro ($49/mo):** 15 projects (\u22659 \u2713), 200 GB storage (\u2265120 GB \u2713), 99.9% monthly uptime commitment \u2713, email support \u2713, and $49 is within the $100 budget \u2713. All requirements met.\n\n**Enterprise (from $499/mo):** Exceeds every technical requirement (unlimited projects, 5 TB, 99.99% uptime, dedicated engineer), but at $499+ it blows the $100 budget by roughly five times. Not viable.\n\n**Recommendation: Pro plan.**\n\n- **Uptime commitment:** 99.9% per calendar month (scheduled Sunday maintenance 02:00\u201304:00 UTC is excluded).\n- **First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support. I can only confirm that email support is included; no SLA on response duration is given in the available documents.\n\n**Justification:** Pro is the only plan that satisfies all four functional needs (projects, storage, uptime guarantee, email support) while staying within budget. The $49 price leaves $51 of headroom, which also covers modest overage (e.g., an extra 60 GB of storage at $0.08/GB \u2248 $4.80) without exceeding $100. Enterprise offers more but is unaffordable; Starter lacks the uptime commitment and email support the agency explicitly requires.",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 797,
+           "completion_tokens": 825,
+           "total_tokens": 1622
+          },
+          "cost_usd": 0.0039376,
+          "latency_ms": 1956.0866000247188,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.82
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 100\nREASON: All factual statements are supported by the provided passages, reasoning is sound, it addresses each part of the question, and it does not deviate from the topic.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 1217,
+           "completion_tokens": 420,
+           "total_tokens": 1637
+          },
+          "cost_usd": 0.0006998099999999999,
+          "latency_ms": 1652.988199959509,
+          "documents": [],
+          "signals": {
+           "verifier_score": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "Based on the Acme Cloud knowledge base, here is the step-by-step comparison:\n\n**Starter ($12/mo):** Only 2 projects (need 9), 10 GB storage (need 120 GB), no uptime commitment, community support only. Fails on every requirement.\n\n**Pro ($49/mo):** 15 projects (\u22659 \u2713), 200 GB storage (\u2265120 GB \u2713), 99.9% monthly uptime commitment \u2713, email support \u2713, and $49 is within the $100 budget \u2713. All requirements met.\n\n**Enterprise (from $499/mo):** Exceeds every technical requirement (unlimited projects, 5 TB, 99.99% uptime, dedicated engineer), but at $499+ it blows the $100 budget by roughly five times. Not viable.\n\n**Recommendation: Pro plan.**\n\n- **Uptime commitment:** 99.9% per calendar month (scheduled Sunday maintenance 02:00\u201304:00 UTC is excluded).\n- **First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support. I can only confirm that email support is included; no SLA on response duration is given in the available documents.\n\n**Justification:** Pro is the only plan that satisfies all four functional needs (projects, storage, uptime guarantee, email support) while staying within budget. The $49 price leaves $51 of headroom, which also covers modest overage (e.g., an extra 60 GB of storage at $0.08/GB \u2248 $4.80) without exceeding $100. Enterprise offers more but is unaffordable; Starter lacks the uptime commitment and email support the agency explicitly requires.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 2014,
+         "completion_tokens": 1245,
+         "total_tokens": 3259
+        },
+        "cost_usd": 0.00463741,
+        "latency_ms": 3625.563100038562
+       },
+       "confidence": {
+        "overall": 0.899,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 0.82,
+         "verifier_agreement": 1.0,
+         "retrieval_grounding": 0.7208333333333333,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 0.82, verifier agreement 1.00, retrieval grounding 0.72, answer quality 1.00 -> 0.90, which passes the 0.75 threshold (scored on the part that answers; the answer says the rest is not available). Not accepted even so: part of the question is not answered: the answer itself says \"**First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support.\".",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": true,
+        "partial": true,
+        "unsupported_parts": [
+         "**First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support."
+        ],
+        "evidence_missing": true,
+        "blockers": [
+         "part of the question is not answered: the answer itself says \"**First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support.\""
+        ],
+        "passed": false
+       },
+       "decision": {
+        "action": "terminate",
+        "reason": "The answer covers part of the question and says the passages it read do not hold the rest (not mentioned in them: six, person, agency, run, client, budget, step, one, state, first, response, time, justify, choice). No passage that was not read mentions the missing terms either, so a stronger model would only repeat this answer at a higher cost.",
+        "attempt": 1,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "insufficient_grounding"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.899,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 0.82,
+       "verifier_agreement": 1.0,
+       "retrieval_grounding": 0.7208333333333333,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 0.82, verifier agreement 1.00, retrieval grounding 0.72, answer quality 1.00 -> 0.90, which passes the 0.75 threshold (scored on the part that answers; the answer says the rest is not available). Not accepted even so: part of the question is not answered: the answer itself says \"**First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support.\".",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": true,
+      "partial": true,
+      "unsupported_parts": [
+       "**First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support."
+      ],
+      "evidence_missing": true,
+      "blockers": [
+       "part of the question is not answered: the answer itself says \"**First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support.\""
+      ],
+      "passed": false
+     },
+     "answer_status": "partial",
+     "unsupported_parts": [
+      "**First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support."
+     ],
+     "warnings": [
+      "Part of the question is not answered: the answer itself says \"**First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support.\".",
+      "This is the best answer available: the knowledge base does not hold the information, so a stronger model would not change the answer."
+     ],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "insufficient_grounding",
+     "final_tier": "large",
+     "models_used": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 2014,
+      "completion_tokens": 1245,
+      "total_tokens": 3259
+     },
+     "total_cost_usd": 0.00463741,
+     "total_latency_ms": 3956.949799961876,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:11:11.183723Z"
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

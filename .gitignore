@@ -1,0 +1,30 @@
+# Secrets (only the .env.example template is committed)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local vector store (rebuilt from data/sample_docs)
+data/chroma/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Optional saved optimization history (FEEDBACK_STATE_FILE)
+data/feedback_history.json
+
+# Embedding model downloaded at build time (EMBEDDING_MODEL_DIR=data/models)
+data/models/
+
+# Local UI review screenshots (kept outside the repository; never published)
+ui-screenshots/

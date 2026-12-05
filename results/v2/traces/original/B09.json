@@ -1,0 +1,1198 @@
+{
+ "question": {
+  "id": "B09",
+  "category": "moderate_reasoning",
+  "query": "Explain what happens when an Acme Cloud API key exceeds its rate limit and how a client should retry.",
+  "source": "02_api_rate_limits.md",
+  "rubric": {
+   "reference": "HTTP 429 with a Retry-After header; such requests are not billed. Retry with exponential backoff (1 s, 2 s, 4 s ... up to 32 s); after five failed retries report the request as failed.",
+   "key_facts": [
+    {
+     "label": "HTTP 429",
+     "any_of": [
+      "(?<![\\d.])429(?!\\d|\\.\\d*[1-9])"
+     ]
+    },
+    {
+     "label": "exponential backoff",
+     "any_of": [
+      "back[\\s-]?off"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "Retry-After header",
+     "any_of": [
+      "retry[\\s-]?after"
+     ]
+    },
+    {
+     "label": "32-second maximum wait",
+     "any_of": [
+      "(?<![\\d.])32(?!\\d|\\.\\d*[1-9])\\s*(s\\b|sec)"
+     ]
+    },
+    {
+     "label": "five retries",
+     "any_of": [
+      "\\b(5|five)\\b\\W+(\\w+\\W+){0,3}(retr|attempt|tries)",
+      "(retr\\w*|attempts?|tries)\\W+(\\w+\\W+){0,3}\\b(5|five)\\b"
+     ]
+    },
+    {
+     "label": "429 responses are not billed",
+     "any_of": [
+      "(not|n't|never)\\s+(be\\s+)?(billed|charged|count)",
+      "\\bno\\s+charge"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B09",
+   "category": "moderate_reasoning",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T07:08:10.290736Z",
+   "success": true,
+   "error": null,
+   "answer": "When an Acme Cloud API key exceeds its rate limit, the service responds with **HTTP\u202f429\u202fToo\u202fMany\u202fRequests**. The response includes a `Retry-After` header (in seconds) indicating how long the client must wait before sending another request. The client should:\n\n1. Read the `Retry-After` value (or use a default back\u2011off if absent).  \n2. Pause for that duration.  \n3. Retry the request, optionally using exponential back\u2011off for subsequent failures.  \n4. If the request still fails after a reasonable number of retries, report the error to the user or log it for investigation.\n\nThis ensures compliance with the rate\u2011limit policy and avoids unnecessary traffic.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.5,
+    "facts_found": [
+     "HTTP 429",
+     "exponential backoff",
+     "Retry-After header"
+    ],
+    "facts_missing": [
+     "32-second maximum wait",
+     "five retries",
+     "429 responses are not billed"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 598.9,
+   "cost_usd": 8.456e-05,
+   "input_tokens": 148,
+   "output_tokens": 165,
+   "total_tokens": 313,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 148,
+     "output_tokens": 165,
+     "cost_usd": 8.456e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.5,
+     "ms": 598.322,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 598.1,
+     "http_attempts": 1,
+     "prompt_tokens": 148,
+     "completion_tokens": 165,
+     "cost_usd": 8.456e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 165,
+      "prompt_tokens": 148,
+      "total_tokens": 313,
+      "completion_time": 0.168173525,
+      "completion_tokens_details": {
+       "reasoning_tokens": 5
+      },
+      "prompt_time": 0.007232768,
+      "prompt_tokens_details": null,
+      "queue_time": 0.371083341,
+      "total_time": 0.175406293
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "990",
+      "x-ratelimit-reset-requests": "14m24s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7778",
+      "x-ratelimit-reset-tokens": "1.665s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_85a93892e812",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017375,
+       "estimated_max_cost_usd": 0.00047824,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017375,
+     "estimated_max_cost_usd": 0.00047824,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_85a93892e812",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "When an Acme Cloud API key exceeds its rate limit, the service responds with **HTTP\u202f429\u202fToo\u202fMany\u202fRequests**. The response includes a `Retry-After` header (in seconds) indicating how long the client must wait before sending another request. The client should:\n\n1. Read the `Retry-After` value (or use a default back\u2011off if absent).  \n2. Pause for that duration.  \n3. Retry the request, optionally using exponential back\u2011off for subsequent failures.  \n4. If the request still fails after a reasonable number of retries, report the error to the user or log it for investigation.\n\nThis ensures compliance with the rate\u2011limit policy and avoids unnecessary traffic.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 148,
+        "completion_tokens": 165,
+        "total_tokens": 313
+       },
+       "cost_usd": 8.456e-05,
+       "latency_ms": 598.1338999699801,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "When an Acme Cloud API key exceeds its rate limit, the service responds with **HTTP\u202f429\u202fToo\u202fMany\u202fRequests**. The response includes a `Retry-After` header (in seconds) indicating how long the client must wait before sending another request. The client should:\n\n1. Read the `Retry-After` value (or use a default back\u2011off if absent).  \n2. Pause for that duration.  \n3. Retry the request, optionally using exponential back\u2011off for subsequent failures.  \n4. If the request still fails after a reasonable number of retries, report the error to the user or log it for investigation.\n\nThis ensures compliance with the rate\u2011limit policy and avoids unnecessary traffic.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 148,
+      "completion_tokens": 165,
+      "total_tokens": 313
+     },
+     "cost_usd": 8.456e-05,
+     "latency_ms": 598.4799000434577
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B09",
+   "category": "moderate_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T07:08:12.894164Z",
+   "success": true,
+   "error": null,
+   "answer": "When an Acme Cloud API key exceeds its rate limit, the request receives an HTTP status **429** response that includes a `Retry-After` header specifying the number of seconds the client should wait before retrying. Importantly, requests that receive a 429 are **not billed** and **do not count** toward the daily request total.\n\n**Recommended retry strategy (exponential backoff):**\n\n1. Wait **1 second**, then retry.\n2. If still rate-limited, wait **2 seconds**, then retry.\n3. Wait **4 seconds**, then retry.\n4. Wait **8 seconds**, then retry.\n5. Wait **16 seconds**, then retry.\n6. Wait **32 seconds** (the maximum backoff), then retry.\n\nAfter **five failed retries** (i.e., the request has been attempted a total of six times including the original), the client should **report the request as failed** rather than continuing to retry.\n\nThis information comes directly from the Acme Cloud API Rate Limits documentation.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "HTTP 429",
+     "exponential backoff",
+     "Retry-After header",
+     "32-second maximum wait",
+     "five retries",
+     "429 responses are not billed"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1115.1,
+   "cost_usd": 0.0019928,
+   "input_tokens": 581,
+   "output_tokens": 382,
+   "total_tokens": 963,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 581,
+     "output_tokens": 382,
+     "cost_usd": 0.0019928
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8312014937400818,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 2.1,
+     "ms": 221.667,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.5,
+     "ms": 234.863,
+     "passages": 4,
+     "best_score": 0.8312014937400818,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 235.4,
+     "ms": 879.475,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 879.2,
+     "http_attempts": 1,
+     "prompt_tokens": 581,
+     "completion_tokens": 382,
+     "cost_usd": 0.0019928,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 382,
+      "prompt_tokens": 581,
+      "total_tokens": 963,
+      "completion_time": 0.731048204,
+      "completion_tokens_details": {
+       "reasoning_tokens": 150
+      },
+      "prompt_time": 0.039673877,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052933923,
+      "total_time": 0.770722081
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "983",
+      "x-ratelimit-reset-requests": "24m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7252",
+      "x-ratelimit-reset-tokens": "5.61s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_1953c798b4a8",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00238,
+       "estimated_max_cost_usd": 0.0049216,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00238,
+     "estimated_max_cost_usd": 0.0049216,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_1953c798b4a8",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.83, 0.79, 0.74, 0.67; minimum 0.35) from 02_api_rate_limits.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 234.8727000062354,
+       "documents": [
+        {
+         "doc_id": "02_api_rate_limits.md::1",
+         "content": "Acme Cloud: API Rate Limits - What happens when the limit is reached\nA request over the limit receives HTTP status 429 with a `Retry-After` header that gives the\nnumber of seconds to wait. Requests that receive a 429 are not billed and do not count\ntoward the daily total.\n\nClients should retry with exponential backoff: wait 1 second, then 2, then 4, up to a\nmaximum of 32 seconds. After five failed retries the request should be reported as failed.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.8312014937400818
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::2",
+         "content": "Acme Cloud: API Rate Limits - Burst allowance\nEach key may briefly exceed its per-minute limit by 20% for up to 10 seconds. The burst\nallowance refills after 60 seconds of traffic below the limit.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.7871027588844299
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::4",
+         "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.736113429069519
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::0",
+         "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.6650804281234741
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.8312014937400818
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "When an Acme Cloud API key exceeds its rate limit, the request receives an HTTP status **429** response that includes a `Retry-After` header specifying the number of seconds the client should wait before retrying. Importantly, requests that receive a 429 are **not billed** and **do not count** toward the daily request total.\n\n**Recommended retry strategy (exponential backoff):**\n\n1. Wait **1 second**, then retry.\n2. If still rate-limited, wait **2 seconds**, then retry.\n3. Wait **4 seconds**, then retry.\n4. Wait **8 seconds**, then retry.\n5. Wait **16 seconds**, then retry.\n6. Wait **32 seconds** (the maximum backoff), then retry.\n\nAfter **five failed retries** (i.e., the request has been attempted a total of six times including the original), the client should **report the request as failed** rather than continuing to retry.\n\nThis information comes directly from the Acme Cloud API Rate Limits documentation.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 581,
+        "completion_tokens": 382,
+        "total_tokens": 963
+       },
+       "cost_usd": 0.0019928,
+       "latency_ms": 879.2278000037186,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.98
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "When an Acme Cloud API key exceeds its rate limit, the request receives an HTTP status **429** response that includes a `Retry-After` header specifying the number of seconds the client should wait before retrying. Importantly, requests that receive a 429 are **not billed** and **do not count** toward the daily request total.\n\n**Recommended retry strategy (exponential backoff):**\n\n1. Wait **1 second**, then retry.\n2. If still rate-limited, wait **2 seconds**, then retry.\n3. Wait **4 seconds**, then retry.\n4. Wait **8 seconds**, then retry.\n5. Wait **16 seconds**, then retry.\n6. Wait **32 seconds** (the maximum backoff), then retry.\n\nAfter **five failed retries** (i.e., the request has been attempted a total of six times including the original), the client should **report the request as failed** rather than continuing to retry.\n\nThis information comes directly from the Acme Cloud API Rate Limits documentation.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 581,
+      "completion_tokens": 382,
+      "total_tokens": 963
+     },
+     "cost_usd": 0.0019928,
+     "latency_ms": 1114.6311999764293
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B09",
+   "category": "moderate_reasoning",
+   "approach": "always_large",
+   "order": 3,
+   "started_at": "2026-12-05T07:09:16.022728Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have specific documentation for an \"Acme Cloud API.\" \"Acme\" is a common placeholder name in examples, so this may be a fictional or internal service. That said, here is what typically happens with API rate limits and standard retry guidance:\n\n**When the limit is exceeded:**\n- The API returns an HTTP **429 Too Many Requests** response (sometimes 503).\n- The response body usually includes a message like \"rate limit exceeded\" and may specify the reset window.\n- A **Retry-After** header is often included, indicating how many seconds to wait before retrying.\n- No partial processing occurs; the request is rejected entirely.\n\n**How a client should retry:**\n1. **Check the Retry-After header** first. If present, wait that many seconds before retrying.\n2. **Use exponential backoff with jitter** if no header is provided: wait 1 s, then 2 s, then 4 s, etc., adding random jitter to avoid thundering-herd effects.\n3. **Cap the number of retries** (commonly 3\u20135 attempts) to avoid infinite loops.\n4. **Respect idempotency**: only retry idempotent requests (GET, PUT with idempotency keys) safely. For non-idempotent POSTs, confirm the operation didn't partially succeed before retrying.\n5. **Monitor for persistent 429s** and alert if the limit is hit repeatedly, indicating a need for a higher-tier plan or request-batching.\n\nIf \"Acme Cloud\" is a real internal or niche service, consult its specific developer documentation for exact headers, error codes, and backoff recommendations.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.6667,
+    "facts_found": [
+     "HTTP 429",
+     "exponential backoff",
+     "Retry-After header",
+     "five retries"
+    ],
+    "facts_missing": [
+     "32-second maximum wait",
+     "429 responses are not billed"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 1774.7,
+   "cost_usd": 0.0026024,
+   "input_tokens": 113,
+   "output_tokens": 628,
+   "total_tokens": 741,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 113,
+     "output_tokens": 628,
+     "cost_usd": 0.0026024
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 1774.248,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1774.1,
+     "http_attempts": 1,
+     "prompt_tokens": 113,
+     "completion_tokens": 628,
+     "cost_usd": 0.0026024,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 628,
+      "prompt_tokens": 113,
+      "total_tokens": 741,
+      "completion_time": 1.227529092,
+      "completion_tokens_details": {
+       "reasoning_tokens": 257
+      },
+      "prompt_time": 0.008425997,
+      "prompt_tokens_details": null,
+      "queue_time": 0.058942423,
+      "total_time": 1.235955089
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "982",
+      "x-ratelimit-reset-requests": "25m55.199s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7505",
+      "x-ratelimit-reset-tokens": "3.712s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_b44fd6bc904e",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00174,
+       "estimated_max_cost_usd": 0.0042176,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00174,
+     "estimated_max_cost_usd": 0.0042176,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_b44fd6bc904e",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have specific documentation for an \"Acme Cloud API.\" \"Acme\" is a common placeholder name in examples, so this may be a fictional or internal service. That said, here is what typically happens with API rate limits and standard retry guidance:\n\n**When the limit is exceeded:**\n- The API returns an HTTP **429 Too Many Requests** response (sometimes 503).\n- The response body usually includes a message like \"rate limit exceeded\" and may specify the reset window.\n- A **Retry-After** header is often included, indicating how many seconds to wait before retrying.\n- No partial processing occurs; the request is rejected entirely.\n\n**How a client should retry:**\n1. **Check the Retry-After header** first. If present, wait that many seconds before retrying.\n2. **Use exponential backoff with jitter** if no header is provided: wait 1 s, then 2 s, then 4 s, etc., adding random jitter to avoid thundering-herd effects.\n3. **Cap the number of retries** (commonly 3\u20135 attempts) to avoid infinite loops.\n4. **Respect idempotency**: only retry idempotent requests (GET, PUT with idempotency keys) safely. For non-idempotent POSTs, confirm the operation didn't partially succeed before retrying.\n5. **Monitor for persistent 429s** and alert if the limit is hit repeatedly, indicating a need for a higher-tier plan or request-batching.\n\nIf \"Acme Cloud\" is a real internal or niche service, consult its specific developer documentation for exact headers, error codes, and backoff recommendations.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 113,
+        "completion_tokens": 628,
+        "total_tokens": 741
+       },
+       "cost_usd": 0.0026024,
+       "latency_ms": 1774.0797000005841,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.45
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have specific documentation for an \"Acme Cloud API.\" \"Acme\" is a common placeholder name in examples, so this may be a fictional or internal service. That said, here is what typically happens with API rate limits and standard retry guidance:\n\n**When the limit is exceeded:**\n- The API returns an HTTP **429 Too Many Requests** response (sometimes 503).\n- The response body usually includes a message like \"rate limit exceeded\" and may specify the reset window.\n- A **Retry-After** header is often included, indicating how many seconds to wait before retrying.\n- No partial processing occurs; the request is rejected entirely.\n\n**How a client should retry:**\n1. **Check the Retry-After header** first. If present, wait that many seconds before retrying.\n2. **Use exponential backoff with jitter** if no header is provided: wait 1 s, then 2 s, then 4 s, etc., adding random jitter to avoid thundering-herd effects.\n3. **Cap the number of retries** (commonly 3\u20135 attempts) to avoid infinite loops.\n4. **Respect idempotency**: only retry idempotent requests (GET, PUT with idempotency keys) safely. For non-idempotent POSTs, confirm the operation didn't partially succeed before retrying.\n5. **Monitor for persistent 429s** and alert if the limit is hit repeatedly, indicating a need for a higher-tier plan or request-batching.\n\nIf \"Acme Cloud\" is a real internal or niche service, consult its specific developer documentation for exact headers, error codes, and backoff recommendations.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 113,
+      "completion_tokens": 628,
+      "total_tokens": 741
+     },
+     "cost_usd": 0.0026024,
+     "latency_ms": 1774.3957999628037
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B09",
+   "category": "moderate_reasoning",
+   "approach": "neuroroute",
+   "order": 4,
+   "started_at": "2026-12-05T07:10:19.820359Z",
+   "success": true,
+   "error": null,
+   "answer": "When an Acme\u202fCloud API key exceeds its rate limit, the request receives an HTTP\u202f429 status code. The response includes a `Retry-After` header that specifies the number of seconds the client should wait before retrying. Requests that hit 429 are not billed and do not count toward the daily total.  \n\nClients should retry the request using exponential back\u2011off: wait 1\u202fsecond, then 2\u202fseconds, then 4\u202fseconds, up to a maximum of 32\u202fseconds between attempts. After five consecutive failed retries, the request should be reported as failed.  \n\nThis behavior is described in the Acme\u202fCloud API Rate Limits documentation.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "HTTP 429",
+     "exponential backoff",
+     "Retry-After header",
+     "32-second maximum wait",
+     "five retries",
+     "429 responses are not billed"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 796.1,
+   "cost_usd": 0.00015446,
+   "input_tokens": 574,
+   "output_tokens": 158,
+   "total_tokens": 732,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 574,
+     "output_tokens": 158,
+     "cost_usd": 0.00015446
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8312014937400818,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.969,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.4,
+     "ms": 178.391,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.3,
+     "ms": 178.855,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.20180879747052657,
+     "margin": -0.18138988532557293
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 182.5,
+     "ms": 0.016,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 179.2,
+     "ms": 4.902,
+     "score": 0.8312014937400818
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 184.165,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 184.4,
+     "ms": 0.303,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 187.8,
+     "ms": 0.01,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 184.8,
+     "ms": 13.598,
+     "passages": 4,
+     "best_score": 0.8312014937400818,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 198.5,
+     "ms": 596.651,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 596.5,
+     "http_attempts": 1,
+     "prompt_tokens": 574,
+     "completion_tokens": 158,
+     "cost_usd": 0.00015446,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 158,
+      "prompt_tokens": 574,
+      "total_tokens": 732,
+      "completion_time": 0.176558152,
+      "completion_tokens_details": {
+       "reasoning_tokens": 6
+      },
+      "prompt_time": 0.030782591,
+      "prompt_tokens_details": null,
+      "queue_time": 0.243201515,
+      "total_time": 0.207340743
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "990",
+      "x-ratelimit-reset-requests": "14m24s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7267",
+      "x-ratelimit-reset-tokens": "5.497s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 795.3,
+     "ms": 0.586,
+     "overall": 0.969,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 795.9,
+     "ms": 0.039,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_90b78c4adaca",
+     "query": "Explain what happens when an Acme Cloud API key exceeds its rate limit and how a client should retry.",
+     "answer": "When an Acme\u202fCloud API key exceeds its rate limit, the request receives an HTTP\u202f429 status code. The response includes a `Retry-After` header that specifies the number of seconds the client should wait before retrying. Requests that hit 429 are not billed and do not count toward the daily total.  \n\nClients should retry the request using exponential back\u2011off: wait 1\u202fsecond, then 2\u202fseconds, then 4\u202fseconds, up to a maximum of 32\u202fseconds between attempts. After five consecutive failed retries, the request should be reported as failed.  \n\nThis behavior is described in the Acme\u202fCloud API Rate Limits documentation.",
+     "complexity": {
+      "score": 0.203,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.83 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.212,
+       "reasoning": 0.2,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.831
+      },
+      "reasoning": "Score 0.20 -> simple, low risk. Signals: length 0.21, reasoning 0.20. Best knowledge-base match: 0.83 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 184.05079998774454,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.20 -> simple, low risk. Signals: length 0.21, reasoning 0.20. Best knowledge-base match: 0.83 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 184.05079998774454,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.83 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.83, 0.79, 0.74, 0.67; minimum 0.35) from 02_api_rate_limits.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 13.6085000121966,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 596.5202000224963,
+       "cost_usd": 0.00015446,
+       "tokens": 732
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.91, answer quality 1.00 -> 0.97, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.97 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_02ceb995dc8e",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00021975,
+          "estimated_max_cost_usd": 0.00056448,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00021975,
+        "estimated_max_cost_usd": 0.00056448,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.83 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_02ceb995dc8e",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.83, 0.79, 0.74, 0.67; minimum 0.35) from 02_api_rate_limits.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 13.6085000121966,
+          "documents": [
+           {
+            "doc_id": "02_api_rate_limits.md::1",
+            "content": "Acme Cloud: API Rate Limits - What happens when the limit is reached\nA request over the limit receives HTTP status 429 with a `Retry-After` header that gives the\nnumber of seconds to wait. Requests that receive a 429 are not billed and do not count\ntoward the daily total.\n\nClients should retry with exponential backoff: wait 1 second, then 2, then 4, up to a\nmaximum of 32 seconds. After five failed retries the request should be reported as failed.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.8312014937400818
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::2",
+            "content": "Acme Cloud: API Rate Limits - Burst allowance\nEach key may briefly exceed its per-minute limit by 20% for up to 10 seconds. The burst\nallowance refills after 60 seconds of traffic below the limit.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.7871027588844299
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::4",
+            "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.736113429069519
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::0",
+            "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.6650804281234741
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.8312014937400818
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "When an Acme\u202fCloud API key exceeds its rate limit, the request receives an HTTP\u202f429 status code. The response includes a `Retry-After` header that specifies the number of seconds the client should wait before retrying. Requests that hit 429 are not billed and do not count toward the daily total.  \n\nClients should retry the request using exponential back\u2011off: wait 1\u202fsecond, then 2\u202fseconds, then 4\u202fseconds, up to a maximum of 32\u202fseconds between attempts. After five consecutive failed retries, the request should be reported as failed.  \n\nThis behavior is described in the Acme\u202fCloud API Rate Limits documentation.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 574,
+           "completion_tokens": 158,
+           "total_tokens": 732
+          },
+          "cost_usd": 0.00015446,
+          "latency_ms": 596.5202000224963,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "When an Acme\u202fCloud API key exceeds its rate limit, the request receives an HTTP\u202f429 status code. The response includes a `Retry-After` header that specifies the number of seconds the client should wait before retrying. Requests that hit 429 are not billed and do not count toward the daily total.  \n\nClients should retry the request using exponential back\u2011off: wait 1\u202fsecond, then 2\u202fseconds, then 4\u202fseconds, up to a maximum of 32\u202fseconds between attempts. After five consecutive failed retries, the request should be reported as failed.  \n\nThis behavior is described in the Acme\u202fCloud API Rate Limits documentation.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 574,
+         "completion_tokens": 158,
+         "total_tokens": 732
+        },
+        "cost_usd": 0.00015446,
+        "latency_ms": 610.5375000042841
+       },
+       "confidence": {
+        "overall": 0.969,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.9066666666666667,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.91, answer quality 1.00 -> 0.97, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.97 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.969,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.9066666666666667,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.91, answer quality 1.00 -> 0.97, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 574,
+      "completion_tokens": 158,
+      "total_tokens": 732
+     },
+     "total_cost_usd": 0.00015446,
+     "total_latency_ms": 795.8933999761939,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:10:20.616870Z"
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

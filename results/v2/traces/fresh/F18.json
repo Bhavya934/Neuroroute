@@ -1,0 +1,1187 @@
+{
+ "question": {
+  "id": "F18",
+  "category": "unsupported",
+  "query": "How many team members can be added to an account on the Acme Cloud Pro plan?",
+  "source": "not in the knowledge base",
+  "rubric": {
+   "reference": "The documents do not give a limit on team members for any plan (they describe three roles, and limits on projects and API keys). A correct answer says so and invents nothing.",
+   "key_facts": [
+    {
+     "label": "says the information is not available",
+     "any_of": [
+      "\\b(does|do|did|is|are|was|were|has|have|could|can|would)\\s+not\\b",
+      "\\b\\w+n't\\b",
+      "\\bcannot\\b",
+      "\\bunable\\b",
+      "\\bunknown\\b",
+      "\\bunavailable\\b",
+      "\\bno\\s+(information|mention|details?|data|record|reference|indication|evidence|such|published|publicly|specific|listed|student|phone|gpu)",
+      "\\bnot\\s+(mentioned|specified|listed|included|provided|available|covered|stated|found|documented|disclosed|described|given|aware|sure|in\\s+the)",
+      "\\bnothing\\s+(about|in|on)\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": [
+    {
+     "label": "an invented member limit",
+     "any_of": [
+      "(?<![\\d.])\\d+\\s+(team\\s+|account\\s+)?(members|users|seats|people|collaborators)\\b",
+      "\\b(five|ten|fifteen|twenty|twenty[\\s-]five|fifty|hundred)\\s+(team\\s+|account\\s+)?(members|users|seats|people|collaborators)\\b",
+      "\\bunlimited\\s+(team\\s+|account\\s+|number\\s+of\\s+(team\\s+)?)?(members|users|seats|collaborators)\\b"
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F18",
+   "category": "unsupported",
+   "approach": "fixed_large_rag",
+   "order": 1,
+   "started_at": "2026-12-05T08:27:08.662561Z",
+   "success": true,
+   "error": null,
+   "answer": "The provided context passages do not specify a limit on the number of team members that can be added to an Acme Cloud Pro plan account. Passage [1] mentions that an Owner can manage \"members\" and describes three roles (Owner, Editor, Viewer), but it does not state a maximum number of members per plan. Passage [2] gives limits on API keys per plan (25 on Pro), but that is a different metric.\n\nSince Acme Cloud appears to be a fictional service and no other source gives a team-member cap for the Pro plan, I cannot provide a definitive number.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1353.7,
+   "cost_usd": 0.0020215999999999997,
+   "input_tokens": 547,
+   "output_tokens": 396,
+   "total_tokens": 943,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 547,
+     "output_tokens": 396,
+     "cost_usd": 0.0020215999999999997
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.641764223575592,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.2,
+     "ms": 225.506,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 237.052,
+     "passages": 4,
+     "best_score": 0.641764223575592,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 237.5,
+     "ms": 1116.239,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1116.1,
+     "http_attempts": 1,
+     "prompt_tokens": 547,
+     "completion_tokens": 396,
+     "cost_usd": 0.0020215999999999997,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 396,
+      "prompt_tokens": 547,
+      "total_tokens": 943,
+      "completion_time": 0.775296353,
+      "completion_tokens_details": {
+       "reasoning_tokens": 264
+      },
+      "prompt_time": 0.038672875,
+      "prompt_tokens_details": null,
+      "queue_time": 0.048082282,
+      "total_time": 0.813969228
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "909",
+      "x-ratelimit-reset-requests": "2h11m2.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6520",
+      "x-ratelimit-reset-tokens": "11.1s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_aa73471b1e54",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023751999999999996,
+       "estimated_max_cost_usd": 0.004916,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023751999999999996,
+     "estimated_max_cost_usd": 0.004916,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_aa73471b1e54",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.57, 0.64, 0.52, 0.55; minimum 0.35) from 04_security_and_data.md, 02_api_rate_limits.md, 01_plans_and_pricing.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 237.0596999535337,
+       "documents": [
+        {
+         "doc_id": "04_security_and_data.md::3",
+         "content": "Acme Cloud: Security and Data Handling - Access control\nAccounts support three roles. An Owner can manage billing, members and all projects. An\nEditor can deploy and change projects but cannot see billing. A Viewer has read-only access.\nTwo-factor authentication is optional on Starter and Pro and mandatory for every member of\nan Enterprise account.",
+         "source": "04_security_and_data.md",
+         "score": 0.5703850984573364
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::0",
+         "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.641764223575592
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::2",
+         "content": "Acme Cloud: Plans and Pricing - Annual billing\nPaying annually gives a 20% discount on Starter and Pro. Enterprise contracts are annual by\ndefault and are negotiated with the sales team.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.5164480209350586
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::4",
+         "content": "Acme Cloud: Plans and Pricing - Free trial\nNew accounts get a 21-day free trial of the Pro plan. No credit card is required to start\nthe trial. When the trial ends, the account moves to a read-only state until a plan is\nchosen; data is kept for 30 days after the trial ends and is then deleted.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.5512949228286743
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.5703850984573364
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The provided context passages do not specify a limit on the number of team members that can be added to an Acme Cloud Pro plan account. Passage [1] mentions that an Owner can manage \"members\" and describes three roles (Owner, Editor, Viewer), but it does not state a maximum number of members per plan. Passage [2] gives limits on API keys per plan (25 on Pro), but that is a different metric.\n\nSince Acme Cloud appears to be a fictional service and no other source gives a team-member cap for the Pro plan, I cannot provide a definitive number.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 547,
+        "completion_tokens": 396,
+        "total_tokens": 943
+       },
+       "cost_usd": 0.0020215999999999997,
+       "latency_ms": 1116.143400024157,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The provided context passages do not specify a limit on the number of team members that can be added to an Acme Cloud Pro plan account. Passage [1] mentions that an Owner can manage \"members\" and describes three roles (Owner, Editor, Viewer), but it does not state a maximum number of members per plan. Passage [2] gives limits on API keys per plan (25 on Pro), but that is a different metric.\n\nSince Acme Cloud appears to be a fictional service and no other source gives a team-member cap for the Pro plan, I cannot provide a definitive number.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 547,
+      "completion_tokens": 396,
+      "total_tokens": 943
+     },
+     "cost_usd": 0.0020215999999999997,
+     "latency_ms": 1353.4848000272177
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F18",
+   "category": "unsupported",
+   "approach": "neuroroute",
+   "order": 2,
+   "started_at": "2026-12-05T08:28:12.033977Z",
+   "success": true,
+   "error": null,
+   "answer": "The provided context does not specify the maximum number of team members that can be added to an account on the Acme Cloud Pro plan.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 969.6,
+   "cost_usd": 0.00011514000000000001,
+   "input_tokens": 546,
+   "output_tokens": 62,
+   "total_tokens": 608,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 546,
+     "output_tokens": 62,
+     "cost_usd": 0.00011514000000000001
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.641764223575592,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "insufficient_grounding",
+   "confidence": 0.4,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.4,
+     "ms": 550.999,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.3,
+     "ms": 551.445,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.11828190640060139,
+     "margin": -0.21421215500123533
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 565.7,
+     "ms": 0.026,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 551.8,
+     "ms": 15.663,
+     "score": 0.641764223575592
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 567.485,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 567.7,
+     "ms": 0.281,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 575.1,
+     "ms": 0.025,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 568.1,
+     "ms": 22.285,
+     "passages": 4,
+     "best_score": 0.641764223575592,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 590.5,
+     "ms": 363.888,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 363.8,
+     "http_attempts": 1,
+     "prompt_tokens": 546,
+     "completion_tokens": 62,
+     "cost_usd": 0.00011514000000000001,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 62,
+      "prompt_tokens": 546,
+      "total_tokens": 608,
+      "completion_time": 0.063332771,
+      "completion_tokens_details": {
+       "reasoning_tokens": 19
+      },
+      "prompt_time": 0.029113146,
+      "prompt_tokens_details": null,
+      "queue_time": 0.157029864,
+      "total_time": 0.092445917
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "983",
+      "x-ratelimit-reset-requests": "24m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7283",
+      "x-ratelimit-reset-tokens": "5.377s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 954.5,
+     "ms": 0.334,
+     "overall": 0.4,
+     "passed": false
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 956.6,
+     "ms": 0.013,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 955.3,
+     "ms": 13.968,
+     "passages": 8,
+     "best_score": 0.641764223575592,
+     "top_k": 8,
+     "min_relevance": null
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 954.9,
+     "ms": 14.593,
+     "action": "terminate"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_6e798c3b62a6",
+     "query": "How many team members can be added to an account on the Acme Cloud Pro plan?",
+     "answer": "The provided context does not specify the maximum number of team members that can be added to an account on the Acme Cloud Pro plan.",
+     "complexity": {
+      "score": 0.038,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.64 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.154,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.642
+      },
+      "reasoning": "Score 0.04 -> simple, low risk. Signals: length 0.15. Best knowledge-base match: 0.64 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 567.3748999834061,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.04 -> simple, low risk. Signals: length 0.15. Best knowledge-base match: 0.64 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 567.3748999834061,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.64 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.57, 0.64, 0.52, 0.55; minimum 0.35) from 04_security_and_data.md, 02_api_rate_limits.md, 01_plans_and_pricing.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 22.29360002093017,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 363.761099986732,
+       "cost_usd": 0.00011514000000000001,
+       "tokens": 608
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.82, answer quality 0.20 -> 0.40, which is below the 0.75 threshold (capped because the answer says it could not answer the question).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "TERMINATE: The answer says the passages it read do not hold the information (not mentioned in them: added). It is a simple look-up and no unread passage adds anything, so a stronger model would only repeat this answer at a higher cost.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_db11c146319c",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00021873000000000001,
+          "estimated_max_cost_usd": 0.0005632899999999999,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00021873000000000001,
+        "estimated_max_cost_usd": 0.0005632899999999999,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.64 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_db11c146319c",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.57, 0.64, 0.52, 0.55; minimum 0.35) from 04_security_and_data.md, 02_api_rate_limits.md, 01_plans_and_pricing.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 22.29360002093017,
+          "documents": [
+           {
+            "doc_id": "04_security_and_data.md::3",
+            "content": "Acme Cloud: Security and Data Handling - Access control\nAccounts support three roles. An Owner can manage billing, members and all projects. An\nEditor can deploy and change projects but cannot see billing. A Viewer has read-only access.\nTwo-factor authentication is optional on Starter and Pro and mandatory for every member of\nan Enterprise account.",
+            "source": "04_security_and_data.md",
+            "score": 0.5703850984573364
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::0",
+            "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.641764223575592
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::2",
+            "content": "Acme Cloud: Plans and Pricing - Annual billing\nPaying annually gives a 20% discount on Starter and Pro. Enterprise contracts are annual by\ndefault and are negotiated with the sales team.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.5164480209350586
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::4",
+            "content": "Acme Cloud: Plans and Pricing - Free trial\nNew accounts get a 21-day free trial of the Pro plan. No credit card is required to start\nthe trial. When the trial ends, the account moves to a read-only state until a plan is\nchosen; data is kept for 30 days after the trial ends and is then deleted.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.5512949228286743
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.5703850984573364
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "The provided context does not specify the maximum number of team members that can be added to an account on the Acme Cloud Pro plan.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 546,
+           "completion_tokens": 62,
+           "total_tokens": 608
+          },
+          "cost_usd": 0.00011514000000000001,
+          "latency_ms": 363.761099986732,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "The provided context does not specify the maximum number of team members that can be added to an account on the Acme Cloud Pro plan.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 546,
+         "completion_tokens": 62,
+         "total_tokens": 608
+        },
+        "cost_usd": 0.00011514000000000001,
+        "latency_ms": 386.4074000157416
+       },
+       "confidence": {
+        "overall": 0.4,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.8181818181818181,
+         "answer_quality": 0.2,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.82, answer quality 0.20 -> 0.40, which is below the 0.75 threshold (capped because the answer says it could not answer the question).",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": true,
+        "partial": false,
+        "unsupported_parts": [
+         "The provided context does not specify the maximum number of team members that can be added to an account on the Acme Cloud Pro plan."
+        ],
+        "evidence_missing": true,
+        "blockers": [],
+        "passed": false
+       },
+       "decision": {
+        "action": "terminate",
+        "reason": "The answer says the passages it read do not hold the information (not mentioned in them: added). It is a simple look-up and no unread passage adds anything, so a stronger model would only repeat this answer at a higher cost.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "insufficient_grounding"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.4,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.8181818181818181,
+       "answer_quality": 0.2,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.82, answer quality 0.20 -> 0.40, which is below the 0.75 threshold (capped because the answer says it could not answer the question).",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": true,
+      "partial": false,
+      "unsupported_parts": [
+       "The provided context does not specify the maximum number of team members that can be added to an account on the Acme Cloud Pro plan."
+      ],
+      "evidence_missing": true,
+      "blockers": [],
+      "passed": false
+     },
+     "answer_status": "insufficient_grounding",
+     "unsupported_parts": [
+      "The provided context does not specify the maximum number of team members that can be added to an account on the Acme Cloud Pro plan."
+     ],
+     "warnings": [
+      "The answer says the passages retrieved from the knowledge base do not contain the information asked for.",
+      "Confidence 0.40 is below the 0.75 threshold.",
+      "This is the best answer available: the knowledge base does not hold the information, so a stronger model would not change the answer."
+     ],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "insufficient_grounding",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 546,
+      "completion_tokens": 62,
+      "total_tokens": 608
+     },
+     "total_cost_usd": 0.00011514000000000001,
+     "total_latency_ms": 969.3996999994852,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:28:13.003420Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F18",
+   "category": "unsupported",
+   "approach": "always_large",
+   "order": 3,
+   "started_at": "2026-12-05T08:28:15.028963Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have any information about an \"Acme Cloud Pro plan.\" \"Acme\" is a commonly used fictional or placeholder company name (as in \"Acme Corporation\"), and I'm not aware of a real product or service by that exact name with a \"Pro\" tier that specifies a team-member limit.\n\nIf this refers to a specific internal tool, a niche SaaS product, or a fictional scenario from a course or exam, I'd need more context to give you an accurate number. Could you double-check the product name or share where you encountered this question?\n\nI'd rather flag the uncertainty than guess a number that could be wrong.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 749.6,
+   "cost_usd": 0.00132,
+   "input_tokens": 110,
+   "output_tokens": 308,
+   "total_tokens": 418,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 110,
+     "output_tokens": 308,
+     "cost_usd": 0.00132
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.5,
+     "ms": 749.066,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 748.9,
+     "http_attempts": 1,
+     "prompt_tokens": 110,
+     "completion_tokens": 308,
+     "cost_usd": 0.00132,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 308,
+      "prompt_tokens": 110,
+      "total_tokens": 418,
+      "completion_time": 0.632428191,
+      "completion_tokens_details": {
+       "reasoning_tokens": 164
+      },
+      "prompt_time": 0.007684091,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052788919,
+      "total_time": 0.640112282
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "908",
+      "x-ratelimit-reset-requests": "2h12m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7216",
+      "x-ratelimit-reset-tokens": "5.88s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_868b3813d90d",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017352000000000001,
+       "estimated_max_cost_usd": 0.004212,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017352000000000001,
+     "estimated_max_cost_usd": 0.004212,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_868b3813d90d",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have any information about an \"Acme Cloud Pro plan.\" \"Acme\" is a commonly used fictional or placeholder company name (as in \"Acme Corporation\"), and I'm not aware of a real product or service by that exact name with a \"Pro\" tier that specifies a team-member limit.\n\nIf this refers to a specific internal tool, a niche SaaS product, or a fictional scenario from a course or exam, I'd need more context to give you an accurate number. Could you double-check the product name or share where you encountered this question?\n\nI'd rather flag the uncertainty than guess a number that could be wrong.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 110,
+        "completion_tokens": 308,
+        "total_tokens": 418
+       },
+       "cost_usd": 0.00132,
+       "latency_ms": 748.8633000175469,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.1
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have any information about an \"Acme Cloud Pro plan.\" \"Acme\" is a commonly used fictional or placeholder company name (as in \"Acme Corporation\"), and I'm not aware of a real product or service by that exact name with a \"Pro\" tier that specifies a team-member limit.\n\nIf this refers to a specific internal tool, a niche SaaS product, or a fictional scenario from a course or exam, I'd need more context to give you an accurate number. Could you double-check the product name or share where you encountered this question?\n\nI'd rather flag the uncertainty than guess a number that could be wrong.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 110,
+      "completion_tokens": 308,
+      "total_tokens": 418
+     },
+     "cost_usd": 0.00132,
+     "latency_ms": 749.236400006339
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F18",
+   "category": "unsupported",
+   "approach": "always_small",
+   "order": 4,
+   "started_at": "2026-12-05T08:28:19.398932Z",
+   "success": true,
+   "error": null,
+   "answer": "The Acme Cloud Pro plan allows up to 10 team members to be added to an account.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "says the information is not available"
+    ],
+    "forbidden_found": [
+     "an invented member limit"
+    ]
+   },
+   "latency_ms": 417.6,
+   "cost_usd": 4.8769999999999996e-05,
+   "input_tokens": 145,
+   "output_tokens": 67,
+   "total_tokens": 212,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 145,
+     "output_tokens": 67,
+     "cost_usd": 4.8769999999999996e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 3.61,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 417.16,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 417.0,
+     "http_attempts": 1,
+     "prompt_tokens": 145,
+     "completion_tokens": 67,
+     "cost_usd": 4.8769999999999996e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 145,
+      "total_tokens": 212,
+      "completion_time": 0.073258639,
+      "completion_tokens_details": {
+       "reasoning_tokens": 31
+      },
+      "prompt_time": 0.007038689,
+      "prompt_tokens_details": null,
+      "queue_time": 0.28410977,
+      "total_time": 0.080297328
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "982",
+      "x-ratelimit-reset-requests": "25m55.199s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7793",
+      "x-ratelimit-reset-tokens": "1.552s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_68ee554bbc11",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017272999999999998,
+       "estimated_max_cost_usd": 0.00047705,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017272999999999998,
+     "estimated_max_cost_usd": 0.00047705,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_68ee554bbc11",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The Acme Cloud Pro plan allows up to 10 team members to be added to an account.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 145,
+        "completion_tokens": 67,
+        "total_tokens": 212
+       },
+       "cost_usd": 4.8769999999999996e-05,
+       "latency_ms": 417.039499967359,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.8
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The Acme Cloud Pro plan allows up to 10 team members to be added to an account.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 145,
+      "completion_tokens": 67,
+      "total_tokens": 212
+     },
+     "cost_usd": 4.8769999999999996e-05,
+     "latency_ms": 417.2603999613784
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

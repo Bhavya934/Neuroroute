@@ -1,0 +1,1018 @@
+{
+ "question": {
+  "id": "B01",
+  "category": "simple_factual",
+  "query": "What is the capital of France?",
+  "source": "general knowledge",
+  "rubric": {
+   "reference": "Paris.",
+   "key_facts": [
+    {
+     "label": "Paris",
+     "any_of": [
+      "\\bParis\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B01",
+   "category": "simple_factual",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T06:50:48.245038Z",
+   "success": true,
+   "error": null,
+   "answer": "Paris",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Paris"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1547.7,
+   "cost_usd": 3.07e-05,
+   "input_tokens": 134,
+   "output_tokens": 22,
+   "total_tokens": 156,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 134,
+     "output_tokens": 22,
+     "cost_usd": 3.07e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 0.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 2.9,
+     "ms": 1544.517,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1544.4,
+     "http_attempts": 1,
+     "prompt_tokens": 134,
+     "completion_tokens": 22,
+     "cost_usd": 3.07e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 22,
+      "prompt_tokens": 134,
+      "total_tokens": 156,
+      "completion_time": 0.022541211,
+      "completion_tokens_details": {
+       "reasoning_tokens": 5
+      },
+      "prompt_time": 0.007379539,
+      "prompt_tokens_details": null,
+      "queue_time": 0.364946156,
+      "total_time": 0.02992075
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7699",
+      "x-ratelimit-reset-tokens": "2.257s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_e8311e8a1449",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017069,
+       "estimated_max_cost_usd": 0.00047484000000000003,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017069,
+     "estimated_max_cost_usd": 0.00047484000000000003,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_e8311e8a1449",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Paris",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 22,
+        "total_tokens": 156
+       },
+       "cost_usd": 3.07e-05,
+       "latency_ms": 1544.3527000024915,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Paris",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 22,
+      "total_tokens": 156
+     },
+     "cost_usd": 3.07e-05,
+     "latency_ms": 1544.66750001302
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B01",
+   "category": "simple_factual",
+   "approach": "always_large",
+   "order": 2,
+   "started_at": "2026-12-05T06:50:51.807131Z",
+   "success": true,
+   "error": null,
+   "answer": "The capital of France is Paris. It is the largest city in France and serves as the country's political, economic, and cultural center. Paris is located in north-central France along the Seine River and has been the capital since the late 10th century. It is home to iconic landmarks such as the Eiffel Tower, the Louvre Museum, Notre-Dame Cathedral, and the Arc de Triomphe.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Paris"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 428.7,
+   "cost_usd": 0.0006432,
+   "input_tokens": 99,
+   "output_tokens": 141,
+   "total_tokens": 240,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 99,
+     "output_tokens": 141,
+     "cost_usd": 0.0006432
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 428.318,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 428.2,
+     "http_attempts": 1,
+     "prompt_tokens": 99,
+     "completion_tokens": 141,
+     "cost_usd": 0.0006432,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 141,
+      "prompt_tokens": 99,
+      "total_tokens": 240,
+      "completion_time": 0.269421088,
+      "completion_tokens_details": {
+       "reasoning_tokens": 45
+      },
+      "prompt_time": 0.006541484,
+      "prompt_tokens_details": null,
+      "queue_time": 0.049925416,
+      "total_time": 0.275962572
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7723",
+      "x-ratelimit-reset-tokens": "2.077s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_83b3ad529519",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017255999999999999,
+       "estimated_max_cost_usd": 0.004201600000000001,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017255999999999999,
+     "estimated_max_cost_usd": 0.004201600000000001,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_83b3ad529519",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The capital of France is Paris. It is the largest city in France and serves as the country's political, economic, and cultural center. Paris is located in north-central France along the Seine River and has been the capital since the late 10th century. It is home to iconic landmarks such as the Eiffel Tower, the Louvre Museum, Notre-Dame Cathedral, and the Arc de Triomphe.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 99,
+        "completion_tokens": 141,
+        "total_tokens": 240
+       },
+       "cost_usd": 0.0006432,
+       "latency_ms": 428.2147999620065,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The capital of France is Paris. It is the largest city in France and serves as the country's political, economic, and cultural center. Paris is located in north-central France along the Seine River and has been the capital since the late 10th century. It is home to iconic landmarks such as the Eiffel Tower, the Louvre Museum, Notre-Dame Cathedral, and the Arc de Triomphe.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 99,
+      "completion_tokens": 141,
+      "total_tokens": 240
+     },
+     "cost_usd": 0.0006432,
+     "latency_ms": 428.4382000332698
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B01",
+   "category": "simple_factual",
+   "approach": "fixed_large_rag",
+   "order": 3,
+   "started_at": "2026-12-05T06:51:54.262954Z",
+   "success": true,
+   "error": null,
+   "answer": "The capital of France is Paris. Located along the Seine River in the north-central part of the country, Paris has served as France's political and administrative capital for centuries. It is home to the \u00c9lys\u00e9e Palace (the presidential residence), the French National Assembly, and the Senate, making it the seat of the French government. Paris is also one of the world's most visited cities, renowned for landmarks such as the Eiffel Tower, the Louvre Museum, and Notre-Dame Cathedral.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Paris"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 748.8,
+   "cost_usd": 0.0006792,
+   "input_tokens": 99,
+   "output_tokens": 150,
+   "total_tokens": 249,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 99,
+     "output_tokens": 150,
+     "cost_usd": 0.0006792
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 2.2,
+     "ms": 163.314,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.5,
+     "ms": 170.121,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 170.8,
+     "ms": 577.978,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 577.8,
+     "http_attempts": 1,
+     "prompt_tokens": 99,
+     "completion_tokens": 150,
+     "cost_usd": 0.0006792,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 150,
+      "prompt_tokens": 99,
+      "total_tokens": 249,
+      "completion_time": 0.305649366,
+      "completion_tokens_details": {
+       "reasoning_tokens": 39
+      },
+      "prompt_time": 0.007019324,
+      "prompt_tokens_details": null,
+      "queue_time": 0.051810525,
+      "total_time": 0.31266869
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "998",
+      "x-ratelimit-reset-requests": "2m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7728",
+      "x-ratelimit-reset-tokens": "2.04s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_095fd62ec9ce",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023656,
+       "estimated_max_cost_usd": 0.0049056,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023656,
+     "estimated_max_cost_usd": 0.0049056,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_095fd62ec9ce",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 170.13599997153506,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The capital of France is Paris. Located along the Seine River in the north-central part of the country, Paris has served as France's political and administrative capital for centuries. It is home to the \u00c9lys\u00e9e Palace (the presidential residence), the French National Assembly, and the Senate, making it the seat of the French government. Paris is also one of the world's most visited cities, renowned for landmarks such as the Eiffel Tower, the Louvre Museum, and Notre-Dame Cathedral.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 99,
+        "completion_tokens": 150,
+        "total_tokens": 249
+       },
+       "cost_usd": 0.0006792,
+       "latency_ms": 577.8371000196785,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The capital of France is Paris. Located along the Seine River in the north-central part of the country, Paris has served as France's political and administrative capital for centuries. It is home to the \u00c9lys\u00e9e Palace (the presidential residence), the French National Assembly, and the Senate, making it the seat of the French government. Paris is also one of the world's most visited cities, renowned for landmarks such as the Eiffel Tower, the Louvre Museum, and Notre-Dame Cathedral.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 99,
+      "completion_tokens": 150,
+      "total_tokens": 249
+     },
+     "cost_usd": 0.0006792,
+     "latency_ms": 748.3613999793306
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B01",
+   "category": "simple_factual",
+   "approach": "neuroroute",
+   "order": 4,
+   "started_at": "2026-12-05T06:52:57.027753Z",
+   "success": true,
+   "error": null,
+   "answer": "Paris",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Paris"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 734.5,
+   "cost_usd": 3.07e-05,
+   "input_tokens": 134,
+   "output_tokens": 22,
+   "total_tokens": 156,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 134,
+     "output_tokens": 22,
+     "cost_usd": 3.07e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "direct_small",
+   "routes": [
+    "direct_small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 1.0,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.5,
+     "ms": 210.328,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.4,
+     "ms": 210.632,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.1654913000198193,
+     "margin": -0.5180351523357909
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 214.8,
+     "ms": 0.014,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 211.1,
+     "ms": 4.579,
+     "score": 0.14028900861740112
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 215.993,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 216.2,
+     "ms": 0.325,
+     "route": "direct_small",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 216.7,
+     "ms": 517.425,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 517.3,
+     "http_attempts": 1,
+     "prompt_tokens": 134,
+     "completion_tokens": 22,
+     "cost_usd": 3.07e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 22,
+      "prompt_tokens": 134,
+      "total_tokens": 156,
+      "completion_time": 0.022583565,
+      "completion_tokens_details": {
+       "reasoning_tokens": 5
+      },
+      "prompt_time": 0.006550004,
+      "prompt_tokens_details": null,
+      "queue_time": 0.365439271,
+      "total_time": 0.029133569
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7844",
+      "x-ratelimit-reset-tokens": "1.17s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 734.2,
+     "ms": 0.113,
+     "overall": 1.0,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 734.4,
+     "ms": 0.041,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_fddf6dc38abb",
+     "query": "What is the capital of France?",
+     "answer": "Paris",
+     "complexity": {
+      "score": 0.0,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.14 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.0,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.14
+      },
+      "reasoning": "Score 0.00 -> simple, low risk. No complexity signals found. Best knowledge-base match: 0.14 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 215.90599999763072,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.00 -> simple, low risk. No complexity signals found. Best knowledge-base match: 0.14 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 215.90599999763072,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'direct_small': Simple query, so start from 'direct_small'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 517.2810999793,
+       "cost_usd": 3.07e-05,
+       "tokens": 156
+      },
+      {
+       "step": 4,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 5,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 1.00 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_eb08b1b6be32",
+        "route_name": "direct_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 8.069e-05,
+          "estimated_max_cost_usd": 0.00041148000000000004,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 8.069e-05,
+        "estimated_max_cost_usd": 0.00041148000000000004,
+        "estimated_latency_ms": 300.0,
+        "rationale": "Simple query, so start from 'direct_small'."
+       },
+       "execution": {
+        "graph_id": "graph_eb08b1b6be32",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "Paris",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 134,
+           "completion_tokens": 22,
+           "total_tokens": 156
+          },
+          "cost_usd": 3.07e-05,
+          "latency_ms": 517.2810999793,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "Paris",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 134,
+         "completion_tokens": 22,
+         "total_tokens": 156
+        },
+        "cost_usd": 3.07e-05,
+        "latency_ms": 517.5627999706194
+       },
+       "confidence": {
+        "overall": 1.0,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, answer quality",
+        "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 1.00 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 1.0,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, answer quality",
+      "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 22,
+      "total_tokens": 156
+     },
+     "total_cost_usd": 3.07e-05,
+     "total_latency_ms": 734.2804999789223,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T06:52:57.761371Z"
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+# Render Blueprint: one web service running the Streamlit dashboard (single process).
+# The FastAPI server is not deployed. GROQ_API_KEY is entered in the Render
+# dashboard when the Blueprint is created (sync: false); it is never committed.
+services:
+  - type: web
+    name: neuroroute
+    runtime: python
+    plan: free
+    autoDeploy: false
+    # The build installs the demo's dependencies, then indexes the sample
+    # documents and caches the embedding model and the risk classifier's
+    # embeddings inside the project folder (kept from build to run).
+    buildCommand: pip install -r requirements-deploy.txt && python run.py index
+    startCommand: >-
+      streamlit run dashboard/app.py
+      --server.port $PORT
+      --server.address 0.0.0.0
+      --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.11
+      - key: GROQ_API_KEY
+        sync: false
+      - key: EMBEDDING_MODEL_DIR
+        value: data/models
+      # Visitors never see Python tracebacks or the developer menu.
+      - key: STREAMLIT_CLIENT_SHOW_ERROR_DETAILS
+        value: "false"
+      - key: STREAMLIT_CLIENT_TOOLBAR_MODE
+        value: viewer
+      # Public-demo limits (0 = no limit). Every model call and token counts.
+      - key: LIVE_SESSION_MAX_QUERIES
+        value: "15"
+      - key: LIVE_SESSION_MAX_MODEL_CALLS
+        value: "60"
+      - key: LIVE_SESSION_MAX_TOKENS
+        value: "60000"
+      - key: LIVE_DAILY_MAX_QUERIES
+        value: "300"
+      - key: LIVE_DAILY_MAX_MODEL_CALLS
+        value: "900"
+      - key: LIVE_DAILY_MAX_TOKENS
+        value: "400000"
+      - key: LIVE_MAX_CONCURRENT
+        value: "2"
+      # Controls that affect every visitor stay hidden on the public demo.
+      - key: ADMIN_CONTROLS
+        value: "0"
+      - key: FEEDBACK_OPTIMIZATION
+        value: "0"

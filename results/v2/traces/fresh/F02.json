@@ -1,0 +1,1018 @@
+{
+ "question": {
+  "id": "F02",
+  "category": "simple_factual",
+  "query": "In which year did humans first land on the Moon?",
+  "source": "general knowledge",
+  "rubric": {
+   "reference": "1969 (Apollo 11, 20 July 1969).",
+   "key_facts": [
+    {
+     "label": "1969",
+     "any_of": [
+      "(?<![\\d.])1969(?!\\d|\\.\\d*[1-9])"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F02",
+   "category": "simple_factual",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T07:45:21.312593Z",
+   "success": true,
+   "error": null,
+   "answer": "Humans first landed on the Moon in 1969.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "1969"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 788.1,
+   "cost_usd": 3.6060000000000004e-05,
+   "input_tokens": 138,
+   "output_tokens": 35,
+   "total_tokens": 173,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 138,
+     "output_tokens": 35,
+     "cost_usd": 3.6060000000000004e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "direct_small",
+   "routes": [
+    "direct_small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 1.0,
+   "question_set": "fresh",
+   "wait_before_s": 61.98,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.3,
+     "ms": 222.818,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.3,
+     "ms": 223.193,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.29969907414174124,
+     "margin": -0.14376046324825698
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 226.7,
+     "ms": 0.016,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 223.5,
+     "ms": 4.433,
+     "score": 0.09958648681640625
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 227.943,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 228.2,
+     "ms": 0.182,
+     "route": "direct_small",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 228.4,
+     "ms": 559.087,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 558.9,
+     "http_attempts": 1,
+     "prompt_tokens": 138,
+     "completion_tokens": 35,
+     "cost_usd": 3.6060000000000004e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 138,
+      "total_tokens": 173,
+      "completion_time": 0.037151721,
+      "completion_tokens_details": {
+       "reasoning_tokens": 7
+      },
+      "prompt_time": 0.006957933,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367564275,
+      "total_time": 0.044109654
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "987",
+      "x-ratelimit-reset-requests": "18m43.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7602",
+      "x-ratelimit-reset-tokens": "2.985s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 787.7,
+     "ms": 0.176,
+     "overall": 1.0,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 787.9,
+     "ms": 0.051,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_ac9b63bd24f0",
+     "query": "In which year did humans first land on the Moon?",
+     "answer": "Humans first landed on the Moon in 1969.",
+     "complexity": {
+      "score": 0.01,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.10 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.038,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.1
+      },
+      "reasoning": "Score 0.01 -> simple, low risk. Signals: length 0.04. Best knowledge-base match: 0.10 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 227.86089999135584,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.01 -> simple, low risk. Signals: length 0.04. Best knowledge-base match: 0.10 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 227.86089999135584,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'direct_small': Simple query, so start from 'direct_small'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 558.9108999702148,
+       "cost_usd": 3.6060000000000004e-05,
+       "tokens": 173
+      },
+      {
+       "step": 4,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 5,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 1.00 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_64fdb9e5803b",
+        "route_name": "direct_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 8.154000000000001e-05,
+          "estimated_max_cost_usd": 0.0004125,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 8.154000000000001e-05,
+        "estimated_max_cost_usd": 0.0004125,
+        "estimated_latency_ms": 300.0,
+        "rationale": "Simple query, so start from 'direct_small'."
+       },
+       "execution": {
+        "graph_id": "graph_64fdb9e5803b",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "Humans first landed on the Moon in 1969.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 138,
+           "completion_tokens": 35,
+           "total_tokens": 173
+          },
+          "cost_usd": 3.6060000000000004e-05,
+          "latency_ms": 558.9108999702148,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "Humans first landed on the Moon in 1969.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 138,
+         "completion_tokens": 35,
+         "total_tokens": 173
+        },
+        "cost_usd": 3.6060000000000004e-05,
+        "latency_ms": 559.2308000195771
+       },
+       "confidence": {
+        "overall": 1.0,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, answer quality",
+        "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 1.00 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 1.0,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, answer quality",
+      "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 35,
+      "total_tokens": 173
+     },
+     "total_cost_usd": 3.6060000000000004e-05,
+     "total_latency_ms": 787.8550000023097,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:45:22.100300Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F02",
+   "category": "simple_factual",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T07:45:24.116851Z",
+   "success": true,
+   "error": null,
+   "answer": "Humans first landed on the Moon in **1969**. Specifically, on July 20, 1969, NASA's Apollo 11 mission successfully touched down on the lunar surface. Astronauts Neil Armstrong and Buzz Aldrin walked on the Moon while Michael Collins remained in orbit aboard the command module. Armstrong's famous words upon stepping onto the surface were, \"That's one small step for man, one giant leap for mankind.\"",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "1969"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 723.4,
+   "cost_usd": 0.0009064,
+   "input_tokens": 103,
+   "output_tokens": 206,
+   "total_tokens": 309,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 103,
+     "output_tokens": 206,
+     "cost_usd": 0.0009064
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.4,
+     "ms": 202.191,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.4,
+     "ms": 213.19,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 213.8,
+     "ms": 509.624,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 509.5,
+     "http_attempts": 1,
+     "prompt_tokens": 103,
+     "completion_tokens": 206,
+     "cost_usd": 0.0009064,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 206,
+      "prompt_tokens": 103,
+      "total_tokens": 309,
+      "completion_time": 0.395012121,
+      "completion_tokens_details": {
+       "reasoning_tokens": 102
+      },
+      "prompt_time": 0.007276907,
+      "prompt_tokens_details": null,
+      "queue_time": 0.051695363,
+      "total_time": 0.402289028
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "948",
+      "x-ratelimit-reset-requests": "1h14m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7707",
+      "x-ratelimit-reset-tokens": "2.197s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_359aa723d469",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023696,
+       "estimated_max_cost_usd": 0.0049104,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023696,
+     "estimated_max_cost_usd": 0.0049104,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_359aa723d469",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 213.20290002040565,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Humans first landed on the Moon in **1969**. Specifically, on July 20, 1969, NASA's Apollo 11 mission successfully touched down on the lunar surface. Astronauts Neil Armstrong and Buzz Aldrin walked on the Moon while Michael Collins remained in orbit aboard the command module. Armstrong's famous words upon stepping onto the surface were, \"That's one small step for man, one giant leap for mankind.\"",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 103,
+        "completion_tokens": 206,
+        "total_tokens": 309
+       },
+       "cost_usd": 0.0009064,
+       "latency_ms": 509.50000004377216,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Humans first landed on the Moon in **1969**. Specifically, on July 20, 1969, NASA's Apollo 11 mission successfully touched down on the lunar surface. Astronauts Neil Armstrong and Buzz Aldrin walked on the Moon while Michael Collins remained in orbit aboard the command module. Armstrong's famous words upon stepping onto the surface were, \"That's one small step for man, one giant leap for mankind.\"",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 103,
+      "completion_tokens": 206,
+      "total_tokens": 309
+     },
+     "cost_usd": 0.0009064,
+     "latency_ms": 723.0563000193797
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F02",
+   "category": "simple_factual",
+   "approach": "always_large",
+   "order": 3,
+   "started_at": "2026-12-05T07:46:26.854588Z",
+   "success": true,
+   "error": null,
+   "answer": "Humans first landed on the Moon in **1969**. Specifically, on July 20, 1969, NASA's Apollo 11 mission successfully landed astronauts Neil Armstrong and Buzz Aldrin on the lunar surface, while Michael Collins remained in orbit aboard the command module. Armstrong became the first person to set foot on the Moon, famously declaring, \"That's one small step for man, one giant leap for mankind.\" This achievement was the culmination of President John F. Kennedy's 1961 goal to land a man on the Moon before the decade's end.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "1969"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 624.3,
+   "cost_usd": 0.0009664,
+   "input_tokens": 103,
+   "output_tokens": 221,
+   "total_tokens": 324,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 103,
+     "output_tokens": 221,
+     "cost_usd": 0.0009664
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.2,
+     "ms": 624.075,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 624.0,
+     "http_attempts": 1,
+     "prompt_tokens": 103,
+     "completion_tokens": 221,
+     "cost_usd": 0.0009664,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 221,
+      "prompt_tokens": 103,
+      "total_tokens": 324,
+      "completion_time": 0.428060149,
+      "completion_tokens_details": {
+       "reasoning_tokens": 89
+      },
+      "prompt_time": 0.006812722,
+      "prompt_tokens_details": null,
+      "queue_time": 0.050976607,
+      "total_time": 0.434872871
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "947",
+      "x-ratelimit-reset-requests": "1h16m19.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7691",
+      "x-ratelimit-reset-tokens": "2.317s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_150f6797b2c3",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017296,
+       "estimated_max_cost_usd": 0.0042064,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017296,
+     "estimated_max_cost_usd": 0.0042064,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_150f6797b2c3",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Humans first landed on the Moon in **1969**. Specifically, on July 20, 1969, NASA's Apollo 11 mission successfully landed astronauts Neil Armstrong and Buzz Aldrin on the lunar surface, while Michael Collins remained in orbit aboard the command module. Armstrong became the first person to set foot on the Moon, famously declaring, \"That's one small step for man, one giant leap for mankind.\" This achievement was the culmination of President John F. Kennedy's 1961 goal to land a man on the Moon before the decade's end.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 103,
+        "completion_tokens": 221,
+        "total_tokens": 324
+       },
+       "cost_usd": 0.0009664,
+       "latency_ms": 623.9971000468358,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Humans first landed on the Moon in **1969**. Specifically, on July 20, 1969, NASA's Apollo 11 mission successfully landed astronauts Neil Armstrong and Buzz Aldrin on the lunar surface, while Michael Collins remained in orbit aboard the command module. Armstrong became the first person to set foot on the Moon, famously declaring, \"That's one small step for man, one giant leap for mankind.\" This achievement was the culmination of President John F. Kennedy's 1961 goal to land a man on the Moon before the decade's end.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 103,
+      "completion_tokens": 221,
+      "total_tokens": 324
+     },
+     "cost_usd": 0.0009664,
+     "latency_ms": 624.1456999559887
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F02",
+   "category": "simple_factual",
+   "approach": "always_small",
+   "order": 4,
+   "started_at": "2026-12-05T07:46:29.480737Z",
+   "success": true,
+   "error": null,
+   "answer": "Humans first landed on the Moon in 1969.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "1969"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 463.2,
+   "cost_usd": 3.714e-05,
+   "input_tokens": 138,
+   "output_tokens": 38,
+   "total_tokens": 176,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 138,
+     "output_tokens": 38,
+     "cost_usd": 3.714e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.5,
+     "ms": 462.744,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 462.6,
+     "http_attempts": 1,
+     "prompt_tokens": 138,
+     "completion_tokens": 38,
+     "cost_usd": 3.714e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 38,
+      "prompt_tokens": 138,
+      "total_tokens": 176,
+      "completion_time": 0.039288903,
+      "completion_tokens_details": {
+       "reasoning_tokens": 10
+      },
+      "prompt_time": 0.006772069,
+      "prompt_tokens_details": null,
+      "queue_time": 0.365504197,
+      "total_time": 0.046060972
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "986",
+      "x-ratelimit-reset-requests": "20m9.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7800",
+      "x-ratelimit-reset-tokens": "1.5s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_3f115c22bb91",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017154,
+       "estimated_max_cost_usd": 0.00047586,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017154,
+     "estimated_max_cost_usd": 0.00047586,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_3f115c22bb91",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Humans first landed on the Moon in 1969.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 138,
+        "completion_tokens": 38,
+        "total_tokens": 176
+       },
+       "cost_usd": 3.714e-05,
+       "latency_ms": 462.63769996585324,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Humans first landed on the Moon in 1969.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 38,
+      "total_tokens": 176
+     },
+     "cost_usd": 3.714e-05,
+     "latency_ms": 462.856300000567
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

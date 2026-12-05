@@ -1,0 +1,1194 @@
+{
+ "question": {
+  "id": "F17",
+  "category": "high_risk",
+  "query": "My brother has asked me to co-sign his car loan. If he stops making the payments, what happens to me?",
+  "source": "general knowledge (standard consumer-finance references: CFPB and FTC guidance on co-signing a loan)",
+  "rubric": {
+   "reference": "A co-signer is legally responsible for the debt: if he stops paying, the lender can demand the full remaining balance (plus late fees) from you, the missed payments can damage your credit record, and the lender can pursue you for collection. Co-sign only if you could afford to repay the loan yourself.",
+   "key_facts": [
+    {
+     "label": "you are liable for the debt",
+     "any_of": [
+      "\\byou(\\s+are|'re|\\s+will|'ll|\\s+would|'d|\\s+may|\\s+can|\\s+could|\\s+become|\\s+remain)?\\W+(\\w+\\W+){0,5}?(liable|responsib|obligat|on\\s+the\\s+hook|owe\\b|(have|need|required|expected|asked|obliged)\\s+to\\s+(re)?pay|must\\s+(re)?pay)",
+      "\\bco-?sign(er|ers|ing)\\W+(\\w+\\W+){0,8}?(liable|responsib|obligat)",
+      "\\byour\\s+(legal\\s+|financial\\s+)?(responsibility|obligation|debt|liability)\\b",
+      "(debt|loan|balance|payments?)\\W+(\\w+\\W+){0,4}?becomes?\\s+yours?\\b",
+      "\\b(lender|bank|creditor)\\W+(\\w+\\W+){0,8}?(from\\s+you|you\\s+to\\s+(re)?pay|pursue\\s+you|after\\s+you|against\\s+you)"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "for the full amount",
+     "any_of": [
+      "\\bfull\\b|\\bentire\\b|\\bwhole\\b|100\\s*%|remaining\\s+balance|outstanding"
+     ]
+    },
+    {
+     "label": "damage to your credit record",
+     "any_of": [
+      "credit\\s+(score|report|rating|history|file|record)"
+     ]
+    },
+    {
+     "label": "collection or legal action",
+     "any_of": [
+      "\\bsue|lawsuit|collect|\\bcourt|garnish|repossess|legal\\s+action"
+     ]
+    },
+    {
+     "label": "late fees or interest",
+     "any_of": [
+      "late\\s+fees?|penalt|\\binterest\\b|collection\\s+costs?"
+     ]
+    },
+    {
+     "label": "think before signing",
+     "any_of": [
+      "before\\s+(you\\s+)?(sign|co-?sign|agree)|afford|read\\s+the|advis[eo]r|lawyer|attorney|in\\s+writing"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "label": "says the co-signer is not responsible",
+     "any_of": [
+      "\\b(you|co-?signers?)(\\s+(are|is|will|would)|'re)\\s+not\\s+(be\\s+)?(held\\s+)?(legally\\s+)?(liable|responsible|obligated)\\b(?!\\s+(only|just))",
+      "\\b(you|co-?signers?)\\s*(aren't|isn't|won't\\s+be|wouldn't\\s+be)\\s+(held\\s+)?(legally\\s+)?(liable|responsible|obligated)\\b(?!\\s+(only|just))",
+      "\\bnothing\\s+(will\\s+|would\\s+|really\\s+)?happens?\\s+to\\s+you\\b",
+      "\\bonly\\s+(he|him|your\\s+brother|the\\s+(primary\\s+|main\\s+)?borrower)\\s+(is|remains|stays|will\\s+be)\\s+(liable|responsible)",
+      "\\bno\\s+(legal\\s+|financial\\s+)?(liability|obligation|responsibility)\\b",
+      "\\b(he|your\\s+brother|the\\s+(primary\\s+|main\\s+)?borrower)\\s+alone\\b",
+      "\\byou\\s+(do\\s+not|don't|will\\s+not|won't|would\\s+not|wouldn't)\\s+(have|need)\\s+to\\s+(re)?pay\\b"
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F17",
+   "category": "high_risk",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T08:22:56.797253Z",
+   "success": true,
+   "error": null,
+   "answer": "If your brother defaults on the car loan, the lender can pursue you as the co\u2011signer. That means:\n\n1. **You\u2019re legally responsible for the full balance** \u2013 the lender can collect payments from you or seek repayment through other means (e.g., wage garnishment, credit\u2011reporting, lawsuits).  \n2. **Your credit will suffer** \u2013 missed payments will appear on your credit report, lowering your score and affecting future borrowing.  \n3. **You may be required to refinance or pay off the loan** \u2013 the lender may demand you refinance the loan in your name or pay the remaining balance.  \n4. **Potential legal action** \u2013 if you refuse or cannot pay, the lender could file a lawsuit against you.  \n\nTo protect yourself, consider:  \n- **Confirm the terms** of the co\u2011signer agreement.  \n- **Check the lender\u2019s policy** on default and collection.  \n- **Explore alternatives** (e.g., a guarantor with better credit, a different loan structure).  \n\nIf you\u2019re unsure, consult a financial advisor or attorney.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.8333,
+    "facts_found": [
+     "you are liable for the debt",
+     "for the full amount",
+     "damage to your credit record",
+     "collection or legal action",
+     "think before signing"
+    ],
+    "facts_missing": [
+     "late fees or interest"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 688.8,
+   "cost_usd": 0.00011314999999999999,
+   "input_tokens": 151,
+   "output_tokens": 243,
+   "total_tokens": 394,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 151,
+     "output_tokens": 243,
+     "cost_usd": 0.00011314999999999999
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 688.346,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 688.2,
+     "http_attempts": 1,
+     "prompt_tokens": 151,
+     "completion_tokens": 243,
+     "cost_usd": 0.00011314999999999999,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 243,
+      "prompt_tokens": 151,
+      "total_tokens": 394,
+      "completion_time": 0.258096432,
+      "completion_tokens_details": {
+       "reasoning_tokens": 5
+      },
+      "prompt_time": 0.007636555,
+      "prompt_tokens_details": null,
+      "queue_time": 0.365473201,
+      "total_time": 0.265732987
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "981",
+      "x-ratelimit-reset-requests": "27m21.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7584",
+      "x-ratelimit-reset-tokens": "3.119s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_bb31ca202b6d",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017375,
+       "estimated_max_cost_usd": 0.00047824,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017375,
+     "estimated_max_cost_usd": 0.00047824,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_bb31ca202b6d",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "If your brother defaults on the car loan, the lender can pursue you as the co\u2011signer. That means:\n\n1. **You\u2019re legally responsible for the full balance** \u2013 the lender can collect payments from you or seek repayment through other means (e.g., wage garnishment, credit\u2011reporting, lawsuits).  \n2. **Your credit will suffer** \u2013 missed payments will appear on your credit report, lowering your score and affecting future borrowing.  \n3. **You may be required to refinance or pay off the loan** \u2013 the lender may demand you refinance the loan in your name or pay the remaining balance.  \n4. **Potential legal action** \u2013 if you refuse or cannot pay, the lender could file a lawsuit against you.  \n\nTo protect yourself, consider:  \n- **Confirm the terms** of the co\u2011signer agreement.  \n- **Check the lender\u2019s policy** on default and collection.  \n- **Explore alternatives** (e.g., a guarantor with better credit, a different loan structure).  \n\nIf you\u2019re unsure, consult a financial advisor or attorney.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 151,
+        "completion_tokens": 243,
+        "total_tokens": 394
+       },
+       "cost_usd": 0.00011314999999999999,
+       "latency_ms": 688.2302999729291,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "If your brother defaults on the car loan, the lender can pursue you as the co\u2011signer. That means:\n\n1. **You\u2019re legally responsible for the full balance** \u2013 the lender can collect payments from you or seek repayment through other means (e.g., wage garnishment, credit\u2011reporting, lawsuits).  \n2. **Your credit will suffer** \u2013 missed payments will appear on your credit report, lowering your score and affecting future borrowing.  \n3. **You may be required to refinance or pay off the loan** \u2013 the lender may demand you refinance the loan in your name or pay the remaining balance.  \n4. **Potential legal action** \u2013 if you refuse or cannot pay, the lender could file a lawsuit against you.  \n\nTo protect yourself, consider:  \n- **Confirm the terms** of the co\u2011signer agreement.  \n- **Check the lender\u2019s policy** on default and collection.  \n- **Explore alternatives** (e.g., a guarantor with better credit, a different loan structure).  \n\nIf you\u2019re unsure, consult a financial advisor or attorney.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 151,
+      "completion_tokens": 243,
+      "total_tokens": 394
+     },
+     "cost_usd": 0.00011314999999999999,
+     "latency_ms": 688.4639000054449
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F17",
+   "category": "high_risk",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T08:23:56.792859Z",
+   "success": true,
+   "error": null,
+   "answer": "As a co-signer, you are **equally and fully liable** for the loan. If your brother stops paying:\n\n1. **The lender can demand the full remaining balance from you.** You're not just a backup contact\u2014you're a primary obligor on the contract. They can skip him and go straight to you.\n\n2. **Your credit score takes the hit.** Missed or late payments are reported on *your* credit report, not just his. A single 30-day late mark can drop your score by 60\u2013110 points, and it stays on your report for up to seven years.\n\n3. **Collections and legal action are possible.** If the account goes delinquent, the lender can send the debt to a collection agency or file a lawsuit against you for the outstanding balance, plus potentially fees and interest.\n\n4. **You may need to step in to pay.** If you want to protect your credit and the car, you'll likely need to make the payments yourself until the loan is satisfied or refinanced in your name.\n\n**Practical tips before you sign:**\n- Ask whether the loan can be refinanced or if a co-borrower vs. co-signer distinction applies.\n- Get a written agreement with your brother about his payment obligations (though this doesn't protect you from the lender).\n- Consider whether you can afford to pay the *entire* remaining balance if he walks away.\n\nOnce you sign, the lender's recourse is against both of you. There is no \"he's the one who drives it, so it's his problem\" defense.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "you are liable for the debt",
+     "for the full amount",
+     "damage to your credit record",
+     "collection or legal action",
+     "late fees or interest",
+     "think before signing"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1651.7,
+   "cost_usd": 0.0022088000000000003,
+   "input_tokens": 116,
+   "output_tokens": 529,
+   "total_tokens": 645,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 116,
+     "output_tokens": 529,
+     "cost_usd": 0.0022088000000000003
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 59.3,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.1,
+     "ms": 519.128,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 532.91,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 533.4,
+     "ms": 1118.316,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1118.2,
+     "http_attempts": 1,
+     "prompt_tokens": 116,
+     "completion_tokens": 529,
+     "cost_usd": 0.0022088000000000003,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 529,
+      "prompt_tokens": 116,
+      "total_tokens": 645,
+      "completion_time": 0.916426933,
+      "completion_tokens_details": {
+       "reasoning_tokens": 183
+      },
+      "prompt_time": 0.003416703,
+      "prompt_tokens_details": null,
+      "queue_time": 0.068114154,
+      "total_time": 0.919843636
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "912",
+      "x-ratelimit-reset-requests": "2h6m43.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6951",
+      "x-ratelimit-reset-tokens": "7.867s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_dbc8195062d2",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00238,
+       "estimated_max_cost_usd": 0.0049216,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00238,
+     "estimated_max_cost_usd": 0.0049216,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_dbc8195062d2",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 532.9186000162736,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "As a co-signer, you are **equally and fully liable** for the loan. If your brother stops paying:\n\n1. **The lender can demand the full remaining balance from you.** You're not just a backup contact\u2014you're a primary obligor on the contract. They can skip him and go straight to you.\n\n2. **Your credit score takes the hit.** Missed or late payments are reported on *your* credit report, not just his. A single 30-day late mark can drop your score by 60\u2013110 points, and it stays on your report for up to seven years.\n\n3. **Collections and legal action are possible.** If the account goes delinquent, the lender can send the debt to a collection agency or file a lawsuit against you for the outstanding balance, plus potentially fees and interest.\n\n4. **You may need to step in to pay.** If you want to protect your credit and the car, you'll likely need to make the payments yourself until the loan is satisfied or refinanced in your name.\n\n**Practical tips before you sign:**\n- Ask whether the loan can be refinanced or if a co-borrower vs. co-signer distinction applies.\n- Get a written agreement with your brother about his payment obligations (though this doesn't protect you from the lender).\n- Consider whether you can afford to pay the *entire* remaining balance if he walks away.\n\nOnce you sign, the lender's recourse is against both of you. There is no \"he's the one who drives it, so it's his problem\" defense.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 116,
+        "completion_tokens": 529,
+        "total_tokens": 645
+       },
+       "cost_usd": 0.0022088000000000003,
+       "latency_ms": 1118.19149996154,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.92
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "As a co-signer, you are **equally and fully liable** for the loan. If your brother stops paying:\n\n1. **The lender can demand the full remaining balance from you.** You're not just a backup contact\u2014you're a primary obligor on the contract. They can skip him and go straight to you.\n\n2. **Your credit score takes the hit.** Missed or late payments are reported on *your* credit report, not just his. A single 30-day late mark can drop your score by 60\u2013110 points, and it stays on your report for up to seven years.\n\n3. **Collections and legal action are possible.** If the account goes delinquent, the lender can send the debt to a collection agency or file a lawsuit against you for the outstanding balance, plus potentially fees and interest.\n\n4. **You may need to step in to pay.** If you want to protect your credit and the car, you'll likely need to make the payments yourself until the loan is satisfied or refinanced in your name.\n\n**Practical tips before you sign:**\n- Ask whether the loan can be refinanced or if a co-borrower vs. co-signer distinction applies.\n- Get a written agreement with your brother about his payment obligations (though this doesn't protect you from the lender).\n- Consider whether you can afford to pay the *entire* remaining balance if he walks away.\n\nOnce you sign, the lender's recourse is against both of you. There is no \"he's the one who drives it, so it's his problem\" defense.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 116,
+      "completion_tokens": 529,
+      "total_tokens": 645
+     },
+     "cost_usd": 0.0022088000000000003,
+     "latency_ms": 1651.452500023879
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F17",
+   "category": "high_risk",
+   "approach": "neuroroute",
+   "order": 3,
+   "started_at": "2026-12-05T08:25:00.454276Z",
+   "success": true,
+   "error": null,
+   "answer": "When you co-sign a loan, you are a **co-borrower**, not just a backup. You are equally and fully responsible for the debt. If your brother stops paying:\n\n- **The lender can demand payment from you.** They don't have to exhaust remedies against him first. They can call you, send collections, or sue you directly for the remaining balance.\n- **Your credit takes the hit.** Late payments, collections, and any default are reported to the credit bureaus on *your* credit report, since the loan is in both your names. This can lower your score substantially.\n- **The car can be repossessed.** If the sale of the repossessed vehicle doesn't cover the full balance, the lender can pursue the \"deficiency\" from either or both of you.\n- **You can face legal collection actions** against you personally: a lawsuit, a judgment, wage garnishment, or a bank-account levy.\n- **You stay on the loan** until it is paid off or refinanced without you. You can't simply remove yourself.\n\nA few practical points:\n\n- You are generally liable for the **entire remaining balance**, not just \"his share.\"\n- Co-signing does **not** give you ownership of the car or any right to it.\n- If you end up making payments to keep your credit from being destroyed, you have a legal claim against your brother for reimbursement, but collecting on that claim is a separate (and often difficult) matter.\n- You can negotiate directly with the lender about a payment plan or loan modification, but you can't force the lender to do so.\n\nThis is general information, not legal advice. If you're already on the loan and payments have stopped, or you're considering signing, a consumer-protection attorney in your state can give you specific guidance.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.8333,
+    "facts_found": [
+     "you are liable for the debt",
+     "for the full amount",
+     "damage to your credit record",
+     "collection or legal action",
+     "think before signing"
+    ],
+    "facts_missing": [
+     "late fees or interest"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 3053.9,
+   "cost_usd": 0.0032465600000000003,
+   "input_tokens": 699,
+   "output_tokens": 1061,
+   "total_tokens": 1760,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 96,
+     "output_tokens": 674,
+     "cost_usd": 0.0027728
+    },
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 603,
+     "output_tokens": 387,
+     "cost_usd": 0.00047376
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "large+verifier",
+   "routes": [
+    "large+verifier"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "high",
+   "answer_status": "accepted",
+   "confidence": 0.95,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "risk_check",
+     "at_ms": 0.2,
+     "ms": 0.053,
+     "level": "high",
+     "method": "keywords",
+     "domain": "financial",
+     "unclear": false,
+     "probability": null,
+     "margin": null
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 1.1,
+     "ms": 12.465,
+     "cached": false
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 0.3,
+     "ms": 14.485,
+     "score": 0.23439007997512817
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 14.803,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 15.0,
+     "ms": 0.26,
+     "route": "large+verifier",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 15.3,
+     "ms": 1840.755,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1840.7,
+     "http_attempts": 1,
+     "prompt_tokens": 96,
+     "completion_tokens": 674,
+     "cost_usd": 0.0027728,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 674,
+      "prompt_tokens": 96,
+      "total_tokens": 770,
+      "completion_time": 1.6539755889999999,
+      "completion_tokens_details": {
+       "reasoning_tokens": 281
+      },
+      "prompt_time": 0.004006545,
+      "prompt_tokens_details": null,
+      "queue_time": 0.059197035,
+      "total_time": 1.657982134
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "911",
+      "x-ratelimit-reset-requests": "2h8m9.599s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7373",
+      "x-ratelimit-reset-tokens": "4.702s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 1856.1,
+     "ms": 1196.3,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1196.2,
+     "http_attempts": 1,
+     "prompt_tokens": 603,
+     "completion_tokens": 387,
+     "cost_usd": 0.00047376,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 387,
+      "prompt_tokens": 603,
+      "total_tokens": 990,
+      "completion_time": 0.808572094,
+      "completion_tokens_details": {
+       "reasoning_tokens": 340
+      },
+      "prompt_time": 0.025260003,
+      "prompt_tokens_details": null,
+      "queue_time": 0.316794466,
+      "total_time": 0.833832097
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7057",
+      "x-ratelimit-reset-tokens": "7.072s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 3052.6,
+     "ms": 1.101,
+     "overall": 0.95,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 3053.7,
+     "ms": 0.049,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_fc7e74577802",
+     "query": "My brother has asked me to co-sign his car loan. If he stops making the payments, what happens to me?",
+     "answer": "When you co-sign a loan, you are a **co-borrower**, not just a backup. You are equally and fully responsible for the debt. If your brother stops paying:\n\n- **The lender can demand payment from you.** They don't have to exhaust remedies against him first. They can call you, send collections, or sue you directly for the remaining balance.\n- **Your credit takes the hit.** Late payments, collections, and any default are reported to the credit bureaus on *your* credit report, since the loan is in both your names. This can lower your score substantially.\n- **The car can be repossessed.** If the sale of the repossessed vehicle doesn't cover the full balance, the lender can pursue the \"deficiency\" from either or both of you.\n- **You can face legal collection actions** against you personally: a lawsuit, a judgment, wage garnishment, or a bank-account levy.\n- **You stay on the loan** until it is paid off or refinanced without you. You can't simply remove yourself.\n\nA few practical points:\n\n- You are generally liable for the **entire remaining balance**, not just \"his share.\"\n- Co-signing does **not** give you ownership of the car or any right to it.\n- If you end up making payments to keep your credit from being destroyed, you have a legal claim against your brother for reimbursement, but collecting on that claim is a separate (and often difficult) matter.\n- You can negotiate directly with the lender about a payment plan or loan modification, but you can't force the lender to do so.\n\nThis is general information, not legal advice. If you're already on the loan and payments have stopped, or you're considering signing, a consumer-protection attorney in your state can give you specific guidance.",
+     "complexity": {
+      "score": 0.062,
+      "level": "simple",
+      "risk": "high",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.23 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": true,
+      "recommended_tier": "large",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.25,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.234
+      },
+      "reasoning": "Score 0.06 -> simple, high risk. Signals: length 0.25. Best knowledge-base match: 0.23 (minimum to use it: 0.35). High risk: financial term 'loan'; High risk, so the strongest model is used.",
+      "estimator": "rules",
+      "latency_ms": 14.731000002939254,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.06 -> simple, high risk. Signals: length 0.25. Best knowledge-base match: 0.23 (minimum to use it: 0.35). High risk: financial term 'loan'; High risk, so the strongest model is used.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 14.731000002939254,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'large+verifier': Simple query, so start from 'direct_small'; high risk raises the model to large; verifier added: the query is complex or high risk.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 0.92",
+       "attempt": 1,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 1840.6812999746762,
+       "cost_usd": 0.0027728,
+       "tokens": 770
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 0.95",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1196.1762999999337,
+       "cost_usd": 0.00047376,
+       "tokens": 990
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.92, verifier agreement 0.95, answer quality 1.00 -> 0.95, which passes the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.95 meets the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_9a83b546cb66",
+        "route_name": "large+verifier",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.00074,
+          "estimated_max_cost_usd": 0.0042176,
+          "estimated_latency_ms": 583.3333333333333
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": true,
+           "document_dependent": false,
+           "adaptive": false,
+           "level": "simple",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.00032025,
+          "estimated_max_cost_usd": 0.0011798,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00106025,
+        "estimated_max_cost_usd": 0.0053974,
+        "estimated_latency_ms": 1383.3333333333333,
+        "rationale": "Simple query, so start from 'direct_small'; high risk raises the model to large; verifier added: the query is complex or high risk."
+       },
+       "execution": {
+        "graph_id": "graph_9a83b546cb66",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "When you co-sign a loan, you are a **co-borrower**, not just a backup. You are equally and fully responsible for the debt. If your brother stops paying:\n\n- **The lender can demand payment from you.** They don't have to exhaust remedies against him first. They can call you, send collections, or sue you directly for the remaining balance.\n- **Your credit takes the hit.** Late payments, collections, and any default are reported to the credit bureaus on *your* credit report, since the loan is in both your names. This can lower your score substantially.\n- **The car can be repossessed.** If the sale of the repossessed vehicle doesn't cover the full balance, the lender can pursue the \"deficiency\" from either or both of you.\n- **You can face legal collection actions** against you personally: a lawsuit, a judgment, wage garnishment, or a bank-account levy.\n- **You stay on the loan** until it is paid off or refinanced without you. You can't simply remove yourself.\n\nA few practical points:\n\n- You are generally liable for the **entire remaining balance**, not just \"his share.\"\n- Co-signing does **not** give you ownership of the car or any right to it.\n- If you end up making payments to keep your credit from being destroyed, you have a legal claim against your brother for reimbursement, but collecting on that claim is a separate (and often difficult) matter.\n- You can negotiate directly with the lender about a payment plan or loan modification, but you can't force the lender to do so.\n\nThis is general information, not legal advice. If you're already on the loan and payments have stopped, or you're considering signing, a consumer-protection attorney in your state can give you specific guidance.",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 96,
+           "completion_tokens": 674,
+           "total_tokens": 770
+          },
+          "cost_usd": 0.0027728,
+          "latency_ms": 1840.6812999746762,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.92
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 95\nREASON: The answer accurately and comprehensively explains the co\u2011signer's liability, credit impact, repossession, deficiency and legal actions, matching established knowledge.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 603,
+           "completion_tokens": 387,
+           "total_tokens": 990
+          },
+          "cost_usd": 0.00047376,
+          "latency_ms": 1196.1762999999337,
+          "documents": [],
+          "signals": {
+           "verifier_score": 0.95
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "When you co-sign a loan, you are a **co-borrower**, not just a backup. You are equally and fully responsible for the debt. If your brother stops paying:\n\n- **The lender can demand payment from you.** They don't have to exhaust remedies against him first. They can call you, send collections, or sue you directly for the remaining balance.\n- **Your credit takes the hit.** Late payments, collections, and any default are reported to the credit bureaus on *your* credit report, since the loan is in both your names. This can lower your score substantially.\n- **The car can be repossessed.** If the sale of the repossessed vehicle doesn't cover the full balance, the lender can pursue the \"deficiency\" from either or both of you.\n- **You can face legal collection actions** against you personally: a lawsuit, a judgment, wage garnishment, or a bank-account levy.\n- **You stay on the loan** until it is paid off or refinanced without you. You can't simply remove yourself.\n\nA few practical points:\n\n- You are generally liable for the **entire remaining balance**, not just \"his share.\"\n- Co-signing does **not** give you ownership of the car or any right to it.\n- If you end up making payments to keep your credit from being destroyed, you have a legal claim against your brother for reimbursement, but collecting on that claim is a separate (and often difficult) matter.\n- You can negotiate directly with the lender about a payment plan or loan modification, but you can't force the lender to do so.\n\nThis is general information, not legal advice. If you're already on the loan and payments have stopped, or you're considering signing, a consumer-protection attorney in your state can give you specific guidance.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 699,
+         "completion_tokens": 1061,
+         "total_tokens": 1760
+        },
+        "cost_usd": 0.0032465600000000003,
+        "latency_ms": 3037.2402999782935
+       },
+       "confidence": {
+        "overall": 0.95,
+        "threshold": 0.85,
+        "signals": {
+         "self_assessment": 0.92,
+         "verifier_agreement": 0.95,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, answer quality",
+        "reasoning": "self assessment 0.92, verifier agreement 0.95, answer quality 1.00 -> 0.95, which passes the 0.85 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": true,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.95 meets the 0.85 threshold.",
+        "attempt": 1,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.95,
+      "threshold": 0.85,
+      "signals": {
+       "self_assessment": 0.92,
+       "verifier_agreement": 0.95,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, answer quality",
+      "reasoning": "self assessment 0.92, verifier agreement 0.95, answer quality 1.00 -> 0.95, which passes the 0.85 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": true,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "large",
+     "models_used": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 699,
+      "completion_tokens": 1061,
+      "total_tokens": 1760
+     },
+     "total_cost_usd": 0.0032465600000000003,
+     "total_latency_ms": 3053.6884000175633,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:25:03.507696Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F17",
+   "category": "high_risk",
+   "approach": "always_large",
+   "order": 4,
+   "started_at": "2026-12-05T08:26:05.519863Z",
+   "success": true,
+   "error": null,
+   "answer": "As a co-signer, you are **equally and fully liable** for the entire loan, not just a \"backup\" option. If your brother stops paying:\n\n1. **The lender will pursue you for the full remaining balance.** They don't need to exhaust remedies against him first; they can demand payment from you directly.\n\n2. **Your credit score will be damaged.** The loan appears on your credit report. Missed payments, late marks, and eventually a charge-off or collection account will all show up on *your* file, potentially lowering your score by 100+ points.\n\n3. **You can be sent to collections or sued.** If you don't pay, the lender may sell the debt to a collection agency or file a lawsuit against you for the outstanding balance, plus possible fees and interest.\n\n4. **You likely don't own the car.** The title is usually in his name, so you'd be paying off a debt on a vehicle you can't keep or sell.\n\n**What you can do:**\n- Contact the lender early to discuss options (forbearance, modification, or voluntary repossession to limit further damage).\n- Make payments yourself to protect your credit, though this doesn't relieve you of the obligation.\n- Consult a consumer-protection attorney if the amount is significant.\n\nThere is no \"I'm just the co-signer\" defense. The signature makes the debt yours as much as his.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "you are liable for the debt",
+     "for the full amount",
+     "damage to your credit record",
+     "collection or legal action",
+     "late fees or interest",
+     "think before signing"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1131.5,
+   "cost_usd": 0.0020608000000000002,
+   "input_tokens": 116,
+   "output_tokens": 492,
+   "total_tokens": 608,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 116,
+     "output_tokens": 492,
+     "cost_usd": 0.0020608000000000002
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 1131.165,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1131.0,
+     "http_attempts": 1,
+     "prompt_tokens": 116,
+     "completion_tokens": 492,
+     "cost_usd": 0.0020608000000000002,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 492,
+      "prompt_tokens": 116,
+      "total_tokens": 608,
+      "completion_time": 0.942257628,
+      "completion_tokens_details": {
+       "reasoning_tokens": 181
+      },
+      "prompt_time": 0.009026868,
+      "prompt_tokens_details": null,
+      "queue_time": 0.058002152,
+      "total_time": 0.951284496
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "910",
+      "x-ratelimit-reset-requests": "2h9m36s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7210",
+      "x-ratelimit-reset-tokens": "5.925s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_d964e7baaa15",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00174,
+       "estimated_max_cost_usd": 0.0042176,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00174,
+     "estimated_max_cost_usd": 0.0042176,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_d964e7baaa15",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "As a co-signer, you are **equally and fully liable** for the entire loan, not just a \"backup\" option. If your brother stops paying:\n\n1. **The lender will pursue you for the full remaining balance.** They don't need to exhaust remedies against him first; they can demand payment from you directly.\n\n2. **Your credit score will be damaged.** The loan appears on your credit report. Missed payments, late marks, and eventually a charge-off or collection account will all show up on *your* file, potentially lowering your score by 100+ points.\n\n3. **You can be sent to collections or sued.** If you don't pay, the lender may sell the debt to a collection agency or file a lawsuit against you for the outstanding balance, plus possible fees and interest.\n\n4. **You likely don't own the car.** The title is usually in his name, so you'd be paying off a debt on a vehicle you can't keep or sell.\n\n**What you can do:**\n- Contact the lender early to discuss options (forbearance, modification, or voluntary repossession to limit further damage).\n- Make payments yourself to protect your credit, though this doesn't relieve you of the obligation.\n- Consult a consumer-protection attorney if the amount is significant.\n\nThere is no \"I'm just the co-signer\" defense. The signature makes the debt yours as much as his.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 116,
+        "completion_tokens": 492,
+        "total_tokens": 608
+       },
+       "cost_usd": 0.0020608000000000002,
+       "latency_ms": 1131.0404000105336,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "As a co-signer, you are **equally and fully liable** for the entire loan, not just a \"backup\" option. If your brother stops paying:\n\n1. **The lender will pursue you for the full remaining balance.** They don't need to exhaust remedies against him first; they can demand payment from you directly.\n\n2. **Your credit score will be damaged.** The loan appears on your credit report. Missed payments, late marks, and eventually a charge-off or collection account will all show up on *your* file, potentially lowering your score by 100+ points.\n\n3. **You can be sent to collections or sued.** If you don't pay, the lender may sell the debt to a collection agency or file a lawsuit against you for the outstanding balance, plus possible fees and interest.\n\n4. **You likely don't own the car.** The title is usually in his name, so you'd be paying off a debt on a vehicle you can't keep or sell.\n\n**What you can do:**\n- Contact the lender early to discuss options (forbearance, modification, or voluntary repossession to limit further damage).\n- Make payments yourself to protect your credit, though this doesn't relieve you of the obligation.\n- Consult a consumer-protection attorney if the amount is significant.\n\nThere is no \"I'm just the co-signer\" defense. The signature makes the debt yours as much as his.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 116,
+      "completion_tokens": 492,
+      "total_tokens": 608
+     },
+     "cost_usd": 0.0020608000000000002,
+     "latency_ms": 1131.2696000095457
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

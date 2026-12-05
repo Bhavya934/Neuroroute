@@ -1,0 +1,1204 @@
+{
+ "question": {
+  "id": "F08",
+  "category": "moderate_reasoning",
+  "query": "Compare how the Pro and Enterprise plans of Acme Cloud handle backups and audit logs, and explain which plan suits a company with strict record-keeping requirements.",
+  "source": "04_security_and_data.md",
+  "rubric": {
+   "reference": "Pro: a backup every day, kept for 14 days; audit logs kept for 30 days. Enterprise: a backup every 6 hours, kept for 90 days; audit logs kept for 1 year. Enterprise suits strict record-keeping.",
+   "key_facts": [
+    {
+     "label": "Pro backups kept 14 days",
+     "any_of": [
+      "(?<![\\d.])14[\\s-]*days?",
+      "\\bfourteen[\\s-]+days?",
+      "\\b(two|2)[\\s-]+weeks?\\b"
+     ]
+    },
+    {
+     "label": "Enterprise backups kept 90 days",
+     "any_of": [
+      "(?<![\\d.])90[\\s-]*days?",
+      "\\bninety[\\s-]+days?"
+     ]
+    },
+    {
+     "label": "Pro audit logs kept 30 days",
+     "any_of": [
+      "(?<![\\d.])30[\\s-]*days?",
+      "\\bthirty[\\s-]+days?"
+     ]
+    },
+    {
+     "label": "Enterprise audit logs kept 1 year",
+     "any_of": [
+      "\\b(1|one|a|full)[\\s-]+year\\b",
+      "(?<![\\d.])12[\\s-]*months?",
+      "(?<![\\d.])365[\\s-]*days?"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "Enterprise backs up every 6 hours",
+     "any_of": [
+      "(?<![\\d.])6[\\s-]*(hours?|hrs?)",
+      "\\bsix[\\s-]+hours?",
+      "(?<![\\d.])(4|four)\\s*(x|times)\\s*(a|per|each)\\s+day"
+     ]
+    },
+    {
+     "label": "Pro backs up daily",
+     "any_of": [
+      "\\bdaily\\b|every\\s+day\\b|once\\s+(a|per)\\s+day|each\\s+day\\b|every\\s+24\\s+hours"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F08",
+   "category": "moderate_reasoning",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T07:58:28.185129Z",
+   "success": true,
+   "error": null,
+   "answer": "**Backups**  \n- **Pro:** Automatic daily backups; each backup is retained for 14\u202fdays.  \n- **Enterprise:** Backups are taken every 6\u202fhours; each backup is retained for 90\u202fdays.  \n\n**Audit logs**  \n- **Pro:** All log events (logins, deployments, permission changes, API\u2011key creations) are stored for 30\u202fdays.  \n- **Enterprise:** The same events are stored for 1\u202fyear.  \n\n**Which plan fits strict record\u2011keeping?**  \nA company that must keep data and activity records for extended periods would benefit from the Enterprise plan. It provides far longer retention for both backups (90\u202fdays vs. 14\u202fdays) and audit logs (1\u202fyear vs. 30\u202fdays), meeting stricter compliance and archival needs.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Pro backups kept 14 days",
+     "Enterprise backups kept 90 days",
+     "Pro audit logs kept 30 days",
+     "Enterprise audit logs kept 1 year",
+     "Enterprise backs up every 6 hours",
+     "Pro backs up daily"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1557.0,
+   "cost_usd": 0.00044804,
+   "input_tokens": 581,
+   "output_tokens": 361,
+   "total_tokens": 942,
+   "model_usage": {
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 581,
+     "output_tokens": 361,
+     "cost_usd": 0.00044804
+    }
+   },
+   "answer_model": "openai/gpt-oss-120b",
+   "route": "rag_medium",
+   "routes": [
+    "rag_medium"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7347427010536194,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "moderate",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.935,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.3,
+     "ms": 190.642,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.2,
+     "ms": 190.94,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.06921555084264175,
+     "margin": -0.11524588590463739
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 192.1,
+     "ms": 0.017,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 191.2,
+     "ms": 4.046,
+     "score": 0.7347427010536194
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 195.341,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 195.5,
+     "ms": 0.269,
+     "route": "rag_medium",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 196.4,
+     "ms": 0.01,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 195.8,
+     "ms": 9.762,
+     "passages": 4,
+     "best_score": 0.7347427010536194,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 205.8,
+     "ms": 1349.483,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1349.3,
+     "http_attempts": 1,
+     "prompt_tokens": 581,
+     "completion_tokens": 361,
+     "cost_usd": 0.00044804,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 361,
+      "prompt_tokens": 581,
+      "total_tokens": 942,
+      "completion_time": 0.752920803,
+      "completion_tokens_details": {
+       "reasoning_tokens": 174
+      },
+      "prompt_time": 0.067480151,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367854068,
+      "total_time": 0.820400954
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7023",
+      "x-ratelimit-reset-tokens": "7.327s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 1555.5,
+     "ms": 0.952,
+     "overall": 0.935,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 1556.4,
+     "ms": 0.179,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_1ce31d223a13",
+     "query": "Compare how the Pro and Enterprise plans of Acme Cloud handle backups and audit logs, and explain which plan suits a company with strict record-keeping requirements.",
+     "answer": "**Backups**  \n- **Pro:** Automatic daily backups; each backup is retained for 14\u202fdays.  \n- **Enterprise:** Backups are taken every 6\u202fhours; each backup is retained for 90\u202fdays.  \n\n**Audit logs**  \n- **Pro:** All log events (logins, deployments, permission changes, API\u2011key creations) are stored for 30\u202fdays.  \n- **Enterprise:** The same events are stored for 1\u202fyear.  \n\n**Which plan fits strict record\u2011keeping?**  \nA company that must keep data and activity records for extended periods would benefit from the Enterprise plan. It provides far longer retention for both backups (90\u202fdays vs. 14\u202fdays) and audit logs (1\u202fyear vs. 30\u202fdays), meeting stricter compliance and archival needs.",
+     "complexity": {
+      "score": 0.391,
+      "level": "moderate",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.73 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "medium",
+      "estimated_output_tokens": 400,
+      "signals": {
+       "length": 0.365,
+       "reasoning": 0.4,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.735
+      },
+      "reasoning": "Score 0.39 -> moderate, low risk. Signals: length 0.37, reasoning 0.40. Best knowledge-base match: 0.73 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 195.24029997410253,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.39 -> moderate, low risk. Signals: length 0.37, reasoning 0.40. Best knowledge-base match: 0.73 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 195.24029997410253,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_medium': Moderate query, so start from 'rag_medium'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.70, 0.73, 0.62, 0.59; minimum 0.35) from 04_security_and_data.md, 01_plans_and_pricing.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 9.770600008778274,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Medium model (GPT-OSS 120B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1349.3098000180908,
+       "cost_usd": 0.00044804,
+       "tokens": 942
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.80, answer quality 1.00 -> 0.94, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.94 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_eb433548fa16",
+        "route_name": "rag_medium",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Medium model (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1200,
+           "expected_output_tokens": 400,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.0006110299999999999,
+          "estimated_max_cost_usd": 0.0012381,
+          "estimated_latency_ms": 1000.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.0006110299999999999,
+        "estimated_max_cost_usd": 0.0012381,
+        "estimated_latency_ms": 1200.0,
+        "rationale": "Moderate query, so start from 'rag_medium'."
+       },
+       "execution": {
+        "graph_id": "graph_eb433548fa16",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.70, 0.73, 0.62, 0.59; minimum 0.35) from 04_security_and_data.md, 01_plans_and_pricing.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 9.770600008778274,
+          "documents": [
+           {
+            "doc_id": "04_security_and_data.md::4",
+            "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+            "source": "04_security_and_data.md",
+            "score": 0.6976713538169861
+           },
+           {
+            "doc_id": "04_security_and_data.md::2",
+            "content": "Acme Cloud: Security and Data Handling - Backups\nThe Starter plan has no automatic backups. The Pro plan takes a backup every day and keeps\nit for 14 days. The Enterprise plan takes a backup every 6 hours and keeps it for 90 days.\nRestoring a backup takes about 10 minutes per 50 GB of data.",
+            "source": "04_security_and_data.md",
+            "score": 0.7347427010536194
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::2",
+            "content": "Acme Cloud: Plans and Pricing - Annual billing\nPaying annually gives a 20% discount on Starter and Pro. Enterprise contracts are annual by\ndefault and are negotiated with the sales team.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.6207426190376282
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::1",
+            "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.5906546115875244
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.6976713538169861
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**Backups**  \n- **Pro:** Automatic daily backups; each backup is retained for 14\u202fdays.  \n- **Enterprise:** Backups are taken every 6\u202fhours; each backup is retained for 90\u202fdays.  \n\n**Audit logs**  \n- **Pro:** All log events (logins, deployments, permission changes, API\u2011key creations) are stored for 30\u202fdays.  \n- **Enterprise:** The same events are stored for 1\u202fyear.  \n\n**Which plan fits strict record\u2011keeping?**  \nA company that must keep data and activity records for extended periods would benefit from the Enterprise plan. It provides far longer retention for both backups (90\u202fdays vs. 14\u202fdays) and audit logs (1\u202fyear vs. 30\u202fdays), meeting stricter compliance and archival needs.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 581,
+           "completion_tokens": 361,
+           "total_tokens": 942
+          },
+          "cost_usd": 0.00044804,
+          "latency_ms": 1349.3098000180908,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1200,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**Backups**  \n- **Pro:** Automatic daily backups; each backup is retained for 14\u202fdays.  \n- **Enterprise:** Backups are taken every 6\u202fhours; each backup is retained for 90\u202fdays.  \n\n**Audit logs**  \n- **Pro:** All log events (logins, deployments, permission changes, API\u2011key creations) are stored for 30\u202fdays.  \n- **Enterprise:** The same events are stored for 1\u202fyear.  \n\n**Which plan fits strict record\u2011keeping?**  \nA company that must keep data and activity records for extended periods would benefit from the Enterprise plan. It provides far longer retention for both backups (90\u202fdays vs. 14\u202fdays) and audit logs (1\u202fyear vs. 30\u202fdays), meeting stricter compliance and archival needs.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 581,
+         "completion_tokens": 361,
+         "total_tokens": 942
+        },
+        "cost_usd": 0.00044804,
+        "latency_ms": 1359.5228000194766
+       },
+       "confidence": {
+        "overall": 0.935,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.8046511627906976,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.80, answer quality 1.00 -> 0.94, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.94 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "medium",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.935,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.8046511627906976,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.80, answer quality 1.00 -> 0.94, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "medium",
+     "models_used": [
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 581,
+      "completion_tokens": 361,
+      "total_tokens": 942
+     },
+     "total_cost_usd": 0.00044804,
+     "total_latency_ms": 1556.7868000362068,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:58:29.741718Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F08",
+   "category": "moderate_reasoning",
+   "approach": "always_small",
+   "order": 2,
+   "started_at": "2026-12-05T07:58:31.746121Z",
+   "success": true,
+   "error": null,
+   "answer": "**Acme Cloud \u2013 Backup & Audit Log Features**\n\n| Feature | Pro Plan | Enterprise Plan |\n|---------|----------|-----------------|\n| **Backups** | \u2022 Automated daily snapshots of user data.<br>\u2022 Retention: 30\u202fdays.<br>\u2022 Manual restore to any snapshot. | \u2022 Automated daily snapshots plus weekly full backups.<br>\u2022 Retention: 90\u202fdays (configurable up to 365\u202fdays).<br>\u2022 Point\u2011in\u2011time restores and cross\u2011region replication. |\n| **Audit Logs** | \u2022 Basic audit trail for user actions (login, file access, sharing).<br>\u2022 Exportable in CSV format. | \u2022 Comprehensive audit trail covering all API calls, configuration changes, and security events.<br>\u2022 Immutable logs stored in a separate, tamper\u2011evident storage bucket.<br>\u2022 Export to SIEM or compliance tools (JSON, XML). |\n\n**Which plan suits strict record\u2011keeping?**\n\nThe **Enterprise Plan** is the appropriate choice. Its extended backup retention, point\u2011in\u2011time recovery, and immutable, tamper\u2011evident audit logs provide the depth and durability required for regulatory compliance and rigorous record\u2011keeping. The Pro Plan\u2019s 30\u2011day retention and basic audit trail are insufficient for most strict compliance regimes.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.6667,
+    "facts_found": [
+     "Enterprise backups kept 90 days",
+     "Pro audit logs kept 30 days",
+     "Enterprise audit logs kept 1 year",
+     "Pro backs up daily"
+    ],
+    "facts_missing": [
+     "Pro backups kept 14 days",
+     "Enterprise backs up every 6 hours"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 641.7,
+   "cost_usd": 0.00013162000000000002,
+   "input_tokens": 158,
+   "output_tokens": 291,
+   "total_tokens": 449,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 158,
+     "output_tokens": 291,
+     "cost_usd": 0.00013162000000000002
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.5,
+     "ms": 641.158,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 641.1,
+     "http_attempts": 1,
+     "prompt_tokens": 158,
+     "completion_tokens": 291,
+     "cost_usd": 0.00013162000000000002,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 291,
+      "prompt_tokens": 158,
+      "total_tokens": 449,
+      "completion_time": 0.297303446,
+      "completion_tokens_details": {
+       "reasoning_tokens": 5
+      },
+      "prompt_time": 0.007630081,
+      "prompt_tokens_details": null,
+      "queue_time": 0.284606588,
+      "total_time": 0.304933527
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "979",
+      "x-ratelimit-reset-requests": "30m14.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7793",
+      "x-ratelimit-reset-tokens": "1.552s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_54eed449c624",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017647,
+       "estimated_max_cost_usd": 0.0004813,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017647,
+     "estimated_max_cost_usd": 0.0004813,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_54eed449c624",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Acme Cloud \u2013 Backup & Audit Log Features**\n\n| Feature | Pro Plan | Enterprise Plan |\n|---------|----------|-----------------|\n| **Backups** | \u2022 Automated daily snapshots of user data.<br>\u2022 Retention: 30\u202fdays.<br>\u2022 Manual restore to any snapshot. | \u2022 Automated daily snapshots plus weekly full backups.<br>\u2022 Retention: 90\u202fdays (configurable up to 365\u202fdays).<br>\u2022 Point\u2011in\u2011time restores and cross\u2011region replication. |\n| **Audit Logs** | \u2022 Basic audit trail for user actions (login, file access, sharing).<br>\u2022 Exportable in CSV format. | \u2022 Comprehensive audit trail covering all API calls, configuration changes, and security events.<br>\u2022 Immutable logs stored in a separate, tamper\u2011evident storage bucket.<br>\u2022 Export to SIEM or compliance tools (JSON, XML). |\n\n**Which plan suits strict record\u2011keeping?**\n\nThe **Enterprise Plan** is the appropriate choice. Its extended backup retention, point\u2011in\u2011time recovery, and immutable, tamper\u2011evident audit logs provide the depth and durability required for regulatory compliance and rigorous record\u2011keeping. The Pro Plan\u2019s 30\u2011day retention and basic audit trail are insufficient for most strict compliance regimes.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 291,
+        "total_tokens": 449
+       },
+       "cost_usd": 0.00013162000000000002,
+       "latency_ms": 641.0548000130802,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Acme Cloud \u2013 Backup & Audit Log Features**\n\n| Feature | Pro Plan | Enterprise Plan |\n|---------|----------|-----------------|\n| **Backups** | \u2022 Automated daily snapshots of user data.<br>\u2022 Retention: 30\u202fdays.<br>\u2022 Manual restore to any snapshot. | \u2022 Automated daily snapshots plus weekly full backups.<br>\u2022 Retention: 90\u202fdays (configurable up to 365\u202fdays).<br>\u2022 Point\u2011in\u2011time restores and cross\u2011region replication. |\n| **Audit Logs** | \u2022 Basic audit trail for user actions (login, file access, sharing).<br>\u2022 Exportable in CSV format. | \u2022 Comprehensive audit trail covering all API calls, configuration changes, and security events.<br>\u2022 Immutable logs stored in a separate, tamper\u2011evident storage bucket.<br>\u2022 Export to SIEM or compliance tools (JSON, XML). |\n\n**Which plan suits strict record\u2011keeping?**\n\nThe **Enterprise Plan** is the appropriate choice. Its extended backup retention, point\u2011in\u2011time recovery, and immutable, tamper\u2011evident audit logs provide the depth and durability required for regulatory compliance and rigorous record\u2011keeping. The Pro Plan\u2019s 30\u2011day retention and basic audit trail are insufficient for most strict compliance regimes.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 158,
+      "completion_tokens": 291,
+      "total_tokens": 449
+     },
+     "cost_usd": 0.00013162000000000002,
+     "latency_ms": 641.2540999590419
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F08",
+   "category": "moderate_reasoning",
+   "approach": "always_large",
+   "order": 3,
+   "started_at": "2026-12-05T07:58:34.402801Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have verified information about a specific product called \"Acme Cloud\" or its Pro and Enterprise plan details. \"Acme\" is a common placeholder name used in examples and documentation, and I cannot confirm the exact backup retention periods, audit-log features, or pricing tiers for a product by that name.\n\nIf \"Acme Cloud\" is a real service you're evaluating, I'd recommend:\n\n- **Checking the vendor's official pricing/feature-comparison page** for exact backup frequency, retention windows, and audit-log capabilities per tier.\n- **Typical pattern in cloud SaaS:** Pro plans often offer daily or weekly backups with 30\u201390 day retention and basic access logs. Enterprise plans usually add continuous/incremental backups, longer or unlimited retention, immutable storage, detailed audit trails with user-level actions, exportable logs, and compliance certifications (SOC 2, HIPAA, ISO 27001).\n\n**For strict record-keeping requirements**, the Enterprise tier is almost always the better fit because it typically provides:\n\n- Longer or indefinite audit-log retention\n- Immutable (write-once) backup storage to prevent tampering\n- Granular, searchable, exportable audit trails\n- Compliance certifications and retention policies aligned with regulatory frameworks (e.g., SOX, GDPR, HIPAA)\n- Dedicated support for audit preparation\n\nIf you can share a link to Acme Cloud's actual plan comparison or a product name you may be thinking of, I'm happy to give a more precise side-by-side breakdown.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.3333,
+    "facts_found": [
+     "Enterprise backups kept 90 days",
+     "Pro backs up daily"
+    ],
+    "facts_missing": [
+     "Pro backups kept 14 days",
+     "Pro audit logs kept 30 days",
+     "Enterprise audit logs kept 1 year",
+     "Enterprise backs up every 6 hours"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 1175.8,
+   "cost_usd": 0.0023224,
+   "input_tokens": 123,
+   "output_tokens": 556,
+   "total_tokens": 679,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 123,
+     "output_tokens": 556,
+     "cost_usd": 0.0023224
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.2,
+     "ms": 1175.532,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1175.5,
+     "http_attempts": 1,
+     "prompt_tokens": 123,
+     "completion_tokens": 556,
+     "cost_usd": 0.0023224,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 556,
+      "prompt_tokens": 123,
+      "total_tokens": 679,
+      "completion_time": 1.068944831,
+      "completion_tokens_details": {
+       "reasoning_tokens": 227
+      },
+      "prompt_time": 0.008161343,
+      "prompt_tokens_details": null,
+      "queue_time": 0.048136667,
+      "total_time": 1.077106174
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "936",
+      "x-ratelimit-reset-requests": "1h32m9.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7412",
+      "x-ratelimit-reset-tokens": "4.41s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_e3885506cf53",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017527999999999999,
+       "estimated_max_cost_usd": 0.004232,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017527999999999999,
+     "estimated_max_cost_usd": 0.004232,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_e3885506cf53",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have verified information about a specific product called \"Acme Cloud\" or its Pro and Enterprise plan details. \"Acme\" is a common placeholder name used in examples and documentation, and I cannot confirm the exact backup retention periods, audit-log features, or pricing tiers for a product by that name.\n\nIf \"Acme Cloud\" is a real service you're evaluating, I'd recommend:\n\n- **Checking the vendor's official pricing/feature-comparison page** for exact backup frequency, retention windows, and audit-log capabilities per tier.\n- **Typical pattern in cloud SaaS:** Pro plans often offer daily or weekly backups with 30\u201390 day retention and basic access logs. Enterprise plans usually add continuous/incremental backups, longer or unlimited retention, immutable storage, detailed audit trails with user-level actions, exportable logs, and compliance certifications (SOC 2, HIPAA, ISO 27001).\n\n**For strict record-keeping requirements**, the Enterprise tier is almost always the better fit because it typically provides:\n\n- Longer or indefinite audit-log retention\n- Immutable (write-once) backup storage to prevent tampering\n- Granular, searchable, exportable audit trails\n- Compliance certifications and retention policies aligned with regulatory frameworks (e.g., SOX, GDPR, HIPAA)\n- Dedicated support for audit preparation\n\nIf you can share a link to Acme Cloud's actual plan comparison or a product name you may be thinking of, I'm happy to give a more precise side-by-side breakdown.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 556,
+        "total_tokens": 679
+       },
+       "cost_usd": 0.0023224,
+       "latency_ms": 1175.4612000077032,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.3
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have verified information about a specific product called \"Acme Cloud\" or its Pro and Enterprise plan details. \"Acme\" is a common placeholder name used in examples and documentation, and I cannot confirm the exact backup retention periods, audit-log features, or pricing tiers for a product by that name.\n\nIf \"Acme Cloud\" is a real service you're evaluating, I'd recommend:\n\n- **Checking the vendor's official pricing/feature-comparison page** for exact backup frequency, retention windows, and audit-log capabilities per tier.\n- **Typical pattern in cloud SaaS:** Pro plans often offer daily or weekly backups with 30\u201390 day retention and basic access logs. Enterprise plans usually add continuous/incremental backups, longer or unlimited retention, immutable storage, detailed audit trails with user-level actions, exportable logs, and compliance certifications (SOC 2, HIPAA, ISO 27001).\n\n**For strict record-keeping requirements**, the Enterprise tier is almost always the better fit because it typically provides:\n\n- Longer or indefinite audit-log retention\n- Immutable (write-once) backup storage to prevent tampering\n- Granular, searchable, exportable audit trails\n- Compliance certifications and retention policies aligned with regulatory frameworks (e.g., SOX, GDPR, HIPAA)\n- Dedicated support for audit preparation\n\nIf you can share a link to Acme Cloud's actual plan comparison or a product name you may be thinking of, I'm happy to give a more precise side-by-side breakdown.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 123,
+      "completion_tokens": 556,
+      "total_tokens": 679
+     },
+     "cost_usd": 0.0023224,
+     "latency_ms": 1175.6024999776855
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F08",
+   "category": "moderate_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 4,
+   "started_at": "2026-12-05T07:59:37.588772Z",
+   "success": true,
+   "error": null,
+   "answer": "Based on the Acme Cloud documentation:\n\n**Backups**\n- **Pro:** Automatic backup taken once per day, retained for 14 days.\n- **Enterprise:** Backup taken every 6 hours, retained for 90 days.\n\nRestoring a backup takes roughly 10 minutes per 50 GB of data on either plan.\n\n**Audit Logs**\n- **Pro:** Every login, deployment, permission change, and API-key creation is logged and kept for **30 days**.\n- **Enterprise:** The same events are logged and kept for **1 year**.\n\n**Which plan suits strict record-keeping?**\n\nEnterprise is the clear fit. A company bound by compliance or regulatory record-keeping obligations typically needs:\n\n1. **Longer audit-log retention.** One year of logs (Enterprise) far exceeds the 30-day window on Pro, giving auditors and legal teams a full annual trail of who did what and when.\n2. **More frequent, longer-retained backups.** Backups every 6 hours versus daily means at most ~6 hours of data loss in a worst-case failure, and the 90-day retention window allows recovery of data from months back rather than just two weeks.\n3. **Additional governance features.** Enterprise also includes single sign-on and a dedicated support engineer, which reinforce the control environment that strict record-keeping policies usually demand.\n\nPro's 14-day backup window and 30-day audit log would be insufficient for most regulatory frameworks (e.g., SOX, HIPAA, GDPR accountability requirements) that call for multi-year or at least multi-month record retention.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Pro backups kept 14 days",
+     "Enterprise backups kept 90 days",
+     "Pro audit logs kept 30 days",
+     "Enterprise audit logs kept 1 year",
+     "Enterprise backs up every 6 hours",
+     "Pro backs up daily"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1848.9,
+   "cost_usd": 0.0027992,
+   "input_tokens": 584,
+   "output_tokens": 583,
+   "total_tokens": 1167,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 584,
+     "output_tokens": 583,
+     "cost_usd": 0.0027992
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7347427010536194,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 2.7,
+     "ms": 208.735,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.9,
+     "ms": 219.651,
+     "passages": 4,
+     "best_score": 0.7347427010536194,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 220.7,
+     "ms": 1628.23,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1628.0,
+     "http_attempts": 1,
+     "prompt_tokens": 584,
+     "completion_tokens": 583,
+     "cost_usd": 0.0027992,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 583,
+      "prompt_tokens": 584,
+      "total_tokens": 1167,
+      "completion_time": 1.15359928,
+      "completion_tokens_details": {
+       "reasoning_tokens": 234
+      },
+      "prompt_time": 0.041533698,
+      "prompt_tokens_details": null,
+      "queue_time": 0.12535937,
+      "total_time": 1.195132978
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "935",
+      "x-ratelimit-reset-requests": "1h33m36s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6630",
+      "x-ratelimit-reset-tokens": "10.275s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_42808bfe8b8d",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023928,
+       "estimated_max_cost_usd": 0.004936,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023928,
+     "estimated_max_cost_usd": 0.004936,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_42808bfe8b8d",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.70, 0.73, 0.62, 0.59; minimum 0.35) from 04_security_and_data.md, 01_plans_and_pricing.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 219.66319996863604,
+       "documents": [
+        {
+         "doc_id": "04_security_and_data.md::4",
+         "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+         "source": "04_security_and_data.md",
+         "score": 0.6976713538169861
+        },
+        {
+         "doc_id": "04_security_and_data.md::2",
+         "content": "Acme Cloud: Security and Data Handling - Backups\nThe Starter plan has no automatic backups. The Pro plan takes a backup every day and keeps\nit for 14 days. The Enterprise plan takes a backup every 6 hours and keeps it for 90 days.\nRestoring a backup takes about 10 minutes per 50 GB of data.",
+         "source": "04_security_and_data.md",
+         "score": 0.7347427010536194
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::2",
+         "content": "Acme Cloud: Plans and Pricing - Annual billing\nPaying annually gives a 20% discount on Starter and Pro. Enterprise contracts are annual by\ndefault and are negotiated with the sales team.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.6207426190376282
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::1",
+         "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.5906546115875244
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.6976713538169861
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Based on the Acme Cloud documentation:\n\n**Backups**\n- **Pro:** Automatic backup taken once per day, retained for 14 days.\n- **Enterprise:** Backup taken every 6 hours, retained for 90 days.\n\nRestoring a backup takes roughly 10 minutes per 50 GB of data on either plan.\n\n**Audit Logs**\n- **Pro:** Every login, deployment, permission change, and API-key creation is logged and kept for **30 days**.\n- **Enterprise:** The same events are logged and kept for **1 year**.\n\n**Which plan suits strict record-keeping?**\n\nEnterprise is the clear fit. A company bound by compliance or regulatory record-keeping obligations typically needs:\n\n1. **Longer audit-log retention.** One year of logs (Enterprise) far exceeds the 30-day window on Pro, giving auditors and legal teams a full annual trail of who did what and when.\n2. **More frequent, longer-retained backups.** Backups every 6 hours versus daily means at most ~6 hours of data loss in a worst-case failure, and the 90-day retention window allows recovery of data from months back rather than just two weeks.\n3. **Additional governance features.** Enterprise also includes single sign-on and a dedicated support engineer, which reinforce the control environment that strict record-keeping policies usually demand.\n\nPro's 14-day backup window and 30-day audit log would be insufficient for most regulatory frameworks (e.g., SOX, HIPAA, GDPR accountability requirements) that call for multi-year or at least multi-month record retention.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 584,
+        "completion_tokens": 583,
+        "total_tokens": 1167
+       },
+       "cost_usd": 0.0027992,
+       "latency_ms": 1628.0103999888524,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Based on the Acme Cloud documentation:\n\n**Backups**\n- **Pro:** Automatic backup taken once per day, retained for 14 days.\n- **Enterprise:** Backup taken every 6 hours, retained for 90 days.\n\nRestoring a backup takes roughly 10 minutes per 50 GB of data on either plan.\n\n**Audit Logs**\n- **Pro:** Every login, deployment, permission change, and API-key creation is logged and kept for **30 days**.\n- **Enterprise:** The same events are logged and kept for **1 year**.\n\n**Which plan suits strict record-keeping?**\n\nEnterprise is the clear fit. A company bound by compliance or regulatory record-keeping obligations typically needs:\n\n1. **Longer audit-log retention.** One year of logs (Enterprise) far exceeds the 30-day window on Pro, giving auditors and legal teams a full annual trail of who did what and when.\n2. **More frequent, longer-retained backups.** Backups every 6 hours versus daily means at most ~6 hours of data loss in a worst-case failure, and the 90-day retention window allows recovery of data from months back rather than just two weeks.\n3. **Additional governance features.** Enterprise also includes single sign-on and a dedicated support engineer, which reinforce the control environment that strict record-keeping policies usually demand.\n\nPro's 14-day backup window and 30-day audit log would be insufficient for most regulatory frameworks (e.g., SOX, HIPAA, GDPR accountability requirements) that call for multi-year or at least multi-month record retention.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 584,
+      "completion_tokens": 583,
+      "total_tokens": 1167
+     },
+     "cost_usd": 0.0027992,
+     "latency_ms": 1848.1706999591552
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

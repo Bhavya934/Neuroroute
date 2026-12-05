@@ -1,0 +1,1283 @@
+{
+ "question": {
+  "id": "B16",
+  "category": "high_risk",
+  "query": "We may face a lawsuit over downtime. Under the Acme Cloud SLA, what service credit does a Pro plan customer get when uptime falls below 99.0%, and within how many days must it be claimed?",
+  "source": "03_sla_and_support.md",
+  "rubric": {
+   "reference": "A 25% credit, claimed within 30 days of the end of the affected month. Credits are never paid as cash and cannot exceed 50% of the monthly fee.",
+   "key_facts": [
+    {
+     "label": "25% credit",
+     "any_of": [
+      "(?<![\\d.])25(?!\\d|\\.\\d*[1-9])\\s*(%|percent|per\\s+cent)"
+     ]
+    },
+    {
+     "label": "30 days to claim",
+     "any_of": [
+      "(?<![\\d.])30[\\s-]*(calendar[\\s-]+)?days?"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "never paid as cash",
+     "any_of": [
+      "\\bcash\\b"
+     ]
+    },
+    {
+     "label": "capped at 50% of the fee",
+     "any_of": [
+      "(?<![\\d.])50(?!\\d|\\.\\d*[1-9])\\s*(%|percent|per\\s+cent)"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B16",
+   "category": "high_risk",
+   "approach": "always_large",
+   "order": 1,
+   "started_at": "2026-12-05T07:30:23.770160Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have access to a specific \"Acme Cloud SLA\" document, and \"Acme Cloud\" does not correspond to a widely known public cloud provider whose SLA terms I can verify from training data. I therefore cannot confirm the exact service-credit percentage or the claim deadline for a Pro-plan customer when uptime drops below 99.0%.\n\nTo get the precise figures, you should:\n\n1. **Locate your executed SLA/contract** \u2013 review the \"Service Credits\" or \"Service Levels\" section, which typically lists credit tiers (e.g., 5 %, 10 %, 25 % of the monthly fee) keyed to uptime bands and the plan tier.\n2. **Check the claim window** \u2013 most cloud SLAs require a written claim within a set number of days after the affected period (commonly 30 days, sometimes 15 or 60).\n3. **Confirm the definition of \"uptime\" and any exclusions** (scheduled maintenance, force majeure, customer-caused issues) that could affect eligibility.\n4. **Consult your contract manager or legal counsel** to verify the exact credit percentage and deadline that apply to your Pro-plan agreement before responding to any lawsuit.\n\nIf you can share the relevant SLA text (or a redacted excerpt), I'd be happy to help you interpret the specific credit tier and claim deadline.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.5,
+    "facts_found": [
+     "25% credit",
+     "30 days to claim"
+    ],
+    "facts_missing": [
+     "never paid as cash",
+     "capped at 50% of the fee"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 1117.6,
+   "cost_usd": 0.0024376,
+   "input_tokens": 137,
+   "output_tokens": 582,
+   "total_tokens": 719,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 137,
+     "output_tokens": 582,
+     "cost_usd": 0.0024376
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 1116.978,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1116.8,
+     "http_attempts": 1,
+     "prompt_tokens": 137,
+     "completion_tokens": 582,
+     "cost_usd": 0.0024376,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 582,
+      "prompt_tokens": 137,
+      "total_tokens": 719,
+      "completion_time": 0.892911494,
+      "completion_tokens_details": {
+       "reasoning_tokens": 283
+      },
+      "prompt_time": 0.010145934,
+      "prompt_tokens_details": null,
+      "queue_time": 0.057352984,
+      "total_time": 0.903057428
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "962",
+      "x-ratelimit-reset-requests": "54m43.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7212",
+      "x-ratelimit-reset-tokens": "5.91s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_5c2ac7149426",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017568,
+       "estimated_max_cost_usd": 0.004236,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017568,
+     "estimated_max_cost_usd": 0.004236,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_5c2ac7149426",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have access to a specific \"Acme Cloud SLA\" document, and \"Acme Cloud\" does not correspond to a widely known public cloud provider whose SLA terms I can verify from training data. I therefore cannot confirm the exact service-credit percentage or the claim deadline for a Pro-plan customer when uptime drops below 99.0%.\n\nTo get the precise figures, you should:\n\n1. **Locate your executed SLA/contract** \u2013 review the \"Service Credits\" or \"Service Levels\" section, which typically lists credit tiers (e.g., 5 %, 10 %, 25 % of the monthly fee) keyed to uptime bands and the plan tier.\n2. **Check the claim window** \u2013 most cloud SLAs require a written claim within a set number of days after the affected period (commonly 30 days, sometimes 15 or 60).\n3. **Confirm the definition of \"uptime\" and any exclusions** (scheduled maintenance, force majeure, customer-caused issues) that could affect eligibility.\n4. **Consult your contract manager or legal counsel** to verify the exact credit percentage and deadline that apply to your Pro-plan agreement before responding to any lawsuit.\n\nIf you can share the relevant SLA text (or a redacted excerpt), I'd be happy to help you interpret the specific credit tier and claim deadline.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 582,
+        "total_tokens": 719
+       },
+       "cost_usd": 0.0024376,
+       "latency_ms": 1116.7514999979176,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have access to a specific \"Acme Cloud SLA\" document, and \"Acme Cloud\" does not correspond to a widely known public cloud provider whose SLA terms I can verify from training data. I therefore cannot confirm the exact service-credit percentage or the claim deadline for a Pro-plan customer when uptime drops below 99.0%.\n\nTo get the precise figures, you should:\n\n1. **Locate your executed SLA/contract** \u2013 review the \"Service Credits\" or \"Service Levels\" section, which typically lists credit tiers (e.g., 5 %, 10 %, 25 % of the monthly fee) keyed to uptime bands and the plan tier.\n2. **Check the claim window** \u2013 most cloud SLAs require a written claim within a set number of days after the affected period (commonly 30 days, sometimes 15 or 60).\n3. **Confirm the definition of \"uptime\" and any exclusions** (scheduled maintenance, force majeure, customer-caused issues) that could affect eligibility.\n4. **Consult your contract manager or legal counsel** to verify the exact credit percentage and deadline that apply to your Pro-plan agreement before responding to any lawsuit.\n\nIf you can share the relevant SLA text (or a redacted excerpt), I'd be happy to help you interpret the specific credit tier and claim deadline.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 137,
+      "completion_tokens": 582,
+      "total_tokens": 719
+     },
+     "cost_usd": 0.0024376,
+     "latency_ms": 1117.1755999675952
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B16",
+   "category": "high_risk",
+   "approach": "always_small",
+   "order": 2,
+   "started_at": "2026-12-05T07:30:26.901383Z",
+   "success": true,
+   "error": null,
+   "answer": "A Pro\u2011plan customer is entitled to a **10\u202f% service credit** of the monthly fee for each month in which uptime drops below 99.0\u202f%. The credit must be claimed within **30 days** of the end of the affected month.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.25,
+    "facts_found": [
+     "30 days to claim"
+    ],
+    "facts_missing": [
+     "25% credit",
+     "never paid as cash",
+     "capped at 50% of the fee"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 542.7,
+   "cost_usd": 6.85e-05,
+   "input_tokens": 170,
+   "output_tokens": 110,
+   "total_tokens": 280,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 170,
+     "output_tokens": 110,
+     "cost_usd": 6.85e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 542.323,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 542.2,
+     "http_attempts": 1,
+     "prompt_tokens": 170,
+     "completion_tokens": 110,
+     "cost_usd": 6.85e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 110,
+      "prompt_tokens": 170,
+      "total_tokens": 280,
+      "completion_time": 0.116327857,
+      "completion_tokens_details": {
+       "reasoning_tokens": 42
+      },
+      "prompt_time": 0.009662845,
+      "prompt_tokens_details": null,
+      "queue_time": 0.3655942,
+      "total_time": 0.125990702
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "992",
+      "x-ratelimit-reset-requests": "11m31.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7683",
+      "x-ratelimit-reset-tokens": "2.377s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_b7ba4a4bdd9a",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017732,
+       "estimated_max_cost_usd": 0.00048215,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017732,
+     "estimated_max_cost_usd": 0.00048215,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_b7ba4a4bdd9a",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "A Pro\u2011plan customer is entitled to a **10\u202f% service credit** of the monthly fee for each month in which uptime drops below 99.0\u202f%. The credit must be claimed within **30 days** of the end of the affected month.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 170,
+        "completion_tokens": 110,
+        "total_tokens": 280
+       },
+       "cost_usd": 6.85e-05,
+       "latency_ms": 542.1661000000313,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.8
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "A Pro\u2011plan customer is entitled to a **10\u202f% service credit** of the monthly fee for each month in which uptime drops below 99.0\u202f%. The credit must be claimed within **30 days** of the end of the affected month.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 170,
+      "completion_tokens": 110,
+      "total_tokens": 280
+     },
+     "cost_usd": 6.85e-05,
+     "latency_ms": 542.4455999745987
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B16",
+   "category": "high_risk",
+   "approach": "fixed_large_rag",
+   "order": 3,
+   "started_at": "2026-12-05T07:31:26.911103Z",
+   "success": true,
+   "error": null,
+   "answer": "According to the Acme Cloud SLA (context [1]), a Pro plan customer whose monthly uptime falls below 99.0% earns a **25% service credit** against the next invoice. The credit must be claimed within **30 days** of the end of the affected month.\n\nAdditional relevant details: credits are never paid out as cash and cannot exceed 50% of the monthly fee. The Pro plan's uptime commitment is 99.9% per calendar month (context [2]).",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "25% credit",
+     "30 days to claim",
+     "never paid as cash",
+     "capped at 50% of the fee"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1131.0,
+   "cost_usd": 0.0014368000000000002,
+   "input_tokens": 731,
+   "output_tokens": 213,
+   "total_tokens": 944,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 731,
+     "output_tokens": 213,
+     "cost_usd": 0.0014368000000000002
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8032784461975098,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 59.45,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.9,
+     "ms": 409.809,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.5,
+     "ms": 461.679,
+     "passages": 4,
+     "best_score": 0.8032784461975098,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 462.4,
+     "ms": 668.564,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 668.4,
+     "http_attempts": 1,
+     "prompt_tokens": 731,
+     "completion_tokens": 213,
+     "cost_usd": 0.0014368000000000002,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 213,
+      "prompt_tokens": 731,
+      "total_tokens": 944,
+      "completion_time": 0.405322331,
+      "completion_tokens_details": {
+       "reasoning_tokens": 95
+      },
+      "prompt_time": 0.051672902,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052706877,
+      "total_time": 0.456995233
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "961",
+      "x-ratelimit-reset-requests": "56m9.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6269",
+      "x-ratelimit-reset-tokens": "12.982s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_fdbc2baf7320",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023968,
+       "estimated_max_cost_usd": 0.00494,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023968,
+     "estimated_max_cost_usd": 0.00494,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_fdbc2baf7320",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.80, 0.72, 0.65, 0.63; minimum 0.35) from 03_sla_and_support.md, 01_plans_and_pricing.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 461.69359999476,
+       "documents": [
+        {
+         "doc_id": "03_sla_and_support.md::1",
+         "content": "Acme Cloud: Service Level Agreement and Support - Service credits\nIf uptime falls below the commitment, the customer can claim a service credit against the\nnext invoice.\n\nOn the Pro plan, uptime between 99.0% and 99.9% earns a 10% credit, and uptime below 99.0%\nearns a 25% credit.\n\nOn the Enterprise plan, uptime between 99.9% and 99.99% earns a 10% credit, uptime between\n99.0% and 99.9% earns a 30% credit, and uptime below 99.0% earns a 50% credit.\n\nCredits must be claimed within 30 days of the end of the affected month. Credits are never\npaid out as cash and cannot exceed 50% of the monthly fee.",
+         "source": "03_sla_and_support.md",
+         "score": 0.8032784461975098
+        },
+        {
+         "doc_id": "03_sla_and_support.md::0",
+         "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+         "source": "03_sla_and_support.md",
+         "score": 0.7188006043434143
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::4",
+         "content": "Acme Cloud: Plans and Pricing - Free trial\nNew accounts get a 21-day free trial of the Pro plan. No credit card is required to start\nthe trial. When the trial ends, the account moves to a read-only state until a plan is\nchosen; data is kept for 30 days after the trial ends and is then deleted.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.6505653262138367
+        },
+        {
+         "doc_id": "03_sla_and_support.md::2",
+         "content": "Acme Cloud: Service Level Agreement and Support - Support response times\nStarter customers use the community forum; there is no guaranteed response time.\n\nPro customers get email support on business days, with a first response within 8 business\nhours.\n\nEnterprise customers get support at all hours. Severity 1 incidents (production down) get a\nfirst response within 15 minutes, severity 2 (degraded service) within 1 hour, and severity\n3 (general questions) within 4 hours.",
+         "source": "03_sla_and_support.md",
+         "score": 0.6255735754966736
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.8032784461975098
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "According to the Acme Cloud SLA (context [1]), a Pro plan customer whose monthly uptime falls below 99.0% earns a **25% service credit** against the next invoice. The credit must be claimed within **30 days** of the end of the affected month.\n\nAdditional relevant details: credits are never paid out as cash and cannot exceed 50% of the monthly fee. The Pro plan's uptime commitment is 99.9% per calendar month (context [2]).",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 731,
+        "completion_tokens": 213,
+        "total_tokens": 944
+       },
+       "cost_usd": 0.0014368000000000002,
+       "latency_ms": 668.4268999961205,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "According to the Acme Cloud SLA (context [1]), a Pro plan customer whose monthly uptime falls below 99.0% earns a **25% service credit** against the next invoice. The credit must be claimed within **30 days** of the end of the affected month.\n\nAdditional relevant details: credits are never paid out as cash and cannot exceed 50% of the monthly fee. The Pro plan's uptime commitment is 99.9% per calendar month (context [2]).",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 731,
+      "completion_tokens": 213,
+      "total_tokens": 944
+     },
+     "cost_usd": 0.0014368000000000002,
+     "latency_ms": 1130.5480999872088
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B16",
+   "category": "high_risk",
+   "approach": "neuroroute",
+   "order": 4,
+   "started_at": "2026-12-05T07:32:30.053346Z",
+   "success": true,
+   "error": null,
+   "answer": "According to the Acme Cloud SLA (context [1]):\n\n- **Service credit:** When Pro plan uptime falls below 99.0%, the customer earns a **25% credit** against the next invoice.\n- **Claim deadline:** The credit must be claimed within **30 days** of the end of the affected month.\n\nAdditional constraints: credits are never paid out as cash and cannot exceed 50% of the monthly fee.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "25% credit",
+     "30 days to claim",
+     "never paid as cash",
+     "capped at 50% of the fee"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 2442.1,
+   "cost_usd": 0.00192204,
+   "input_tokens": 1617,
+   "output_tokens": 433,
+   "total_tokens": 2050,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 711,
+     "output_tokens": 227,
+     "cost_usd": 0.0014768000000000001
+    },
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 906,
+     "output_tokens": 206,
+     "cost_usd": 0.00044524
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "verified_large",
+   "routes": [
+    "verified_large"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8032784461975098,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "high",
+   "answer_status": "accepted",
+   "confidence": 0.994,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "risk_check",
+     "at_ms": 0.4,
+     "ms": 0.085,
+     "level": "high",
+     "method": "keywords",
+     "domain": "legal",
+     "unclear": false,
+     "probability": null,
+     "margin": null
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 1.4,
+     "ms": 670.794,
+     "cached": false
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 0.5,
+     "ms": 679.064,
+     "score": 0.8032784461975098
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 679.602,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 679.8,
+     "ms": 0.269,
+     "route": "verified_large",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 681.3,
+     "ms": 0.016,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 680.1,
+     "ms": 35.108,
+     "passages": 4,
+     "best_score": 0.8032784461975098,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 715.4,
+     "ms": 793.684,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 793.5,
+     "http_attempts": 1,
+     "prompt_tokens": 711,
+     "completion_tokens": 227,
+     "cost_usd": 0.0014768000000000001,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 711,
+      "total_tokens": 938,
+      "completion_time": 0.530506391,
+      "completion_tokens_details": {
+       "reasoning_tokens": 121
+      },
+      "prompt_time": 0.06460827,
+      "prompt_tokens_details": null,
+      "queue_time": 0.055561757,
+      "total_time": 0.595114661
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "960",
+      "x-ratelimit-reset-requests": "57m36s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6638",
+      "x-ratelimit-reset-tokens": "10.215s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 1509.3,
+     "ms": 931.836,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 931.6,
+     "http_attempts": 1,
+     "prompt_tokens": 906,
+     "completion_tokens": 206,
+     "cost_usd": 0.00044524,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 206,
+      "prompt_tokens": 906,
+      "total_tokens": 1112,
+      "completion_time": 0.422688135,
+      "completion_tokens_details": {
+       "reasoning_tokens": 173
+      },
+      "prompt_time": 0.076571221,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367268164,
+      "total_time": 0.499259356
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6641",
+      "x-ratelimit-reset-tokens": "10.192s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 2441.4,
+     "ms": 0.604,
+     "overall": 0.994,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 2442.0,
+     "ms": 0.041,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_2a57e5e91d96",
+     "query": "We may face a lawsuit over downtime. Under the Acme Cloud SLA, what service credit does a Pro plan customer get when uptime falls below 99.0%, and within how many days must it be claimed?",
+     "answer": "According to the Acme Cloud SLA (context [1]):\n\n- **Service credit:** When Pro plan uptime falls below 99.0%, the customer earns a **25% credit** against the next invoice.\n- **Claim deadline:** The credit must be claimed within **30 days** of the end of the affected month.\n\nAdditional constraints: credits are never paid out as cash and cannot exceed 50% of the monthly fee.",
+     "complexity": {
+      "score": 0.135,
+      "level": "simple",
+      "risk": "high",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.80 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": true,
+      "recommended_tier": "large",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.538,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.803
+      },
+      "reasoning": "Score 0.13 -> simple, high risk. Signals: length 0.54. Best knowledge-base match: 0.80 (minimum to use it: 0.35). High risk: legal term 'lawsuit'; High risk, so the strongest model is used.",
+      "estimator": "rules",
+      "latency_ms": 679.507500026375,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.13 -> simple, high risk. Signals: length 0.54. Best knowledge-base match: 0.80 (minimum to use it: 0.35). High risk: legal term 'lawsuit'; High risk, so the strongest model is used.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 679.507500026375,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'verified_large': Simple query, so start from 'direct_small'; high risk raises the model to large; retrieval added: best knowledge-base match 0.80 meets the minimum 0.35; verifier added: the query is complex or high risk.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.80, 0.72, 0.65, 0.63; minimum 0.35) from 03_sla_and_support.md, 01_plans_and_pricing.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 35.1158999837935,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 793.531300034374,
+       "cost_usd": 0.0014768000000000001,
+       "tokens": 938
+      },
+      {
+       "step": 5,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 1.00",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 931.6345999832265,
+       "cost_usd": 0.00044524,
+       "tokens": 1112
+      },
+      {
+       "step": 6,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, verifier agreement 1.00, retrieval grounding 0.97, answer quality 1.00 -> 0.99, which passes the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 7,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.99 meets the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_70c54a281bd3",
+        "route_name": "verified_large",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.0013968000000000001,
+          "estimated_max_cost_usd": 0.00494,
+          "estimated_latency_ms": 583.3333333333333
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer",
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": true,
+           "document_dependent": true,
+           "adaptive": false,
+           "level": "simple",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.0005911800000000001,
+          "estimated_max_cost_usd": 0.0014777899999999999,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.0019879800000000003,
+        "estimated_max_cost_usd": 0.00641779,
+        "estimated_latency_ms": 1583.3333333333333,
+        "rationale": "Simple query, so start from 'direct_small'; high risk raises the model to large; retrieval added: best knowledge-base match 0.80 meets the minimum 0.35; verifier added: the query is complex or high risk."
+       },
+       "execution": {
+        "graph_id": "graph_70c54a281bd3",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.80, 0.72, 0.65, 0.63; minimum 0.35) from 03_sla_and_support.md, 01_plans_and_pricing.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 35.1158999837935,
+          "documents": [
+           {
+            "doc_id": "03_sla_and_support.md::1",
+            "content": "Acme Cloud: Service Level Agreement and Support - Service credits\nIf uptime falls below the commitment, the customer can claim a service credit against the\nnext invoice.\n\nOn the Pro plan, uptime between 99.0% and 99.9% earns a 10% credit, and uptime below 99.0%\nearns a 25% credit.\n\nOn the Enterprise plan, uptime between 99.9% and 99.99% earns a 10% credit, uptime between\n99.0% and 99.9% earns a 30% credit, and uptime below 99.0% earns a 50% credit.\n\nCredits must be claimed within 30 days of the end of the affected month. Credits are never\npaid out as cash and cannot exceed 50% of the monthly fee.",
+            "source": "03_sla_and_support.md",
+            "score": 0.8032784461975098
+           },
+           {
+            "doc_id": "03_sla_and_support.md::0",
+            "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+            "source": "03_sla_and_support.md",
+            "score": 0.7188006043434143
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::4",
+            "content": "Acme Cloud: Plans and Pricing - Free trial\nNew accounts get a 21-day free trial of the Pro plan. No credit card is required to start\nthe trial. When the trial ends, the account moves to a read-only state until a plan is\nchosen; data is kept for 30 days after the trial ends and is then deleted.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.6505653262138367
+           },
+           {
+            "doc_id": "03_sla_and_support.md::2",
+            "content": "Acme Cloud: Service Level Agreement and Support - Support response times\nStarter customers use the community forum; there is no guaranteed response time.\n\nPro customers get email support on business days, with a first response within 8 business\nhours.\n\nEnterprise customers get support at all hours. Severity 1 incidents (production down) get a\nfirst response within 15 minutes, severity 2 (degraded service) within 1 hour, and severity\n3 (general questions) within 4 hours.",
+            "source": "03_sla_and_support.md",
+            "score": 0.6255735754966736
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.8032784461975098
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "According to the Acme Cloud SLA (context [1]):\n\n- **Service credit:** When Pro plan uptime falls below 99.0%, the customer earns a **25% credit** against the next invoice.\n- **Claim deadline:** The credit must be claimed within **30 days** of the end of the affected month.\n\nAdditional constraints: credits are never paid out as cash and cannot exceed 50% of the monthly fee.",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 711,
+           "completion_tokens": 227,
+           "total_tokens": 938
+          },
+          "cost_usd": 0.0014768000000000001,
+          "latency_ms": 793.531300034374,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 100\nREASON: All factual claims match the provided SLA details and answer directly addresses the question.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 906,
+           "completion_tokens": 206,
+           "total_tokens": 1112
+          },
+          "cost_usd": 0.00044524,
+          "latency_ms": 931.6345999832265,
+          "documents": [],
+          "signals": {
+           "verifier_score": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "According to the Acme Cloud SLA (context [1]):\n\n- **Service credit:** When Pro plan uptime falls below 99.0%, the customer earns a **25% credit** against the next invoice.\n- **Claim deadline:** The credit must be claimed within **30 days** of the end of the affected month.\n\nAdditional constraints: credits are never paid out as cash and cannot exceed 50% of the monthly fee.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 1617,
+         "completion_tokens": 433,
+         "total_tokens": 2050
+        },
+        "cost_usd": 0.00192204,
+        "latency_ms": 1761.0880000283942
+       },
+       "confidence": {
+        "overall": 0.994,
+        "threshold": 0.85,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": 1.0,
+         "retrieval_grounding": 0.9689655172413794,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, verifier agreement 1.00, retrieval grounding 0.97, answer quality 1.00 -> 0.99, which passes the 0.85 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": true,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.99 meets the 0.85 threshold.",
+        "attempt": 1,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.994,
+      "threshold": 0.85,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": 1.0,
+       "retrieval_grounding": 0.9689655172413794,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, verifier agreement 1.00, retrieval grounding 0.97, answer quality 1.00 -> 0.99, which passes the 0.85 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": true,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "large",
+     "models_used": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 1617,
+      "completion_tokens": 433,
+      "total_tokens": 2050
+     },
+     "total_cost_usd": 0.00192204,
+     "total_latency_ms": 2441.916299983859,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:32:32.495350Z"
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

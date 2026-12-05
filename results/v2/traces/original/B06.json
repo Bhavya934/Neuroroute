@@ -1,0 +1,1144 @@
+{
+ "question": {
+  "id": "B06",
+  "category": "document",
+  "query": "How long is the Acme Cloud free trial?",
+  "source": "01_plans_and_pricing.md",
+  "rubric": {
+   "reference": "21 days (of the Pro plan).",
+   "key_facts": [
+    {
+     "label": "21 days",
+     "any_of": [
+      "(?<![\\d.])21[\\s-]*days?",
+      "\\b(three|3)[\\s-]+weeks?\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B06",
+   "category": "document",
+   "approach": "always_large",
+   "order": 1,
+   "started_at": "2026-12-05T07:01:41.913201Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have any information about a cloud service called \"Acme Cloud.\" \"Acme\" is a commonly used placeholder name in examples and fictional scenarios, and I'm not aware of a real, established cloud provider by that name with a documented free trial period.\n\nIf \"Acme Cloud\" is a real product you're referring to, it may be a smaller or newer service that I don't have details on, or it may go by a slightly different name. I'd recommend checking the official website or documentation for that specific service to confirm its free trial length.\n\nIf you could provide additional context\u2014such as a website URL or more details about the service\u2014I'd be happy to help further.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "21 days"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 870.8,
+   "cost_usd": 0.0014416,
+   "input_tokens": 102,
+   "output_tokens": 340,
+   "total_tokens": 442,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 102,
+     "output_tokens": 340,
+     "cost_usd": 0.0014416
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 870.212,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 869.8,
+     "http_attempts": 1,
+     "prompt_tokens": 102,
+     "completion_tokens": 340,
+     "cost_usd": 0.0014416,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 340,
+      "prompt_tokens": 102,
+      "total_tokens": 442,
+      "completion_time": 0.656836698,
+      "completion_tokens_details": {
+       "reasoning_tokens": 186
+      },
+      "prompt_time": 0.007862004,
+      "prompt_tokens_details": null,
+      "queue_time": 0.059847024,
+      "total_time": 0.664698702
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "989",
+      "x-ratelimit-reset-requests": "15m50.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7448",
+      "x-ratelimit-reset-tokens": "4.14s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_b5e8c5292618",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017272000000000001,
+       "estimated_max_cost_usd": 0.0042032,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017272000000000001,
+     "estimated_max_cost_usd": 0.0042032,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_b5e8c5292618",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have any information about a cloud service called \"Acme Cloud.\" \"Acme\" is a commonly used placeholder name in examples and fictional scenarios, and I'm not aware of a real, established cloud provider by that name with a documented free trial period.\n\nIf \"Acme Cloud\" is a real product you're referring to, it may be a smaller or newer service that I don't have details on, or it may go by a slightly different name. I'd recommend checking the official website or documentation for that specific service to confirm its free trial length.\n\nIf you could provide additional context\u2014such as a website URL or more details about the service\u2014I'd be happy to help further.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 340,
+        "total_tokens": 442
+       },
+       "cost_usd": 0.0014416,
+       "latency_ms": 869.7689000400715,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have any information about a cloud service called \"Acme Cloud.\" \"Acme\" is a commonly used placeholder name in examples and fictional scenarios, and I'm not aware of a real, established cloud provider by that name with a documented free trial period.\n\nIf \"Acme Cloud\" is a real product you're referring to, it may be a smaller or newer service that I don't have details on, or it may go by a slightly different name. I'd recommend checking the official website or documentation for that specific service to confirm its free trial length.\n\nIf you could provide additional context\u2014such as a website URL or more details about the service\u2014I'd be happy to help further.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 102,
+      "completion_tokens": 340,
+      "total_tokens": 442
+     },
+     "cost_usd": 0.0014416,
+     "latency_ms": 870.5164999701083
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B06",
+   "category": "document",
+   "approach": "neuroroute",
+   "order": 2,
+   "started_at": "2026-12-05T07:02:44.811728Z",
+   "success": true,
+   "error": null,
+   "answer": "The Acme Cloud free trial lasts 21 days.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "21 days"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 866.9,
+   "cost_usd": 0.00012286000000000003,
+   "input_tokens": 638,
+   "output_tokens": 40,
+   "total_tokens": 678,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 638,
+     "output_tokens": 40,
+     "cost_usd": 0.00012286000000000003
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8337352871894836,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.983,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.3,
+     "ms": 208.594,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.2,
+     "ms": 208.876,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.11556119212089937,
+     "margin": -0.1865641358856227
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 211.4,
+     "ms": 0.011,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 209.1,
+     "ms": 3.543,
+     "score": 0.8337352871894836
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 212.671,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 212.9,
+     "ms": 0.312,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 216.9,
+     "ms": 0.028,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 213.2,
+     "ms": 12.335,
+     "passages": 4,
+     "best_score": 0.8337352871894836,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 227.8,
+     "ms": 638.786,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 638.7,
+     "http_attempts": 1,
+     "prompt_tokens": 638,
+     "completion_tokens": 40,
+     "cost_usd": 0.00012286000000000003,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 40,
+      "prompt_tokens": 638,
+      "total_tokens": 678,
+      "completion_time": 0.04092079,
+      "completion_tokens_details": {
+       "reasoning_tokens": 13
+      },
+      "prompt_time": 0.033506556,
+      "prompt_tokens_details": null,
+      "queue_time": 0.317238633,
+      "total_time": 0.074427346
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "993",
+      "x-ratelimit-reset-requests": "10m4.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7305",
+      "x-ratelimit-reset-tokens": "5.212s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 866.7,
+     "ms": 0.175,
+     "overall": 0.983,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 866.9,
+     "ms": 0.033,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_7e8837598a8d",
+     "query": "How long is the Acme Cloud free trial?",
+     "answer": "The Acme Cloud free trial lasts 21 days.",
+     "complexity": {
+      "score": 0.0,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.83 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.0,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.834
+      },
+      "reasoning": "Score 0.00 -> simple, low risk. No complexity signals found. Best knowledge-base match: 0.83 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 212.5891000032425,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.00 -> simple, low risk. No complexity signals found. Best knowledge-base match: 0.83 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 212.5891000032425,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.83 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.83, 0.65, 0.63, 0.63; minimum 0.35) from 01_plans_and_pricing.md, 02_api_rate_limits.md, 05_billing_and_refunds.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 12.344299990218133,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 638.6713000247255,
+       "cost_usd": 0.00012286000000000003,
+       "tokens": 678
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.95, answer quality 1.00 -> 0.98, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.98 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_72859d97a1e8",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00021703,
+          "estimated_max_cost_usd": 0.00056142,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00021703,
+        "estimated_max_cost_usd": 0.00056142,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.83 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_72859d97a1e8",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.83, 0.65, 0.63, 0.63; minimum 0.35) from 01_plans_and_pricing.md, 02_api_rate_limits.md, 05_billing_and_refunds.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 12.344299990218133,
+          "documents": [
+           {
+            "doc_id": "01_plans_and_pricing.md::4",
+            "content": "Acme Cloud: Plans and Pricing - Free trial\nNew accounts get a 21-day free trial of the Pro plan. No credit card is required to start\nthe trial. When the trial ends, the account moves to a read-only state until a plan is\nchosen; data is kept for 30 days after the trial ends and is then deleted.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.8337352871894836
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::4",
+            "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.652377724647522
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::1",
+            "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.6333968639373779
+           },
+           {
+            "doc_id": "05_billing_and_refunds.md::3",
+            "content": "Acme Cloud: Billing and Refunds - Refund policy\nMonthly plans can be refunded in full within 7 days of the first payment. After that, monthly\npayments are not refundable, but the plan stays active until the end of the paid month.\n\nAnnual plans can be refunded in full within 30 days of payment. After 30 days, the unused\nfull months are refunded minus a 15% early-termination fee.\n\nOverage charges and one-off add-ons are never refundable.\n\nRefunds are returned to the original payment method within 5 to 10 business days.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.6321450471878052
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.8337352871894836
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "The Acme Cloud free trial lasts 21 days.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 638,
+           "completion_tokens": 40,
+           "total_tokens": 678
+          },
+          "cost_usd": 0.00012286000000000003,
+          "latency_ms": 638.6713000247255,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "The Acme Cloud free trial lasts 21 days.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 638,
+         "completion_tokens": 40,
+         "total_tokens": 678
+        },
+        "cost_usd": 0.00012286000000000003,
+        "latency_ms": 653.3939999644645
+       },
+       "confidence": {
+        "overall": 0.983,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.95,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.95, answer quality 1.00 -> 0.98, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.98 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.983,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.95,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.95, answer quality 1.00 -> 0.98, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 638,
+      "completion_tokens": 40,
+      "total_tokens": 678
+     },
+     "total_cost_usd": 0.00012286000000000003,
+     "total_latency_ms": 866.8019000324421,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:02:45.678325Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B06",
+   "category": "document",
+   "approach": "fixed_large_rag",
+   "order": 3,
+   "started_at": "2026-12-05T07:02:47.692697Z",
+   "success": true,
+   "error": null,
+   "answer": "According to the Acme Cloud Plans and Pricing documentation, new accounts get a **21-day free trial** of the Pro plan. No credit card is required to start the trial.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "21 days"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 652.3,
+   "cost_usd": 0.000944,
+   "input_tokens": 645,
+   "output_tokens": 107,
+   "total_tokens": 752,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 645,
+     "output_tokens": 107,
+     "cost_usd": 0.000944
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8337352871894836,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.3,
+     "ms": 193.477,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 207.33,
+     "passages": 4,
+     "best_score": 0.8337352871894836,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 207.8,
+     "ms": 444.439,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 444.3,
+     "http_attempts": 1,
+     "prompt_tokens": 645,
+     "completion_tokens": 107,
+     "cost_usd": 0.000944,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 107,
+      "prompt_tokens": 645,
+      "total_tokens": 752,
+      "completion_time": 0.23468509,
+      "completion_tokens_details": {
+       "reasoning_tokens": 58
+      },
+      "prompt_time": 0.044722603,
+      "prompt_tokens_details": null,
+      "queue_time": 0.048246676,
+      "total_time": 0.279407693
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "988",
+      "x-ratelimit-reset-requests": "17m16.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6858",
+      "x-ratelimit-reset-tokens": "8.564s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_479882cdcf1a",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023672,
+       "estimated_max_cost_usd": 0.0049072,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023672,
+     "estimated_max_cost_usd": 0.0049072,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_479882cdcf1a",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.83, 0.65, 0.63, 0.63; minimum 0.35) from 01_plans_and_pricing.md, 02_api_rate_limits.md, 05_billing_and_refunds.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 207.33950001886114,
+       "documents": [
+        {
+         "doc_id": "01_plans_and_pricing.md::4",
+         "content": "Acme Cloud: Plans and Pricing - Free trial\nNew accounts get a 21-day free trial of the Pro plan. No credit card is required to start\nthe trial. When the trial ends, the account moves to a read-only state until a plan is\nchosen; data is kept for 30 days after the trial ends and is then deleted.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.8337352871894836
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::4",
+         "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.652377724647522
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::1",
+         "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.6333968639373779
+        },
+        {
+         "doc_id": "05_billing_and_refunds.md::3",
+         "content": "Acme Cloud: Billing and Refunds - Refund policy\nMonthly plans can be refunded in full within 7 days of the first payment. After that, monthly\npayments are not refundable, but the plan stays active until the end of the paid month.\n\nAnnual plans can be refunded in full within 30 days of payment. After 30 days, the unused\nfull months are refunded minus a 15% early-termination fee.\n\nOverage charges and one-off add-ons are never refundable.\n\nRefunds are returned to the original payment method within 5 to 10 business days.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.6321450471878052
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.8337352871894836
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "According to the Acme Cloud Plans and Pricing documentation, new accounts get a **21-day free trial** of the Pro plan. No credit card is required to start the trial.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 645,
+        "completion_tokens": 107,
+        "total_tokens": 752
+       },
+       "cost_usd": 0.000944,
+       "latency_ms": 444.32129996130243,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "According to the Acme Cloud Plans and Pricing documentation, new accounts get a **21-day free trial** of the Pro plan. No credit card is required to start the trial.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 645,
+      "completion_tokens": 107,
+      "total_tokens": 752
+     },
+     "cost_usd": 0.000944,
+     "latency_ms": 651.9952000235207
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B06",
+   "category": "document",
+   "approach": "always_small",
+   "order": 4,
+   "started_at": "2026-12-05T07:02:51.914246Z",
+   "success": true,
+   "error": null,
+   "answer": "The Acme Cloud free trial lasts 30 days.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "21 days"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 505.5,
+   "cost_usd": 4.021e-05,
+   "input_tokens": 137,
+   "output_tokens": 47,
+   "total_tokens": 184,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 137,
+     "output_tokens": 47,
+     "cost_usd": 4.021e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 3.55,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 505.193,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 505.1,
+     "http_attempts": 1,
+     "prompt_tokens": 137,
+     "completion_tokens": 47,
+     "cost_usd": 4.021e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 47,
+      "prompt_tokens": 137,
+      "total_tokens": 184,
+      "completion_time": 0.047481871,
+      "completion_tokens_details": {
+       "reasoning_tokens": 20
+      },
+      "prompt_time": 0.007641552,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367362027,
+      "total_time": 0.055123423
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "992",
+      "x-ratelimit-reset-requests": "11m31.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7806",
+      "x-ratelimit-reset-tokens": "1.455s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_4209ded8a708",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017103,
+       "estimated_max_cost_usd": 0.00047518,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017103,
+     "estimated_max_cost_usd": 0.00047518,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_4209ded8a708",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The Acme Cloud free trial lasts 30 days.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 47,
+        "total_tokens": 184
+       },
+       "cost_usd": 4.021e-05,
+       "latency_ms": 505.0929000135511,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The Acme Cloud free trial lasts 30 days.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 137,
+      "completion_tokens": 47,
+      "total_tokens": 184
+     },
+     "cost_usd": 4.021e-05,
+     "latency_ms": 505.27590001001954
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

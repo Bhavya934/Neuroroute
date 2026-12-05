@@ -1,0 +1,29 @@
+# NeuroRoute dependencies - pinned to the latest releases as of 3 Dec 2026.
+# Install with:  pip install -r requirements.txt
+
+# --- Backend API ---
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+
+# --- Demo dashboard ---
+streamlit==1.65.0
+
+# --- LLM provider ---
+groq==1.7.0
+
+# --- Local vector store for RAG ---
+chromadb==1.5.9
+
+# --- Uploaded documents: text and page numbers from PDFs (pure Python) ---
+pypdf==7.2.0
+
+# --- Data models, config, output ---
+pydantic==2.14.4
+python-dotenv==1.2.4
+rich==15.0.0
+
+# --- HTTP client (dashboard -> API) ---
+httpx==0.29.0
+
+# --- Tests ---
+pytest==9.2.0

@@ -1,0 +1,1210 @@
+{
+ "question": {
+  "id": "F11",
+  "category": "complex_reasoning",
+  "query": "Analyze the trade-offs between a relational (SQL) database and a NoSQL document database for a new online store, design a step-by-step plan for choosing and adopting one, and evaluate the main risks.",
+  "source": "general knowledge",
+  "rubric": {
+   "reference": "A relational database gives ACID transactions, joins and a fixed schema, which suits orders and payments. A document database gives a flexible schema and scales horizontally (sharding), usually at the cost of joins and often of strong consistency. Choose from the workload and access patterns, prototype and benchmark, then adopt in phases; name risks such as data integrity, eventual consistency and migration cost.",
+   "key_facts": [
+    {
+     "label": "relational: ACID transactions",
+     "any_of": [
+      "\\bACID\\b",
+      "\\btransaction"
+     ]
+    },
+    {
+     "label": "document store: flexible schema",
+     "any_of": [
+      "flexib\\w*\\W+(\\w+\\W+){0,4}(schema|structure|data\\s+model|model|documents?|attributes?|fields?)",
+      "(schema|structure|data\\s+model)\\w*\\W+(\\w+\\W+){0,4}flexib",
+      "schema[\\s-]?(less|free)",
+      "(dynamic|evolving|loose|no\\s+(fixed|rigid|predefined|strict)|without\\s+a\\s+(fixed|rigid|predefined|strict))\\s+schema",
+      "(not|n't)\\s+(require|need|enforce)\\w*\\s+(a\\s+)?((fixed|rigid|predefined|strict)\\s+)?schema",
+      "schema\\W+(\\w+\\W+){0,4}(evolve|change)"
+     ]
+    },
+    {
+     "label": "document store: horizontal scaling",
+     "any_of": [
+      "horizontal",
+      "scal\\w*[\\s-]+out\\b",
+      "\\bshard",
+      "\\bpartition"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "joins / relational integrity",
+     "any_of": [
+      "\\bjoins?\\b|foreign\\s+key|referential|normali[sz]"
+     ]
+    },
+    {
+     "label": "consistency trade-off",
+     "any_of": [
+      "consisten"
+     ]
+    },
+    {
+     "label": "a staged plan (prototype, benchmark, phases)",
+     "any_of": [
+      "prototyp|proof[\\s-]of[\\s-]concept|\\bpoc\\b|\\bpilot|benchmark|load[\\s-]test|\\bphase|increment|access\\s+patterns?|workload"
+     ]
+    },
+    {
+     "label": "a concrete risk",
+     "any_of": [
+      "lock[\\s-]?in|migrat|integrity|data\\s+loss|learning\\s+curve|expertise|skills?\\b|duplicat|denormali[sz]"
+     ]
+    },
+    {
+     "label": "orders or payments need transactions",
+     "any_of": [
+      "\\b(orders?|payments?|checkout|inventory|stock)\\b"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F11",
+   "category": "complex_reasoning",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T08:05:47.282588Z",
+   "success": true,
+   "error": null,
+   "answer": "**Trade-offs**\n\n*SQL (e.g., PostgreSQL):* Strong ACID transactions protect orders/payments; relational joins model customers\u2192orders\u2192items naturally; mature tooling. Downsides: rigid schema makes evolving product attributes painful; vertical scaling hits limits under heavy concurrent traffic.\n\n*NoSQL document (e.g., MongoDB):* Flexible schemas suit varied product catalogs; horizontal sharding handles traffic spikes; faster iteration. Downsides: multi-document transactions are weaker; complex cross-collection queries (e.g., \"top sellers by category and region\") are harder; eventual consistency can cause inventory oversell.\n\n**Step-by-step adoption plan**\n\n1. **Define requirements:** catalog size, peak QPS, consistency needs (orders must be strongly consistent), team expertise.\n2. **Model data:** sketch schemas in both; identify where joins vs. embedded documents fit.\n3. **Prototype:** build a minimal order flow in each; load-test at 2\u00d7 projected traffic.\n4. **Benchmark:** measure latency, throughput, cost, and operational complexity.\n5. **Decide:** weigh results against team skills and 3-year growth.\n6. **Pilot:** run one microservice (e.g., product catalog) on the chosen store for 2\u20134 weeks.\n7. **Roll out:** migrate remaining services incrementally; keep a rollback path.\n\n**Main risks**\n\n- **Vendor/technology lock-in** complicates future migration.\n- **Consistency gaps** in NoSQL can corrupt inventory or payments.\n- **Skill mismatch:** team unprepared for the chosen paradigm.\n- **Migration cost:** existing data or partial builds may be stranded.\n- **Scaling surprises:** SQL vertical limits or NoSQL hot-shard issues emerge under real load.\n\nMitigate by keeping an abstraction layer, documenting data contracts, and load-testing before full commitment.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "relational: ACID transactions",
+     "document store: flexible schema",
+     "document store: horizontal scaling",
+     "joins / relational integrity",
+     "consistency trade-off",
+     "a staged plan (prototype, benchmark, phases)",
+     "a concrete risk",
+     "orders or payments need transactions"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 2776.5,
+   "cost_usd": 0.0028671699999999996,
+   "input_tokens": 756,
+   "output_tokens": 804,
+   "total_tokens": 1560,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 134,
+     "output_tokens": 603,
+     "cost_usd": 0.0025191999999999997
+    },
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 622,
+     "output_tokens": 201,
+     "cost_usd": 0.00034797
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "large+verifier",
+   "routes": [
+    "large+verifier"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "complex",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.859,
+   "question_set": "fresh",
+   "wait_before_s": 59.42,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.7,
+     "ms": 156.512,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.5,
+     "ms": 157.02,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.18774521158578125,
+     "margin": -0.10180438216815135
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 160.0,
+     "ms": 0.013,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 157.6,
+     "ms": 3.579,
+     "score": 0.21351468563079834
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 161.461,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 161.7,
+     "ms": 0.327,
+     "route": "large+verifier",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 162.2,
+     "ms": 1593.387,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1593.0,
+     "http_attempts": 1,
+     "prompt_tokens": 134,
+     "completion_tokens": 603,
+     "cost_usd": 0.0025191999999999997,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 603,
+      "prompt_tokens": 134,
+      "total_tokens": 737,
+      "completion_time": 1.142267019,
+      "completion_tokens_details": {
+       "reasoning_tokens": 205
+      },
+      "prompt_time": 0.009981647,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052831713,
+      "total_time": 1.152248666
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "929",
+      "x-ratelimit-reset-requests": "1h42m14.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6866",
+      "x-ratelimit-reset-tokens": "8.504s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 1756.0,
+     "ms": 1019.227,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1019.1,
+     "http_attempts": 1,
+     "prompt_tokens": 622,
+     "completion_tokens": 201,
+     "cost_usd": 0.00034797,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 201,
+      "prompt_tokens": 622,
+      "total_tokens": 823,
+      "completion_time": 0.415151111,
+      "completion_tokens_details": {
+       "reasoning_tokens": 145
+      },
+      "prompt_time": 0.03760014,
+      "prompt_tokens_details": null,
+      "queue_time": 0.318316889,
+      "total_time": 0.452751251
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "998",
+      "x-ratelimit-reset-requests": "2m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6739",
+      "x-ratelimit-reset-tokens": "9.457s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 2775.4,
+     "ms": 1.07,
+     "overall": 0.859,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 2776.5,
+     "ms": 0.033,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_45bf3a608e92",
+     "query": "Analyze the trade-offs between a relational (SQL) database and a NoSQL document database for a new online store, design a step-by-step plan for choosing and adopting one, and evaluate the main risks.",
+     "answer": "**Trade-offs**\n\n*SQL (e.g., PostgreSQL):* Strong ACID transactions protect orders/payments; relational joins model customers\u2192orders\u2192items naturally; mature tooling. Downsides: rigid schema makes evolving product attributes painful; vertical scaling hits limits under heavy concurrent traffic.\n\n*NoSQL document (e.g., MongoDB):* Flexible schemas suit varied product catalogs; horizontal sharding handles traffic spikes; faster iteration. Downsides: multi-document transactions are weaker; complex cross-collection queries (e.g., \"top sellers by category and region\") are harder; eventual consistency can cause inventory oversell.\n\n**Step-by-step adoption plan**\n\n1. **Define requirements:** catalog size, peak QPS, consistency needs (orders must be strongly consistent), team expertise.\n2. **Model data:** sketch schemas in both; identify where joins vs. embedded documents fit.\n3. **Prototype:** build a minimal order flow in each; load-test at 2\u00d7 projected traffic.\n4. **Benchmark:** measure latency, throughput, cost, and operational complexity.\n5. **Decide:** weigh results against team skills and 3-year growth.\n6. **Pilot:** run one microservice (e.g., product catalog) on the chosen store for 2\u20134 weeks.\n7. **Roll out:** migrate remaining services incrementally; keep a rollback path.\n\n**Main risks**\n\n- **Vendor/technology lock-in** complicates future migration.\n- **Consistency gaps** in NoSQL can corrupt inventory or payments.\n- **Skill mismatch:** team unprepared for the chosen paradigm.\n- **Migration cost:** existing data or partial builds may be stranded.\n- **Scaling surprises:** SQL vertical limits or NoSQL hot-shard issues emerge under real load.\n\nMitigate by keeping an abstraction layer, documenting data contracts, and load-testing before full commitment.",
+     "complexity": {
+      "score": 1.0,
+      "level": "complex",
+      "risk": "low",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.21 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": true,
+      "recommended_tier": "large",
+      "estimated_output_tokens": 1150,
+      "signals": {
+       "length": 0.519,
+       "reasoning": 1.0,
+       "code": 1.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.214
+      },
+      "reasoning": "Score 1.00 -> complex, low risk. Signals: length 0.52, reasoning 1.00, code 1.00. Best knowledge-base match: 0.21 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 161.3503000116907,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 1.00 -> complex, low risk. Signals: length 0.52, reasoning 1.00, code 1.00. Best knowledge-base match: 0.21 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 161.3503000116907,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'large+verifier': Complex query, so start from 'verified_large'; retrieval skipped: best knowledge-base match 0.21 is below the minimum 0.35; the verifier is optional: it is left out only if the retrieved passages already back the answer.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 0.88",
+       "attempt": 1,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 1593.048100010492,
+       "cost_usd": 0.0025191999999999997,
+       "tokens": 737
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 0.85",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1019.0860999864526,
+       "cost_usd": 0.00034797,
+       "tokens": 823
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.88, verifier agreement 0.85, answer quality 0.85 -> 0.86, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.86 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_98d14638ed0a",
+        "route_name": "large+verifier",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 1150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.0041592,
+          "estimated_max_cost_usd": 0.0042384,
+          "estimated_latency_ms": 2472.222222222222
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": false,
+           "document_dependent": false,
+           "adaptive": true,
+           "level": "complex",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.0006086700000000001,
+          "estimated_max_cost_usd": 0.0011883800000000002,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.0047678700000000004,
+        "estimated_max_cost_usd": 0.00542678,
+        "estimated_latency_ms": 3272.222222222222,
+        "rationale": "Complex query, so start from 'verified_large'; retrieval skipped: best knowledge-base match 0.21 is below the minimum 0.35; the verifier is optional: it is left out only if the retrieved passages already back the answer."
+       },
+       "execution": {
+        "graph_id": "graph_98d14638ed0a",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**Trade-offs**\n\n*SQL (e.g., PostgreSQL):* Strong ACID transactions protect orders/payments; relational joins model customers\u2192orders\u2192items naturally; mature tooling. Downsides: rigid schema makes evolving product attributes painful; vertical scaling hits limits under heavy concurrent traffic.\n\n*NoSQL document (e.g., MongoDB):* Flexible schemas suit varied product catalogs; horizontal sharding handles traffic spikes; faster iteration. Downsides: multi-document transactions are weaker; complex cross-collection queries (e.g., \"top sellers by category and region\") are harder; eventual consistency can cause inventory oversell.\n\n**Step-by-step adoption plan**\n\n1. **Define requirements:** catalog size, peak QPS, consistency needs (orders must be strongly consistent), team expertise.\n2. **Model data:** sketch schemas in both; identify where joins vs. embedded documents fit.\n3. **Prototype:** build a minimal order flow in each; load-test at 2\u00d7 projected traffic.\n4. **Benchmark:** measure latency, throughput, cost, and operational complexity.\n5. **Decide:** weigh results against team skills and 3-year growth.\n6. **Pilot:** run one microservice (e.g., product catalog) on the chosen store for 2\u20134 weeks.\n7. **Roll out:** migrate remaining services incrementally; keep a rollback path.\n\n**Main risks**\n\n- **Vendor/technology lock-in** complicates future migration.\n- **Consistency gaps** in NoSQL can corrupt inventory or payments.\n- **Skill mismatch:** team unprepared for the chosen paradigm.\n- **Migration cost:** existing data or partial builds may be stranded.\n- **Scaling surprises:** SQL vertical limits or NoSQL hot-shard issues emerge under real load.\n\nMitigate by keeping an abstraction layer, documenting data contracts, and load-testing before full commitment.",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 134,
+           "completion_tokens": 603,
+           "total_tokens": 737
+          },
+          "cost_usd": 0.0025191999999999997,
+          "latency_ms": 1593.048100010492,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.88
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 85\nREASON: Mostly accurate trade\u2011off analysis, solid step\u2011by\u2011step plan and risk list, but contains minor factual inaccuracies about NoSQL consistency (e.g., MongoDB\u2019s default strong consistency).",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 622,
+           "completion_tokens": 201,
+           "total_tokens": 823
+          },
+          "cost_usd": 0.00034797,
+          "latency_ms": 1019.0860999864526,
+          "documents": [],
+          "signals": {
+           "verifier_score": 0.85
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**Trade-offs**\n\n*SQL (e.g., PostgreSQL):* Strong ACID transactions protect orders/payments; relational joins model customers\u2192orders\u2192items naturally; mature tooling. Downsides: rigid schema makes evolving product attributes painful; vertical scaling hits limits under heavy concurrent traffic.\n\n*NoSQL document (e.g., MongoDB):* Flexible schemas suit varied product catalogs; horizontal sharding handles traffic spikes; faster iteration. Downsides: multi-document transactions are weaker; complex cross-collection queries (e.g., \"top sellers by category and region\") are harder; eventual consistency can cause inventory oversell.\n\n**Step-by-step adoption plan**\n\n1. **Define requirements:** catalog size, peak QPS, consistency needs (orders must be strongly consistent), team expertise.\n2. **Model data:** sketch schemas in both; identify where joins vs. embedded documents fit.\n3. **Prototype:** build a minimal order flow in each; load-test at 2\u00d7 projected traffic.\n4. **Benchmark:** measure latency, throughput, cost, and operational complexity.\n5. **Decide:** weigh results against team skills and 3-year growth.\n6. **Pilot:** run one microservice (e.g., product catalog) on the chosen store for 2\u20134 weeks.\n7. **Roll out:** migrate remaining services incrementally; keep a rollback path.\n\n**Main risks**\n\n- **Vendor/technology lock-in** complicates future migration.\n- **Consistency gaps** in NoSQL can corrupt inventory or payments.\n- **Skill mismatch:** team unprepared for the chosen paradigm.\n- **Migration cost:** existing data or partial builds may be stranded.\n- **Scaling surprises:** SQL vertical limits or NoSQL hot-shard issues emerge under real load.\n\nMitigate by keeping an abstraction layer, documenting data contracts, and load-testing before full commitment.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 756,
+         "completion_tokens": 804,
+         "total_tokens": 1560
+        },
+        "cost_usd": 0.0028671699999999996,
+        "latency_ms": 2613.188599993009
+       },
+       "confidence": {
+        "overall": 0.859,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 0.88,
+         "verifier_agreement": 0.85,
+         "retrieval_grounding": null,
+         "answer_quality": 0.85,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, answer quality",
+        "reasoning": "self assessment 0.88, verifier agreement 0.85, answer quality 0.85 -> 0.86, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.86 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.859,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 0.88,
+       "verifier_agreement": 0.85,
+       "retrieval_grounding": null,
+       "answer_quality": 0.85,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, answer quality",
+      "reasoning": "self assessment 0.88, verifier agreement 0.85, answer quality 0.85 -> 0.86, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "large",
+     "models_used": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 756,
+      "completion_tokens": 804,
+      "total_tokens": 1560
+     },
+     "total_cost_usd": 0.0028671699999999996,
+     "total_latency_ms": 2776.3688000268303,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:05:50.058934Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F11",
+   "category": "complex_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T08:06:52.073250Z",
+   "success": true,
+   "error": null,
+   "answer": "**Trade-offs**\n\n*SQL (e.g., PostgreSQL):* Strong ACID guarantees protect orders and payments; referential integrity prevents orphaned records; mature tooling. Downsides: rigid schema struggles with variable product attributes; horizontal scaling is harder.\n\n*NoSQL document (e.g., MongoDB):* Flexible schema suits heterogeneous product catalogs; native nested documents reduce joins; easy horizontal sharding. Downsides: multi-document transactions are newer and less battle-tested; weaker enforcement of cross-collection integrity.\n\n**Step-by-step adoption plan**\n\n1. **Define requirements:** Map critical paths (checkout, inventory, search) to consistency, latency, and scale targets.\n2. **Prototype both:** Model a representative slice (products, carts, orders) in each system.\n3. **Benchmark:** Measure p99 latency, throughput, and recovery time under realistic load.\n4. **Assess operations:** Match choice to team expertise, monitoring, and backup tooling.\n5. **Pilot:** Run a non-critical workload (e.g., product catalog reads) in production for 2\u20134 weeks.\n6. **Migrate with rollback:** Use dual-write or CDC; keep the old system warm until cutover is validated.\n\n**Main risks**\n\n- **Data inconsistency:** Insufficient transactional guarantees may corrupt order state.\n- **Vendor lock-in:** Proprietary features complicate future migration.\n- **Schema drift:** Uncontrolled document evolution degrades query performance.\n- **Underestimated ops burden:** Sharding, replication, and backup complexity scale with traffic.\n- **Migration failure:** Incomplete data conversion or missed edge cases during cutover.\n\nMitigation: enforce application-level invariants, maintain an exit strategy, and load-test failover before launch.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "relational: ACID transactions",
+     "document store: flexible schema",
+     "document store: horizontal scaling",
+     "joins / relational integrity",
+     "consistency trade-off",
+     "a staged plan (prototype, benchmark, phases)",
+     "a concrete risk",
+     "orders or payments need transactions"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1700.6,
+   "cost_usd": 0.0027952,
+   "input_tokens": 134,
+   "output_tokens": 672,
+   "total_tokens": 806,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 134,
+     "output_tokens": 672,
+     "cost_usd": 0.0027952
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.4,
+     "ms": 186.724,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.5,
+     "ms": 195.018,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 195.6,
+     "ms": 1504.951,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1504.8,
+     "http_attempts": 1,
+     "prompt_tokens": 134,
+     "completion_tokens": 672,
+     "cost_usd": 0.0027952,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 672,
+      "prompt_tokens": 134,
+      "total_tokens": 806,
+      "completion_time": 1.3168918330000001,
+      "completion_tokens_details": {
+       "reasoning_tokens": 291
+      },
+      "prompt_time": 0.008948706,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047746723,
+      "total_time": 1.325840539
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "928",
+      "x-ratelimit-reset-requests": "1h43m40.799s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6866",
+      "x-ratelimit-reset-tokens": "8.504s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_602a59108c97",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023991999999999998,
+       "estimated_max_cost_usd": 0.0049424,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023991999999999998,
+     "estimated_max_cost_usd": 0.0049424,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_602a59108c97",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 195.0279000448063,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Trade-offs**\n\n*SQL (e.g., PostgreSQL):* Strong ACID guarantees protect orders and payments; referential integrity prevents orphaned records; mature tooling. Downsides: rigid schema struggles with variable product attributes; horizontal scaling is harder.\n\n*NoSQL document (e.g., MongoDB):* Flexible schema suits heterogeneous product catalogs; native nested documents reduce joins; easy horizontal sharding. Downsides: multi-document transactions are newer and less battle-tested; weaker enforcement of cross-collection integrity.\n\n**Step-by-step adoption plan**\n\n1. **Define requirements:** Map critical paths (checkout, inventory, search) to consistency, latency, and scale targets.\n2. **Prototype both:** Model a representative slice (products, carts, orders) in each system.\n3. **Benchmark:** Measure p99 latency, throughput, and recovery time under realistic load.\n4. **Assess operations:** Match choice to team expertise, monitoring, and backup tooling.\n5. **Pilot:** Run a non-critical workload (e.g., product catalog reads) in production for 2\u20134 weeks.\n6. **Migrate with rollback:** Use dual-write or CDC; keep the old system warm until cutover is validated.\n\n**Main risks**\n\n- **Data inconsistency:** Insufficient transactional guarantees may corrupt order state.\n- **Vendor lock-in:** Proprietary features complicate future migration.\n- **Schema drift:** Uncontrolled document evolution degrades query performance.\n- **Underestimated ops burden:** Sharding, replication, and backup complexity scale with traffic.\n- **Migration failure:** Incomplete data conversion or missed edge cases during cutover.\n\nMitigation: enforce application-level invariants, maintain an exit strategy, and load-test failover before launch.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 672,
+        "total_tokens": 806
+       },
+       "cost_usd": 0.0027952,
+       "latency_ms": 1504.8342000227422,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.88
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Trade-offs**\n\n*SQL (e.g., PostgreSQL):* Strong ACID guarantees protect orders and payments; referential integrity prevents orphaned records; mature tooling. Downsides: rigid schema struggles with variable product attributes; horizontal scaling is harder.\n\n*NoSQL document (e.g., MongoDB):* Flexible schema suits heterogeneous product catalogs; native nested documents reduce joins; easy horizontal sharding. Downsides: multi-document transactions are newer and less battle-tested; weaker enforcement of cross-collection integrity.\n\n**Step-by-step adoption plan**\n\n1. **Define requirements:** Map critical paths (checkout, inventory, search) to consistency, latency, and scale targets.\n2. **Prototype both:** Model a representative slice (products, carts, orders) in each system.\n3. **Benchmark:** Measure p99 latency, throughput, and recovery time under realistic load.\n4. **Assess operations:** Match choice to team expertise, monitoring, and backup tooling.\n5. **Pilot:** Run a non-critical workload (e.g., product catalog reads) in production for 2\u20134 weeks.\n6. **Migrate with rollback:** Use dual-write or CDC; keep the old system warm until cutover is validated.\n\n**Main risks**\n\n- **Data inconsistency:** Insufficient transactional guarantees may corrupt order state.\n- **Vendor lock-in:** Proprietary features complicate future migration.\n- **Schema drift:** Uncontrolled document evolution degrades query performance.\n- **Underestimated ops burden:** Sharding, replication, and backup complexity scale with traffic.\n- **Migration failure:** Incomplete data conversion or missed edge cases during cutover.\n\nMitigation: enforce application-level invariants, maintain an exit strategy, and load-test failover before launch.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 672,
+      "total_tokens": 806
+     },
+     "cost_usd": 0.0027952,
+     "latency_ms": 1700.165799993556
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F11",
+   "category": "complex_reasoning",
+   "approach": "always_small",
+   "order": 3,
+   "started_at": "2026-12-05T08:06:55.779133Z",
+   "success": true,
+   "error": null,
+   "answer": "**Trade\u2011offs**\n\n| Aspect | Relational (SQL) | NoSQL Document |\n|--------|------------------|----------------|\n| **Schema** | Fixed, enforced at table level; good for consistent data and complex joins. | Flexible, per\u2011document; easy to evolve schema but can lead to data drift. |\n| **Transactions** | ACID guarantees across multiple tables; essential for inventory, orders, payments. | Limited or eventual consistency; some engines (e.g., MongoDB) offer multi\u2011document ACID but with higher overhead. |\n| **Querying** | Powerful joins, aggregations, and reporting with SQL. | Rich query language for nested fields; joins are costly or absent. |\n| **Scalability** | Vertical scaling; horizontal scaling requires sharding or read replicas, adding complexity. | Built\u2011in horizontal scaling (sharding, replica sets) with simple configuration. |\n| **Performance** | Optimized for relational workloads; indexes on columns. | Optimized for read\u2011heavy, denormalized workloads; indexes on embedded fields. |\n| **Tooling & Maturity** | Mature ecosystem, strong tooling, widespread expertise. | Growing ecosystem; tooling improving but less mature for complex analytics. |\n| **Consistency** | Strong consistency by default. | Tunable consistency; may sacrifice immediate consistency for availability. |\n\n---\n\n**Step\u2011by\u2011Step Plan**\n\n1. **Requirements Capture**  \n   * Identify core entities (products, customers, orders, inventory).  \n   * Define transactional needs (order placement, payment, stock updates).  \n   * Estimate read/write patterns, peak traffic, and growth projections.\n\n2. **Prototype Data Models**  \n   * Draft relational schema with tables, keys, and constraints.  \n   * Draft document model with nested product catalogs, order histories, and user profiles.\n\n3. **Benchmark Critical Workloads**  \n   * Run representative OLTP (order creation) and OLAP (sales reports) queries on both models.  \n   * Measure latency, throughput, and resource usage.\n\n4. **Cost & Operational Analysis**  \n   * Estimate infrastructure costs (instances, storage, backups).  \n   * Evaluate operational overhead (schema migrations, sharding, backup strategies).\n\n5. **Risk Assessment**  \n   * List risks (data consistency, vendor lock\u2011in, skill gaps).  \n   * Assign mitigation actions (training, hybrid approach, vendor support).\n\n6. **Decision Matrix**  \n   * Score each database on criteria: consistency, scalability, cost, skill, time\u2011to\u2011market.  \n   * Choose the option that meets the highest weighted score.\n\n7. **Pilot Implementation**  \n   * Build a small production\u2011like environment.  \n   * Deploy core services, monitor performance, and validate business logic.\n\n8. **Migration & Roll\u2011out Plan**  \n   * Define data migration scripts or sync mechanisms.  \n   * Plan phased cut\u2011over with rollback procedures.\n\n9. **Monitoring & Optimization**  \n   * Set up metrics (latency, error rates, replica lag).  \n   * Tune indexes, sharding keys, and caching layers.\n\n10. **Continuous Review**  \n    * Re\u2011evaluate after 6\u201312 months; adjust model if traffic patterns shift.\n\n---\n\n**Main Risks & Mitigations**\n\n| Risk | Impact | Mitigation |\n|------|--------|------------|\n| **Data Inconsistency** | Incorrect inventory or order data | Use ACID\u2011compliant engine; enforce application\u2011level checks; periodic reconciliation. |\n| **Vendor Lock\u2011in** | Difficulty switching DBs later | Adopt open\u2011source engines; keep data export scripts; use abstraction layers. |\n| **Skill Gap** | Development delays | Provide training; hire experienced DBAs; use managed services. |\n| **Scalability Bottleneck** | Performance degradation under load | Design for horizontal scaling from day one; use sharding keys that distribute load evenly. |\n| **Operational Overhead** | Increased maintenance | Automate backups, monitoring, and scaling; use managed services where possible. |\n| **Cost Overrun** | Budget exceedance | Monitor usage; set alerts; choose instance types that match projected load. |\n| **Data Migration Errors** | Data loss or corruption | Use automated migration tools; run parallel read\u2011through tests; keep backups. |\n\n**Recommendation**  \nFor an online store with strong transactional requirements (orders, payments, inventory) and the need for complex reporting, a **relational database** (e.g., PostgreSQL) is generally safer. If the store expects rapid schema evolution, high read traffic, and can tolerate eventual consistency for some operations, a **NoSQL document database** (e.g., MongoDB) can be considered, possibly in a hybrid architecture.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "relational: ACID transactions",
+     "document store: flexible schema",
+     "document store: horizontal scaling",
+     "joins / relational integrity",
+     "consistency trade-off",
+     "a staged plan (prototype, benchmark, phases)",
+     "a concrete risk",
+     "orders or payments need transactions"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1434.5,
+   "cost_usd": 0.00038424,
+   "input_tokens": 168,
+   "output_tokens": 988,
+   "total_tokens": 1156,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 168,
+     "output_tokens": 988,
+     "cost_usd": 0.00038424
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 1434.088,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1433.9,
+     "http_attempts": 1,
+     "prompt_tokens": 168,
+     "completion_tokens": 988,
+     "cost_usd": 0.00038424,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 988,
+      "prompt_tokens": 168,
+      "total_tokens": 1156,
+      "completion_time": 1.006318443,
+      "completion_tokens_details": {
+       "reasoning_tokens": 5
+      },
+      "prompt_time": 0.011280457,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367937519,
+      "total_time": 1.0175989
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "980",
+      "x-ratelimit-reset-requests": "28m48s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7679",
+      "x-ratelimit-reset-tokens": "2.407s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_2deb76f3ef25",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017783000000000002,
+       "estimated_max_cost_usd": 0.00048266000000000004,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017783000000000002,
+     "estimated_max_cost_usd": 0.00048266000000000004,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_2deb76f3ef25",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Trade\u2011offs**\n\n| Aspect | Relational (SQL) | NoSQL Document |\n|--------|------------------|----------------|\n| **Schema** | Fixed, enforced at table level; good for consistent data and complex joins. | Flexible, per\u2011document; easy to evolve schema but can lead to data drift. |\n| **Transactions** | ACID guarantees across multiple tables; essential for inventory, orders, payments. | Limited or eventual consistency; some engines (e.g., MongoDB) offer multi\u2011document ACID but with higher overhead. |\n| **Querying** | Powerful joins, aggregations, and reporting with SQL. | Rich query language for nested fields; joins are costly or absent. |\n| **Scalability** | Vertical scaling; horizontal scaling requires sharding or read replicas, adding complexity. | Built\u2011in horizontal scaling (sharding, replica sets) with simple configuration. |\n| **Performance** | Optimized for relational workloads; indexes on columns. | Optimized for read\u2011heavy, denormalized workloads; indexes on embedded fields. |\n| **Tooling & Maturity** | Mature ecosystem, strong tooling, widespread expertise. | Growing ecosystem; tooling improving but less mature for complex analytics. |\n| **Consistency** | Strong consistency by default. | Tunable consistency; may sacrifice immediate consistency for availability. |\n\n---\n\n**Step\u2011by\u2011Step Plan**\n\n1. **Requirements Capture**  \n   * Identify core entities (products, customers, orders, inventory).  \n   * Define transactional needs (order placement, payment, stock updates).  \n   * Estimate read/write patterns, peak traffic, and growth projections.\n\n2. **Prototype Data Models**  \n   * Draft relational schema with tables, keys, and constraints.  \n   * Draft document model with nested product catalogs, order histories, and user profiles.\n\n3. **Benchmark Critical Workloads**  \n   * Run representative OLTP (order creation) and OLAP (sales reports) queries on both models.  \n   * Measure latency, throughput, and resource usage.\n\n4. **Cost & Operational Analysis**  \n   * Estimate infrastructure costs (instances, storage, backups).  \n   * Evaluate operational overhead (schema migrations, sharding, backup strategies).\n\n5. **Risk Assessment**  \n   * List risks (data consistency, vendor lock\u2011in, skill gaps).  \n   * Assign mitigation actions (training, hybrid approach, vendor support).\n\n6. **Decision Matrix**  \n   * Score each database on criteria: consistency, scalability, cost, skill, time\u2011to\u2011market.  \n   * Choose the option that meets the highest weighted score.\n\n7. **Pilot Implementation**  \n   * Build a small production\u2011like environment.  \n   * Deploy core services, monitor performance, and validate business logic.\n\n8. **Migration & Roll\u2011out Plan**  \n   * Define data migration scripts or sync mechanisms.  \n   * Plan phased cut\u2011over with rollback procedures.\n\n9. **Monitoring & Optimization**  \n   * Set up metrics (latency, error rates, replica lag).  \n   * Tune indexes, sharding keys, and caching layers.\n\n10. **Continuous Review**  \n    * Re\u2011evaluate after 6\u201312 months; adjust model if traffic patterns shift.\n\n---\n\n**Main Risks & Mitigations**\n\n| Risk | Impact | Mitigation |\n|------|--------|------------|\n| **Data Inconsistency** | Incorrect inventory or order data | Use ACID\u2011compliant engine; enforce application\u2011level checks; periodic reconciliation. |\n| **Vendor Lock\u2011in** | Difficulty switching DBs later | Adopt open\u2011source engines; keep data export scripts; use abstraction layers. |\n| **Skill Gap** | Development delays | Provide training; hire experienced DBAs; use managed services. |\n| **Scalability Bottleneck** | Performance degradation under load | Design for horizontal scaling from day one; use sharding keys that distribute load evenly. |\n| **Operational Overhead** | Increased maintenance | Automate backups, monitoring, and scaling; use managed services where possible. |\n| **Cost Overrun** | Budget exceedance | Monitor usage; set alerts; choose instance types that match projected load. |\n| **Data Migration Errors** | Data loss or corruption | Use automated migration tools; run parallel read\u2011through tests; keep backups. |\n\n**Recommendation**  \nFor an online store with strong transactional requirements (orders, payments, inventory) and the need for complex reporting, a **relational database** (e.g., PostgreSQL) is generally safer. If the store expects rapid schema evolution, high read traffic, and can tolerate eventual consistency for some operations, a **NoSQL document database** (e.g., MongoDB) can be considered, possibly in a hybrid architecture.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 168,
+        "completion_tokens": 988,
+        "total_tokens": 1156
+       },
+       "cost_usd": 0.00038424,
+       "latency_ms": 1433.9132999884896,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Trade\u2011offs**\n\n| Aspect | Relational (SQL) | NoSQL Document |\n|--------|------------------|----------------|\n| **Schema** | Fixed, enforced at table level; good for consistent data and complex joins. | Flexible, per\u2011document; easy to evolve schema but can lead to data drift. |\n| **Transactions** | ACID guarantees across multiple tables; essential for inventory, orders, payments. | Limited or eventual consistency; some engines (e.g., MongoDB) offer multi\u2011document ACID but with higher overhead. |\n| **Querying** | Powerful joins, aggregations, and reporting with SQL. | Rich query language for nested fields; joins are costly or absent. |\n| **Scalability** | Vertical scaling; horizontal scaling requires sharding or read replicas, adding complexity. | Built\u2011in horizontal scaling (sharding, replica sets) with simple configuration. |\n| **Performance** | Optimized for relational workloads; indexes on columns. | Optimized for read\u2011heavy, denormalized workloads; indexes on embedded fields. |\n| **Tooling & Maturity** | Mature ecosystem, strong tooling, widespread expertise. | Growing ecosystem; tooling improving but less mature for complex analytics. |\n| **Consistency** | Strong consistency by default. | Tunable consistency; may sacrifice immediate consistency for availability. |\n\n---\n\n**Step\u2011by\u2011Step Plan**\n\n1. **Requirements Capture**  \n   * Identify core entities (products, customers, orders, inventory).  \n   * Define transactional needs (order placement, payment, stock updates).  \n   * Estimate read/write patterns, peak traffic, and growth projections.\n\n2. **Prototype Data Models**  \n   * Draft relational schema with tables, keys, and constraints.  \n   * Draft document model with nested product catalogs, order histories, and user profiles.\n\n3. **Benchmark Critical Workloads**  \n   * Run representative OLTP (order creation) and OLAP (sales reports) queries on both models.  \n   * Measure latency, throughput, and resource usage.\n\n4. **Cost & Operational Analysis**  \n   * Estimate infrastructure costs (instances, storage, backups).  \n   * Evaluate operational overhead (schema migrations, sharding, backup strategies).\n\n5. **Risk Assessment**  \n   * List risks (data consistency, vendor lock\u2011in, skill gaps).  \n   * Assign mitigation actions (training, hybrid approach, vendor support).\n\n6. **Decision Matrix**  \n   * Score each database on criteria: consistency, scalability, cost, skill, time\u2011to\u2011market.  \n   * Choose the option that meets the highest weighted score.\n\n7. **Pilot Implementation**  \n   * Build a small production\u2011like environment.  \n   * Deploy core services, monitor performance, and validate business logic.\n\n8. **Migration & Roll\u2011out Plan**  \n   * Define data migration scripts or sync mechanisms.  \n   * Plan phased cut\u2011over with rollback procedures.\n\n9. **Monitoring & Optimization**  \n   * Set up metrics (latency, error rates, replica lag).  \n   * Tune indexes, sharding keys, and caching layers.\n\n10. **Continuous Review**  \n    * Re\u2011evaluate after 6\u201312 months; adjust model if traffic patterns shift.\n\n---\n\n**Main Risks & Mitigations**\n\n| Risk | Impact | Mitigation |\n|------|--------|------------|\n| **Data Inconsistency** | Incorrect inventory or order data | Use ACID\u2011compliant engine; enforce application\u2011level checks; periodic reconciliation. |\n| **Vendor Lock\u2011in** | Difficulty switching DBs later | Adopt open\u2011source engines; keep data export scripts; use abstraction layers. |\n| **Skill Gap** | Development delays | Provide training; hire experienced DBAs; use managed services. |\n| **Scalability Bottleneck** | Performance degradation under load | Design for horizontal scaling from day one; use sharding keys that distribute load evenly. |\n| **Operational Overhead** | Increased maintenance | Automate backups, monitoring, and scaling; use managed services where possible. |\n| **Cost Overrun** | Budget exceedance | Monitor usage; set alerts; choose instance types that match projected load. |\n| **Data Migration Errors** | Data loss or corruption | Use automated migration tools; run parallel read\u2011through tests; keep backups. |\n\n**Recommendation**  \nFor an online store with strong transactional requirements (orders, payments, inventory) and the need for complex reporting, a **relational database** (e.g., PostgreSQL) is generally safer. If the store expects rapid schema evolution, high read traffic, and can tolerate eventual consistency for some operations, a **NoSQL document database** (e.g., MongoDB) can be considered, possibly in a hybrid architecture.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 168,
+      "completion_tokens": 988,
+      "total_tokens": 1156
+     },
+     "cost_usd": 0.00038424,
+     "latency_ms": 1434.250400052406
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F11",
+   "category": "complex_reasoning",
+   "approach": "always_large",
+   "order": 4,
+   "started_at": "2026-12-05T08:07:55.777199Z",
+   "success": true,
+   "error": null,
+   "answer": "**Trade-offs**\n\n*SQL (relational):* Strong ACID guarantees, enforced schema, powerful joins for reporting (orders, inventory, customers). Downsides: rigid schema makes evolving product attributes painful; horizontal scaling requires sharding middleware.\n\n*NoSQL document:* Flexible, nested documents suit variable product catalogs; easy horizontal scaling and high write throughput. Downsides: eventual consistency complicates inventory/checkout integrity; no native joins make cross-collection analytics harder; weaker transactional guarantees.\n\n**Step-by-step adoption plan**\n\n1. **Model the data:** Map entities (products, orders, users, inventory) and identify query patterns, consistency needs, and expected scale.\n2. **Prototype both:** Build a minimal catalog + checkout flow in PostgreSQL and in a document store (e.g., MongoDB) with representative data.\n3. **Benchmark:** Measure p99 latency, throughput, and failure behavior under load; test schema-change frequency.\n4. **Assess team & ops:** Confirm DBA skills, monitoring, backup/restore tooling, and cloud-native support.\n5. **Pilot:** Run the chosen engine on a non-critical service (e.g., product search) for 2\u20134 weeks.\n6. **Migrate incrementally:** Use dual-writes or CDC to move production data; keep rollback paths open.\n7. **Harden:** Add indexes, connection pooling, read replicas, and disaster-recovery drills.\n\n**Main risks**\n\n- **Data-integrity gaps** (NoSQL): lost updates during eventual-consistency windows can corrupt inventory.\n- **Vendor lock-in** (NoSQL): proprietary query languages complicate future migration.\n- **Scaling complexity** (SQL): sharding introduces distributed-transaction challenges.\n- **Skill mismatch:** under-resourced teams may misconfigure either system.\n- **Migration cost:** schema rework or data conversion can stall launch timelines.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "relational: ACID transactions",
+     "document store: flexible schema",
+     "document store: horizontal scaling",
+     "joins / relational integrity",
+     "consistency trade-off",
+     "a staged plan (prototype, benchmark, phases)",
+     "a concrete risk",
+     "orders or payments need transactions"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1541.9,
+   "cost_usd": 0.0027632,
+   "input_tokens": 134,
+   "output_tokens": 664,
+   "total_tokens": 798,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 134,
+     "output_tokens": 664,
+     "cost_usd": 0.0027632
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 58.55,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 1541.471,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1541.4,
+     "http_attempts": 1,
+     "prompt_tokens": 134,
+     "completion_tokens": 664,
+     "cost_usd": 0.0027632,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 664,
+      "prompt_tokens": 134,
+      "total_tokens": 798,
+      "completion_time": 1.3158676360000001,
+      "completion_tokens_details": {
+       "reasoning_tokens": 257
+      },
+      "prompt_time": 0.009807581,
+      "prompt_tokens_details": null,
+      "queue_time": 0.092804168,
+      "total_time": 1.3256752170000001
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "927",
+      "x-ratelimit-reset-requests": "1h45m7.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6866",
+      "x-ratelimit-reset-tokens": "8.504s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_1ca81e100053",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017592,
+       "estimated_max_cost_usd": 0.0042384,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017592,
+     "estimated_max_cost_usd": 0.0042384,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_1ca81e100053",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Trade-offs**\n\n*SQL (relational):* Strong ACID guarantees, enforced schema, powerful joins for reporting (orders, inventory, customers). Downsides: rigid schema makes evolving product attributes painful; horizontal scaling requires sharding middleware.\n\n*NoSQL document:* Flexible, nested documents suit variable product catalogs; easy horizontal scaling and high write throughput. Downsides: eventual consistency complicates inventory/checkout integrity; no native joins make cross-collection analytics harder; weaker transactional guarantees.\n\n**Step-by-step adoption plan**\n\n1. **Model the data:** Map entities (products, orders, users, inventory) and identify query patterns, consistency needs, and expected scale.\n2. **Prototype both:** Build a minimal catalog + checkout flow in PostgreSQL and in a document store (e.g., MongoDB) with representative data.\n3. **Benchmark:** Measure p99 latency, throughput, and failure behavior under load; test schema-change frequency.\n4. **Assess team & ops:** Confirm DBA skills, monitoring, backup/restore tooling, and cloud-native support.\n5. **Pilot:** Run the chosen engine on a non-critical service (e.g., product search) for 2\u20134 weeks.\n6. **Migrate incrementally:** Use dual-writes or CDC to move production data; keep rollback paths open.\n7. **Harden:** Add indexes, connection pooling, read replicas, and disaster-recovery drills.\n\n**Main risks**\n\n- **Data-integrity gaps** (NoSQL): lost updates during eventual-consistency windows can corrupt inventory.\n- **Vendor lock-in** (NoSQL): proprietary query languages complicate future migration.\n- **Scaling complexity** (SQL): sharding introduces distributed-transaction challenges.\n- **Skill mismatch:** under-resourced teams may misconfigure either system.\n- **Migration cost:** schema rework or data conversion can stall launch timelines.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 664,
+        "total_tokens": 798
+       },
+       "cost_usd": 0.0027632,
+       "latency_ms": 1541.3605999783613,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.88
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Trade-offs**\n\n*SQL (relational):* Strong ACID guarantees, enforced schema, powerful joins for reporting (orders, inventory, customers). Downsides: rigid schema makes evolving product attributes painful; horizontal scaling requires sharding middleware.\n\n*NoSQL document:* Flexible, nested documents suit variable product catalogs; easy horizontal scaling and high write throughput. Downsides: eventual consistency complicates inventory/checkout integrity; no native joins make cross-collection analytics harder; weaker transactional guarantees.\n\n**Step-by-step adoption plan**\n\n1. **Model the data:** Map entities (products, orders, users, inventory) and identify query patterns, consistency needs, and expected scale.\n2. **Prototype both:** Build a minimal catalog + checkout flow in PostgreSQL and in a document store (e.g., MongoDB) with representative data.\n3. **Benchmark:** Measure p99 latency, throughput, and failure behavior under load; test schema-change frequency.\n4. **Assess team & ops:** Confirm DBA skills, monitoring, backup/restore tooling, and cloud-native support.\n5. **Pilot:** Run the chosen engine on a non-critical service (e.g., product search) for 2\u20134 weeks.\n6. **Migrate incrementally:** Use dual-writes or CDC to move production data; keep rollback paths open.\n7. **Harden:** Add indexes, connection pooling, read replicas, and disaster-recovery drills.\n\n**Main risks**\n\n- **Data-integrity gaps** (NoSQL): lost updates during eventual-consistency windows can corrupt inventory.\n- **Vendor lock-in** (NoSQL): proprietary query languages complicate future migration.\n- **Scaling complexity** (SQL): sharding introduces distributed-transaction challenges.\n- **Skill mismatch:** under-resourced teams may misconfigure either system.\n- **Migration cost:** schema rework or data conversion can stall launch timelines.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 134,
+      "completion_tokens": 664,
+      "total_tokens": 798
+     },
+     "cost_usd": 0.0027632,
+     "latency_ms": 1541.581000026781
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

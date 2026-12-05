@@ -1,0 +1,1247 @@
+{
+ "question": {
+  "id": "F09",
+  "category": "moderate_reasoning",
+  "query": "Explain step by step what happens to an Acme Cloud account after a payment fails, up to the point where its data is deleted.",
+  "source": "05_billing_and_refunds.md",
+  "rubric": {
+   "reference": "Acme Cloud retries the payment after 3 days and again after 7 days. After the second failed retry the account is suspended: projects stay online for a further 5 days and are then paused. Data in a paused account is kept for 30 days before deletion.",
+   "key_facts": [
+    {
+     "label": "first retry after 3 days",
+     "any_of": [
+      "(?<![\\d.])3[\\s-]*days?",
+      "\\bthree[\\s-]+days?",
+      "\\bday\\s+(3|three)\\b"
+     ]
+    },
+    {
+     "label": "second retry after 7 days",
+     "any_of": [
+      "(?<![\\d.])7[\\s-]*days?",
+      "\\bseven[\\s-]+days?",
+      "\\bday\\s+(7|seven)\\b",
+      "\\b(a|one|1)[\\s-]+week\\b"
+     ]
+    },
+    {
+     "label": "the account is suspended",
+     "any_of": [
+      "suspen"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "projects stay online 5 more days",
+     "any_of": [
+      "(?<![\\d.])5[\\s-]*(more\\s+|further\\s+|additional\\s+)?days?",
+      "\\bfive[\\s-]+(more\\s+|further\\s+|additional\\s+)?days?"
+     ]
+    },
+    {
+     "label": "projects are then paused",
+     "any_of": [
+      "\\bpaus"
+     ]
+    },
+    {
+     "label": "data kept 30 days before deletion",
+     "any_of": [
+      "(?<![\\d.])30[\\s-]*days?",
+      "\\bthirty[\\s-]+days?"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F09",
+   "category": "moderate_reasoning",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T07:59:41.442410Z",
+   "success": true,
+   "error": null,
+   "answer": "1. **Payment attempt** \u2013 The system tries to charge the customer\u2019s stored payment method on the scheduled billing date.  \n2. **Failure detection** \u2013 The payment gateway returns a failure code (e.g., declined, insufficient funds). The Acme Cloud billing engine logs the failure and marks the account as \u201cPayment Failed.\u201d  \n3. **Immediate status change** \u2013 The account\u2019s status switches from \u201cActive\u201d to \u201cPast\u2011Due.\u201d Services remain fully functional during this period, but the account is flagged for billing review.  \n4. **Grace period starts** \u2013 A grace period of 30\u202fdays (configurable in the billing policy) begins. During this window the customer can update payment details or contact support to arrange payment.  \n5. **Grace period monitoring** \u2013 Each day the system checks for a successful payment. If a payment succeeds, the account reverts to \u201cActive,\u201d the grace period ends, and normal billing resumes.  \n6. **Grace period expiration** \u2013 If no payment is received within the 30\u2011day window, the account status changes to \u201cSuspended.\u201d  \n7. **Suspension actions** \u2013  \n   - All write operations to the customer\u2019s data are blocked.  \n   - Read access may be limited to a read\u2011only view or completely disabled, depending on the plan.  \n   - The customer receives a suspension notification email with instructions to resolve the issue.  \n8. **Extended suspension period** \u2013 The account remains suspended for an additional 30\u202fdays (another configurable period). During this time the customer can still access support and update payment information.  \n9. **Final deletion trigger** \u2013 If the account is still unpaid after the extended suspension period, the system schedules a deletion job.  \n10. **Data backup** \u2013 Before deletion, a final backup of the customer\u2019s data is created and stored for 7\u202fdays in compliance with retention policy.  \n11. **Data deletion** \u2013 The deletion job removes all customer data from production databases, object storage, and backups. Logs of the deletion are retained for audit purposes.  \n12. **Account removal** \u2013 The account record is marked as \u201cDeleted.\u201d The customer receives a final email confirming deletion and informing them that the account can no longer be re\u2011activated.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.5,
+    "facts_found": [
+     "second retry after 7 days",
+     "the account is suspended",
+     "data kept 30 days before deletion"
+    ],
+    "facts_missing": [
+     "first retry after 3 days",
+     "projects stay online 5 more days",
+     "projects are then paused"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 671.7,
+   "cost_usd": 0.00020294,
+   "input_tokens": 154,
+   "output_tokens": 491,
+   "total_tokens": 645,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 154,
+     "output_tokens": 491,
+     "cost_usd": 0.00020294
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.8,
+     "ms": 670.94,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 670.8,
+     "http_attempts": 1,
+     "prompt_tokens": 154,
+     "completion_tokens": 491,
+     "cost_usd": 0.00020294,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 491,
+      "prompt_tokens": 154,
+      "total_tokens": 645,
+      "completion_time": 0.510129764,
+      "completion_tokens_details": {
+       "reasoning_tokens": 14
+      },
+      "prompt_time": 0.008720267,
+      "prompt_tokens_details": null,
+      "queue_time": 0.050853473,
+      "total_time": 0.518850031
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "978",
+      "x-ratelimit-reset-requests": "31m40.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7555",
+      "x-ratelimit-reset-tokens": "3.337s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_e437562717cb",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017477,
+       "estimated_max_cost_usd": 0.00047943,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017477,
+     "estimated_max_cost_usd": 0.00047943,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_e437562717cb",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "1. **Payment attempt** \u2013 The system tries to charge the customer\u2019s stored payment method on the scheduled billing date.  \n2. **Failure detection** \u2013 The payment gateway returns a failure code (e.g., declined, insufficient funds). The Acme Cloud billing engine logs the failure and marks the account as \u201cPayment Failed.\u201d  \n3. **Immediate status change** \u2013 The account\u2019s status switches from \u201cActive\u201d to \u201cPast\u2011Due.\u201d Services remain fully functional during this period, but the account is flagged for billing review.  \n4. **Grace period starts** \u2013 A grace period of 30\u202fdays (configurable in the billing policy) begins. During this window the customer can update payment details or contact support to arrange payment.  \n5. **Grace period monitoring** \u2013 Each day the system checks for a successful payment. If a payment succeeds, the account reverts to \u201cActive,\u201d the grace period ends, and normal billing resumes.  \n6. **Grace period expiration** \u2013 If no payment is received within the 30\u2011day window, the account status changes to \u201cSuspended.\u201d  \n7. **Suspension actions** \u2013  \n   - All write operations to the customer\u2019s data are blocked.  \n   - Read access may be limited to a read\u2011only view or completely disabled, depending on the plan.  \n   - The customer receives a suspension notification email with instructions to resolve the issue.  \n8. **Extended suspension period** \u2013 The account remains suspended for an additional 30\u202fdays (another configurable period). During this time the customer can still access support and update payment information.  \n9. **Final deletion trigger** \u2013 If the account is still unpaid after the extended suspension period, the system schedules a deletion job.  \n10. **Data backup** \u2013 Before deletion, a final backup of the customer\u2019s data is created and stored for 7\u202fdays in compliance with retention policy.  \n11. **Data deletion** \u2013 The deletion job removes all customer data from production databases, object storage, and backups. Logs of the deletion are retained for audit purposes.  \n12. **Account removal** \u2013 The account record is marked as \u201cDeleted.\u201d The customer receives a final email confirming deletion and informing them that the account can no longer be re\u2011activated.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 154,
+        "completion_tokens": 491,
+        "total_tokens": 645
+       },
+       "cost_usd": 0.00020294,
+       "latency_ms": 670.785500027705,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "1. **Payment attempt** \u2013 The system tries to charge the customer\u2019s stored payment method on the scheduled billing date.  \n2. **Failure detection** \u2013 The payment gateway returns a failure code (e.g., declined, insufficient funds). The Acme Cloud billing engine logs the failure and marks the account as \u201cPayment Failed.\u201d  \n3. **Immediate status change** \u2013 The account\u2019s status switches from \u201cActive\u201d to \u201cPast\u2011Due.\u201d Services remain fully functional during this period, but the account is flagged for billing review.  \n4. **Grace period starts** \u2013 A grace period of 30\u202fdays (configurable in the billing policy) begins. During this window the customer can update payment details or contact support to arrange payment.  \n5. **Grace period monitoring** \u2013 Each day the system checks for a successful payment. If a payment succeeds, the account reverts to \u201cActive,\u201d the grace period ends, and normal billing resumes.  \n6. **Grace period expiration** \u2013 If no payment is received within the 30\u2011day window, the account status changes to \u201cSuspended.\u201d  \n7. **Suspension actions** \u2013  \n   - All write operations to the customer\u2019s data are blocked.  \n   - Read access may be limited to a read\u2011only view or completely disabled, depending on the plan.  \n   - The customer receives a suspension notification email with instructions to resolve the issue.  \n8. **Extended suspension period** \u2013 The account remains suspended for an additional 30\u202fdays (another configurable period). During this time the customer can still access support and update payment information.  \n9. **Final deletion trigger** \u2013 If the account is still unpaid after the extended suspension period, the system schedules a deletion job.  \n10. **Data backup** \u2013 Before deletion, a final backup of the customer\u2019s data is created and stored for 7\u202fdays in compliance with retention policy.  \n11. **Data deletion** \u2013 The deletion job removes all customer data from production databases, object storage, and backups. Logs of the deletion are retained for audit purposes.  \n12. **Account removal** \u2013 The account record is marked as \u201cDeleted.\u201d The customer receives a final email confirming deletion and informing them that the account can no longer be re\u2011activated.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 154,
+      "completion_tokens": 491,
+      "total_tokens": 645
+     },
+     "cost_usd": 0.00020294,
+     "latency_ms": 671.0911000263877
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F09",
+   "category": "moderate_reasoning",
+   "approach": "always_large",
+   "order": 2,
+   "started_at": "2026-12-05T08:00:41.445729Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have specific information about a cloud service called \"Acme Cloud\" or its documented payment-failure-to-data-deletion process. \"Acme\" is a generic placeholder name (famously from *The Simpsons*), and no widely-known cloud provider by that exact name has a publicly documented, specific escalation timeline I can cite with confidence.\n\nIf \"Acme Cloud\" is a real but niche or internal service you're working with, the exact steps would be defined in its Terms of Service, billing policy, or account-management documentation, which I don't have access to.\n\nThat said, many cloud providers follow a **general** pattern after a failed payment:\n\n1. **Failed charge / grace period** \u2013 The provider retries the charge for a few days (often 3\u20137 days) and sends email reminders.\n2. **Account suspension / read-only mode** \u2013 If payment still fails, the account is suspended: you can log in but cannot provision new resources; existing services may be throttled or paused.\n3. **Data retention window** \u2013 Your data is kept in a \"suspended\" or \"archived\" state for a set period (commonly 15\u201390 days, varying by provider).\n4. **Final warning** \u2013 A last notice is sent before the retention window closes.\n5. **Deletion** \u2013 After the retention period expires, data, configurations, and the account are permanently deleted and unrecoverable.\n\nIf you can share the specific Acme Cloud policy document or link, I can walk through its exact steps.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.5,
+    "facts_found": [
+     "second retry after 7 days",
+     "the account is suspended",
+     "projects are then paused"
+    ],
+    "facts_missing": [
+     "first retry after 3 days",
+     "projects stay online 5 more days",
+     "data kept 30 days before deletion"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 1315.9,
+   "cost_usd": 0.0022672,
+   "input_tokens": 119,
+   "output_tokens": 543,
+   "total_tokens": 662,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 119,
+     "output_tokens": 543,
+     "cost_usd": 0.0022672
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 59.31,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.2,
+     "ms": 1315.711,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1315.6,
+     "http_attempts": 1,
+     "prompt_tokens": 119,
+     "completion_tokens": 543,
+     "cost_usd": 0.0022672,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 543,
+      "prompt_tokens": 119,
+      "total_tokens": 662,
+      "completion_time": 1.11802377,
+      "completion_tokens_details": {
+       "reasoning_tokens": 208
+      },
+      "prompt_time": 0.008211284,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047660024,
+      "total_time": 1.126235054
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "934",
+      "x-ratelimit-reset-requests": "1h35m2.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7149",
+      "x-ratelimit-reset-tokens": "6.382s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_5f613346a483",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017448,
+       "estimated_max_cost_usd": 0.0042232,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017448,
+     "estimated_max_cost_usd": 0.0042232,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_5f613346a483",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have specific information about a cloud service called \"Acme Cloud\" or its documented payment-failure-to-data-deletion process. \"Acme\" is a generic placeholder name (famously from *The Simpsons*), and no widely-known cloud provider by that exact name has a publicly documented, specific escalation timeline I can cite with confidence.\n\nIf \"Acme Cloud\" is a real but niche or internal service you're working with, the exact steps would be defined in its Terms of Service, billing policy, or account-management documentation, which I don't have access to.\n\nThat said, many cloud providers follow a **general** pattern after a failed payment:\n\n1. **Failed charge / grace period** \u2013 The provider retries the charge for a few days (often 3\u20137 days) and sends email reminders.\n2. **Account suspension / read-only mode** \u2013 If payment still fails, the account is suspended: you can log in but cannot provision new resources; existing services may be throttled or paused.\n3. **Data retention window** \u2013 Your data is kept in a \"suspended\" or \"archived\" state for a set period (commonly 15\u201390 days, varying by provider).\n4. **Final warning** \u2013 A last notice is sent before the retention window closes.\n5. **Deletion** \u2013 After the retention period expires, data, configurations, and the account are permanently deleted and unrecoverable.\n\nIf you can share the specific Acme Cloud policy document or link, I can walk through its exact steps.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 119,
+        "completion_tokens": 543,
+        "total_tokens": 662
+       },
+       "cost_usd": 0.0022672,
+       "latency_ms": 1315.640999993775,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have specific information about a cloud service called \"Acme Cloud\" or its documented payment-failure-to-data-deletion process. \"Acme\" is a generic placeholder name (famously from *The Simpsons*), and no widely-known cloud provider by that exact name has a publicly documented, specific escalation timeline I can cite with confidence.\n\nIf \"Acme Cloud\" is a real but niche or internal service you're working with, the exact steps would be defined in its Terms of Service, billing policy, or account-management documentation, which I don't have access to.\n\nThat said, many cloud providers follow a **general** pattern after a failed payment:\n\n1. **Failed charge / grace period** \u2013 The provider retries the charge for a few days (often 3\u20137 days) and sends email reminders.\n2. **Account suspension / read-only mode** \u2013 If payment still fails, the account is suspended: you can log in but cannot provision new resources; existing services may be throttled or paused.\n3. **Data retention window** \u2013 Your data is kept in a \"suspended\" or \"archived\" state for a set period (commonly 15\u201390 days, varying by provider).\n4. **Final warning** \u2013 A last notice is sent before the retention window closes.\n5. **Deletion** \u2013 After the retention period expires, data, configurations, and the account are permanently deleted and unrecoverable.\n\nIf you can share the specific Acme Cloud policy document or link, I can walk through its exact steps.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 119,
+      "completion_tokens": 543,
+      "total_tokens": 662
+     },
+     "cost_usd": 0.0022672,
+     "latency_ms": 1315.7801000052132
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F09",
+   "category": "moderate_reasoning",
+   "approach": "neuroroute",
+   "order": 3,
+   "started_at": "2026-12-05T08:01:44.779128Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step\u2011by\u2011step after a failed payment**\n\n1. **Initial failure** \u2013 The payment does not go through.  \n2. **First retry** \u2013 Acme Cloud automatically retries the payment **3\u202fdays** after the failure.  \n3. **Second retry** \u2013 If the first retry also fails, a second automatic retry is made **7\u202fdays** after the original failure (i.e., 4\u202fdays after the first retry).  \n4. **Account suspension** \u2013 When the second retry fails, the account is **suspended**.  \n5. **Projects stay online** \u2013 After suspension, all projects remain online for an additional **5\u202fdays**.  \n6. **Account pause** \u2013 After those 5\u202fdays the account is placed in a **paused** state.  \n7. **Data retention during pause** \u2013 While the account is paused, its data is retained for **30\u202fdays**.  \n8. **Data deletion** \u2013 Once the 30\u2011day retention period ends, the data is **deleted**.\n\nThese steps cover the entire process from the first payment failure up to the eventual deletion of the account\u2019s data.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "first retry after 3 days",
+     "second retry after 7 days",
+     "the account is suspended",
+     "projects stay online 5 more days",
+     "projects are then paused",
+     "data kept 30 days before deletion"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1876.3,
+   "cost_usd": 0.00063717,
+   "input_tokens": 556,
+   "output_tokens": 639,
+   "total_tokens": 1195,
+   "model_usage": {
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 556,
+     "output_tokens": 639,
+     "cost_usd": 0.00063717
+    }
+   },
+   "answer_model": "openai/gpt-oss-120b",
+   "route": "rag_medium",
+   "routes": [
+    "rag_medium"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7601507306098938,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "moderate",
+   "risk": "medium",
+   "answer_status": "accepted",
+   "confidence": 0.878,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.7,
+     "ms": 162.36,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.5,
+     "ms": 164.798,
+     "level": "medium",
+     "method": "keywords",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.1848325775966205,
+     "margin": -0.236696933940718
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 166.2,
+     "ms": 0.011,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 165.4,
+     "ms": 9.019,
+     "score": 0.7601507306098938
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 174.301,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 174.6,
+     "ms": 0.215,
+     "route": "rag_medium",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 178.2,
+     "ms": 0.016,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 174.9,
+     "ms": 11.967,
+     "passages": 4,
+     "best_score": 0.7601507306098938,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 187.0,
+     "ms": 1688.457,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1686.5,
+     "http_attempts": 1,
+     "prompt_tokens": 556,
+     "completion_tokens": 639,
+     "cost_usd": 0.00063717,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 639,
+      "prompt_tokens": 556,
+      "total_tokens": 1195,
+      "completion_time": 1.325815288,
+      "completion_tokens_details": {
+       "reasoning_tokens": 385
+      },
+      "prompt_time": 0.022807172,
+      "prompt_tokens_details": null,
+      "queue_time": 0.156612943,
+      "total_time": 1.34862246
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7055",
+      "x-ratelimit-reset-tokens": "7.087s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 1875.6,
+     "ms": 0.588,
+     "overall": 0.878,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 1876.2,
+     "ms": 0.028,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_0a215ee42fb3",
+     "query": "Explain step by step what happens to an Acme Cloud account after a payment fails, up to the point where its data is deleted.",
+     "answer": "**Step\u2011by\u2011step after a failed payment**\n\n1. **Initial failure** \u2013 The payment does not go through.  \n2. **First retry** \u2013 Acme Cloud automatically retries the payment **3\u202fdays** after the failure.  \n3. **Second retry** \u2013 If the first retry also fails, a second automatic retry is made **7\u202fdays** after the original failure (i.e., 4\u202fdays after the first retry).  \n4. **Account suspension** \u2013 When the second retry fails, the account is **suspended**.  \n5. **Projects stay online** \u2013 After suspension, all projects remain online for an additional **5\u202fdays**.  \n6. **Account pause** \u2013 After those 5\u202fdays the account is placed in a **paused** state.  \n7. **Data retention during pause** \u2013 While the account is paused, its data is retained for **30\u202fdays**.  \n8. **Data deletion** \u2013 Once the 30\u2011day retention period ends, the data is **deleted**.\n\nThese steps cover the entire process from the first payment failure up to the eventual deletion of the account\u2019s data.",
+     "complexity": {
+      "score": 0.377,
+      "level": "moderate",
+      "risk": "medium",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.76 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "medium",
+      "estimated_output_tokens": 400,
+      "signals": {
+       "length": 0.308,
+       "reasoning": 0.4,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.76
+      },
+      "reasoning": "Score 0.38 -> moderate, medium risk. Signals: length 0.31, reasoning 0.40. Best knowledge-base match: 0.76 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 174.21170003945008,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.38 -> moderate, medium risk. Signals: length 0.31, reasoning 0.40. Best knowledge-base match: 0.76 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 174.21170003945008,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_medium': Moderate query, so start from 'rag_medium'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.76, 0.72, 0.67, 0.66; minimum 0.35) from 05_billing_and_refunds.md, 04_security_and_data.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 11.975500034168363,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Medium model (GPT-OSS 120B)",
+       "detail": "Answer written, self-reported confidence 0.97",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1686.4544000127353,
+       "cost_usd": 0.00063717,
+       "tokens": 1195
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.97, retrieval grounding 0.67, answer quality 1.00 -> 0.88, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.88 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_c326a1ed14d9",
+        "route_name": "rag_medium",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Medium model (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1200,
+           "expected_output_tokens": 400,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00060773,
+          "estimated_max_cost_usd": 0.00123447,
+          "estimated_latency_ms": 1000.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00060773,
+        "estimated_max_cost_usd": 0.00123447,
+        "estimated_latency_ms": 1200.0,
+        "rationale": "Moderate query, so start from 'rag_medium'."
+       },
+       "execution": {
+        "graph_id": "graph_c326a1ed14d9",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.76, 0.72, 0.67, 0.66; minimum 0.35) from 05_billing_and_refunds.md, 04_security_and_data.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 11.975500034168363,
+          "documents": [
+           {
+            "doc_id": "05_billing_and_refunds.md::2",
+            "content": "Acme Cloud: Billing and Refunds - Failed payments\nIf a payment fails, Acme Cloud retries after 3 days and again after 7 days. After the second\nfailed retry the account is suspended: projects stay online for a further 5 days and are\nthen paused. Data in a paused account is kept for 30 days before deletion.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.7601507306098938
+           },
+           {
+            "doc_id": "04_security_and_data.md::5",
+            "content": "Acme Cloud: Security and Data Handling - Data deletion\nWhen a customer deletes a project, the data is removed from live systems within 24 hours and\nfrom all backups within 35 days. When an account is closed, all data is deleted within 60\ndays.",
+            "source": "04_security_and_data.md",
+            "score": 0.7206043004989624
+           },
+           {
+            "doc_id": "05_billing_and_refunds.md::3",
+            "content": "Acme Cloud: Billing and Refunds - Refund policy\nMonthly plans can be refunded in full within 7 days of the first payment. After that, monthly\npayments are not refundable, but the plan stays active until the end of the paid month.\n\nAnnual plans can be refunded in full within 30 days of payment. After 30 days, the unused\nfull months are refunded minus a 15% early-termination fee.\n\nOverage charges and one-off add-ons are never refundable.\n\nRefunds are returned to the original payment method within 5 to 10 business days.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.6701140403747559
+           },
+           {
+            "doc_id": "05_billing_and_refunds.md::6",
+            "content": "Acme Cloud: Billing and Refunds - Cancelling\nAn account Owner can cancel at any time from the billing page. Cancelling stops future\ncharges; it does not trigger a refund outside the refund windows above.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.6553642153739929
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.7601507306098938
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**Step\u2011by\u2011step after a failed payment**\n\n1. **Initial failure** \u2013 The payment does not go through.  \n2. **First retry** \u2013 Acme Cloud automatically retries the payment **3\u202fdays** after the failure.  \n3. **Second retry** \u2013 If the first retry also fails, a second automatic retry is made **7\u202fdays** after the original failure (i.e., 4\u202fdays after the first retry).  \n4. **Account suspension** \u2013 When the second retry fails, the account is **suspended**.  \n5. **Projects stay online** \u2013 After suspension, all projects remain online for an additional **5\u202fdays**.  \n6. **Account pause** \u2013 After those 5\u202fdays the account is placed in a **paused** state.  \n7. **Data retention during pause** \u2013 While the account is paused, its data is retained for **30\u202fdays**.  \n8. **Data deletion** \u2013 Once the 30\u2011day retention period ends, the data is **deleted**.\n\nThese steps cover the entire process from the first payment failure up to the eventual deletion of the account\u2019s data.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 556,
+           "completion_tokens": 639,
+           "total_tokens": 1195
+          },
+          "cost_usd": 0.00063717,
+          "latency_ms": 1686.4544000127353,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.97
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1200,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**Step\u2011by\u2011step after a failed payment**\n\n1. **Initial failure** \u2013 The payment does not go through.  \n2. **First retry** \u2013 Acme Cloud automatically retries the payment **3\u202fdays** after the failure.  \n3. **Second retry** \u2013 If the first retry also fails, a second automatic retry is made **7\u202fdays** after the original failure (i.e., 4\u202fdays after the first retry).  \n4. **Account suspension** \u2013 When the second retry fails, the account is **suspended**.  \n5. **Projects stay online** \u2013 After suspension, all projects remain online for an additional **5\u202fdays**.  \n6. **Account pause** \u2013 After those 5\u202fdays the account is placed in a **paused** state.  \n7. **Data retention during pause** \u2013 While the account is paused, its data is retained for **30\u202fdays**.  \n8. **Data deletion** \u2013 Once the 30\u2011day retention period ends, the data is **deleted**.\n\nThese steps cover the entire process from the first payment failure up to the eventual deletion of the account\u2019s data.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 556,
+         "completion_tokens": 639,
+         "total_tokens": 1195
+        },
+        "cost_usd": 0.00063717,
+        "latency_ms": 1700.690800033044
+       },
+       "confidence": {
+        "overall": 0.878,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 0.97,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.6708333333333333,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 0.97, retrieval grounding 0.67, answer quality 1.00 -> 0.88, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.88 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "medium",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.878,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 0.97,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.6708333333333333,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 0.97, retrieval grounding 0.67, answer quality 1.00 -> 0.88, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "medium",
+     "models_used": [
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 556,
+      "completion_tokens": 639,
+      "total_tokens": 1195
+     },
+     "total_cost_usd": 0.00063717,
+     "total_latency_ms": 1876.0635000071488,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:01:46.655621Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F09",
+   "category": "moderate_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 4,
+   "started_at": "2026-12-05T08:01:48.660739Z",
+   "success": true,
+   "error": null,
+   "answer": "Based on the provided context, here is the step-by-step sequence:\n\n1. **Payment fails** (Day 0).\n2. **First retry** after 3 days (Day 3).\n3. **Second retry** after 7 more days (Day 10).\n4. **Account suspended** \u2014 this happens after the second failed retry.\n5. **Projects stay online** for a further 5 days (Day 15).\n6. **Projects paused** (Day 15).\n7. **Data deleted** 30 days after the account is paused (Day 45).\n\nSo from the initial failed payment to full data deletion, approximately 45 days elapse, assuming both retries also fail.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.8333,
+    "facts_found": [
+     "first retry after 3 days",
+     "the account is suspended",
+     "projects stay online 5 more days",
+     "projects are then paused",
+     "data kept 30 days before deletion"
+    ],
+    "facts_missing": [
+     "second retry after 7 days"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 45649.3,
+   "cost_usd": 0.006469600000000001,
+   "input_tokens": 1152,
+   "output_tokens": 1387,
+   "total_tokens": 2539,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 2,
+     "input_tokens": 1152,
+     "output_tokens": 1387,
+     "cost_usd": 0.006469600000000001
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7601507306098938,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 1,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.8,
+     "ms": 178.494,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.6,
+     "ms": 191.032,
+     "passages": 4,
+     "best_score": 0.7601507306098938,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 191.8,
+     "ms": 2230.267,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 2230.2,
+     "http_attempts": 1,
+     "prompt_tokens": 546,
+     "completion_tokens": 1000,
+     "cost_usd": 0.0044368,
+     "finish_reason": "length",
+     "incomplete": true,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 1000,
+      "prompt_tokens": 546,
+      "total_tokens": 1546,
+      "completion_time": 2.023486849,
+      "completion_tokens_details": {
+       "reasoning_tokens": 735
+      },
+      "prompt_time": 0.04002232,
+      "prompt_tokens_details": null,
+      "queue_time": 0.073930159,
+      "total_time": 2.063509169
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "933",
+      "x-ratelimit-reset-requests": "1h36m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6668",
+      "x-ratelimit-reset-tokens": "9.99s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 2422.1,
+     "ms": 43227.358,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 43227.3,
+     "http_attempts": 2,
+     "prompt_tokens": 606,
+     "completion_tokens": 387,
+     "cost_usd": 0.0020328,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": "low",
+     "provider_usage": {
+      "completion_tokens": 387,
+      "prompt_tokens": 606,
+      "total_tokens": 993,
+      "completion_time": 0.733299272,
+      "completion_tokens_details": {
+       "reasoning_tokens": 219
+      },
+      "prompt_time": 0.045945408,
+      "prompt_tokens_details": null,
+      "queue_time": 0.239844641,
+      "total_time": 0.77924468
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "932",
+      "x-ratelimit-reset-requests": "1h37m55.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6577",
+      "x-ratelimit-reset-tokens": "49.019s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_a0668de49fce",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023848000000000003,
+       "estimated_max_cost_usd": 0.0049272,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023848000000000003,
+     "estimated_max_cost_usd": 0.0049272,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_a0668de49fce",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.76, 0.72, 0.67, 0.66; minimum 0.35) from 05_billing_and_refunds.md, 04_security_and_data.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 191.04519998654723,
+       "documents": [
+        {
+         "doc_id": "05_billing_and_refunds.md::2",
+         "content": "Acme Cloud: Billing and Refunds - Failed payments\nIf a payment fails, Acme Cloud retries after 3 days and again after 7 days. After the second\nfailed retry the account is suspended: projects stay online for a further 5 days and are\nthen paused. Data in a paused account is kept for 30 days before deletion.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.7601507306098938
+        },
+        {
+         "doc_id": "04_security_and_data.md::5",
+         "content": "Acme Cloud: Security and Data Handling - Data deletion\nWhen a customer deletes a project, the data is removed from live systems within 24 hours and\nfrom all backups within 35 days. When an account is closed, all data is deleted within 60\ndays.",
+         "source": "04_security_and_data.md",
+         "score": 0.7206043004989624
+        },
+        {
+         "doc_id": "05_billing_and_refunds.md::3",
+         "content": "Acme Cloud: Billing and Refunds - Refund policy\nMonthly plans can be refunded in full within 7 days of the first payment. After that, monthly\npayments are not refundable, but the plan stays active until the end of the paid month.\n\nAnnual plans can be refunded in full within 30 days of payment. After 30 days, the unused\nfull months are refunded minus a 15% early-termination fee.\n\nOverage charges and one-off add-ons are never refundable.\n\nRefunds are returned to the original payment method within 5 to 10 business days.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.6701140403747559
+        },
+        {
+         "doc_id": "05_billing_and_refunds.md::6",
+         "content": "Acme Cloud: Billing and Refunds - Cancelling\nAn account Owner can cancel at any time from the billing page. Cancelling stops future\ncharges; it does not trigger a refund outside the refund windows above.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.6553642153739929
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.7601507306098938
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Based on the provided context, here is the step-by-step sequence:\n\n1. **Payment fails** (Day 0).\n2. **First retry** after 3 days (Day 3).\n3. **Second retry** after 7 more days (Day 10).\n4. **Account suspended** \u2014 this happens after the second failed retry.\n5. **Projects stay online** for a further 5 days (Day 15).\n6. **Projects paused** (Day 15).\n7. **Data deleted** 30 days after the account is paused (Day 45).\n\nSo from the initial failed payment to full data deletion, approximately 45 days elapse, assuming both retries also fail.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 1152,
+        "completion_tokens": 1387,
+        "total_tokens": 2539
+       },
+       "cost_usd": 0.006469600000000001,
+       "latency_ms": 45457.4566000374,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 3,
+       "recovery": "The first answer was cut off at the 1000-token output limit, which cannot be raised for this model. The question was sent once more to the same model, asking for at most about 172 words and with reasoning effort 'low' instead of 'medium'. That answer is complete.",
+       "model_calls": 2,
+       "reused": false
+      }
+     ],
+     "answer": "Based on the provided context, here is the step-by-step sequence:\n\n1. **Payment fails** (Day 0).\n2. **First retry** after 3 days (Day 3).\n3. **Second retry** after 7 more days (Day 10).\n4. **Account suspended** \u2014 this happens after the second failed retry.\n5. **Projects stay online** for a further 5 days (Day 15).\n6. **Projects paused** (Day 15).\n7. **Data deleted** 30 days after the account is paused (Day 45).\n\nSo from the initial failed payment to full data deletion, approximately 45 days elapse, assuming both retries also fail.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 1152,
+      "completion_tokens": 1387,
+      "total_tokens": 2539
+     },
+     "cost_usd": 0.006469600000000001,
+     "latency_ms": 45648.96610000869
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

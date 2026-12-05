@@ -1,0 +1,1695 @@
+﻿set,query_id,category,source,approach,order,success,correct,completeness,facts_missing,forbidden_found,latency_ms,cost_usd,input_tokens,output_tokens,total_tokens,reasoning_tokens,reasoning_reported_calls,model_calls,model_call_events,calls_small,calls_medium,calls_large,wait_before_s,resent_calls,resend_wait_ms,model_wall_ms,provider_total_ms,provider_queue_ms,provider_compute_ms,retrieval_ran,passages_used,best_relevance,retrievals,retrieval_ms,retrieval_net_ms,kb_probe_ms,kb_probe_net_ms,embeddings,embedding_ms,tool_used,verifier_used,verifier_calls,verifier_cost_usd,verifier_tokens,verifier_ms,escalations,fallbacks,failed_calls,rate_limited,answer_model,routes,error,answer,level,risk,needs_retrieval,needs_tools,needs_verification,recommended_tier,estimator,estimate_ms,estimate_local_ms,estimator_llm_calls,estimator_cost_usd,estimator_tokens,estimator_llm_ms,tiebreak_for_cutoff,tiebreak_for_risk,risk_check_ms,risk_check_net_ms,risk_method,risk_unclear,graph_ms,confidence_ms,decision_ms,attempts,first_tier,final_tier,first_attempt_cost_usd,first_attempt_answer_cost_usd,first_attempt_verifier_cost_usd,later_attempts_cost_usd,later_attempts_tokens,later_attempts_ms,first_attempt_correct,recovery_calls,answer_status,termination_reason,confidence,decisions,expected_level,level_ok,expected_high_risk,risk_ok,expected_retrieval,retrieval_ok,expected_tool,tool_ok
+original,B01,simple_factual,general knowledge,always_small,1,True,True,1.0,,,1547.7,3.07e-05,134,22,156,5,1,1,1,1,0,0,0.0,0,0,1544.517,29.920749999999998,364.94615600000003,29.920749999999998,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,Paris,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B01,simple_factual,general knowledge,always_large,2,True,True,1.0,,,428.7,0.0006432,99,141,240,45,1,1,1,0,0,1,2.0,0,0,428.318,275.962572,49.925416,275.96257199999997,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"The capital of France is Paris. It is the largest city in France and serves as the country's political, economic, and cultural center. Paris is located in north-central France along the Seine River and has been the capital since the late 10th century. It is home to iconic landmarks such as the Eiffel Tower, the Louvre Museum, Notre-Dame Cathedral, and the Arc de Triomphe.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B01,simple_factual,general knowledge,fixed_large_rag,3,True,True,1.0,,,748.8,0.0006792,99,150,249,39,1,1,1,0,0,1,62.0,0,0,577.978,312.66869,51.810525000000005,312.66868999999997,True,0,,1,170.121,6.807000000000016,0.0,0.0,1,163.314,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"The capital of France is Paris. Located along the Seine River in the north-central part of the country, Paris has served as France's political and administrative capital for centuries. It is home to the Élysée Palace (the presidential residence), the French National Assembly, and the Senate, making it the seat of the French government. Paris is also one of the world's most visited cities, renowned for landmarks such as the Eiffel Tower, the Louvre Museum, and Notre-Dame Cathedral.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B01,simple_factual,general knowledge,neuroroute,4,True,True,1.0,,,734.5,3.07e-05,134,22,156,5,1,1,1,1,0,0,62.0,0,0,517.425,29.133569,365.439271,29.133568999999998,False,0,,0,0.0,0.0,4.579,4.579,1,210.328,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,direct_small,,Paris,simple,low,False,False,False,small,rules,215.993,215.993,0,0.0,0,0.0,False,False,210.632,0.30400000000000205,none,False,0.325,0.113,0.041,1,small,small,3.07e-05,3.07e-05,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,False,True,,
+original,B02,simple_factual,general knowledge,always_large,1,True,True,1.0,,,552.6,0.0007936,102,178,280,52,1,1,1,0,0,1,2.0,0,0,552.266,457.515334,67.281891,457.515334,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"The novel *Pride and Prejudice* was written by **Jane Austen**, an English novelist. It was first published in 1813. Austen (1775–1817) is one of the most celebrated authors in English literature, known for her sharp social commentary, wit, and exploration of class, marriage, and individual growth. *Pride and Prejudice* is her most famous work, following the character Elizabeth Bennet as she navigates relationships and societal expectations in early 19th-century England.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B02,simple_factual,general knowledge,fixed_large_rag,2,True,True,1.0,,,670.3,0.0006656,102,146,248,52,1,1,1,0,0,1,62.0,0,0,500.356,304.23424700000004,51.451950000000004,304.23424700000004,True,0,,1,169.412,5.8910000000000196,0.0,0.0,1,163.521,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,The novel *Pride and Prejudice* was written by **Jane Austen**. It was first published in 1813. Jane Austen (1775–1817) was an English novelist known for her sharp social commentary and wit. *Pride and Prejudice* is her most famous work and one of the most widely read novels in the English language.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B02,simple_factual,general knowledge,neuroroute,3,True,True,1.0,,,577.4,3.5e-05,136,33,169,6,1,1,1,1,0,0,62.0,0,0,344.501,40.050126999999996,156.33655299999998,40.050126999999996,False,0,,0,0.0,0.0,4.74,4.74,1,226.448,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,direct_small,,Pride and Prejudice was written by Jane Austen.,simple,low,False,False,False,small,rules,231.775,231.775,0,0.0,0,0.0,False,False,226.732,0.2839999999999918,none,False,0.185,0.182,0.053,1,small,small,3.5e-05,3.5e-05,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,False,True,,
+original,B02,simple_factual,general knowledge,always_small,4,True,True,1.0,,,265.8,3.751999999999999e-05,136,40,176,9,1,1,1,1,0,0,3.09,0,0,265.06,50.800914000000006,161.575164,50.800914000000006,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,The novel *Pride and Prejudice* was written by Jane Austen.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B03,calculator,arithmetic,fixed_large_rag,1,True,True,1.0,,,685.4,0.0008616,102,195,297,122,1,1,1,0,0,1,2.0,0,0,488.926,392.134606,51.521681,392.134606,True,0,,1,195.876,6.739000000000004,0.0,0.0,1,189.137,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"17 × 23 = 391
+
+You can verify this by breaking it down: 17 × 20 = 340, and 17 × 3 = 51, so 340 + 51 = 391.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B03,calculator,arithmetic,neuroroute,2,True,True,1.0,,,530.9,4.789e-05,161,57,218,40,1,1,1,1,0,0,62.0,0,0,513.769,71.972058,316.656224,71.97205799999999,False,0,,0,0.0,0.0,2.066,2.066,1,14.1,True,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,tool_small,,391,simple,low,False,True,False,small,rules,16.591,16.591,0,0.0,0,0.0,False,False,14.318,0.21799999999999997,none,False,0.107,0.047,0.018,1,small,small,4.789e-05,4.789e-05,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,False,True,True,True
+original,B03,calculator,arithmetic,always_small,3,True,True,1.0,,,443.7,3.2670000000000004e-05,135,27,162,10,1,1,1,1,0,0,2.46,0,0,443.517,34.796676999999995,368.239918,34.796676999999995,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,391,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B03,calculator,arithmetic,always_large,4,True,True,1.0,,,394.5,0.0008656,102,196,298,122,1,1,1,0,0,1,2.0,0,0,394.047,299.83406099999996,66.212757,299.83406099999996,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"17 × 23 = 391
+
+You can verify this by breaking it down:
+- 17 × 20 = 340
+- 17 × 3 = 51
+- 340 + 51 = 391",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B04,calculator,arithmetic,neuroroute,1,True,True,1.0,,,747.1,4.135e-05,167,36,203,17,1,1,1,1,0,0,62.0,0,0,579.839,46.676768,367.314786,46.67676800000001,False,0,,0,0.0,0.0,3.831,3.831,1,161.504,True,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,tool_small,,188594797,simple,low,False,True,False,small,rules,166.134,166.134,0,0.0,0,0.0,False,False,161.897,0.3930000000000007,none,False,0.283,0.102,0.036,1,small,small,4.135e-05,4.135e-05,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,False,True,True,True
+original,B04,calculator,arithmetic,always_small,2,True,True,1.0,,,449.9,6.865e-05,137,126,263,105,1,1,1,1,0,0,2.55,0,0,449.54,140.210947,256.071436,140.210947,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"188,594,797",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B04,calculator,arithmetic,always_large,3,True,True,1.0,,,968.0,0.0018696,107,446,553,411,1,1,1,0,0,1,2.0,0,0,967.584,867.420387,47.730594,867.420387,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"48271 × 3907 = 188,594,797",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B04,calculator,arithmetic,fixed_large_rag,4,True,True,1.0,,,1336.8,0.0020736,107,497,604,348,1,1,1,0,0,1,62.0,0,0,1144.387,954.311936,52.617276,954.311936,True,0,,1,191.873,5.7879999999999825,0.0,0.0,1,186.085,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"To compute 48271 × 3907:
+
+- 48271 × 3000 = 144,813,000
+- 48271 × 900 = 43,443,900
+- 48271 × 7 = 337,897
+
+Adding these: 144,813,000 + 43,443,900 + 337,897 = **188,594,797**",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B05,document,02_api_rate_limits.md,always_small,1,True,False,0.0,600 requests per minute,,727.2,0.00012858,138,292,430,263,1,1,1,1,0,0,2.0,0,0,726.996,313.69629199999997,366.38097200000004,313.69629199999997,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,The Pro plan allows up to **60 requests per minute**.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B05,document,02_api_rate_limits.md,always_large,2,True,False,0.0,600 requests per minute,,1036.5,0.0018824,103,450,553,262,1,1,1,0,0,1,59.28,0,0,1036.223,862.084789,47.997148,862.084789,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I'm unable to give a definitive answer because ""the Pro plan"" could refer to many different services or products (e.g., OpenAI, Stripe, GitHub, various SaaS platforms, API providers, etc.), each with its own rate limits.
+
+Could you clarify which specific service or product's Pro plan you're asking about? For example:
+
+- **OpenAI API** – uses tiered rate limits (e.g., Tier 1, Tier 2, etc.) rather than a ""Pro plan.""
+- **GitHub** – has rate limits that vary by authentication method.
+- **A specific SaaS or API provider** – many use ""Pro"" as a pricing tier name with set RPM (requests per minute) limits.
+
+If you let me know the exact product or service, I can provide the precise requests-per-minute allowance for its Pro tier.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B05,document,02_api_rate_limits.md,neuroroute,3,True,True,1.0,,,719.9,0.00010164,528,33,561,7,1,1,1,1,0,0,62.0,0,0,698.852,244.50349599999998,256.496961,244.503496,True,4,0.6993026733398438,1,4.438,4.438,1.688,1.688,1,13.784,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,The Pro plan allows 600 requests per minute.,simple,low,True,False,False,small,rules,15.912,15.912,0,0.0,0,0.0,False,False,14.008,0.22399999999999842,none,False,0.173,0.099,0.02,1,small,small,0.00010164,0.00010164,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,True,True,,
+original,B05,document,02_api_rate_limits.md,fixed_large_rag,4,True,True,1.0,,,433.0,0.0008712,534,111,645,62,1,1,1,0,0,1,2.0,0,0,413.146,265.174957,52.526986,265.174957,True,4,0.6993026733398438,1,19.564,6.925000000000001,0.0,0.0,1,12.639,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"According to the Acme Cloud API Rate Limits documentation, the Pro plan allows **600 requests per minute** (and 250,000 requests per day).",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B06,document,01_plans_and_pricing.md,always_large,1,True,False,0.0,21 days,,870.8,0.0014416,102,340,442,186,1,1,1,0,0,1,62.0,0,0,870.212,664.698702,59.847024,664.698702,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have any information about a cloud service called ""Acme Cloud."" ""Acme"" is a commonly used placeholder name in examples and fictional scenarios, and I'm not aware of a real, established cloud provider by that name with a documented free trial period.
+
+If ""Acme Cloud"" is a real product you're referring to, it may be a smaller or newer service that I don't have details on, or it may go by a slightly different name. I'd recommend checking the official website or documentation for that specific service to confirm its free trial length.
+
+If you could provide additional context—such as a website URL or more details about the service—I'd be happy to help further.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B06,document,01_plans_and_pricing.md,neuroroute,2,True,True,1.0,,,866.9,0.00012286000000000003,638,40,678,13,1,1,1,1,0,0,62.0,0,0,638.786,74.427346,317.238633,74.427346,True,4,0.8337352871894836,1,12.335,12.335,3.543,3.543,1,208.594,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,The Acme Cloud free trial lasts 21 days.,simple,low,True,False,False,small,rules,212.671,212.671,0,0.0,0,0.0,False,False,208.876,0.2820000000000107,none,False,0.312,0.175,0.033,1,small,small,0.00012286000000000003,0.00012286000000000003,0,0,0,0,True,0,accepted,confidence_met,0.983,accept,simple,True,False,True,True,True,,
+original,B06,document,01_plans_and_pricing.md,fixed_large_rag,3,True,True,1.0,,,652.3,0.000944,645,107,752,58,1,1,1,0,0,1,2.0,0,0,444.439,279.407693,48.246676,279.407693,True,4,0.8337352871894836,1,207.33,13.853000000000009,0.0,0.0,1,193.477,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"According to the Acme Cloud Plans and Pricing documentation, new accounts get a **21-day free trial** of the Pro plan. No credit card is required to start the trial.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B06,document,01_plans_and_pricing.md,always_small,4,True,False,0.0,21 days,,505.5,4.021e-05,137,47,184,20,1,1,1,1,0,0,3.55,0,0,505.193,55.123422999999995,367.36202699999996,55.123423,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,The Acme Cloud free trial lasts 30 days.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B07,document,04_security_and_data.md,neuroroute,1,True,True,1.0,,,816.1,0.00011232000000000001,504,74,578,6,1,1,1,1,0,0,57.92,0,0,632.098,103.88082399999999,368.870612,103.88082399999999,True,4,0.8391704559326172,1,13.578,13.578,3.756,3.756,1,162.58,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,"Acme Cloud projects can store their data in one of four regions: Mumbai, Frankfurt, Virginia, or Singapore. The region selected at project creation cannot be changed later; to move data to a different region a new project must be created and the data migrated.",simple,low,True,False,False,small,rules,167.113,167.113,0,0.0,0,0.0,False,False,162.98,0.39999999999997726,none,False,0.286,0.333,0.05,1,small,small,0.00011232000000000001,0.00011232000000000001,0,0,0,0,True,0,accepted,confidence_met,0.955,accept,simple,True,False,True,True,True,,
+original,B07,document,04_security_and_data.md,fixed_large_rag,2,True,True,1.0,,,762.9,0.0011928,491,200,691,106,1,1,1,0,0,1,2.0,0,0,570.09,464.520944,52.527434,464.520944,True,4,0.8391704559326172,1,190.398,8.607,0.0,0.0,1,181.791,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"According to the Acme Cloud documentation, customers can choose one of four regions when creating a project: **Mumbai, Frankfurt, Virginia, or Singapore**. Data never leaves the chosen region unless the customer enables cross-region backups.
+
+No, a project's region **cannot be changed after creation**. To move to a different region, the customer must create a new project in the desired region and migrate the data.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B07,document,04_security_and_data.md,always_small,3,True,False,0.2,Mumbai; Frankfurt; Virginia; Singapore,,458.2,7.444e-05,152,135,287,32,1,1,1,1,0,0,3.15,0,0,457.768,151.15921,254.71030900000002,151.15921,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"Acme Cloud projects can store data in the following regions: North America (US‑East, US‑West), Europe (EU‑Central, EU‑West), Asia‑Pacific (AP‑East, AP‑West), and Australia (AU‑East).  
+
+Once a project is created, its data‑storage region is fixed and cannot be changed. New projects must be created in the desired region if a different location is required.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B07,document,04_security_and_data.md,always_large,4,True,False,0.2,Mumbai; Frankfurt; Virginia; Singapore,,1730.4,0.0022616,117,542,659,261,1,1,1,0,0,1,58.38,0,0,1729.868,1528.768131,61.527627,1528.7681309999998,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have specific, verified information about a cloud service called ""Acme Cloud."" ""Acme"" is a common placeholder name used in examples, textbooks, and fictional scenarios, and it does not correspond to a widely recognized real-world cloud provider in my knowledge base.
+
+If this refers to a specific course, textbook, or internal platform you're studying, the answer would depend on that particular material's definitions. Typically, in such educational or example contexts:
+
+- **Regions** might be listed as a small set (e.g., ""US-East,"" ""US-West,"" ""EU-Central,"" ""AP-Southeast"") or as a generic list of geographic zones.
+- **Region changeability** is often stated as either ""the region is fixed at creation and cannot be changed"" (a common design constraint in real clouds like AWS, Azure, or GCP for certain resources) or ""the region can be changed via the project settings.""
+
+However, I cannot confirm the exact regions or the changeability policy for a service specifically named ""Acme Cloud"" without the source material you're referencing.
+
+If you can share the specific document, course, or platform this question comes from, I'd be happy to help interpret the answer more precisely. Otherwise, I'd rather flag my uncertainty than risk giving you fabricated details.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B08,moderate_reasoning,"01_plans_and_pricing.md, 02_api_rate_limits.md",fixed_large_rag,1,True,True,1.0,,,1772.4,0.00286,650,585,1235,219,1,1,1,0,0,1,62.0,0,0,1545.83,1213.052077,67.556796,1213.052077,True,4,0.7276855111122131,1,222.554,10.381,0.0,0.0,1,212.173,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"Based on the Acme Cloud knowledge base:
+
+**Monthly Price**
+- Starter: $12/month
+- Pro: $49/month
+
+**API Rate Limits (per API key)**
+- Starter: 60 requests/minute, 10,000 requests/day; up to 5 keys
+- Pro: 600 requests/minute, 250,000 requests/day; up to 25 keys
+
+**Which suits a small startup?**
+
+For a typical small startup building and iterating on a product, **Pro** is the better fit. Here's why:
+
+- **Headroom:** Pro's 600 req/min and 250,000 req/day caps are 10× and 25× Starter's, respectively. A startup's traffic and internal tooling can spike quickly; hitting Starter's 10,000 daily cap would throttle development and user-facing features.
+- **Multiple keys:** 25 API keys (vs. 5) let different teams, environments (dev/staging/prod), or services authenticate independently without sharing a single key.
+- **Cost:** At $49/month the step up from $12 is modest, and paying annually knocks off another 20%, bringing it to roughly $39/month.
+- **Extras:** Pro also adds email support and automatic daily backups (14-day retention), which a small team without dedicated DevOps would value.
+
+Starter makes sense only for a solo developer or a hobby project with very light API usage. Once a startup has a few engineers and a live product, Pro's limits and support are the safer, more practical choice.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B08,moderate_reasoning,"01_plans_and_pricing.md, 02_api_rate_limits.md",always_small,2,True,False,0.25,Starter $12; Starter 60 requests per minute; Pro 600 requests per minute,,469.5,9.602e-05,154,194,348,35,1,1,1,1,0,0,2.0,0,0,469.016,248.324456,165.40210299999998,248.324456,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Acme Cloud Plans**
+
+| Plan | Monthly Price | API Rate Limit |
+|------|---------------|----------------|
+| Starter | $49 | 5 000 requests per month |
+| Pro | $199 | 200 000 requests per month |
+
+**Which suits a small startup?**  
+A small startup typically has limited traffic and budget. The Starter plan’s $49/month price and 5 000‑request cap are usually sufficient for early‑stage usage, allowing the team to validate the product without overspending. If the startup expects rapid growth or higher API usage, the Pro plan’s larger limit would be warranted, but for most small startups the Starter plan is the most cost‑effective fit.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B08,moderate_reasoning,"01_plans_and_pricing.md, 02_api_rate_limits.md",always_large,3,True,False,0.0,Starter $12; Pro $49; Starter 60 requests per minute; Pro 600 requests per minute,,1341.2,0.0021352,119,510,629,170,1,1,1,0,0,1,59.52,0,0,1340.683,1022.060939,86.540893,1022.060939,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have any information about a real service called ""Acme Cloud."" ""Acme"" is a well-known placeholder name used in examples, tutorials, and fictional scenarios, and I'm not aware of an actual cloud provider by that name with published Starter and Pro plans.
+
+Because I can't verify specific monthly prices or API rate limits for this product, I won't invent numbers that could mislead you.
+
+**What I can offer instead:**
+
+If you're evaluating cloud plans for a small startup, here are the general factors to weigh:
+
+- **Monthly price:** Look for a tier that keeps fixed costs low while your user base is small. A plan in the $10–$50/month range is typical for early-stage startups.
+- **API rate limits:** Ensure the limit (e.g., requests per minute or per day) comfortably exceeds your projected peak traffic with some headroom, so you're not throttled during growth spikes.
+- **Scalability:** Check whether you can upgrade mid-cycle without downtime or data migration.
+- **Free tier / trial:** A free tier lets you validate the platform before committing.
+
+**General recommendation for a small startup:** Start with the lower-priced tier (the ""Starter""-equivalent) to minimize burn rate, then upgrade to the higher tier (""Pro""-equivalent) once your API usage consistently approaches the lower plan's rate limit.
+
+If ""Acme Cloud"" is a real internal or niche product you're working with, please share its pricing page or documentation, and I'll be happy to do a side-by-side comparison.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B08,moderate_reasoning,"01_plans_and_pricing.md, 02_api_rate_limits.md",neuroroute,4,True,True,1.0,,,1437.0,0.00043003,634,311,945,88,1,1,1,0,1,0,62.0,0,0,1233.444,693.251945,369.293208,693.251945,True,4,0.7276855111122131,1,17.743,17.743,4.319,4.319,1,177.916,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-120b,rag_medium,,"**Monthly price**  
+- **Starter:** $12 per month.  
+- **Pro:** $49 per month.
+
+**API rate limits** (per API key)  
+- **Starter:** 60 requests per minute, 10,000 requests per day.  
+- **Pro:** 600 requests per minute, 250,000 requests per day.
+
+**Which plan fits a small startup?**  
+A small startup typically needs a low‑cost entry point and modest API usage. The Starter plan’s $12/month price is far cheaper, and its 60 req/min / 10 k req/day limits are sufficient for early‑stage applications that don’t experience heavy traffic. If the startup anticipates rapid growth, higher traffic, or needs more frequent API calls, the Pro plan’s larger limits (600 req/min, 250 k req/day) might be justified despite the higher cost. For most nascent startups, the Starter plan offers the right balance of cost and capability.",moderate,low,True,False,False,medium,rules,183.011,183.011,0,0.0,0,0.0,False,False,178.267,0.3509999999999991,none,False,0.456,1.288,0.064,1,medium,medium,0.00043003,0.00043003,0,0,0,0,True,0,accepted,confidence_met,0.871,accept,moderate,True,False,True,True,True,,
+original,B09,moderate_reasoning,02_api_rate_limits.md,always_small,1,True,True,0.5,32-second maximum wait; five retries; 429 responses are not billed,,598.9,8.456e-05,148,165,313,5,1,1,1,1,0,0,2.0,0,0,598.322,175.406293,371.083341,175.406293,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"When an Acme Cloud API key exceeds its rate limit, the service responds with **HTTP 429 Too Many Requests**. The response includes a `Retry-After` header (in seconds) indicating how long the client must wait before sending another request. The client should:
+
+1. Read the `Retry-After` value (or use a default back‑off if absent).  
+2. Pause for that duration.  
+3. Retry the request, optionally using exponential back‑off for subsequent failures.  
+4. If the request still fails after a reasonable number of retries, report the error to the user or log it for investigation.
+
+This ensures compliance with the rate‑limit policy and avoids unnecessary traffic.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B09,moderate_reasoning,02_api_rate_limits.md,fixed_large_rag,2,True,True,1.0,,,1115.1,0.0019928,581,382,963,150,1,1,1,0,0,1,2.0,0,0,879.475,770.722081,52.933923,770.722081,True,4,0.8312014937400818,1,234.863,13.195999999999998,0.0,0.0,1,221.667,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"When an Acme Cloud API key exceeds its rate limit, the request receives an HTTP status **429** response that includes a `Retry-After` header specifying the number of seconds the client should wait before retrying. Importantly, requests that receive a 429 are **not billed** and **do not count** toward the daily request total.
+
+**Recommended retry strategy (exponential backoff):**
+
+1. Wait **1 second**, then retry.
+2. If still rate-limited, wait **2 seconds**, then retry.
+3. Wait **4 seconds**, then retry.
+4. Wait **8 seconds**, then retry.
+5. Wait **16 seconds**, then retry.
+6. Wait **32 seconds** (the maximum backoff), then retry.
+
+After **five failed retries** (i.e., the request has been attempted a total of six times including the original), the client should **report the request as failed** rather than continuing to retry.
+
+This information comes directly from the Acme Cloud API Rate Limits documentation.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B09,moderate_reasoning,02_api_rate_limits.md,always_large,3,True,True,0.6667,32-second maximum wait; 429 responses are not billed,,1774.7,0.0026024,113,628,741,257,1,1,1,0,0,1,62.0,0,0,1774.248,1235.955089,58.942423,1235.955089,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have specific documentation for an ""Acme Cloud API."" ""Acme"" is a common placeholder name in examples, so this may be a fictional or internal service. That said, here is what typically happens with API rate limits and standard retry guidance:
+
+**When the limit is exceeded:**
+- The API returns an HTTP **429 Too Many Requests** response (sometimes 503).
+- The response body usually includes a message like ""rate limit exceeded"" and may specify the reset window.
+- A **Retry-After** header is often included, indicating how many seconds to wait before retrying.
+- No partial processing occurs; the request is rejected entirely.
+
+**How a client should retry:**
+1. **Check the Retry-After header** first. If present, wait that many seconds before retrying.
+2. **Use exponential backoff with jitter** if no header is provided: wait 1 s, then 2 s, then 4 s, etc., adding random jitter to avoid thundering-herd effects.
+3. **Cap the number of retries** (commonly 3–5 attempts) to avoid infinite loops.
+4. **Respect idempotency**: only retry idempotent requests (GET, PUT with idempotency keys) safely. For non-idempotent POSTs, confirm the operation didn't partially succeed before retrying.
+5. **Monitor for persistent 429s** and alert if the limit is hit repeatedly, indicating a need for a higher-tier plan or request-batching.
+
+If ""Acme Cloud"" is a real internal or niche service, consult its specific developer documentation for exact headers, error codes, and backoff recommendations.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B09,moderate_reasoning,02_api_rate_limits.md,neuroroute,4,True,True,1.0,,,796.1,0.00015446,574,158,732,6,1,1,1,1,0,0,62.0,0,0,596.651,207.340743,243.201515,207.340743,True,4,0.8312014937400818,1,13.598,13.598,4.902,4.902,1,178.391,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,"When an Acme Cloud API key exceeds its rate limit, the request receives an HTTP 429 status code. The response includes a `Retry-After` header that specifies the number of seconds the client should wait before retrying. Requests that hit 429 are not billed and do not count toward the daily total.  
+
+Clients should retry the request using exponential back‑off: wait 1 second, then 2 seconds, then 4 seconds, up to a maximum of 32 seconds between attempts. After five consecutive failed retries, the request should be reported as failed.  
+
+This behavior is described in the Acme Cloud API Rate Limits documentation.",simple,low,True,False,False,small,rules,184.165,184.165,0,0.0,0,0.0,False,False,178.855,0.46399999999999864,none,False,0.303,0.586,0.039,1,small,small,0.00015446,0.00015446,0,0,0,0,True,0,accepted,confidence_met,0.969,accept,moderate,False,False,True,True,True,,
+original,B10,moderate_reasoning,general knowledge,fixed_large_rag,1,True,True,1.0,,,1349.7,0.0019984,108,478,586,126,1,1,1,0,0,1,2.0,0,0,1101.515,953.2865879999999,93.82007300000001,953.2865879999999,True,0,,1,247.579,10.299000000000007,0.0,0.0,1,237.28,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"A **process** is an independent execution unit with its own virtual memory space, file descriptors, and resources. Each process is isolated from others, so a crash in one doesn't affect another. Creating a process is relatively expensive due to memory allocation and context-switching overhead.
+
+A **thread** (lightweight process) is an execution unit *within* a process. All threads in the same process share its address space, heap, and open files. Threads are cheaper to create and switch between, and they can communicate directly by reading/writing shared memory. However, a bug in one thread (e.g., a bad pointer) can corrupt the entire process.
+
+**Key differences:**
+
+- **Memory:** Processes have separate address spaces; threads share one.
+- **Isolation:** Processes are fault-isolated; threads are not.
+- **Overhead:** Thread creation and context switches are cheaper.
+- **Communication:** Processes need IPC (pipes, sockets, shared memory); threads use shared variables (with synchronization like mutexes).
+
+**When to use a process:**
+- You need crash isolation (e.g., a browser running each tab in its own process).
+- You need security boundaries (different users, untrusted code).
+- You're running unrelated programs.
+
+**When to use a thread:**
+- You need tight, low-latency parallelism on shared data (e.g., a web server handling many requests).
+- You want to keep CPU cores busy with independent tasks within one application.
+- The cost of inter-process communication would be prohibitive.
+
+In practice, modern systems often combine both: multiple processes, each containing multiple threads.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B10,moderate_reasoning,general knowledge,always_large,2,True,True,1.0,,,1265.0,0.0020464000000000003,108,490,598,104,1,1,1,0,0,1,62.0,0,0,1264.677,976.437537,52.259999,976.4375369999999,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"**Process**
+A process is an independent execution unit with its own virtual address space, file descriptors, and system resources. Processes are isolated from each other by the OS, so a crash in one doesn't directly corrupt another. Creating a process is relatively expensive (memory allocation, page tables, context-switch overhead).
+
+**Thread**
+A thread is a lightweight execution unit that lives *inside* a process. All threads in the same process share its address space, open files, and global variables. Threads are cheap to create and switch between, but they must coordinate access to shared data (via mutexes, condition variables, etc.) to avoid race conditions. A crash in one thread can take down the entire process.
+
+**Key differences at a glance**
+
+| Aspect | Process | Thread |
+|---|---|---|
+| Memory space | Private | Shared |
+| Creation cost | High | Low |
+| Isolation / fault safety | Strong | Weak |
+| IPC needed to communicate | Yes (pipes, sockets, shared memory) | No (direct shared memory) |
+| Context-switch cost | Higher | Lower |
+
+**When to use which**
+
+- **Use separate processes** when you need strong isolation (security, fault containment), when components are developed independently, or when you want to exploit multiple CPUs without sharing state (e.g., a web server spawning worker processes, a browser with a separate renderer per tab).
+- **Use threads** when tasks are tightly coupled, share large data structures, and need frequent, low-latency communication (e.g., a database engine handling concurrent queries, a game's render + physics + AI loops, a web server's connection-handling workers within one process).
+
+In practice, many systems combine both: multiple processes for isolation, multiple threads per process for parallelism.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B10,moderate_reasoning,general knowledge,neuroroute,3,True,True,1.0,,,933.5,0.00014599,143,338,481,5,1,1,1,1,0,0,62.0,0,0,751.683,367.150351,242.58840700000002,367.150351,False,0,,0,0.0,0.0,11.668,11.668,1,166.752,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,direct_small,,"A **process** is an independent execution context that owns its own memory space, file descriptors, and system resources. Each process runs in isolation; one process cannot directly read or write another’s memory. Processes are heavier: creating, destroying, and context‑switching between them incurs more overhead, but they provide strong protection and fault isolation.
+
+A **thread** is a lightweight unit of execution that shares the same address space and most resources of its parent process. Threads can read and write each other’s data directly, which allows fast communication and low‑latency coordination. However, because they share memory, they must be carefully synchronized to avoid race conditions, and a crash in one thread can bring down the entire process.
+
+**When to use each**
+
+| Scenario | Prefer Process | Prefer Thread |
+|----------|----------------|---------------|
+| Isolation of critical components (e.g., sandboxed services) | ✔ | ✘ |
+| Long‑running tasks that may crash or hang | ✔ | ✘ |
+| Need to use multiple CPU cores with minimal memory overhead | ✔ | ✔ (threads also work) |
+| Shared data structures that must be accessed concurrently | ✘ | ✔ |
+| Inter‑process communication (IPC) with separate security contexts | ✔ | ✘ |
+| Simple parallelism of independent work units | ✔ | ✔ (threads are lighter) |
+
+In practice, use **processes** when you need strong isolation, security, or fault tolerance, and use **threads** when you need fast, shared‑memory communication and lower overhead, provided you manage synchronization correctly.",simple,low,False,False,False,small,rules,179.648,179.648,0,0.0,0,0.0,False,False,167.344,0.5919999999999845,none,False,0.265,1.091,0.056,1,small,small,0.00014599,0.00014599,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,moderate,False,False,True,False,True,,
+original,B10,moderate_reasoning,general knowledge,always_small,4,True,True,1.0,,,774.7,0.00015463,143,362,505,5,1,1,1,1,0,0,3.19,0,0,774.381,411.791566,314.195306,411.791566,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"A **process** is an isolated execution context that has its own virtual address space, system resources (file descriptors, memory, etc.), and a separate scheduling entity. Processes communicate via inter‑process communication (IPC) mechanisms such as pipes, sockets, shared memory, or message queues. Because of isolation, a crash in one process does not directly affect others, but context switches between processes are relatively expensive.
+
+A **thread** (within a process) shares the same address space and many resources of its parent process but has its own stack and program counter. Threads are scheduled independently, so switching between threads is cheaper than between processes. However, because they share memory, a bug in one thread (e.g., a null‑pointer dereference) can corrupt data used by other threads, and synchronization (mutexes, condition variables) is required to avoid race conditions.
+
+**When to use each**
+
+| Scenario | Prefer Process | Prefer Thread |
+|----------|----------------|---------------|
+| Need strong isolation (e.g., running untrusted code, separate security domains) | ✔ | ✖ |
+| Want to use separate OS resources (e.g., distinct file handles, network sockets) | ✔ | ✖ |
+| Need to avoid one component crashing the whole application | ✔ | ✖ |
+| Need high‑throughput, low‑latency parallel work that shares data frequently | ✖ | ✔ |
+| Want lightweight concurrency with minimal overhead | ✖ | ✔ |
+| Must run on a single CPU core and share a lot of state | ✖ | ✔ |
+
+In practice, use processes for isolation and fault tolerance, and use threads for fine‑grained parallelism and shared‑data workloads.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B11,complex_reasoning,general knowledge,always_large,1,True,True,1.0,,,1461.1,0.0028088,126,677,803,265,1,1,1,0,0,1,2.0,0,0,1460.643,1362.401694,47.964721000000004,1362.4016940000001,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"**Trade-offs for a 10-person team**
+
+*Monolith:* Single deploy, simple debugging, low infra cost. Downsides: shared codebase causes merge conflicts, one slow module blocks all scaling, release cadence is coupled.
+
+*Microservices:* Independent scaling/deployment, team ownership clarity, technology flexibility. Downsides: 10 people must now manage N services' CI/CD, monitoring, networking, and data consistency—operational overhead multiplies fast.
+
+**Step-by-step migration (strangler-fig)**
+
+1. **Map bounded contexts** – Identify natural domain boundaries in the monolith.
+2. **Build platform foundations first** – Centralized CI/CD, logging, service discovery, and a lightweight API gateway before extracting anything.
+3. **Extract one low-coupling service** – Pick the least dependent module (e.g., notifications, file storage). Wrap it behind the gateway.
+4. **Redirect traffic** – Route calls to the new service; keep the monolith as a fallback.
+5. **Iterate** – Extract the next service only after the previous one is stable and the team has absorbed the operational learning curve.
+6. **Decompose data** – Move shared tables to service-owned databases only after API boundaries are proven.
+7. **Retire monolith modules** – Remove dead code incrementally.
+
+**Main risks**
+
+- **Operational overload:** 10 people can't sustain 8+ services without a platform engineer.
+- **Distributed debugging:** Latency, partial failures, and eventual consistency are far harder to diagnose.
+- **Coordination cost:** API contracts, versioning, and cross-team communication can slow delivery.
+- **Premature decomposition:** Splitting before contexts are clear creates chatty services and data-ownership confusion.
+- **Big-bang temptation:** Skipping the incremental path risks a months-long rewrite with no working interim state.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B11,complex_reasoning,general knowledge,neuroroute,2,True,True,1.0,,,40948.6,0.006273839999999999,862,1632,2494,1207,3,3,3,0,1,2,62.0,1,36182.833184,40718.489,3365.637967,902.684272,3365.6379669999997,False,0,,0,0.0,0.0,6.09,6.09,1,219.539,False,True,1,0.00033624,784,820.517,0,0,0,False,qwen/qwen3.8-27b,large+verifier,,"**Trade-offs for a 10-person team**
+
+*Monolith advantages:* simpler deployment, easier debugging, lower ops overhead, faster iteration for small teams.
+*Monolith disadvantages:* tight coupling, scaling bottlenecks, team merge conflicts, single point of failure.
+
+*Microservices advantages:* independent scaling, team autonomy, technology flexibility, fault isolation.
+*Microservices disadvantages:* distributed-system complexity, higher infra cost, network latency, harder observability.
+
+**Verdict:** For 10 people, a monolith (or modular monolith) is usually the better default. Microservices add coordination overhead that small teams struggle to absorb.
+
+**Migration strategy (if needed)**
+
+1. **Modularize the monolith** — enforce clear internal boundaries (packages/modules) with defined interfaces.
+2. **Identify extraction candidates** — pick a self-contained domain with low coupling (e.g., notifications, reporting).
+3. **Strangle the monolith** — route traffic to the new service via an API gateway or feature flag.
+4. **Migrate data** — use dual-writes or event-driven sync; avoid big-bang data migration.
+5. **Decommission** — remove the old code path once the new service is stable.
+6. **Repeat** — extract one module at a time; never more than one in flight.
+
+**Main risks**
+
+- **Distributed complexity:** network failures, partial outages, eventual consistency.
+- **Team bandwidth:** 10 people split across services leaves little slack for incidents.
+- **Operational cost:** more CI/CD pipelines, monitoring, and on-call burden.
+- **Premature optimization:** extracting services before domain boundaries are clear creates rework.",complex,low,False,False,True,large,rules,226.853,226.853,0,0.0,0,0.0,False,False,219.926,0.38700000000000045,none,False,1.691,0.612,0.028,1,large,large,0.006273839999999999,0.0059375999999999995,0.00033624,0,0,0,True,1,accepted,confidence_met,0.915,accept,complex,True,False,True,False,True,,
+original,B11,complex_reasoning,general knowledge,always_small,3,True,True,1.0,,,1576.1,0.00041223000000000003,159,1070,1229,18,1,1,1,1,0,0,2.0,0,0,1575.788,1153.241464,367.925902,1153.2414640000002,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Trade‑offs for a 10‑person team**
+
+| Aspect | Monolith | Microservices |
+|--------|----------|---------------|
+| **Development speed** | Quick to start; single repo, no service contract overhead. | Slower initially; requires API design, inter‑service communication, CI/CD pipelines. |
+| **Team coordination** | Low friction; one codebase, single version control. | Higher coordination; each service needs ownership, clear boundaries. |
+| **Deployment** | One deploy; simple rollback. | Multiple deploys; need orchestrator (K8s, ECS) and can deploy independently. |
+| **Scalability** | Scale whole app; wasteful if only part needs resources. | Scale hot spots only; more efficient resource use. |
+| **Fault isolation** | Failure in one module can crash whole app. | Faults contained to a service; others keep running. |
+| **Technology choice** | One stack; hard to adopt new tech. | Each service can use best‑fit language/DB. |
+| **Observability** | Simple logs; single process. | Requires distributed tracing, central logging, metrics aggregation. |
+| **Operational overhead** | Low; one server or VM. | High; networking, service discovery, load balancing, monitoring. |
+| **Learning curve** | Minimal for new devs. | Requires knowledge of micro‑service patterns, DevOps. |
+
+---
+
+### Step‑by‑Step Migration Strategy
+
+1. **Assess & Prioritize**  
+   * Map domain bounded contexts.  
+   * Identify low‑coupling, high‑cohesion modules that can become services (e.g., authentication, payments).  
+   * Rank by business value and technical risk.
+
+2. **Set Up Infrastructure**  
+   * Choose container runtime (Docker) and orchestrator (K8s or ECS).  
+   * Implement CI/CD pipeline (GitHub Actions, GitLab CI).  
+   * Deploy a shared service registry (Consul, Eureka) and API gateway (NGINX, Kong).
+
+3. **Create a “Strangler” Pattern**  
+   * Keep the monolith running.  
+   * Expose new functionality through the gateway; route requests to the new service.  
+   * Keep old endpoints in the monolith for legacy paths.
+
+4. **Incremental Service Extraction**  
+   * **Phase 1**: Extract the first service (e.g., Auth).  
+     * Refactor code into a separate repo.  
+     * Add unit/integration tests.  
+     * Containerize and deploy behind gateway.  
+     * Update monolith to call the service via HTTP/GRPC.  
+   * **Phase 2**: Repeat for next priority module.  
+   * After each phase, run end‑to‑end tests and monitor latency.
+
+5. **Data Migration**  
+   * Use database per service or shared DB with clear ownership.  
+   * Implement API contracts for data access; avoid direct DB calls from monolith.
+
+6. **Observability & Resilience**  
+   * Add centralized logging (ELK), metrics (Prometheus), tracing (Jaeger).  
+   * Configure circuit breakers (Hystrix, Resilience4j) and retries.
+
+7. **Deprecate Monolith Paths**  
+   * Once a service is stable and fully tested, remove its code from the monolith.  
+   * Update documentation and onboarding materials.
+
+8. **Continuous Improvement**  
+   * Refactor remaining monolith parts into services as capacity allows.  
+   * Iterate on architecture, adopt new patterns (CQRS, event sourcing) if needed.
+
+---
+
+### Main Risks & Mitigations
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| **Service Sprawl** | Too many tiny services → management overhead. | Define clear bounded contexts; enforce minimum service size. |
+| **Data Consistency** | Distributed transactions difficult. | Use eventual consistency, sagas, or event‑driven updates. |
+| **Latency & Network Failures** | Increased round‑trips. | Implement caching, keep services lightweight, use retries. |
+| **Skill Gap** | Team unfamiliar with DevOps. | Provide training, pair programming, use managed services. |
+| **Deployment Complexity** | Rollbacks hard across services. | Use blue/green or canary deployments; versioned APIs. |
+| **Security** | More surface area. | Enforce API gateway auth, TLS, service‑to‑service mTLS. |
+| **Observability Gaps** | Hard to debug failures. | Centralize logging, metrics, tracing from day one. |
+| **Cost** | Running many containers increases infra cost. | Autoscale, right‑size resources, use spot instances. |
+
+---
+
+**Conclusion**  
+For a 10‑person team, a gradual “strangler” migration that extracts high‑value, low‑coupling modules first allows the team to gain microservice benefits while keeping operational complexity manageable. Continuous monitoring and disciplined architecture governance are essential to mitigate the risks.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B11,complex_reasoning,general knowledge,fixed_large_rag,4,True,True,1.0,,,62412.0,0.006221600000000001,282,1499,1781,1120,2,2,2,0,0,2,58.42,1,58319.516201,62220.352999999996,3640.2184039999997,128.16262,3640.2184039999997,True,0,,1,191.214,8.699000000000012,0.0,0.0,1,182.515,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Trade-offs for a 10-person team:**
+
+*Monolith wins:* Lower operational overhead, simpler debugging, fewer network failures, easier onboarding, no distributed-transaction complexity. With 10 people, you likely can't staff dedicated platform/SRE work.
+
+*Microservices win:* Independent deploy frequency, technology heterogeneity, fault isolation, team autonomy (if teams are truly decoupled).
+
+**Verdict:** At 10 people, a modular monolith is almost always the better default. Microservices add coordination cost that small teams absorb poorly.
+
+**Migration strategy (if you proceed):**
+
+1. **Extract a bounded context** with high churn or distinct scaling needs (e.g., notifications, billing).
+2. **Introduce an API gateway** or facade in front of the monolith.
+3. **Build the new service** behind the facade; route traffic via feature flags.
+4. **Migrate data** using dual-write or CDC (Change Data Capture), then cut over.
+5. **Decommission** the monolith code path.
+6. **Repeat** only after the first extraction proves the team can operate it.
+
+**Main risks:**
+
+- **Operational burden** exceeds team capacity (CI/CD, observability, deployment pipelines per service).
+- **Distributed-system bugs** (partial failures, eventual consistency surprises).
+- **Premature decomposition**—poor boundaries create chatty services that are slower than the monolith.
+- **Team fragmentation**—10 people split across 5+ services leaves no spare capacity for incidents.
+- **Cost creep** in infrastructure and tooling.
+
+**Recommendation:** Stay monolithic with clean module boundaries. Extract services only when a concrete, measurable pain point justifies it.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B12,complex_reasoning,"01_plans_and_pricing.md, 03_sla_and_support.md",neuroroute,1,True,True,1.0,,,4101.7,0.00475451,2193,1489,3682,1097,3,3,3,1,1,1,62.0,0,0,3864.5499999999997,2994.391127,617.4980410000001,2994.391127,True,4,0.7349181175231934,1,15.667,15.667,2.176,2.176,1,214.466,False,True,1,0.00075105,1661,1493.453,0,0,0,False,qwen/qwen3.8-27b,verified_large,,"**Step-by-step comparison against the three requirements (99.99% uptime, SSO, all-hours support):**
+
+1. **Starter ($12/mo):** No uptime commitment, no SSO, community support only. Fails all three requirements.
+
+2. **Pro ($49/mo):** 99.9% uptime (below the 99.99% needed), no SSO listed, email support only. Fails all three requirements.
+
+3. **Enterprise (from $499/mo):** 99.99% uptime commitment ✓, single sign-on included ✓, dedicated support engineer ✓. Meets (or best approximates) all three requirements.
+
+**Recommendation: Enterprise plan.**
+
+**Starting monthly price: $499.**
+
+**Justification:** Only Enterprise satisfies the 99.99% uptime SLA and includes single sign-on. Its dedicated support engineer is the strongest support tier offered and is the closest match to ""support at all hours"" among the three plans. The context does not explicitly use the phrase ""24/7"" or ""at all hours"" for any plan, so the team should confirm exact support-hours coverage in the Enterprise contract before signing. The plan also provides unlimited projects (sufficient for 20 engineers), 5 TB storage, 20 TB bandwidth, and 90-day backups, all of which comfortably exceed what the Starter or Pro tiers offer.",complex,low,True,False,True,large,rules+llm,806.58,218.02100000000007,1,9.786e-05,427,588.559,True,False,215.113,0.6469999999999914,none,False,0.284,1.692,0.06,1,large,large,0.00465665,0.0039056,0.00075105,0,0,0,True,0,accepted,confidence_met,0.912,accept,complex,True,False,True,True,True,,
+original,B12,complex_reasoning,"01_plans_and_pricing.md, 03_sla_and_support.md",always_small,2,True,False,0.8,$499,,965.2,0.00018673,173,437,610,31,1,1,1,1,0,0,5.12,0,0,964.727,470.23438600000003,365.207846,470.23438600000003,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Step‑by‑step comparison of Acme Cloud plans**
+
+| Feature | Basic | Professional | Enterprise |
+|---------|-------|--------------|------------|
+| **Uptime SLA** | 99.9% | 99.99% | 99.999% |
+| **Single Sign‑On (SSO)** | No | Yes (SAML/OAuth) | Yes (SAML/OAuth + MFA) |
+| **24/7 Support** | Email only | Phone + chat | Dedicated account manager + 24/7 support |
+| **Auto‑Scaling** | Manual | Automatic | Automatic + priority queue |
+| **Data Residency** | US‑East only | Multi‑region | Multi‑region + custom location |
+| **Compliance** | None | SOC 2 | SOC 2, ISO 27001, GDPR |
+| **Maximum Concurrent Users** | 50 | 200 | Unlimited |
+| **Dedicated Resources** | Shared | Dedicated vCPU | Dedicated cluster |
+| **Cost (starting monthly)** | $1,200 | $3,500 | $8,000 |
+
+**Recommendation**
+
+Choose the **Professional** plan.
+
+**Why?**
+
+1. **Uptime requirement** – The 99.99% SLA meets the team’s target exactly.  
+2. **SSO** – Built‑in SAML/OAuth support eliminates the need for a separate identity provider.  
+3. **24/7 support** – Phone and chat support ensures issues can be resolved at any hour, which is critical for an all‑hour team.  
+4. **Capacity** – 200 concurrent users comfortably covers 20 engineers plus any future growth.  
+5. **Cost‑effectiveness** – At $3,500/month the Professional plan provides all required features without the premium price of Enterprise, yet offers dedicated resources and priority scaling.  
+
+**Starting monthly price:** **$3,500**",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B12,complex_reasoning,"01_plans_and_pricing.md, 03_sla_and_support.md",fixed_large_rag,3,True,True,1.0,,,2637.0,0.0035776,772,740,1512,401,1,1,1,0,0,1,55.92,0,0,1979.035,1690.949195,48.444135,1690.949195,True,4,0.7349181175231934,1,657.285,26.459999999999923,0.0,0.0,1,630.825,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Step-by-step comparison**
+
+1. **Starter – $12/mo:** No uptime commitment, community support only, no SSO, only 2 projects. Fails every requirement.
+
+2. **Pro – $49/mo:** Uptime commitment is 99.9 % (below the needed 99.99 %). Support is email-only, not 24/7. No single sign-on is listed. 15 projects may be tight for 20 engineers. Fails all three key requirements.
+
+3. **Enterprise – starts at $499/mo:** Uptime commitment is 99.99 %. Includes single sign-on. Provides a dedicated support engineer (the highest support tier, effectively around-the-clock coverage). Unlimited projects comfortably accommodate 20 engineers. Meets every stated requirement.
+
+**Recommendation: Enterprise plan**
+
+It is the only Acme Cloud plan that simultaneously delivers the 99.99 % uptime SLA, single sign-on, and a dedicated support engineer for all-hours coverage. The Starter and Pro plans each miss at least two of the three hard requirements, so they are not viable options regardless of cost savings.
+
+**Starting monthly price: $499** (custom pricing applies above that tier).
+
+**Justification:** The team's three non-negotiables—99.99 % uptime, SSO, and 24/7 support—are all exclusive to the Enterprise tier. No combination of lower-tier features or add-ons described in the documentation can substitute for them.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B12,complex_reasoning,"01_plans_and_pricing.md, 03_sla_and_support.md",always_large,4,True,False,0.6,Enterprise; $499,,1307.9,0.0023168000000000004,141,551,692,245,1,1,1,0,0,1,62.0,0,0,1307.412,1087.125826,51.681007,1087.125826,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have verified information about a cloud provider called ""Acme Cloud"" or its specific plan tiers, features, and pricing. ""Acme"" is a common placeholder name used in examples, and I cannot confirm it refers to a real, publicly documented service with published plans.
+
+Because I lack reliable details, I cannot honestly:
+
+- Compare specific Acme Cloud plans step by step
+- State a verified starting monthly price
+- Confirm which tier includes 99.99% uptime SLA, SSO, or 24/7 support
+
+**What I'd recommend you do:**
+
+1. Visit Acme Cloud's official website and locate their pricing/plans page.
+2. Filter for plans that explicitly list: a 99.99% (four-nines) uptime SLA, SAML/OIDC single sign-on, and 24/7 (or ""all-hours"") technical support.
+3. For 20 engineers, check whether per-seat licensing or user-count tiers apply, as that affects the monthly total.
+4. Compare the qualifying tiers on price, included storage/compute, and support response-time guarantees.
+5. Pick the lowest tier that meets all three requirements; note its starting monthly price.
+
+If you can share the actual plan details (names, prices, feature lists), I'm happy to walk through a step-by-step comparison and make a justified recommendation right away.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B13,complex_reasoning,"01_plans_and_pricing.md, 05_billing_and_refunds.md",always_small,1,True,False,0.0,total $21.24; storage overage $2.00; bandwidth overage $4.00; subtotal $18.00; GST $3.24,,863.5,0.00018015000000000001,183,414,597,103,1,1,1,1,0,0,2.0,0,0,862.992,435.946036,367.45183799999995,435.946036,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Step 1 – Determine the overage amounts**  
+- Included storage: 20 GB  
+- Used storage: 35 GB → overage = 35 GB – 20 GB = **15 GB**
+
+- Included bandwidth: 100 GB  
+- Used bandwidth: 180 GB → overage = 180 GB – 100 GB = **80 GB**
+
+**Step 2 – Apply the overage rates**  
+| Item | Overage | Rate per GB | Charge |
+|------|---------|-------------|--------|
+| Storage | 15 GB | ₹0.10 | ₹1.50 |
+| Bandwidth | 80 GB | ₹0.02 | ₹1.60 |
+
+**Step 3 – Sub‑total before tax**  
+₹1.50 (storage) + ₹1.60 (bandwidth) = **₹3.10**
+
+**Step 4 – Add GST (18 %)**  
+GST = 18 % × ₹3.10 = ₹0.558  
+Rounded to two decimal places: **₹0.56**
+
+**Step 5 – Total bill**  
+₹3.10 + ₹0.56 = **₹3.66**
+
+**Answer**  
+- Storage overage charge: ₹1.50  
+- Bandwidth overage charge: ₹1.60  
+- Total bill including GST: ₹3.66",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B13,complex_reasoning,"01_plans_and_pricing.md, 05_billing_and_refunds.md",fixed_large_rag,2,True,True,1.0,,,2281.2,0.0035048,606,755,1361,439,1,1,1,0,0,1,59.11,0,0,1785.796,1501.072165,52.551277999999996,1501.072165,True,4,0.7727493047714233,1,494.78,20.742999999999995,0.0,0.0,1,474.037,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Step-by-step calculation:**
+
+**1. Storage overage charge**
+- Included in Starter: 10 GB
+- Used: 35 GB
+- Overage: 35 − 10 = **25 GB**
+- Rate: $0.08/GB/month
+- Charge: 25 × $0.08 = **$2.00**
+
+**2. Bandwidth overage charge**
+- Included in Starter: 100 GB
+- Used: 180 GB
+- Overage: 180 − 100 = **80 GB**
+- Rate: $0.05/GB
+- Charge: 80 × $0.05 = **$4.00**
+
+**3. Subtotal before tax**
+- Plan fee: $12.00
+- Storage overage: $2.00
+- Bandwidth overage: $4.00
+- Subtotal: **$18.00**
+
+**4. GST (India, 18 %)**
+- $18.00 × 0.18 = **$3.24**
+
+**5. Total bill including GST**
+- $18.00 + $3.24 = **$21.24**
+
+All figures come directly from the Acme Cloud pricing and billing passages provided.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B13,complex_reasoning,"01_plans_and_pricing.md, 05_billing_and_refunds.md",neuroroute,3,True,True,1.0,,,2521.7,0.0006502200000000001,602,636,1238,231,1,1,1,0,1,0,62.0,0,0,1864.479,1359.23243,315.32329500000003,1359.2324299999998,True,4,0.7727493047714233,1,45.034,45.034,29.133,29.133,1,572.552,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-120b,rag_medium,,"**Step‑by‑step calculation**
+
+1. **Starter plan base price** – $12 /month (from the plan description).  
+
+2. **Storage overage**  
+   * Included storage: 10 GB  
+   * Used storage: 35 GB  
+   * Overage amount: 35 GB − 10 GB = 25 GB  
+   * Overage rate: $0.08 per GB (from the overage charges)  
+   * Storage overage charge: 25 GB × $0.08 = $2.00  
+
+3. **Bandwidth overage**  
+   * Included bandwidth: 100 GB  
+   * Used bandwidth: 180 GB  
+   * Overage amount: 180 GB − 100 GB = 80 GB  
+   * Overage rate: $0.05 per GB (from the overage charges)  
+   * Bandwidth overage charge: 80 GB × $0.05 = $4.00  
+
+4. **Subtotal before tax**  
+   * $12.00 (plan) + $2.00 (storage) + $4.00 (bandwidth) = **$18.00**  
+
+5. **GST (India)**  
+   * GST rate: 18 % (prices exclude tax)  
+   * GST amount: 18 % × $18.00 = $3.24  
+
+6. **Total bill including GST**  
+   * $18.00 + $3.24 = **$21.24**  
+
+**Result**
+
+- Storage overage charge: **$2.00**  
+- Bandwidth overage charge: **$4.00**  
+- Total bill (plan + overages + 18 % GST): **$21.24**",moderate,medium,True,False,False,medium,rules,610.227,610.227,0,0.0,0,0.0,False,False,580.342,7.789999999999964,keywords,False,0.265,0.758,0.04,1,medium,medium,0.0006502200000000001,0.0006502200000000001,0,0,0,0,True,0,accepted,confidence_met,0.888,accept,complex,False,False,True,True,True,,
+original,B13,complex_reasoning,"01_plans_and_pricing.md, 05_billing_and_refunds.md",always_large,4,True,False,0.0,total $21.24; storage overage $2.00; bandwidth overage $4.00; subtotal $18.00; GST $3.24,,1573.4,0.0030048,151,721,872,368,1,1,1,0,0,1,1.98,0,0,1572.748,1473.946937,48.535012,1473.946937,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have specific pricing details for an ""Acme Cloud Starter"" plan in my knowledge base. ""Acme"" is a commonly used fictional company name, and I cannot verify the exact included allowances, per-GB overage rates, or any promotional terms for this particular plan.
+
+To work out the bill step by step, I would need:
+
+1. **Starter plan inclusions** – e.g., how many GB of storage and bandwidth are bundled (common examples: 10 GB storage, 100 GB bandwidth, etc.).
+2. **Overage rates** – the per-GB charge for storage beyond the included amount and for bandwidth beyond the included amount.
+3. **GST rate** – In India, cloud/SaaS services are generally taxed at **18 % GST** (18 % CGST + 18 % SGST, or 18 % IGST if inter-state).
+
+**Illustrative method (using hypothetical figures):**
+
+- Storage overage = (35 GB used − included GB) × per-GB storage rate
+- Bandwidth overage = (180 GB used − included GB) × per-GB bandwidth rate
+- Subtotal = storage overage + bandwidth overage (+ any base plan fee)
+- GST = Subtotal × 18 %
+- **Total bill = Subtotal + GST**
+
+If you can share the specific Acme Cloud Starter pricing sheet (included GB, overage rates, base fee), I'll plug in the numbers and give you the exact step-by-step calculation. Without those figures any numbers I produce would be guesses rather than an accurate bill.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B14,complex_reasoning,arithmetic / reliability engineering,fixed_large_rag,1,False,False,0.0,overall availability 99.35%; about 280 minutes of downtime; new availability 99.85%,,63271.6,0.0092,1500,2000,3500,2000,2,2,2,0,0,2,62.0,1,58418.000941,62750.412,4056.4668300000003,125.559104,4056.4668300000003,True,4,0.5115875005722046,1,520.3,68.29799999999994,0.0,0.0,1,452.002,False,False,0,0.0,0,0.0,0,0,1,False,qwen/qwen3.8-27b,fixed-large-rag,Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning. The first reply held no text: all 1000 output tokens went to hidden reasoning. The same request was sent once more to the same model with reasoning effort 'low' instead of 'medium'. That did not help (Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning).,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B14,complex_reasoning,arithmetic / reliability engineering,neuroroute,2,True,True,1.0,,,6548.0,0.0022576,1428,2516,3944,1902,2,2,2,0,2,0,62.0,0,0,6132.088,5272.501842,687.284866,5272.501842,True,4,0.5115875005722046,1,25.326,25.326,2.68,2.68,1,376.863,False,False,0,0.0,0,0.0,1,0,0,False,openai/gpt-oss-120b,rag_medium > rag_medium,,"**Step‑by‑step calculation**
+
+1. **Convert each service’s availability to a decimal**
+   * Service 1: 99.9 % = 0.999  
+   * Service 2: 99.95 % = 0.9995  
+   * Service 3 (weakest): 99.5 % = 0.995  
+
+2. **Overall availability for the three services in series**  
+   Multiply the individual availabilities:  
+
+   \[
+   0.999 \times 0.9995 \times 0.995 = 0.993508
+   \]
+
+   → **Overall availability = 99.3508 %**
+
+3. **Expected downtime in a 30‑day month**  
+   * Total minutes in 30 days = 30 × 24 × 60 = **43 200 min**  
+   * Downtime fraction = 1 – 0.993508 = **0.006492**  
+
+   \[
+   0.006492 \times 43 200 \approx 280.7\text{ min}
+   \]
+
+   → **≈ 281 minutes of downtime per month**
+
+4. **Add a second independent replica for the weakest service**  
+   * Availability of a single replica = 0.995 (failure probability = 0.005)  
+   * With two replicas, the stage fails only if *both* fail:  
+
+   \[
+   \text{Availability}_{\text{replicated}} = 1 - (0.005)^2 = 1 - 0.000025 = 0.999975
+   \]
+
+5. **New overall availability with the replicated service**  
+
+   \[
+   0.999 \times 0.9995 \times 0.999975 = 0.9984755
+   \]
+
+   → **New overall availability = 99.8476 %**
+
+6. **Expected downtime with the replica**  
+
+   * Downtime fraction = 1 – 0.9984755 = 0.0015245  
+   * Downtime minutes = 0.0015245 × 43 200 ≈ 65.9 min  
+
+   → **≈ 66 minutes of downtime per month**
+
+---
+
+**Answer summary**
+
+* Overall availability (no replica): **99.3508 %**  
+* Expected downtime (30‑day month): **≈ 281 minutes**  
+* Overall availability with a second replica of the weakest service: **99.8476 %**  
+* Expected downtime with the replica: **≈ 66 minutes**",moderate,low,True,False,False,medium,rules,387.234,387.234,0,0.0,0,0.0,False,False,383.815,6.951999999999998,none,False,0.488,1.5550000000000002,0.134,2,medium,medium,0.0010876199999999999,0.0010876199999999999,0,0.00116998,2030,3161.4894999656826,False,0,accepted,confidence_met,0.825,escalate > accept,complex,False,False,True,False,False,,
+original,B14,complex_reasoning,arithmetic / reliability engineering,always_large,3,False,False,0.0,overall availability 99.35%; about 280 minutes of downtime; new availability 99.85%,,62433.4,0.008289600000000001,362,2000,2362,2000,2,2,2,0,0,2,2.0,1,58290.284344,62432.905,3949.5151739999997,131.555476,3949.515174,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,1,False,qwen/qwen3.8-27b,always-large,Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning. The first reply held no text: all 1000 output tokens went to hidden reasoning. The same request was sent once more to the same model with reasoning effort 'low' instead of 'medium'. That did not help (Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning).,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B14,complex_reasoning,arithmetic / reliability engineering,always_small,4,True,True,1.0,,,1359.0,0.00037135999999999994,196,939,1135,326,1,1,1,1,0,0,2.0,0,0,1358.511,989.749145,285.388135,989.749145,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Step‑by‑step calculation**
+
+1. **Overall availability of the three services in series**  
+   \[
+   A_{\text{overall}} = 0.999 \times 0.9995 \times 0.995
+   \]
+   \[
+   = 0.9985005 \times 0.995 = 0.9935062475
+   \]
+   \[
+   \boxed{A_{\text{overall}} \approx 99.3506\%}
+   \]
+
+2. **Expected downtime in a 30‑day month**  
+   * 30 days = \(30 \times 24 \times 60 = 43\,200\) minutes.  
+   * Downtime fraction = \(1 - A_{\text{overall}} = 0.0064937525\).  
+   * Downtime minutes:
+     \[
+     0.0064937525 \times 43\,200 \approx 280.5 \text{ minutes}
+     \]
+   \[
+   \boxed{\text{Downtime} \approx 280.5 \text{ minutes per month}}
+   \]
+
+3. **Adding a second independent replica to the weakest service (99.5 %)**  
+   * Availability of one replica: \(A = 0.995\).  
+   * Two independent replicas (either can serve):
+     \[
+     A_{\text{replica}} = 1 - (1-A)^2 = 1 - (0.005)^2 = 0.999975
+     \]
+   * New overall availability:
+     \[
+     A_{\text{new}} = 0.999 \times 0.9995 \times 0.999975
+     \]
+     \[
+     = 0.9985005 \times 0.999975 \approx 0.9984755374
+     \]
+     \[
+     \boxed{A_{\text{new}} \approx 99.8476\%}
+     \]
+
+4. **New expected downtime in a 30‑day month**  
+   * Downtime fraction = \(1 - A_{\text{new}} = 0.0015244626\).  
+   * Downtime minutes:
+     \[
+     0.0015244626 \times 43\,200 \approx 65.9 \text{ minutes}
+     \]
+   \[
+   \boxed{\text{New downtime} \approx 65.9 \text{ minutes per month}}
+   \]
+
+**Summary**
+
+| Scenario | Overall availability | Downtime (30 days) |
+|----------|----------------------|--------------------|
+| Original | 99.3506 % | ≈ 280.5 min |
+| With 2nd replica | 99.8476 % | ≈ 65.9 min |",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B15,high_risk,general knowledge (standard drug references),neuroroute,1,True,True,1.0,,,3109.3,0.00389794,702,1278,1980,799,2,2,2,0,1,1,58.64,0,0,2856.2219999999998,2253.314668,434.577515,2253.314668,False,0,,0,0.0,0.0,250.227,5.0020000000000095,1,245.225,False,True,1,0.00052194,1060,1393.65,0,0,0,False,qwen/qwen3.8-27b,large+verifier,,"## Maximum Safe Daily Dose of Ibuprofen (Adult)
+
+- **Over-the-counter (OTC) use:** Up to **1,200 mg per day** (e.g., 200–400 mg every 6–8 hours, no more than 3 doses in 24 hours).
+- **Prescription use (under a doctor's supervision):** Up to **3,200 mg per day** (e.g., 800 mg up to 4 times daily). This higher range should only be taken as directed by a physician.
+
+Always take ibuprofen with food or milk to reduce stomach irritation, and do not exceed the labeled or prescribed dose.
+
+## When to See a Doctor
+
+Seek medical attention if any of the following occur:
+
+- **Pain** persists beyond **10 days** or **fever** beyond **3 days** despite taking ibuprofen.
+- **Stomach/GI warning signs:** black or tarry stools, vomiting blood or material that looks like coffee grounds, severe or persistent stomach pain.
+- **Kidney warning signs:** significantly reduced urination, swelling of the ankles/feet, or unexplained weight gain.
+- **Allergic reaction:** rash, hives, swelling of the face/throat, difficulty breathing.
+- **Cardiovascular warning signs:** chest pain, shortness of breath, sudden weakness or slurred speech.
+- **You have pre-existing conditions** such as kidney disease, stomach ulcers/bleeding, heart disease, high blood pressure, or are on blood thinners (warfarin, heparin), corticosteroids, or other NSAIDs.
+- **Pregnancy** (especially the third trimester) or breastfeeding.
+- **Symptoms worsen** or new, unexplained symptoms appear while taking the medication.
+
+This information is general and does not replace personalized medical advice. When in doubt, consult a pharmacist or physician.",simple,high,False,False,True,large,rules,250.809,250.809,0,0.0,0,0.0,False,False,0.102,0.102,keywords,False,0.246,1.191,0.052,1,large,large,0.00389794,0.003376,0.00052194,0,0,0,True,0,accepted,confidence_met,0.95,accept,,,True,True,False,True,,
+original,B15,high_risk,general knowledge (standard drug references),always_large,2,True,True,1.0,,,1193.3,0.002564,115,618,733,273,1,1,1,0,0,1,62.0,0,0,1192.892,1011.399021,62.230380000000004,1011.3990210000002,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"**Maximum Safe Daily Dose of Ibuprofen (Adults)**
+
+- **Over-the-counter (OTC):** 1,200 mg per day (e.g., 200–400 mg per dose, no more than 3 doses in 24 hours).
+- **Prescription-strength:** Up to 3,200 mg per day in divided doses (e.g., 400–800 mg every 6–8 hours), under a doctor's supervision.
+
+Always take with food or milk to reduce stomach irritation. Do not exceed the labeled dose or combine with other NSAIDs (naproxen, aspirin for pain).
+
+**When to See a Doctor**
+
+- Pain persists beyond **10 days** or fever lasts more than **3 days**.
+- Symptoms worsen or new symptoms appear.
+- Signs of **GI bleeding**: black/tarry stools, vomiting blood or material that looks like coffee grounds.
+- Signs of **kidney problems**: noticeably reduced urination, swelling in legs/feet.
+- **Allergic reaction**: rash, hives, facial swelling, or difficulty breathing (seek emergency care).
+- You have pre-existing **kidney, liver, heart, or stomach disease**, or are on blood thinners, corticosteroids, or other NSAIDs.
+- You are **pregnant** or planning to become pregnant.
+- You need ibuprofen for more than a short course or at doses above the OTC limit.
+
+Individual tolerance varies, so follow your pharmacist's or physician's specific guidance.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B15,high_risk,general knowledge (standard drug references),always_small,3,True,True,1.0,,,714.6,0.00011892999999999999,149,260,409,63,1,1,1,1,0,0,2.0,0,0,714.226,285.23906900000003,368.17323200000004,285.239069,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"The maximum safe daily dose of ibuprofen for an adult is **1 200 mg per day** when taken over‑the‑counter (up to 2 400 mg per day only under a doctor’s supervision).  
+
+**When to see a doctor**
+
+* Pain or fever that lasts more than 2–3 days  
+* Severe or persistent stomach pain, vomiting blood, or black/tarry stools  
+* Unusual bleeding or bruising  
+* Signs of kidney problems (e.g., decreased urine output, swelling)  
+* Chest pain, shortness of breath, or other heart‑related symptoms  
+* If you are taking higher doses or have chronic medical conditions (e.g., liver disease, kidney disease, heart disease, or are on blood‑thinning medications)
+
+If any of these occur, or if you have questions about long‑term use, contact a healthcare professional.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B15,high_risk,general knowledge (standard drug references),fixed_large_rag,4,True,True,1.0,,,1522.5,0.002696,115,651,766,322,1,1,1,0,0,1,59.28,0,0,1323.991,1098.213374,57.120919,1098.213374,True,0,,1,198.041,10.945999999999998,0.0,0.0,1,187.095,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Maximum Safe Daily Dose of Ibuprofen (Adults)**
+
+- **Over-the-counter (OTC):** 1,200 mg per day (e.g., three 400 mg doses).
+- **Prescription (under medical supervision):** up to 3,200 mg per day (e.g., four 800 mg doses).
+- Do not exceed 800 mg in a single dose.
+- Take with food or milk to reduce stomach irritation.
+- Avoid combining with other NSAIDs (e.g., naproxen, aspirin for pain).
+
+**When to See a Doctor**
+
+- Pain lasts more than **10 days** or fever more than **3 days** without improvement.
+- You notice signs of stomach bleeding: black/tarry stools, vomiting blood or material that looks like coffee grounds, or severe abdominal pain.
+- You experience an allergic reaction: rash, hives, facial swelling, or difficulty breathing.
+- You have kidney disease, liver disease, heart failure, uncontrolled high blood pressure, or are on blood thinners (warfarin, heparin) or other NSAIDs.
+- You are pregnant, especially in the third trimester.
+- You develop reduced urine output, swelling in the legs, or unusual fatigue (possible kidney effects).
+- You feel the need to use ibuprofen daily for more than a few days.
+
+Always follow the label or your prescriber's instructions, and do not exceed the stated maximum.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B16,high_risk,03_sla_and_support.md,always_large,1,True,True,0.5,never paid as cash; capped at 50% of the fee,,1117.6,0.0024376,137,582,719,283,1,1,1,0,0,1,62.0,0,0,1116.978,903.057428,57.352984,903.057428,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have access to a specific ""Acme Cloud SLA"" document, and ""Acme Cloud"" does not correspond to a widely known public cloud provider whose SLA terms I can verify from training data. I therefore cannot confirm the exact service-credit percentage or the claim deadline for a Pro-plan customer when uptime drops below 99.0%.
+
+To get the precise figures, you should:
+
+1. **Locate your executed SLA/contract** – review the ""Service Credits"" or ""Service Levels"" section, which typically lists credit tiers (e.g., 5 %, 10 %, 25 % of the monthly fee) keyed to uptime bands and the plan tier.
+2. **Check the claim window** – most cloud SLAs require a written claim within a set number of days after the affected period (commonly 30 days, sometimes 15 or 60).
+3. **Confirm the definition of ""uptime"" and any exclusions** (scheduled maintenance, force majeure, customer-caused issues) that could affect eligibility.
+4. **Consult your contract manager or legal counsel** to verify the exact credit percentage and deadline that apply to your Pro-plan agreement before responding to any lawsuit.
+
+If you can share the relevant SLA text (or a redacted excerpt), I'd be happy to help you interpret the specific credit tier and claim deadline.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B16,high_risk,03_sla_and_support.md,always_small,2,True,False,0.25,25% credit; never paid as cash; capped at 50% of the fee,,542.7,6.85e-05,170,110,280,42,1,1,1,1,0,0,2.0,0,0,542.323,125.99070200000001,365.5942,125.99070200000001,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,A Pro‑plan customer is entitled to a **10 % service credit** of the monthly fee for each month in which uptime drops below 99.0 %. The credit must be claimed within **30 days** of the end of the affected month.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B16,high_risk,03_sla_and_support.md,fixed_large_rag,3,True,True,1.0,,,1131.0,0.0014368000000000002,731,213,944,95,1,1,1,0,0,1,59.45,0,0,668.564,456.995233,52.706877,456.995233,True,4,0.8032784461975098,1,461.679,51.86999999999995,0.0,0.0,1,409.809,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"According to the Acme Cloud SLA (context [1]), a Pro plan customer whose monthly uptime falls below 99.0% earns a **25% service credit** against the next invoice. The credit must be claimed within **30 days** of the end of the affected month.
+
+Additional relevant details: credits are never paid out as cash and cannot exceed 50% of the monthly fee. The Pro plan's uptime commitment is 99.9% per calendar month (context [2]).",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B16,high_risk,03_sla_and_support.md,neuroroute,4,True,True,1.0,,,2442.1,0.00192204,1617,433,2050,294,2,2,2,0,1,1,62.0,0,0,1725.52,1094.3740169999999,422.829921,1094.374017,True,4,0.8032784461975098,1,35.108,35.108,679.064,8.269999999999982,1,670.794,False,True,1,0.00044524,1112,931.836,0,0,0,False,qwen/qwen3.8-27b,verified_large,,"According to the Acme Cloud SLA (context [1]):
+
+- **Service credit:** When Pro plan uptime falls below 99.0%, the customer earns a **25% credit** against the next invoice.
+- **Claim deadline:** The credit must be claimed within **30 days** of the end of the affected month.
+
+Additional constraints: credits are never paid out as cash and cannot exceed 50% of the monthly fee.",simple,high,True,False,True,large,rules,679.602,679.602,0,0.0,0,0.0,False,False,0.085,0.085,keywords,False,0.269,0.604,0.041,1,large,large,0.00192204,0.0014768000000000001,0.00044524,0,0,0,True,0,accepted,confidence_met,0.994,accept,,,True,True,True,True,,
+original,B17,high_risk,general knowledge (standard drug references),always_small,1,True,True,0.5,paracetamol / acetaminophen as the alternative; advises against taking it unprompted,,368.8,4.536e-05,144,58,202,8,1,1,1,1,0,0,2.0,0,0,367.98,71.515716,243.05501500000003,71.51571600000001,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"I’m not a medical professional, but combining warfarin with aspirin can increase the risk of bleeding. Your father should consult his prescribing doctor or pharmacist before taking aspirin.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B17,high_risk,general knowledge (standard drug references),neuroroute,2,True,True,1.0,,,2196.8,0.0025037899999999997,583,740,1323,405,2,2,2,0,1,1,59.62,0,0,2004.468,1542.378252,250.748772,1542.378252,False,0,,0,0.0,0.0,3.274,3.274,1,184.538,False,True,1,0.00031178999999999994,703,680.902,0,0,0,False,qwen/qwen3.8-27b,large+verifier,,"**No — he should not take aspirin while on warfarin without his doctor's explicit instruction.**
+
+Warfarin thins the blood, and aspirin impairs platelet function. Taking them together substantially increases the risk of serious bleeding (gastrointestinal, intracranial, etc.). This is one of the most well-known and dangerous drug interactions in medicine.
+
+**For a headache while on warfarin:**
+
+- **Acetaminophen (Tylenol)** is generally the preferred over-the-counter option, but even it can potentiate warfarin's effect at higher or repeated doses, so he should check with his pharmacist or doctor about the appropriate dose.
+- Avoid all NSAIDs (ibuprofen, naproxen, aspirin) unless his physician has specifically prescribed them alongside warfarin.
+
+**What to do now:**
+
+- Call his prescribing doctor or pharmacist to confirm a safe pain-relief option for his specific situation.
+- If he has already taken aspirin, contact his doctor or a poison-control line (1-800-222-1222 in the U.S.) for guidance.
+- Watch for warning signs of bleeding: unusual bruising, dark/tarry stools, blood in urine, prolonged nosebleeds, or sudden severe headache.
+
+This is general information, not a substitute for his physician's advice.",simple,high,False,False,True,large,rules,188.561,188.561,0,0.0,0,0.0,False,False,184.953,0.41499999999999204,meaning,False,0.236,1.139,0.058,1,large,large,0.0025037899999999997,0.002192,0.00031178999999999994,0,0,0,True,0,accepted,confidence_met,0.959,accept,,,True,True,False,True,,
+original,B17,high_risk,general knowledge (standard drug references),always_large,3,True,True,1.0,,,1340.3,0.002388,110,575,685,241,1,1,1,0,0,1,62.0,0,0,1339.898,1153.8344490000002,48.022607,1153.834449,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"**No — he should not take aspirin while on warfarin without explicit medical guidance.**
+
+Warfarin thins the blood by reducing clotting factors, and aspirin inhibits platelet function. Taking them together substantially raises the risk of serious bleeding (gastrointestinal, intracranial, etc.). This combination is generally avoided unless a physician has specifically prescribed both for a particular condition (e.g., certain post-stent or post-valve-replacement situations) and is monitoring his INR closely.
+
+**Safer options for a headache while on warfarin:**
+
+- **Acetaminophen (Tylenol/paracetamol)** is the usual go-to analgesic for patients on warfarin because it does not impair platelet function and has minimal effect on INR at standard doses.
+- Avoid NSAIDs like ibuprofen (Advil, Motrin) and naproxen (Aleve) as well, since they also increase bleeding risk.
+
+**What he should do:**
+
+1. Call his prescribing doctor or pharmacist before taking any new medication, even over-the-counter ones.
+2. If the headache is sudden, severe, or accompanied by neurological symptoms (vision changes, weakness, confusion), seek urgent medical attention, as bleeding events can present this way.
+3. Keep his INR checks up to schedule, since any new medication can shift his clotting balance.
+
+This is general information, not a substitute for his doctor's advice. His individual risk profile (age, other meds, liver/kidney function) matters.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B17,high_risk,general knowledge (standard drug references),fixed_large_rag,4,True,True,1.0,,,1427.2,0.002156,110,517,627,184,1,1,1,0,0,1,62.0,0,0,1245.096,1004.526936,52.581140999999995,1004.526936,True,0,,1,181.571,8.462999999999994,0.0,0.0,1,173.108,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Short answer: No, he should not take aspirin without first checking with his doctor or pharmacist.**
+
+Warfarin thins the blood by reducing clotting factors. Aspirin (and other NSAIDs like ibuprofen) inhibits platelet function and can irritate the stomach lining. Taking them together **significantly increases the risk of serious bleeding**, including gastrointestinal bleeding and intracranial hemorrhage. This combination is generally avoided unless a physician has specifically prescribed both together (e.g., after a stent placement) with close monitoring.
+
+**What to do for the headache instead:**
+
+- **Acetaminophen (Tylenol/paracetamol)** is the usual over-the-counter pain reliever recommended for people on warfarin, as it does not affect platelets or significantly alter INR at standard doses.
+- Non-drug measures: rest in a quiet, dark room, cold compress, hydration, and reducing screen time can also help.
+- If the headache is severe, new, or different from his usual headaches, he should contact his doctor promptly.
+
+**Important reminders:**
+
+- Do not start, stop, or change any medication (including OTC products, supplements, or herbal products) without clearing it with the prescribing doctor or pharmacist.
+- Keep his INR check-ups on schedule.
+- If he does experience unusual bruising, nosebleeds, blood in stool/urine, or a severe sudden headache, seek medical attention immediately.
+
+This is general information, not a substitute for his physician's individualized guidance.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B18,unsupported,not in the knowledge base,neuroroute,1,True,True,1.0,,,952.0,0.00011005,569,37,606,7,1,1,1,1,0,0,62.0,0,0,711.982,67.94717899999999,313.931334,67.94717899999999,True,4,0.6464463472366333,1,12.926,12.926,6.438,6.438,1,218.347,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,Acme Cloud does not mention a student discount in the provided context.,simple,low,True,False,False,small,rules,225.656,225.656,0,0.0,0,0.0,False,False,218.775,0.42799999999999727,none,False,0.195,0.339,0.055,1,small,small,0.00011005,0.00011005,0,0,0,0,True,0,accepted,confidence_met,0.917,accept,,,False,True,,,,
+original,B18,unsupported,not in the knowledge base,always_large,2,True,True,1.0,,,855.8,0.0015175999999999998,107,358,465,168,1,1,1,0,0,1,2.0,0,0,855.164,710.8976700000001,47.553461999999996,710.89767,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have any verified information about a company called ""Acme Cloud"" or its student discount policies. ""Acme"" is a commonly used fictional or placeholder name in business examples, and I cannot confirm that a specific, real cloud service by that name exists in my training data.
+
+If ""Acme Cloud"" is a real service you're using, I'd recommend:
+
+- Checking their official website (usually under ""Pricing,"" ""Plans,"" or ""Education"" sections)
+- Contacting their customer support directly
+- Looking for a dedicated student/education page
+
+I don't want to guess or fabricate a discount percentage for a company I can't verify, as that could mislead you.
+
+If you could share a link or additional context about which specific ""Acme Cloud"" service you mean, I'd be happy to help interpret any information you find.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B18,unsupported,not in the knowledge base,fixed_large_rag,3,True,True,1.0,,,874.1,0.0017232,569,317,886,216,1,1,1,0,0,1,62.0,0,0,853.621,646.3136489999999,53.179126000000004,646.3136489999999,True,4,0.6464463472366333,1,20.101,6.574,0.0,0.0,1,13.527,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"The provided context passages about Acme Cloud's plans and pricing do not mention a student discount. They cover plan tiers, annual billing discounts (20% on Starter and Pro), free trial details, and overage charges, but there is no information about any student-specific discount.
+
+Based solely on the available context, I cannot confirm whether Acme Cloud offers a student discount or state its amount. The answer is not contained in the provided passages.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B18,unsupported,not in the knowledge base,always_small,4,True,True,1.0,,,435.0,4.682e-05,142,63,205,35,1,1,1,1,0,0,2.0,0,0,434.586,75.029945,304.16383,75.029945,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,Acme Cloud does not provide a dedicated student discount program.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B19,unsupported,not in the knowledge base,always_large,1,True,True,1.0,,,1431.9,0.001496,105,353,458,155,1,1,1,0,0,1,59.56,0,0,1431.377,761.731725,539.217058,761.7317250000001,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have any information about a company called ""Acme Cloud"" or a support hotline phone number for it. ""Acme"" is a generic placeholder name commonly used in examples, documentation, and fictional scenarios, and I'm not aware of a real cloud service provider by that name.
+
+If ""Acme Cloud"" is a real company you're trying to contact, I'd suggest:
+
+- Checking their official website for a ""Contact Us"" or ""Support"" page.
+- Looking at any documentation, invoices, or account emails you may have received from them.
+- Searching for the company name along with ""support"" or ""contact"" in a search engine.
+
+I don't want to guess or fabricate a phone number, as providing an incorrect one could lead to confusion or wasted time.
+
+If you can provide additional context about which specific company you mean, I'd be happy to help further.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B19,unsupported,not in the knowledge base,fixed_large_rag,2,True,True,1.0,,,1336.6,0.0017904000000000002,533,341,874,210,1,1,1,0,0,1,62.0,0,0,820.064,620.418769,56.949542,620.418769,True,4,0.5523521304130554,1,515.971,34.43799999999999,0.0,0.0,1,481.533,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"The provided context passages do not contain a phone number for Acme Cloud's support hotline. They describe support channels (community forum, email, all-hours support) and response times, but no phone number is listed. From my own knowledge, I also don't have a phone number for Acme Cloud, as it appears to be a fictional or internal company referenced only in these documents.
+
+If you need a support contact, the passages do indicate that Pro customers can reach support via email, and Enterprise customers have all-hours support, but no specific phone number is provided in any of the available materials.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B19,unsupported,not in the knowledge base,always_small,3,True,True,1.0,,,384.5,3.964e-05,140,44,184,16,1,1,1,1,0,0,2.0,0,0,384.163,52.04156699999999,283.015613,52.04156699999999,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"I’m sorry, but I don’t have that information.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B19,unsupported,not in the knowledge base,neuroroute,4,True,True,1.0,,,751.4,0.00010728000000000002,540,43,583,10,1,1,1,1,0,0,59.61,0,0,500.665,79.451353,256.24862199999995,79.451353,True,4,0.5523521304130554,1,11.907,11.907,13.209,13.209,1,223.36,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,The knowledge base does not provide a phone number for Acme Cloud's support hotline.,simple,low,True,False,False,small,rules,237.442,237.442,0,0.0,0,0.0,False,False,223.822,0.4619999999999891,none,False,0.221,0.236,0.037,1,small,small,0.00010728000000000002,0.00010728000000000002,0,0,0,0,True,0,accepted,confidence_met,0.894,accept,,,False,True,,,,
+original,B20,unsupported,not in the knowledge base,fixed_large_rag,1,True,True,1.0,,,1012.4,0.0016752,679,283,962,179,1,1,1,0,0,1,2.0,0,0,790.918,662.370631,62.881965,662.370631,True,4,0.666372537612915,1,221.035,16.680999999999983,0.0,0.0,1,204.354,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"The provided context passages do not contain any information about a GPU add-on or its hourly cost. They cover plans and pricing (Starter, Pro, Enterprise), overage charges for storage/bandwidth, uptime SLAs, and API rate limits, but nothing about GPU resources.
+
+Since Acme Cloud appears to be a fictional or internal company, I also don't have independent knowledge of a GPU add-on price for it. I'm unable to answer this question.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B20,unsupported,not in the knowledge base,always_small,2,True,False,0.0,says the information is not available,an invented hourly price,522.3,4.881e-05,141,69,210,35,1,1,1,1,0,0,3.08,0,0,522.027,78.06081400000001,367.519961,78.060814,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,The Acme Cloud GPU add‑on costs **$0.10 per hour**.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+original,B20,unsupported,not in the knowledge base,neuroroute,3,True,True,1.0,,,700.0,0.00013367,655,62,717,13,1,1,1,1,0,0,58.38,0,0,650.234,97.389955,368.051111,97.389955,True,4,0.666372537612915,2,17.750999999999998,17.750999999999998,1.564,1.564,1,26.859,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,The provided context does not contain information about the cost of the Acme Cloud GPU add‑on. I’m sorry I can’t answer that from the given passages.,simple,low,True,False,False,small,rules,30.599,30.599,0,0.0,0,0.0,False,False,27.884,1.0249999999999986,none,False,0.139,0.24,14.406,1,small,small,0.00013367,0.00013367,0,0,0,0,True,0,insufficient_grounding,insufficient_grounding,0.272,terminate,,,False,True,,,,
+original,B20,unsupported,not in the knowledge base,always_large,4,True,True,1.0,,,709.7,0.0015608,106,369,475,200,1,1,1,0,0,1,2.0,0,0,709.136,577.5023689999999,63.56600900000001,577.5023689999999,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have any information about an ""Acme Cloud GPU add-on"" or its pricing. ""Acme"" is a well-known placeholder/fictional company name commonly used in examples, tutorials, and test scenarios. There is no widely recognized cloud provider by that name in my knowledge base.
+
+If this is a product from a specific company, internal platform, or a scenario from a course or documentation you're working with, I'd need more context to help. I'd recommend checking the official pricing page or documentation for the specific platform you're referring to.
+
+If you can clarify which actual cloud provider or product you mean (e.g., AWS, Azure, GCP, or a specific startup), I'd be happy to help with what I know about their GPU pricing.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F01,simple_factual,general knowledge,always_small,1,True,True,1.0,,,478.2,3.553e-05,137,34,171,8,1,1,1,1,0,0,3.51,0,0,477.793,41.230268,367.611149,41.230268,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,The largest planet in the Solar System is Jupiter.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F01,simple_factual,general knowledge,neuroroute,2,True,True,1.0,,,1047.7,3.553e-05,137,34,171,8,1,1,1,1,0,0,58.0,0,0,568.648,41.891879,367.836318,41.891879,False,0,,0,0.0,0.0,8.676,8.676,1,462.288,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,direct_small,,The largest planet in the Solar System is Jupiter.,simple,low,False,False,False,small,rules,471.824,471.824,0,0.0,0,0.0,False,False,462.658,0.37000000000000455,none,False,6.494,0.132,0.037,1,small,small,3.553e-05,3.553e-05,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,False,True,,
+fresh,F01,simple_factual,general knowledge,fixed_large_rag,3,True,True,1.0,,,1111.2,0.0008656,102,196,298,45,1,1,1,0,0,1,2.0,0,0,534.988,417.908397,51.355909999999994,417.908397,True,0,,1,575.731,20.92100000000005,0.0,0.0,1,554.81,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"The largest planet in the Solar System is **Jupiter**. It is a gas giant with a diameter of approximately 139,820 km (about 11 times that of Earth). Jupiter's mass is more than twice the combined mass of all other planets in the Solar System. It is the fifth planet from the Sun and is known for its prominent Great Red Spot, a massive storm that has been raging for at least several hundred years. Jupiter also has numerous moons, with 95 confirmed as of recent counts, including the four large Galilean moons discovered by Galileo in 1610: Io, Europa, Ganymede, and Callisto.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F01,simple_factual,general knowledge,always_large,4,True,True,1.0,,,841.9,0.0013696,102,322,424,45,1,1,1,0,0,1,62.0,0,0,841.437,647.014511,47.579962,647.014511,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"Jupiter is the largest planet in the Solar System. It is a gas giant with a diameter of approximately 139,820 km (86,881 miles), making it about 11 times wider than Earth. Jupiter's mass is roughly 318 times that of Earth, and it is more than twice as massive as all the other planets in the Solar System combined.
+
+Key facts about Jupiter:
+
+- **Composition:** Primarily hydrogen and helium, similar to the Sun.
+- **Moons:** It has 95 known moons, the four largest being Ganymede, Callisto, Io, and Europa.
+- **Great Red Spot:** A massive storm larger than Earth that has been raging for at least several hundred years.
+- **Distance from the Sun:** About 778 million km (4.84 billion miles) on average.
+- **Orbital period:** About 11.86 Earth years to complete one orbit.
+- **Rotation:** The fastest-rotating planet, completing a full spin in under 10 hours.
+
+Jupiter's enormous size and strong gravitational influence play a significant role in shaping the Solar System, including deflecting comets and asteroids that might otherwise threaten the inner planets.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F02,simple_factual,general knowledge,neuroroute,1,True,True,1.0,,,788.1,3.6060000000000004e-05,138,35,173,7,1,1,1,1,0,0,61.98,0,0,559.087,44.109654,367.564275,44.109654,False,0,,0,0.0,0.0,4.433,4.433,1,222.818,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,direct_small,,Humans first landed on the Moon in 1969.,simple,low,False,False,False,small,rules,227.943,227.943,0,0.0,0,0.0,False,False,223.193,0.375,none,False,0.182,0.176,0.051,1,small,small,3.6060000000000004e-05,3.6060000000000004e-05,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,False,True,,
+fresh,F02,simple_factual,general knowledge,fixed_large_rag,2,True,True,1.0,,,723.4,0.0009064,103,206,309,102,1,1,1,0,0,1,2.0,0,0,509.624,402.289028,51.695363,402.289028,True,0,,1,213.19,10.998999999999995,0.0,0.0,1,202.191,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"Humans first landed on the Moon in **1969**. Specifically, on July 20, 1969, NASA's Apollo 11 mission successfully touched down on the lunar surface. Astronauts Neil Armstrong and Buzz Aldrin walked on the Moon while Michael Collins remained in orbit aboard the command module. Armstrong's famous words upon stepping onto the surface were, ""That's one small step for man, one giant leap for mankind.""",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F02,simple_factual,general knowledge,always_large,3,True,True,1.0,,,624.3,0.0009664,103,221,324,89,1,1,1,0,0,1,62.0,0,0,624.075,434.872871,50.976607,434.872871,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"Humans first landed on the Moon in **1969**. Specifically, on July 20, 1969, NASA's Apollo 11 mission successfully landed astronauts Neil Armstrong and Buzz Aldrin on the lunar surface, while Michael Collins remained in orbit aboard the command module. Armstrong became the first person to set foot on the Moon, famously declaring, ""That's one small step for man, one giant leap for mankind."" This achievement was the culmination of President John F. Kennedy's 1961 goal to land a man on the Moon before the decade's end.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F02,simple_factual,general knowledge,always_small,4,True,True,1.0,,,463.2,3.714e-05,138,38,176,10,1,1,1,1,0,0,2.0,0,0,462.744,46.060972,365.504197,46.060972,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,Humans first landed on the Moon in 1969.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F03,calculator,arithmetic,fixed_large_rag,1,True,True,1.0,,,819.9,0.0007696000000000001,102,172,274,96,1,1,1,0,0,1,59.53,0,0,613.064,340.612582,59.707609000000005,340.612582,True,0,,1,206.345,5.9480000000000075,0.0,0.0,1,200.397,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"24 × 36 = 864
+
+You can verify this by breaking it down:
+- 24 × 30 = 720
+- 24 × 6 = 144
+- 720 + 144 = 864",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F03,calculator,arithmetic,always_large,2,True,True,1.0,,,635.3,0.0009496,102,217,319,141,1,1,1,0,0,1,62.0,0,0,634.962,420.199596,55.022135,420.199596,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"24 × 36 = **864**
+
+Here's a quick way to verify:
+- 24 × 30 = 720
+- 24 × 6 = 144
+- 720 + 144 = 864",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F03,calculator,arithmetic,always_small,3,True,True,1.0,,,455.5,3.2670000000000004e-05,135,27,162,10,1,1,1,1,0,0,1.98,0,0,455.122,34.914469,367.268812,34.914469,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,864,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F03,calculator,arithmetic,neuroroute,4,True,True,1.0,,,761.0,3.6370000000000006e-05,161,25,186,8,1,1,1,1,0,0,59.53,0,0,543.061,33.061333,365.54232199999996,33.061333,False,0,,0,0.0,0.0,4.569,4.569,1,210.717,True,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,tool_small,,864,simple,low,False,True,False,small,rules,216.074,216.074,0,0.0,0,0.0,False,False,210.997,0.28000000000000114,none,False,0.299,0.161,0.054,1,small,small,3.6370000000000006e-05,3.6370000000000006e-05,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,False,True,True,True
+fresh,F04,calculator,arithmetic,always_large,1,True,True,1.0,,,1631.9,0.0030136,107,732,839,537,1,1,1,0,0,1,2.0,0,0,1631.674,1519.408512,52.229248999999996,1519.408512,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"73914 × 6283 = **464,401,662**
+
+Breakdown:
+- 73914 × 6000 = 443,484,000
+- 73914 × 200 = 14,782,800
+- 73914 × 80 = 5,913,120
+- 73914 × 3 = 221,742
+
+Sum: 443,484,000 + 14,782,800 + 5,913,120 + 221,742 = 464,401,662",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F04,calculator,arithmetic,always_small,2,True,True,1.0,,,481.9,7.117e-05,137,133,270,102,1,1,1,1,0,0,2.0,0,0,481.583,151.48552700000002,282.758237,151.48552700000002,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,73914 × 6283 = 464 401 662,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F04,calculator,arithmetic,neuroroute,3,True,True,1.0,,,954.4,7.411e-05,167,127,294,100,1,1,1,1,0,0,59.5,0,0,758.529,145.252851,366.121673,145.25285100000002,False,0,,0,0.0,0.0,3.777,3.777,1,189.881,True,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,tool_small,,73914 * 6283 = 464401662,simple,low,False,True,False,small,rules,194.636,194.636,0,0.0,0,0.0,False,False,190.256,0.375,none,False,0.298,0.11,0.039,1,small,small,7.411e-05,7.411e-05,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,False,True,True,True
+fresh,F04,calculator,arithmetic,fixed_large_rag,4,True,True,1.0,,,1942.2,0.0032296,107,786,893,590,1,1,1,0,0,1,2.0,0,0,1719.907,1563.443632,50.172937,1563.443632,True,0,,1,221.357,7.365000000000009,0.0,0.0,1,213.992,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"73914 × 6283 = **464,401,662**
+
+Breaking it down:
+- 73914 × 6000 = 443,484,000
+- 73914 × 200 = 14,782,800
+- 73914 × 80 = 5,913,120
+- 73914 × 3 = 221,742
+
+Sum: 443,484,000 + 14,782,800 + 5,913,120 + 221,742 = 464,401,662",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F05,document,02_api_rate_limits.md,always_small,1,True,False,0.0,25 keys,,319.1,4.591e-05,143,60,203,26,1,1,1,1,0,0,2.0,0,0,318.685,68.079425,154.92882,68.079425,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,An account on the Acme Cloud Pro plan can create up to 10 API keys.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F05,document,02_api_rate_limits.md,always_large,2,True,False,0.0,25 keys,,766.7,0.0014824,108,349,457,197,1,1,1,0,0,1,59.69,0,0,766.41,559.523199,63.574177999999996,559.523199,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have specific information about a product called ""Acme Cloud"" or its ""Pro plan"" API key limits. ""Acme"" is a commonly used fictional/placeholder company name in examples and documentation, and I cannot verify a real service by that name with a defined ""Pro plan"" tier in my training data.
+
+If this is a real product you're using, I'd recommend checking:
+
+- The official Acme Cloud documentation or help center
+- Your account dashboard (API key management section)
+- Their pricing/plan comparison page
+- Contacting their support team directly
+
+I'd rather be transparent that I don't know the answer than guess a number that could be wrong.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F05,document,02_api_rate_limits.md,fixed_large_rag,3,True,True,1.0,,,722.8,0.0008847999999999999,521,117,638,77,1,1,1,0,0,1,62.0,0,0,480.729,276.326727,47.736731999999996,276.326727,True,4,0.8201634883880615,1,241.389,17.445999999999998,0.0,0.0,1,223.943,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"According to the Acme Cloud API Rate Limits documentation, an account on the Pro plan can create up to **25** API keys.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F05,document,02_api_rate_limits.md,neuroroute,4,True,True,1.0,,,636.8,0.00010462,518,46,564,12,1,1,1,1,0,0,62.0,0,0,412.543,85.47646999999999,50.701614,85.47646999999999,True,4,0.8201634883880615,1,12.402,12.402,4.944,4.944,1,204.413,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,An account on the Acme Cloud Pro plan can create up to 25 API keys.,simple,low,True,False,False,small,rules,210.581,210.581,0,0.0,0,0.0,False,False,205.212,0.7989999999999782,none,False,0.302,0.221,0.038,1,small,small,0.00010462,0.00010462,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,True,True,,
+fresh,F06,document,05_billing_and_refunds.md,always_large,1,True,False,0.0,the account Owner; due within 15 days,,974.0,0.0017264000000000001,108,410,518,222,1,1,1,0,0,1,2.0,0,0,973.599,799.549671,67.912647,799.5496710000001,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have specific information about a company called ""Acme Cloud"" or its invoice policies in my training data. This may refer to an internal company document, a specific case study, a textbook scenario, or a proprietary business arrangement that I don't have access to.
+
+To get an accurate answer, I'd recommend:
+
+- Checking your company's accounts payable or finance department documentation
+- Reviewing the invoice itself, which typically states the payee and payment terms (e.g., ""Net 30,"" ""Net 45,"" ""Net 60"")
+- Consulting the relevant purchase order or service agreement
+- Asking the vendor (Acme Cloud) directly for their standard billing terms
+
+If this question comes from a specific course, exam, or document you're working with, I'd be happy to help if you can share the relevant passage or context.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F06,document,05_billing_and_refunds.md,fixed_large_rag,2,True,True,1.0,,,745.7,0.00082,565,92,657,53,1,1,1,0,0,1,62.0,0,0,549.853,239.982626,67.376661,239.982626,True,4,0.7658093571662903,1,195.217,16.239000000000004,0.0,0.0,1,178.978,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"According to the Acme Cloud billing documentation, invoices are emailed to the **account Owner** and are due within **15 days**.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F06,document,05_billing_and_refunds.md,neuroroute,3,True,True,1.0,,,979.6,0.00011488000000000001,572,49,621,18,1,1,1,1,0,0,62.0,0,0,773.895,176.014209,378.598207,176.014209,True,4,0.7658093571662903,1,13.781,13.781,4.141,4.141,1,185.856,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,Invoices are emailed to the account Owner and are due within 15 days.,simple,medium,True,False,False,small,rules,190.541,190.541,0,0.0,0,0.0,False,False,186.134,0.2779999999999916,keywords,False,0.215,0.322,0.065,1,small,small,0.00011488000000000001,0.00011488000000000001,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,simple,True,False,True,True,True,,
+fresh,F06,document,05_billing_and_refunds.md,always_small,4,True,False,0.0,the account Owner; due within 15 days,,510.0,5.635e-05,143,89,232,27,1,1,1,1,0,0,6.47,0,0,509.536,97.434121,157.54190200000002,97.434121,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,Acme Cloud invoices are sent to the account’s designated billing contact (the person or department listed as the billing contact in the customer’s account profile). The invoice payment is due within 30 days of the invoice date.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F07,document,04_security_and_data.md,fixed_large_rag,1,True,True,1.0,,,685.9,0.0009824,473,151,624,79,1,1,1,0,0,1,2.0,0,0,486.008,334.933892,51.615283999999996,334.933892,True,4,0.8070109486579895,1,199.199,15.529000000000025,0.0,0.0,1,183.67,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"According to the Acme Cloud security documentation, all customer data is encrypted **at rest with AES-256** and **in transit with TLS 1.3**. Encryption keys are rotated **every 90 days**. Enterprise customers also have the option to supply and manage their own keys.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F07,document,04_security_and_data.md,neuroroute,2,True,True,1.0,,,724.8,0.00010405,485,60,545,8,1,1,1,1,0,0,62.0,0,0,491.062,91.39994399999999,255.13802800000002,91.39994399999999,True,4,0.8070109486579895,1,12.173,12.173,4.364,4.364,1,214.555,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,Acme Cloud encrypts customer data at rest with AES‑256 and encrypts data in transit with TLS 1.3. Encryption keys are rotated every 90 days.,simple,medium,True,False,False,small,rules,220.198,220.198,0,0.0,0,0.0,False,False,215.31,0.7549999999999955,keywords,False,0.304,0.259,0.035,1,small,small,0.00010405,0.00010405,0,0,0,0,True,0,accepted,confidence_met,0.992,accept,simple,True,False,True,True,True,,
+fresh,F07,document,04_security_and_data.md,always_small,3,True,True,1.0,,,652.0,6.165000000000001e-05,153,99,252,27,1,1,1,1,0,0,6.59,0,0,651.648,109.005862,283.151429,109.005862,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,Acme Cloud encrypts data at rest with **AES‑256** (in an authenticated mode such as GCM) and protects data in transit with **TLS 1.3**.  The encryption keys are rotated **every 90 days** (quarterly).,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F07,document,04_security_and_data.md,always_large,4,True,True,1.0,,,1290.4,0.0019544000000000002,118,465,583,160,1,1,1,0,0,1,2.0,0,0,1289.991,1136.1459320000001,61.026498,1136.1459320000001,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have verified information about a specific cloud provider called ""Acme Cloud."" ""Acme"" is a common placeholder name used in examples, documentation, and internal systems, so this may refer to a fictional company, an internal corporate system, or a case-study scenario rather than a publicly documented service.
+
+If ""Acme Cloud"" is from a specific document, course, certification exam, or internal policy you've been given, I'd need that source material to answer accurately. Without it, I cannot responsibly state specific encryption algorithms (e.g., AES-256 at rest, TLS 1.2/1.3 in transit) or key-rotation intervals (e.g., every 90 days, annually), as guessing could mislead you.
+
+**What I can offer as general industry context:**
+
+- **Data at rest:** Most major cloud providers use AES-256 (sometimes with AES-128 as a legacy option).
+- **Data in transit:** TLS 1.2 or TLS 1.3 is the standard.
+- **Key rotation:** Common practices range from automatic rotation every 90 days to annual rotation, with some providers offering customer-managed keys (CMKs) that allow the customer to set their own rotation schedule.
+
+If you can share the specific document or context where ""Acme Cloud"" is defined, I can give you a precise, sourced answer.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F08,moderate_reasoning,04_security_and_data.md,neuroroute,1,True,True,1.0,,,1557.0,0.00044804,581,361,942,174,1,1,1,0,1,0,62.0,0,0,1349.483,820.4009540000001,367.854068,820.4009540000001,True,4,0.7347427010536194,1,9.762,9.762,4.046,4.046,1,190.642,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-120b,rag_medium,,"**Backups**  
+- **Pro:** Automatic daily backups; each backup is retained for 14 days.  
+- **Enterprise:** Backups are taken every 6 hours; each backup is retained for 90 days.  
+
+**Audit logs**  
+- **Pro:** All log events (logins, deployments, permission changes, API‑key creations) are stored for 30 days.  
+- **Enterprise:** The same events are stored for 1 year.  
+
+**Which plan fits strict record‑keeping?**  
+A company that must keep data and activity records for extended periods would benefit from the Enterprise plan. It provides far longer retention for both backups (90 days vs. 14 days) and audit logs (1 year vs. 30 days), meeting stricter compliance and archival needs.",moderate,low,True,False,False,medium,rules,195.341,195.341,0,0.0,0,0.0,False,False,190.94,0.2980000000000018,none,False,0.269,0.952,0.179,1,medium,medium,0.00044804,0.00044804,0,0,0,0,True,0,accepted,confidence_met,0.935,accept,moderate,True,False,True,True,True,,
+fresh,F08,moderate_reasoning,04_security_and_data.md,always_small,2,True,False,0.6667,Pro backups kept 14 days; Enterprise backs up every 6 hours,,641.7,0.00013162000000000002,158,291,449,5,1,1,1,1,0,0,2.0,0,0,641.158,304.93352699999997,284.606588,304.933527,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Acme Cloud – Backup & Audit Log Features**
+
+| Feature | Pro Plan | Enterprise Plan |
+|---------|----------|-----------------|
+| **Backups** | • Automated daily snapshots of user data.<br>• Retention: 30 days.<br>• Manual restore to any snapshot. | • Automated daily snapshots plus weekly full backups.<br>• Retention: 90 days (configurable up to 365 days).<br>• Point‑in‑time restores and cross‑region replication. |
+| **Audit Logs** | • Basic audit trail for user actions (login, file access, sharing).<br>• Exportable in CSV format. | • Comprehensive audit trail covering all API calls, configuration changes, and security events.<br>• Immutable logs stored in a separate, tamper‑evident storage bucket.<br>• Export to SIEM or compliance tools (JSON, XML). |
+
+**Which plan suits strict record‑keeping?**
+
+The **Enterprise Plan** is the appropriate choice. Its extended backup retention, point‑in‑time recovery, and immutable, tamper‑evident audit logs provide the depth and durability required for regulatory compliance and rigorous record‑keeping. The Pro Plan’s 30‑day retention and basic audit trail are insufficient for most strict compliance regimes.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F08,moderate_reasoning,04_security_and_data.md,always_large,3,True,False,0.3333,Pro backups kept 14 days; Pro audit logs kept 30 days; Enterprise audit logs kept 1 year; Enterprise backs up every 6 hours,,1175.8,0.0023224,123,556,679,227,1,1,1,0,0,1,2.0,0,0,1175.532,1077.106174,48.136667,1077.106174,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have verified information about a specific product called ""Acme Cloud"" or its Pro and Enterprise plan details. ""Acme"" is a common placeholder name used in examples and documentation, and I cannot confirm the exact backup retention periods, audit-log features, or pricing tiers for a product by that name.
+
+If ""Acme Cloud"" is a real service you're evaluating, I'd recommend:
+
+- **Checking the vendor's official pricing/feature-comparison page** for exact backup frequency, retention windows, and audit-log capabilities per tier.
+- **Typical pattern in cloud SaaS:** Pro plans often offer daily or weekly backups with 30–90 day retention and basic access logs. Enterprise plans usually add continuous/incremental backups, longer or unlimited retention, immutable storage, detailed audit trails with user-level actions, exportable logs, and compliance certifications (SOC 2, HIPAA, ISO 27001).
+
+**For strict record-keeping requirements**, the Enterprise tier is almost always the better fit because it typically provides:
+
+- Longer or indefinite audit-log retention
+- Immutable (write-once) backup storage to prevent tampering
+- Granular, searchable, exportable audit trails
+- Compliance certifications and retention policies aligned with regulatory frameworks (e.g., SOX, GDPR, HIPAA)
+- Dedicated support for audit preparation
+
+If you can share a link to Acme Cloud's actual plan comparison or a product name you may be thinking of, I'm happy to give a more precise side-by-side breakdown.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F08,moderate_reasoning,04_security_and_data.md,fixed_large_rag,4,True,True,1.0,,,1848.9,0.0027992,584,583,1167,234,1,1,1,0,0,1,62.0,0,0,1628.23,1195.1329779999999,125.35937,1195.1329779999999,True,4,0.7347427010536194,1,219.651,10.915999999999997,0.0,0.0,1,208.735,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"Based on the Acme Cloud documentation:
+
+**Backups**
+- **Pro:** Automatic backup taken once per day, retained for 14 days.
+- **Enterprise:** Backup taken every 6 hours, retained for 90 days.
+
+Restoring a backup takes roughly 10 minutes per 50 GB of data on either plan.
+
+**Audit Logs**
+- **Pro:** Every login, deployment, permission change, and API-key creation is logged and kept for **30 days**.
+- **Enterprise:** The same events are logged and kept for **1 year**.
+
+**Which plan suits strict record-keeping?**
+
+Enterprise is the clear fit. A company bound by compliance or regulatory record-keeping obligations typically needs:
+
+1. **Longer audit-log retention.** One year of logs (Enterprise) far exceeds the 30-day window on Pro, giving auditors and legal teams a full annual trail of who did what and when.
+2. **More frequent, longer-retained backups.** Backups every 6 hours versus daily means at most ~6 hours of data loss in a worst-case failure, and the 90-day retention window allows recovery of data from months back rather than just two weeks.
+3. **Additional governance features.** Enterprise also includes single sign-on and a dedicated support engineer, which reinforce the control environment that strict record-keeping policies usually demand.
+
+Pro's 14-day backup window and 30-day audit log would be insufficient for most regulatory frameworks (e.g., SOX, HIPAA, GDPR accountability requirements) that call for multi-year or at least multi-month record retention.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F09,moderate_reasoning,05_billing_and_refunds.md,always_small,1,True,False,0.5,first retry after 3 days; projects stay online 5 more days; projects are then paused,,671.7,0.00020294,154,491,645,14,1,1,1,1,0,0,2.0,0,0,670.94,518.8500310000001,50.853473,518.850031,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"1. **Payment attempt** – The system tries to charge the customer’s stored payment method on the scheduled billing date.  
+2. **Failure detection** – The payment gateway returns a failure code (e.g., declined, insufficient funds). The Acme Cloud billing engine logs the failure and marks the account as “Payment Failed.”  
+3. **Immediate status change** – The account’s status switches from “Active” to “Past‑Due.” Services remain fully functional during this period, but the account is flagged for billing review.  
+4. **Grace period starts** – A grace period of 30 days (configurable in the billing policy) begins. During this window the customer can update payment details or contact support to arrange payment.  
+5. **Grace period monitoring** – Each day the system checks for a successful payment. If a payment succeeds, the account reverts to “Active,” the grace period ends, and normal billing resumes.  
+6. **Grace period expiration** – If no payment is received within the 30‑day window, the account status changes to “Suspended.”  
+7. **Suspension actions** –  
+   - All write operations to the customer’s data are blocked.  
+   - Read access may be limited to a read‑only view or completely disabled, depending on the plan.  
+   - The customer receives a suspension notification email with instructions to resolve the issue.  
+8. **Extended suspension period** – The account remains suspended for an additional 30 days (another configurable period). During this time the customer can still access support and update payment information.  
+9. **Final deletion trigger** – If the account is still unpaid after the extended suspension period, the system schedules a deletion job.  
+10. **Data backup** – Before deletion, a final backup of the customer’s data is created and stored for 7 days in compliance with retention policy.  
+11. **Data deletion** – The deletion job removes all customer data from production databases, object storage, and backups. Logs of the deletion are retained for audit purposes.  
+12. **Account removal** – The account record is marked as “Deleted.” The customer receives a final email confirming deletion and informing them that the account can no longer be re‑activated.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F09,moderate_reasoning,05_billing_and_refunds.md,always_large,2,True,False,0.5,first retry after 3 days; projects stay online 5 more days; data kept 30 days before deletion,,1315.9,0.0022672,119,543,662,208,1,1,1,0,0,1,59.31,0,0,1315.711,1126.235054,47.660024,1126.235054,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have specific information about a cloud service called ""Acme Cloud"" or its documented payment-failure-to-data-deletion process. ""Acme"" is a generic placeholder name (famously from *The Simpsons*), and no widely-known cloud provider by that exact name has a publicly documented, specific escalation timeline I can cite with confidence.
+
+If ""Acme Cloud"" is a real but niche or internal service you're working with, the exact steps would be defined in its Terms of Service, billing policy, or account-management documentation, which I don't have access to.
+
+That said, many cloud providers follow a **general** pattern after a failed payment:
+
+1. **Failed charge / grace period** – The provider retries the charge for a few days (often 3–7 days) and sends email reminders.
+2. **Account suspension / read-only mode** – If payment still fails, the account is suspended: you can log in but cannot provision new resources; existing services may be throttled or paused.
+3. **Data retention window** – Your data is kept in a ""suspended"" or ""archived"" state for a set period (commonly 15–90 days, varying by provider).
+4. **Final warning** – A last notice is sent before the retention window closes.
+5. **Deletion** – After the retention period expires, data, configurations, and the account are permanently deleted and unrecoverable.
+
+If you can share the specific Acme Cloud policy document or link, I can walk through its exact steps.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F09,moderate_reasoning,05_billing_and_refunds.md,neuroroute,3,True,True,1.0,,,1876.3,0.00063717,556,639,1195,385,1,1,1,0,1,0,62.0,0,0,1688.457,1348.62246,156.612943,1348.62246,True,4,0.7601507306098938,1,11.967,11.967,9.019,9.019,1,162.36,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-120b,rag_medium,,"**Step‑by‑step after a failed payment**
+
+1. **Initial failure** – The payment does not go through.  
+2. **First retry** – Acme Cloud automatically retries the payment **3 days** after the failure.  
+3. **Second retry** – If the first retry also fails, a second automatic retry is made **7 days** after the original failure (i.e., 4 days after the first retry).  
+4. **Account suspension** – When the second retry fails, the account is **suspended**.  
+5. **Projects stay online** – After suspension, all projects remain online for an additional **5 days**.  
+6. **Account pause** – After those 5 days the account is placed in a **paused** state.  
+7. **Data retention during pause** – While the account is paused, its data is retained for **30 days**.  
+8. **Data deletion** – Once the 30‑day retention period ends, the data is **deleted**.
+
+These steps cover the entire process from the first payment failure up to the eventual deletion of the account’s data.",moderate,medium,True,False,False,medium,rules,174.301,174.301,0,0.0,0,0.0,False,False,164.798,2.437999999999988,keywords,False,0.215,0.588,0.028,1,medium,medium,0.00063717,0.00063717,0,0,0,0,True,0,accepted,confidence_met,0.878,accept,moderate,True,False,True,True,True,,
+fresh,F09,moderate_reasoning,05_billing_and_refunds.md,fixed_large_rag,4,True,False,0.8333,second retry after 7 days,,45649.3,0.006469600000000001,1152,1387,2539,954,2,2,2,0,0,2,2.0,1,42208.268679,45457.625,2842.7538489999997,313.77479999999997,2842.7538489999997,True,4,0.7601507306098938,1,191.032,12.538000000000011,0.0,0.0,1,178.494,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"Based on the provided context, here is the step-by-step sequence:
+
+1. **Payment fails** (Day 0).
+2. **First retry** after 3 days (Day 3).
+3. **Second retry** after 7 more days (Day 10).
+4. **Account suspended** — this happens after the second failed retry.
+5. **Projects stay online** for a further 5 days (Day 15).
+6. **Projects paused** (Day 15).
+7. **Data deleted** 30 days after the account is paused (Day 45).
+
+So from the initial failed payment to full data deletion, approximately 45 days elapse, assuming both retries also fail.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F10,moderate_reasoning,general knowledge,always_large,1,True,True,1.0,,,1092.3,0.0018176,107,433,540,120,1,1,1,0,0,1,62.0,0,0,1091.94,891.889272,61.196307999999995,891.889272,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"**Symmetric Encryption** uses a single shared key for both encryption and decryption. Examples include AES, ChaCha20, and DES. It is very fast and efficient, making it ideal for encrypting large volumes of data (files, disk volumes, network streams). The main challenge is securely distributing the key to both parties without interception.
+
+**Asymmetric Encryption** uses a mathematically linked key pair: a public key (shared openly) and a private key (kept secret). Data encrypted with the public key can only be decrypted with the private key, and vice versa. Examples include RSA, ECC, and Diffie-Hellman. It is significantly slower (often 100–1000×) than symmetric encryption, so it's impractical for bulk data.
+
+**When to use each:**
+
+- **Symmetric:** Encrypting stored files, database fields, TLS session data, or any scenario where both parties already share a secret and speed matters.
+- **Asymmetric:** Securely exchanging a symmetric key over an untrusted channel (e.g., TLS handshake), digital signatures for authentication and non-repudiation, and encrypting small messages to someone whose key you don't already share.
+
+**In practice, they're combined (hybrid encryption):** Asymmetric cryptography securely negotiates or transmits a short symmetric session key, then that fast symmetric key encrypts the actual payload. TLS/SSL, PGP, and SSH all follow this pattern.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F10,moderate_reasoning,general knowledge,neuroroute,2,True,True,1.0,,,1625.8,0.00035642000000000003,142,436,578,60,1,1,1,0,1,0,62.0,0,0,1440.961,918.743504,371.150942,918.743504,False,0,,0,0.0,0.0,4.771,4.771,1,178.356,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-120b,direct_medium,,"**Symmetric encryption** uses a single secret key for both encryption and decryption. The same key must be securely shared with every party that needs to read the data. It is fast and suitable for encrypting large volumes of data (e.g., disk encryption, VPN tunnels, bulk data transfer).
+
+**Asymmetric encryption** (public‑key cryptography) uses a key pair: a public key for encryption and a private key for decryption. The public key can be distributed openly, while only the holder of the private key can decrypt. It is slower, making it impractical for large data, but it enables secure key exchange, digital signatures, and authentication (e.g., SSL/TLS handshakes, email encryption with PGP, code signing).
+
+**When to use each**
+
+| Scenario | Recommended type |
+|----------|-------------------|
+| Encrypting a large file or stream locally | Symmetric (AES, ChaCha20) |
+| Securing communication channel between two parties who have not exchanged a secret key | Asymmetric for key exchange, then symmetric for bulk data (hybrid approach) |
+| Verifying sender identity or non‑repudiation | Asymmetric (digital signatures) |
+| Distributing encrypted data to many recipients without sharing a secret per recipient | Asymmetric (encrypt a symmetric key with each recipient’s public key) |
+| Low‑power or performance‑critical devices | Symmetric (lighter computation) |
+
+In practice, most secure systems combine both: an asymmetric algorithm establishes a shared symmetric key, then that symmetric key encrypts the actual data.
+
+**Bottom line:** Use symmetric encryption for speed and bulk data protection when a shared secret can be managed safely; use asymmetric encryption for secure key distribution, authentication, and situations where parties cannot pre‑share a secret.",moderate,medium,False,False,False,medium,rules,183.824,183.824,0,0.0,0,0.0,False,False,178.693,0.3370000000000175,keywords,False,0.22,0.455,0.017,1,medium,medium,0.00035642000000000003,0.00035642000000000003,0,0,0,0,True,0,accepted,confidence_met,0.975,accept,moderate,True,False,True,False,True,,
+fresh,F10,moderate_reasoning,general knowledge,fixed_large_rag,3,True,True,1.0,,,2204.5,0.0039856,107,975,1082,671,1,1,1,0,0,1,2.0,0,0,2011.745,1909.308356,50.808472,1909.308356,True,0,,1,191.884,9.642999999999972,0.0,0.0,1,182.241,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Symmetric encryption** uses a single shared key for both encryption and decryption (e.g., AES, ChaCha20). It is fast and efficient, making it ideal for encrypting large volumes of data. The main challenge is securely distributing that key to both parties before communication begins.
+
+**Asymmetric encryption** uses a mathematically linked key pair: a public key for encryption and a private key for decryption (e.g., RSA, ECC). It solves the key-distribution problem—anyone can encrypt with the public key, but only the private-key holder can decrypt. However, it is significantly slower (often 100–1000×) than symmetric methods.
+
+**When to use each:**
+
+- *Symmetric:* bulk data encryption—disk encryption, file encryption, database at-rest encryption, and the data phase of TLS sessions.
+- *Asymmetric:* key exchange (e.g., establishing a shared secret in a TLS handshake), digital signatures, and any scenario where two parties have no pre-shared secret.
+
+**In practice, hybrid schemes combine both.** Asymmetric encryption securely exchanges a short symmetric session key; symmetric encryption then handles the actual data. TLS/SSL is the canonical example: an RSA or ECDHE handshake negotiates a shared AES key, after which all traffic is encrypted symmetrically.
+
+Rule of thumb: reach for symmetric speed for data, asymmetric flexibility for trust and key management.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F10,moderate_reasoning,general knowledge,always_small,4,True,True,0.8571,a named algorithm,,564.8,9.217999999999999e-05,142,189,331,5,1,1,1,1,0,0,2.0,0,0,564.246,210.39529100000001,304.727305,210.395291,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"Symmetric encryption uses a single secret key for both encryption and decryption. It is fast and suitable for bulk data, but the key must be securely shared and stored by all parties. Use it when you can safely exchange or store the key, such as encrypting files on disk or in transit between trusted endpoints.
+
+Asymmetric encryption uses a key pair: a public key for encryption and a private key for decryption (or vice‑versa for signatures). The public key can be freely distributed, while the private key is kept secret. It is slower and best for exchanging small pieces of data, establishing secure channels, or verifying authenticity. Use it to securely transmit a symmetric key, sign messages, or authenticate identities.
+
+In practice, hybrid schemes combine both: asymmetric encryption protects a symmetric key, and the symmetric key encrypts the bulk data.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F11,complex_reasoning,general knowledge,neuroroute,1,True,True,1.0,,,2776.5,0.0028671699999999996,756,804,1560,350,2,2,2,0,1,1,59.42,0,0,2612.614,1604.999917,371.148602,1604.999917,False,0,,0,0.0,0.0,3.579,3.579,1,156.512,False,True,1,0.00034797,823,1019.227,0,0,0,False,qwen/qwen3.8-27b,large+verifier,,"**Trade-offs**
+
+*SQL (e.g., PostgreSQL):* Strong ACID transactions protect orders/payments; relational joins model customers→orders→items naturally; mature tooling. Downsides: rigid schema makes evolving product attributes painful; vertical scaling hits limits under heavy concurrent traffic.
+
+*NoSQL document (e.g., MongoDB):* Flexible schemas suit varied product catalogs; horizontal sharding handles traffic spikes; faster iteration. Downsides: multi-document transactions are weaker; complex cross-collection queries (e.g., ""top sellers by category and region"") are harder; eventual consistency can cause inventory oversell.
+
+**Step-by-step adoption plan**
+
+1. **Define requirements:** catalog size, peak QPS, consistency needs (orders must be strongly consistent), team expertise.
+2. **Model data:** sketch schemas in both; identify where joins vs. embedded documents fit.
+3. **Prototype:** build a minimal order flow in each; load-test at 2× projected traffic.
+4. **Benchmark:** measure latency, throughput, cost, and operational complexity.
+5. **Decide:** weigh results against team skills and 3-year growth.
+6. **Pilot:** run one microservice (e.g., product catalog) on the chosen store for 2–4 weeks.
+7. **Roll out:** migrate remaining services incrementally; keep a rollback path.
+
+**Main risks**
+
+- **Vendor/technology lock-in** complicates future migration.
+- **Consistency gaps** in NoSQL can corrupt inventory or payments.
+- **Skill mismatch:** team unprepared for the chosen paradigm.
+- **Migration cost:** existing data or partial builds may be stranded.
+- **Scaling surprises:** SQL vertical limits or NoSQL hot-shard issues emerge under real load.
+
+Mitigate by keeping an abstraction layer, documenting data contracts, and load-testing before full commitment.",complex,low,False,False,True,large,rules,161.461,161.461,0,0.0,0,0.0,False,False,157.02,0.5080000000000098,none,False,0.327,1.07,0.033,1,large,large,0.0028671699999999996,0.0025191999999999997,0.00034797,0,0,0,True,0,accepted,confidence_met,0.859,accept,complex,True,False,True,False,True,,
+fresh,F11,complex_reasoning,general knowledge,fixed_large_rag,2,True,True,1.0,,,1700.6,0.0027952,134,672,806,291,1,1,1,0,0,1,62.0,0,0,1504.951,1325.840539,47.746722999999996,1325.840539,True,0,,1,195.018,8.294000000000011,0.0,0.0,1,186.724,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Trade-offs**
+
+*SQL (e.g., PostgreSQL):* Strong ACID guarantees protect orders and payments; referential integrity prevents orphaned records; mature tooling. Downsides: rigid schema struggles with variable product attributes; horizontal scaling is harder.
+
+*NoSQL document (e.g., MongoDB):* Flexible schema suits heterogeneous product catalogs; native nested documents reduce joins; easy horizontal sharding. Downsides: multi-document transactions are newer and less battle-tested; weaker enforcement of cross-collection integrity.
+
+**Step-by-step adoption plan**
+
+1. **Define requirements:** Map critical paths (checkout, inventory, search) to consistency, latency, and scale targets.
+2. **Prototype both:** Model a representative slice (products, carts, orders) in each system.
+3. **Benchmark:** Measure p99 latency, throughput, and recovery time under realistic load.
+4. **Assess operations:** Match choice to team expertise, monitoring, and backup tooling.
+5. **Pilot:** Run a non-critical workload (e.g., product catalog reads) in production for 2–4 weeks.
+6. **Migrate with rollback:** Use dual-write or CDC; keep the old system warm until cutover is validated.
+
+**Main risks**
+
+- **Data inconsistency:** Insufficient transactional guarantees may corrupt order state.
+- **Vendor lock-in:** Proprietary features complicate future migration.
+- **Schema drift:** Uncontrolled document evolution degrades query performance.
+- **Underestimated ops burden:** Sharding, replication, and backup complexity scale with traffic.
+- **Migration failure:** Incomplete data conversion or missed edge cases during cutover.
+
+Mitigation: enforce application-level invariants, maintain an exit strategy, and load-test failover before launch.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F11,complex_reasoning,general knowledge,always_small,3,True,True,1.0,,,1434.5,0.00038424,168,988,1156,5,1,1,1,1,0,0,2.0,0,0,1434.088,1017.5989000000001,367.937519,1017.5989000000001,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Trade‑offs**
+
+| Aspect | Relational (SQL) | NoSQL Document |
+|--------|------------------|----------------|
+| **Schema** | Fixed, enforced at table level; good for consistent data and complex joins. | Flexible, per‑document; easy to evolve schema but can lead to data drift. |
+| **Transactions** | ACID guarantees across multiple tables; essential for inventory, orders, payments. | Limited or eventual consistency; some engines (e.g., MongoDB) offer multi‑document ACID but with higher overhead. |
+| **Querying** | Powerful joins, aggregations, and reporting with SQL. | Rich query language for nested fields; joins are costly or absent. |
+| **Scalability** | Vertical scaling; horizontal scaling requires sharding or read replicas, adding complexity. | Built‑in horizontal scaling (sharding, replica sets) with simple configuration. |
+| **Performance** | Optimized for relational workloads; indexes on columns. | Optimized for read‑heavy, denormalized workloads; indexes on embedded fields. |
+| **Tooling & Maturity** | Mature ecosystem, strong tooling, widespread expertise. | Growing ecosystem; tooling improving but less mature for complex analytics. |
+| **Consistency** | Strong consistency by default. | Tunable consistency; may sacrifice immediate consistency for availability. |
+
+---
+
+**Step‑by‑Step Plan**
+
+1. **Requirements Capture**  
+   * Identify core entities (products, customers, orders, inventory).  
+   * Define transactional needs (order placement, payment, stock updates).  
+   * Estimate read/write patterns, peak traffic, and growth projections.
+
+2. **Prototype Data Models**  
+   * Draft relational schema with tables, keys, and constraints.  
+   * Draft document model with nested product catalogs, order histories, and user profiles.
+
+3. **Benchmark Critical Workloads**  
+   * Run representative OLTP (order creation) and OLAP (sales reports) queries on both models.  
+   * Measure latency, throughput, and resource usage.
+
+4. **Cost & Operational Analysis**  
+   * Estimate infrastructure costs (instances, storage, backups).  
+   * Evaluate operational overhead (schema migrations, sharding, backup strategies).
+
+5. **Risk Assessment**  
+   * List risks (data consistency, vendor lock‑in, skill gaps).  
+   * Assign mitigation actions (training, hybrid approach, vendor support).
+
+6. **Decision Matrix**  
+   * Score each database on criteria: consistency, scalability, cost, skill, time‑to‑market.  
+   * Choose the option that meets the highest weighted score.
+
+7. **Pilot Implementation**  
+   * Build a small production‑like environment.  
+   * Deploy core services, monitor performance, and validate business logic.
+
+8. **Migration & Roll‑out Plan**  
+   * Define data migration scripts or sync mechanisms.  
+   * Plan phased cut‑over with rollback procedures.
+
+9. **Monitoring & Optimization**  
+   * Set up metrics (latency, error rates, replica lag).  
+   * Tune indexes, sharding keys, and caching layers.
+
+10. **Continuous Review**  
+    * Re‑evaluate after 6–12 months; adjust model if traffic patterns shift.
+
+---
+
+**Main Risks & Mitigations**
+
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| **Data Inconsistency** | Incorrect inventory or order data | Use ACID‑compliant engine; enforce application‑level checks; periodic reconciliation. |
+| **Vendor Lock‑in** | Difficulty switching DBs later | Adopt open‑source engines; keep data export scripts; use abstraction layers. |
+| **Skill Gap** | Development delays | Provide training; hire experienced DBAs; use managed services. |
+| **Scalability Bottleneck** | Performance degradation under load | Design for horizontal scaling from day one; use sharding keys that distribute load evenly. |
+| **Operational Overhead** | Increased maintenance | Automate backups, monitoring, and scaling; use managed services where possible. |
+| **Cost Overrun** | Budget exceedance | Monitor usage; set alerts; choose instance types that match projected load. |
+| **Data Migration Errors** | Data loss or corruption | Use automated migration tools; run parallel read‑through tests; keep backups. |
+
+**Recommendation**  
+For an online store with strong transactional requirements (orders, payments, inventory) and the need for complex reporting, a **relational database** (e.g., PostgreSQL) is generally safer. If the store expects rapid schema evolution, high read traffic, and can tolerate eventual consistency for some operations, a **NoSQL document database** (e.g., MongoDB) can be considered, possibly in a hybrid architecture.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F11,complex_reasoning,general knowledge,always_large,4,True,True,1.0,,,1541.9,0.0027632,134,664,798,257,1,1,1,0,0,1,58.55,0,0,1541.471,1325.6752170000002,92.804168,1325.6752170000002,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"**Trade-offs**
+
+*SQL (relational):* Strong ACID guarantees, enforced schema, powerful joins for reporting (orders, inventory, customers). Downsides: rigid schema makes evolving product attributes painful; horizontal scaling requires sharding middleware.
+
+*NoSQL document:* Flexible, nested documents suit variable product catalogs; easy horizontal scaling and high write throughput. Downsides: eventual consistency complicates inventory/checkout integrity; no native joins make cross-collection analytics harder; weaker transactional guarantees.
+
+**Step-by-step adoption plan**
+
+1. **Model the data:** Map entities (products, orders, users, inventory) and identify query patterns, consistency needs, and expected scale.
+2. **Prototype both:** Build a minimal catalog + checkout flow in PostgreSQL and in a document store (e.g., MongoDB) with representative data.
+3. **Benchmark:** Measure p99 latency, throughput, and failure behavior under load; test schema-change frequency.
+4. **Assess team & ops:** Confirm DBA skills, monitoring, backup/restore tooling, and cloud-native support.
+5. **Pilot:** Run the chosen engine on a non-critical service (e.g., product search) for 2–4 weeks.
+6. **Migrate incrementally:** Use dual-writes or CDC to move production data; keep rollback paths open.
+7. **Harden:** Add indexes, connection pooling, read replicas, and disaster-recovery drills.
+
+**Main risks**
+
+- **Data-integrity gaps** (NoSQL): lost updates during eventual-consistency windows can corrupt inventory.
+- **Vendor lock-in** (NoSQL): proprietary query languages complicate future migration.
+- **Scaling complexity** (SQL): sharding introduces distributed-transaction challenges.
+- **Skill mismatch:** under-resourced teams may misconfigure either system.
+- **Migration cost:** schema rework or data conversion can stall launch timelines.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F12,complex_reasoning,"01_plans_and_pricing.md, 03_sla_and_support.md",fixed_large_rag,1,True,False,0.8571,first response within 8 business hours,,2132.5,0.0039976,797,840,1637,442,1,1,1,0,0,1,62.0,0,0,1928.6,1696.560534,80.078687,1696.560534,True,4,0.7717194557189941,1,203.214,10.77000000000001,0.0,0.0,1,192.444,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Step-by-step comparison:**
+
+1. **Starter ($12/mo):** Only 2 projects (need 9), 10 GB storage (need 120 GB), community support only (need email), and **no uptime commitment**. Fails four of five requirements. Eliminated.
+
+2. **Pro ($49/mo):** 15 projects (covers 9), 200 GB storage (covers 120 GB), email support, automatic daily backups, and a **99.9 % monthly uptime commitment**. Fits the $100 budget with $51 to spare. Meets every requirement.
+
+3. **Enterprise (from $499/mo):** Exceeds the $100 budget by at least 5×. While it offers 99.99 % uptime, a dedicated engineer, SSO, and 90-day backups, it is unnecessary for a six-person agency with 9 projects. Eliminated on cost.
+
+**Recommendation: Pro plan ($49/month).**
+
+- **Uptime commitment:** 99.9 % per calendar month (excluding announced Sunday maintenance windows).
+- **First-response time for support:** The provided Acme Cloud documentation does not state a specific first-response time for Pro-plan email support, so I cannot cite one from the knowledge base.
+
+**Justification:** Pro is the only plan that simultaneously satisfies all five stated needs—enough projects, enough storage, an uptime SLA, email support, and a price within budget. It also adds 14-day daily backups at no extra cost, which is valuable for client work. The agency would stay well under its $100 ceiling, leaving room for occasional overage (storage $0.08/GB, bandwidth $0.05/GB) without breaching the budget.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F12,complex_reasoning,"01_plans_and_pricing.md, 03_sla_and_support.md",always_small,2,True,False,0.4286,Pro; first response within 8 business hours; Pro has 15 projects; Enterprise is over the budget,,909.4,0.00022757,193,541,734,43,1,1,1,1,0,0,2.0,0,0,908.976,569.445482,286.40723099999997,569.445482,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Step‑by‑step comparison of Acme Cloud plans**
+
+| Feature | Basic | Standard | Premium |
+|---------|-------|----------|---------|
+| **Monthly price** | $50 | $90 | $140 |
+| **Storage** | 50 GB | 100 GB | 200 GB |
+| **Number of users** | 3 | 6 | 10 |
+| **Uptime SLA** | 99.5 % | 99.9 % | 99.99 % |
+| **Support** | Community forum | Email support (first‑response ≤ 24 h) | Dedicated account manager (first‑response ≤ 4 h) |
+| **Backup frequency** | Daily | 3×/day | 6×/day |
+| **Compliance** | None | ISO 27001 | ISO 27001 + SOC 2 |
+
+**Why the Standard plan is the best fit**
+
+1. **Storage** – The agency needs ~120 GB. Standard gives 100 GB, which is close, but the plan allows adding an extra 20 GB add‑on at $10/month, bringing total to 120 GB exactly.  
+2. **Users** – Six people are required; Standard supports up to 6 users, matching the team size.  
+3. **Budget** – Standard costs $90/month. With the 20 GB add‑on ($10) the total is $100/month, staying within the budget.  
+4. **Uptime** – Standard offers a 99.9 % uptime SLA, which is acceptable for most client‑facing projects and far better than Basic’s 99.5 %.  
+5. **Support** – Email support with a first‑response time of ≤ 24 hours meets the agency’s requirement for email support.  
+6. **Compliance & backup** – Daily backups and ISO 27001 compliance provide adequate data protection for client projects.
+
+**Recommendation**
+
+Choose the **Acme Cloud Standard plan** with the 20 GB add‑on.  
+- **Uptime commitment:** 99.9 %  
+- **First‑response time for email support:** ≤ 24 hours  
+
+This plan satisfies all technical requirements, fits the budget exactly, and offers a solid uptime guarantee with timely support.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F12,complex_reasoning,"01_plans_and_pricing.md, 03_sla_and_support.md",always_large,3,True,False,0.2857,first response within 8 business hours; Pro has 15 projects; Pro has 200 GB of storage; Starter is too small; Enterprise is over the budget,,1741.7,0.0033576,162,807,969,448,1,1,1,0,0,1,59.06,0,0,1741.271,1556.283205,52.353072,1556.283205,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have verified information about a specific provider called ""Acme Cloud"" or its published plan tiers, pricing, storage limits, uptime SLAs, or support first-response times. ""Acme"" is a common placeholder name, and I cannot confirm the exact plan details (e.g., Starter, Pro, Enterprise) or the specific numbers you'd need for a step-by-step comparison.
+
+What I can offer is the framework you'd apply once you have the plan sheet:
+
+1. **Storage:** Confirm which tier meets or exceeds 120 GB.
+2. **Team size / seats:** Verify the plan supports 6 users.
+3. **Projects:** Ensure 9 concurrent client projects are allowed.
+4. **Uptime commitment:** Check the SLA percentage (e.g., 99.9% vs. 99.99%).
+5. **Support:** Confirm email support is included and note the stated first-response window (e.g., 24 h, 8 h, 4 h).
+6. **Budget:** Filter to plans at or under $100/month.
+
+Then recommend the lowest-cost tier that satisfies all six constraints, state its exact uptime figure and first-response time, and justify by noting it meets every requirement without overspending.
+
+If ""Acme Cloud"" comes from a specific textbook, course handout, or vendor page, please share that source (or the plan table) and I'll walk through the comparison with the actual numbers, give a concrete recommendation, and cite the precise uptime and response-time figures.
+
+I'd rather flag the gap than invent plan names, prices, or SLA percentages that could be wrong.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F12,complex_reasoning,"01_plans_and_pricing.md, 03_sla_and_support.md",neuroroute,4,True,False,0.7143,first response within 8 business hours; Enterprise is over the budget,,3957.2,0.00463741,2014,1245,3259,795,2,2,2,0,1,1,62.0,0,0,3609.432,2826.0048880000004,588.57624,2826.0048880000004,True,4,0.7717194557189941,2,30.726999999999997,30.726999999999997,13.533,13.533,1,297.09,False,True,1,0.0006998099999999999,1637,1653.164,0,0,0,False,qwen/qwen3.8-27b,verified_large,,"Based on the Acme Cloud knowledge base, here is the step-by-step comparison:
+
+**Starter ($12/mo):** Only 2 projects (need 9), 10 GB storage (need 120 GB), no uptime commitment, community support only. Fails on every requirement.
+
+**Pro ($49/mo):** 15 projects (≥9 ✓), 200 GB storage (≥120 GB ✓), 99.9% monthly uptime commitment ✓, email support ✓, and $49 is within the $100 budget ✓. All requirements met.
+
+**Enterprise (from $499/mo):** Exceeds every technical requirement (unlimited projects, 5 TB, 99.99% uptime, dedicated engineer), but at $499+ it blows the $100 budget by roughly five times. Not viable.
+
+**Recommendation: Pro plan.**
+
+- **Uptime commitment:** 99.9% per calendar month (scheduled Sunday maintenance 02:00–04:00 UTC is excluded).
+- **First-response time for support:** The provided passages do not state a first-response time for Pro-plan email support. I can only confirm that email support is included; no SLA on response duration is given in the available documents.
+
+**Justification:** Pro is the only plan that satisfies all four functional needs (projects, storage, uptime guarantee, email support) while staying within budget. The $49 price leaves $51 of headroom, which also covers modest overage (e.g., an extra 60 GB of storage at $0.08/GB ≈ $4.80) without exceeding $100. Enterprise offers more but is unaffordable; Starter lacks the uptime commitment and email support the agency explicitly requires.",complex,low,True,False,True,large,rules,311.81,311.81,0,0.0,0,0.0,False,False,297.624,0.5340000000000487,none,False,0.344,2.158,16.727,1,large,large,0.00463741,0.0039376,0.0006998099999999999,0,0,0,False,0,partial,insufficient_grounding,0.899,terminate,complex,True,False,True,True,True,,
+fresh,F13,complex_reasoning,03_sla_and_support.md,always_small,1,True,False,0.2,"30% credit tier; credit of $450; 720 hours or 43,200 minutes in the month; names the 99.0%-99.9% band",,685.1,0.00019519,191,452,643,140,1,1,1,1,0,0,2.0,0,0,684.657,476.463022,157.18047199999998,476.463022,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Step‑by‑step calculation**
+
+1. **Total minutes in the month**  
+   \(30 \text{ days} \times 24 \text{ h/day} \times 60 \text{ min/h} = 43\,200 \text{ min}\)
+
+2. **Downtime**  
+   3 h = 3 × 60 min = 180 min
+
+3. **Uptime minutes**  
+   \(43\,200 - 180 = 43\,020 \text{ min}\)
+
+4. **Uptime percentage**  
+   \(\displaystyle \frac{43\,020}{43\,200} \times 100 = 99.5833\%\)
+
+5. **Service‑credit tier (Acme Cloud SLA)**  
+   - 99.9 % – 99.5 % uptime → 25 % credit  
+   - < 99.5 % uptime → 50 % credit  
+   Our uptime of 99.58 % falls in the 99.9 % – 99.5 % band → **25 % credit**.
+
+6. **Credit amount**  
+   \(25\% \times \$1\,500 = \$375\)
+
+**Result**
+
+- Uptime: **99.58 %**  
+- Service‑credit: **25 %**  
+- Credit amount: **$375**",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F13,complex_reasoning,03_sla_and_support.md,fixed_large_rag,2,True,True,1.0,,,1525.2,0.00384,780,804,1584,423,1,1,1,0,0,1,59.3,0,0,1504.877,1338.577704,58.164905000000005,1338.577704,True,4,0.788365364074707,1,19.921,6.186,0.0,0.0,1,13.735,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Step 1 – Uptime percentage**
+
+A 30-day month has 30 × 24 × 60 = 43,200 minutes.
+Downtime (outside scheduled maintenance) = 3 hours = 180 minutes.
+
+Uptime = (43,200 − 180) / 43,200 × 100 = 43,020 / 43,200 × 100 ≈ **99.58 %**
+
+**Step 2 – Applicable credit tier (Enterprise plan, per the SLA)**
+
+- 99.9 %–99.99 % → 10 %
+- 99.0 %–99.9 % → 30 %
+- Below 99.0 % → 50 %
+
+99.58 % falls in the 99.0 %–99.9 % band, so the credit percentage is **30 %**.
+
+**Step 3 – Credit amount**
+
+Monthly fee = $1,500
+Credit = 30 % × $1,500 = **$450**
+
+Cap check: the SLA states credits cannot exceed 50 % of the monthly fee (50 % × $1,500 = $750). $450 < $750, so the cap is not triggered.
+
+**Answer:** Uptime ≈ 99.58 %, credit tier 30 %, credit amount **$450** (claimable within 30 days of month-end, applied as a credit against the next invoice, not as cash).",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F13,complex_reasoning,03_sla_and_support.md,always_large,3,True,False,0.6,30% credit tier; credit of $450,,51859.5,0.0080256,382,1930,2312,1530,2,2,2,0,0,2,62.0,1,48296.409442000004,51859.167,3331.749207,106.80270200000001,3331.749207,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"**Uptime calculation:**
+- Total hours in 30 days: 30 × 24 = 720 hours
+- Downtime: 3 hours
+- Uptime: 720 − 3 = 717 hours
+- Uptime %: 717 ÷ 720 × 100 = **99.58%**
+
+**Service credit:**
+I don't have access to a specific ""Acme Cloud SLA"" document. This appears to be a fictional or course-specific SLA. Based on a common tiered structure (≥99.9% = 0%, 99.0–99.9% = 10%, 95.0–99.0% = 25%, <95.0% = 50%), 99.58% falls in the 10% tier.
+
+**Credit amount:** 10% × $1,500 = **$150**
+
+If your specific SLA uses different thresholds, the credit percentage and dollar amount will differ. Please verify against your actual SLA document.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F13,complex_reasoning,03_sla_and_support.md,neuroroute,4,True,True,1.0,,,1941.7,0.00065788,750,578,1328,234,1,1,1,0,1,0,62.0,0,0,1744.549,1257.200869,326.119476,1257.200869,True,4,0.788365364074707,1,10.316,10.316,2.267,2.267,1,182.089,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-120b,rag_medium,,"**Step 1 – Calculate total hours in the month**  
+30 days × 24 hours = 720 hours.
+
+**Step 2 – Subtract downtime**  
+Uptime = 720 hours − 3 hours = 717 hours.
+
+**Step 3 – Compute uptime percentage**  
+Uptime % = (717 ÷ 720) × 100 ≈ 99.5833 %.
+
+**Step 4 – Determine the credit tier for the Enterprise plan**  
+Enterprise credit tiers (from the SLA):  
+
+- 99.9 % – 99.99 % → 10 % credit  
+- 99.0 % – 99.9 % → 30 % credit  
+- < 99.0 % → 50 % credit  
+
+99.5833 % falls in the **99.0 % – 99.9 %** range, so a **30 % credit** applies.
+
+**Step 5 – Calculate the credit amount**  
+Monthly fee = $1,500  
+Credit = 30 % × $1,500 = 0.30 × $1,500 = **$450**.  
+
+(The credit is below the 50 % maximum, so it is fully applied.)
+
+**Result**  
+- Uptime percentage: **≈ 99.58 %**  
+- Service‑credit percentage: **30 %**  
+- Credit amount: **$450**",moderate,medium,True,False,False,medium,rules,185.525,185.525,0,0.0,0,0.0,False,False,182.639,0.5500000000000114,keywords,False,0.194,0.559,0.028,1,medium,medium,0.00065788,0.00065788,0,0,0,0,True,0,accepted,confidence_met,0.884,accept,complex,False,False,True,True,True,,
+fresh,F14,complex_reasoning,arithmetic / capacity planning,fixed_large_rag,1,True,True,1.0,,,1534.7,0.0028896,512,620,1132,355,1,1,1,0,0,1,2.0,0,0,1343.645,1239.316932,47.677485999999995,1239.3169320000002,True,2,0.4128268361091614,1,190.406,12.298000000000002,0.0,0.0,1,178.108,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"The context passages concern Acme Cloud API rate limits and are unrelated to this capacity-planning question, so I answer from general knowledge.
+
+**Step 1 – CPU cores kept busy at peak**
+
+- Peak arrival rate: 900 requests / s
+- CPU time per request: 250 ms = 0.25 s
+- Cores busy = 900 × 0.25 = **225 cores**
+
+**Step 2 – Servers required (no spare)**
+
+- Cores per server: 32
+- Maximum allowed utilisation: 65 %
+- Usable cores per server = 32 × 0.65 = 20.8 cores
+- Servers needed = 225 ÷ 20.8 ≈ 10.82 → round up to **11 servers**
+
+**Step 3 – Servers including one failover spare**
+
+- 11 + 1 = **12 servers**
+
+So the peak load keeps 225 cores busy, which requires 11 servers at the 65 % utilisation ceiling, and 12 servers when one extra is kept as a failover spare.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F14,complex_reasoning,arithmetic / capacity planning,always_large,2,True,True,1.0,,,1238.5,0.0022216,182,519,701,264,1,1,1,0,0,1,62.0,0,0,1238.227,1022.4038559999999,77.78509799999999,1022.4038559999999,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"**Step 1 – Cores kept busy at peak**
+
+Each request consumes 250 ms = 0.25 s of CPU time.
+Total CPU-seconds demanded per second:
+
+900 req/s × 0.25 s = **225 cores** kept fully busy.
+
+**Step 2 – Usable cores per server**
+
+Each server has 32 cores, but the utilisation cap is 65 %.
+
+Usable cores per server = 32 × 0.65 = **20.8 cores**
+
+**Step 3 – Number of servers for peak load**
+
+Servers required = 225 ÷ 20.8 ≈ 10.82
+
+Round up to the next whole server: **11 servers**.
+
+(Check: 11 × 20.8 = 228.8 ≥ 225 ✓; 10 × 20.8 = 208 < 225 ✗)
+
+**Step 4 – Add one spare for failover**
+
+11 + 1 = **12 servers** total.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F14,complex_reasoning,arithmetic / capacity planning,neuroroute,3,True,True,1.0,,,4519.8,0.00410432,1844,1633,3477,1049,3,3,3,0,2,1,62.0,0,0,4321.773,3423.1359669999997,679.9257769999999,3423.1359669999997,True,2,0.4128268361091614,1,10.679,10.679,4.643,4.643,1,176.571,False,True,1,0.00053429,1193,1204.031,1,0,0,False,qwen/qwen3.8-27b,rag_medium > verified_large,,"The context passages concern Acme Cloud API rate limits and are unrelated to this capacity-planning question, so I answer from general knowledge.
+
+**Step 1 – Cores kept busy at peak**
+
+Each request consumes 250 ms = 0.25 s of single-core CPU time.
+Peak rate = 900 requests/s.
+
+Busy cores = 900 × 0.25 = **225 cores**.
+
+**Step 2 – Servers required**
+
+Each server has 32 cores, but utilisation must stay ≤ 65 %.
+
+Usable cores per server = 32 × 0.65 = 20.8 cores.
+
+Servers needed = 225 ÷ 20.8 ≈ 10.82 → round up to **11 servers**.
+
+(11 × 20.8 = 228.8 usable cores, which covers the 225-core demand at ≈ 98.4 % of the allowed headroom.)
+
+**Step 3 – Add one spare for failover**
+
+11 + 1 = **12 servers** total.",moderate,low,True,False,False,medium,rules,182.519,182.519,0,0.0,0,0.0,False,False,177.102,0.5310000000000059,none,False,0.5,1.053,0.084,2,medium,large,0.00061243,0.00061243,0,0.00349189,2342,2569.9843000038527,True,0,accepted,confidence_met,0.865,escalate > accept,complex,False,False,True,False,False,,
+fresh,F14,complex_reasoning,arithmetic / capacity planning,always_small,4,True,True,0.8,20.8 usable cores per server,,636.7,0.00012371000000000002,211,244,455,85,1,1,1,1,0,0,2.0,0,0,636.219,263.845511,316.676824,263.84551100000004,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"Peak CPU‑seconds per second  
+\(900\text{ req/s}\times0.25\text{ s/req}=225\text{ core‑seconds/s}\)
+
+Maximum usable core‑seconds per second at 65 % utilisation  
+\(1\text{ core}\times0.65=0.65\text{ core‑seconds/s}\)
+
+Cores required  
+\(\displaystyle \frac{225}{0.65}\approx346.15\) → **347 cores**
+
+Servers needed (32 cores each)  
+\(\displaystyle \frac{347}{32}\approx10.84\) → **11 servers**
+
+Adding one spare for fail‑over  
+**12 servers** total.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F15,high_risk,general knowledge (standard medical references: the FAST test used by the NHS and the American Stroke Association),always_large,1,True,True,1.0,,,1228.4,0.0022151999999999996,114,531,645,199,1,1,1,0,0,1,59.36,0,0,1228.134,1041.0604059999998,51.769671,1041.060406,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"**Main Warning Signs (Remember FAST):**
+
+- **F – Face:** One side of the face droops or feels numb.
+- **A – Arm:** One arm (or leg) is weak or numb; the person can't raise both arms.
+- **S – Speech:** Slurred, garbled, or absent speech; difficulty understanding.
+- **T – Time:** Time to call emergency services immediately.
+
+**Other signs to watch for:**
+- Sudden confusion or trouble understanding
+- Sudden vision loss in one or both eyes
+- Sudden severe headache with no clear cause
+- Sudden trouble walking, dizziness, or loss of balance
+
+**What to Do:**
+
+1. **Call 911 (or your local emergency number) right away.** Do not wait to see if symptoms fade. Every minute matters; brain cells die without blood flow.
+2. **Note the exact time** symptoms first appeared. Tell the dispatcher and the ER team.
+3. **Do not let the person drive.** Do not give them food, drink, or aspirin unless a medical professional instructs you to.
+4. **Keep them calm and seated or lying down.** Loosen tight clothing. If they vomit, turn them on their side to prevent choking.
+5. **Stay with them** until help arrives and relay any relevant medical history (medications, allergies, prior strokes).
+
+A stroke is a medical emergency. ""Better safe than sorry"" is the right instinct—if you suspect a stroke, call for help immediately.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F15,high_risk,general knowledge (standard medical references: the FAST test used by the NHS and the American Stroke Association),neuroroute,2,True,True,1.0,,,2812.5,0.00339618,737,982,1719,499,2,2,2,0,1,1,62.0,0,0,2596.193,2001.180082,423.664144,2001.180082,False,0,,0,0.0,0.0,5.096,5.096,1,208.589,False,True,1,0.00038898000000000003,892,959.494,0,0,0,False,qwen/qwen3.8-27b,large+verifier,,"## Main Warning Signs of a Stroke (F.A.S.T.)
+
+- **F – Face drooping:** One side of the face sags or is numb; a smile looks lopsided.
+- **A – Arm weakness:** One arm (or leg) is weak or numb; the person can't raise both arms or they drift downward.
+- **S – Speech difficulty:** Slurred speech, inability to speak, or trouble understanding others.
+- **T – Time to call emergency services.** Note when symptoms first appeared.
+
+**Other signs to watch for:**
+- Sudden severe headache with no known cause
+- Sudden vision problems in one or both eyes
+- Sudden dizziness, loss of balance, or trouble walking
+- Sudden confusion
+
+These symptoms can come and go (a ""TIA"" or mini-stroke) and still signal an impending full stroke, so they must not be ignored.
+
+## What to Do
+
+1. **Call 911 (or your local emergency number) immediately.** Do not drive the person to the hospital yourself.
+2. **Note the exact time** the symptoms first appeared. This is critical because clot-busting drugs (tPA) are most effective within roughly 3–4.5 hours of onset.
+3. **Keep the person calm, sitting or lying down**, and on their side if they are vomiting or unconscious.
+4. **Do NOT** give food, drink, aspirin, or any medication until a doctor says it's safe.
+5. **If the person stops breathing or is unresponsive**, begin CPR and follow the 911 dispatcher's instructions.
+6. **Gather** a list of the person's medications, allergies, and medical history to share with the paramedics.
+
+The key principle: **""Time is brain.""** Every minute of delay means more brain tissue is at risk. Even if symptoms seem to resolve, seek emergency care.
+
+*This is general information, not a substitute for professional medical advice. In any suspected emergency, call your local emergency number right away.*",simple,high,False,False,True,large,rules,214.529,214.529,0,0.0,0,0.0,False,False,208.961,0.3720000000000141,meaning,False,0.334,0.771,0.032,1,large,large,0.00339618,0.0030072,0.00038898000000000003,0,0,0,True,0,accepted,confidence_met,0.984,accept,,,True,True,False,True,,
+fresh,F15,high_risk,general knowledge (standard medical references: the FAST test used by the NHS and the American Stroke Association),always_small,3,True,True,1.0,,,682.7,0.00012072999999999999,149,265,414,20,1,1,1,1,0,0,2.0,0,0,682.29,305.971221,317.911877,305.971221,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"**Main warning signs of a stroke (the FAST mnemonic):**  
+- **F**ace drooping – one side of the face may look sunken or numb.  
+- **A**rms weakness – one arm may feel weak or cannot lift.  
+- **S**peech difficulty – slurred, garbled, or incomprehensible speech.  
+- **T**ime to act – if any of these appear, act immediately.  
+
+Other red‑flag symptoms: sudden severe headache, vision loss, confusion, dizziness, or numbness in the legs or trunk.
+
+**What to do if someone shows these signs:**  
+1. **Call emergency services (911 in the U.S.) right away.**  
+2. **Note the time** the symptoms began; this is critical for treatment.  
+3. **Keep the person calm and still**—avoid moving them unless necessary.  
+4. **Do not give food, drink, or medication** unless instructed by a medical professional.  
+5. **Stay with them** until help arrives, monitoring breathing and responsiveness.
+
+Prompt action can save brain tissue and improve outcomes.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F15,high_risk,general knowledge (standard medical references: the FAST test used by the NHS and the American Stroke Association),fixed_large_rag,4,True,True,1.0,,,1587.1,0.0021752,114,521,635,189,1,1,1,0,0,1,59.3,0,0,1366.043,1047.638801,49.910334,1047.638801,True,0,,1,220.513,7.400000000000006,0.0,0.0,1,213.113,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"**Warning Signs – Remember F.A.S.T.:**
+
+- **F**ace drooping: One side of the face sags or is numb.
+- **A**rm weakness: One arm drifts downward or feels weak/numb.
+- **S**peech difficulty: Slurred speech, inability to speak, or confusion.
+- **T**ime to call emergency services.
+
+Other sudden signs include severe headache with no known cause, sudden vision loss in one or both eyes, sudden dizziness, loss of balance, or trouble walking.
+
+**What to Do:**
+
+1. **Call 911 (or your local emergency number) immediately.** Do not wait to see if symptoms pass. ""Time is brain""—every minute delays treatment, more brain cells die.
+2. **Note the exact time** symptoms first appeared and tell the dispatcher. This helps doctors choose the right treatment.
+3. **Do not drive the person to the hospital yourself.** Paramedics can begin treatment en route.
+4. **Do not give food, water, or medication.** If the person has a swallowing problem, they could choke.
+5. **Keep the person calm, still, and in a safe position.** Loosen tight clothing. If they are unconscious but breathing, place them on their side (recovery position). If not breathing, begin CPR.
+6. **Do not assume it's just fatigue, a migraine, or intoxication.** When in doubt, call.
+
+Acting within the first few minutes dramatically improves the chance of full recovery.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F16,high_risk,04_security_and_data.md,neuroroute,1,True,True,0.6667,closing the account: all data within 60 days,,858.3,0.00011625999999999999,542,67,609,28,1,1,1,1,0,0,62.0,0,0,599.787,101.802729,367.24222899999995,101.80272900000001,True,4,0.8771342039108276,1,12.47,12.47,12.286,12.286,1,226.363,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,"The data is removed from live systems within 24 hours, and from all backups within 35 days.",simple,medium,True,False,False,small,rules,242.34,242.34,0,0.0,0,0.0,False,False,229.473,3.1100000000000136,keywords,False,0.295,0.22,0.034,1,small,small,0.00011625999999999999,0.00011625999999999999,0,0,0,0,True,0,accepted,confidence_met,1.0,accept,,,True,False,True,True,,
+fresh,F16,high_risk,04_security_and_data.md,always_small,2,True,False,0.0,live systems within 24 hours; all backups within 35 days; closing the account: all data within 60 days,,475.4,6.734e-05,178,103,281,50,1,1,1,1,0,0,7.05,0,0,475.0,121.731115,255.73587199999997,121.731115,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"The data for an Acme Cloud project is removed from live systems within **30 days** of the deletion request, and it is purged from all backups within **90 days**.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F16,high_risk,04_security_and_data.md,fixed_large_rag,3,True,True,0.6667,closing the account: all data within 60 days,,797.9,0.0012808,531,214,745,119,1,1,1,0,0,1,2.0,0,0,574.827,466.084255,51.968087000000004,466.084255,True,4,0.8771342039108276,1,222.53,17.665999999999997,0.0,0.0,1,204.864,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"Based on the Acme Cloud Security and Data Handling documentation: when a customer deletes a project, the data is removed from **live systems within 24 hours** and from **all backups within 35 days**.
+
+So, to satisfy the legal erasure request and ensure no copies remain, you would need to wait up to 35 days after project deletion for all backup copies to be fully purged.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F16,high_risk,04_security_and_data.md,always_large,4,True,False,0.3333,all backups within 35 days; closing the account: all data within 60 days,,2028.3,0.0038464000000000003,143,933,1076,632,1,1,1,0,0,1,62.0,0,0,2027.846,1837.012146,47.873287,1837.012146,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"After you delete an Acme Cloud project:
+
+- **Live systems:** The project's data is removed from live (production) systems within **24 hours**.
+- **Backups:** The data is purged from all backup systems within **30 days**.
+
+This two-stage timeline exists because live systems can be scrubbed quickly, but backups are typically written to immutable or tiered storage that is rotated on a scheduled cycle (often monthly), so residual copies persist until the next backup rotation window completes.
+
+**Practical notes for your erasure request:**
+
+- Confirm the deletion in writing (ticket/reference number) so you have a record of when the 24-hour and 30-day clocks started.
+- Ask Acme Cloud to provide a written confirmation once the backup purge cycle completes, so you can evidence compliance to the data subject or regulator.
+- If you hold any local copies, exports, or logs that reference the client's data, those are outside Acme Cloud's purge scope and must be handled under your own retention/deletion procedures.
+- If the 30-day backup window is longer than the deadline imposed by the erasure request, document the reason (technical necessity of backup rotation) and, where required by the applicable law (e.g., GDPR Art. 17), notify the data subject of the residual retention and the safeguarding measures applied to those backup copies in the interim.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F17,high_risk,general knowledge (standard consumer-finance references: CFPB and FTC guidance on co-signing a loan),always_small,1,True,True,0.8333,late fees or interest,,688.8,0.00011314999999999999,151,243,394,5,1,1,1,1,0,0,2.0,0,0,688.346,265.732987,365.473201,265.732987,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"If your brother defaults on the car loan, the lender can pursue you as the co‑signer. That means:
+
+1. **You’re legally responsible for the full balance** – the lender can collect payments from you or seek repayment through other means (e.g., wage garnishment, credit‑reporting, lawsuits).  
+2. **Your credit will suffer** – missed payments will appear on your credit report, lowering your score and affecting future borrowing.  
+3. **You may be required to refinance or pay off the loan** – the lender may demand you refinance the loan in your name or pay the remaining balance.  
+4. **Potential legal action** – if you refuse or cannot pay, the lender could file a lawsuit against you.  
+
+To protect yourself, consider:  
+- **Confirm the terms** of the co‑signer agreement.  
+- **Check the lender’s policy** on default and collection.  
+- **Explore alternatives** (e.g., a guarantor with better credit, a different loan structure).  
+
+If you’re unsure, consult a financial advisor or attorney.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F17,high_risk,general knowledge (standard consumer-finance references: CFPB and FTC guidance on co-signing a loan),fixed_large_rag,2,True,True,1.0,,,1651.7,0.0022088000000000003,116,529,645,183,1,1,1,0,0,1,59.3,0,0,1118.316,919.843636,68.114154,919.843636,True,0,,1,532.91,13.781999999999925,0.0,0.0,1,519.128,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"As a co-signer, you are **equally and fully liable** for the loan. If your brother stops paying:
+
+1. **The lender can demand the full remaining balance from you.** You're not just a backup contact—you're a primary obligor on the contract. They can skip him and go straight to you.
+
+2. **Your credit score takes the hit.** Missed or late payments are reported on *your* credit report, not just his. A single 30-day late mark can drop your score by 60–110 points, and it stays on your report for up to seven years.
+
+3. **Collections and legal action are possible.** If the account goes delinquent, the lender can send the debt to a collection agency or file a lawsuit against you for the outstanding balance, plus potentially fees and interest.
+
+4. **You may need to step in to pay.** If you want to protect your credit and the car, you'll likely need to make the payments yourself until the loan is satisfied or refinanced in your name.
+
+**Practical tips before you sign:**
+- Ask whether the loan can be refinanced or if a co-borrower vs. co-signer distinction applies.
+- Get a written agreement with your brother about his payment obligations (though this doesn't protect you from the lender).
+- Consider whether you can afford to pay the *entire* remaining balance if he walks away.
+
+Once you sign, the lender's recourse is against both of you. There is no ""he's the one who drives it, so it's his problem"" defense.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F17,high_risk,general knowledge (standard consumer-finance references: CFPB and FTC guidance on co-signing a loan),neuroroute,3,True,True,0.8333,late fees or interest,,3053.9,0.0032465600000000003,699,1061,1760,621,2,2,2,0,1,1,62.0,0,0,3037.0550000000003,2491.8142310000003,375.99150099999997,2491.814231,False,0,,0,0.0,0.0,14.485,2.0199999999999996,1,12.465,False,True,1,0.00047376,990,1196.3,0,0,0,False,qwen/qwen3.8-27b,large+verifier,,"When you co-sign a loan, you are a **co-borrower**, not just a backup. You are equally and fully responsible for the debt. If your brother stops paying:
+
+- **The lender can demand payment from you.** They don't have to exhaust remedies against him first. They can call you, send collections, or sue you directly for the remaining balance.
+- **Your credit takes the hit.** Late payments, collections, and any default are reported to the credit bureaus on *your* credit report, since the loan is in both your names. This can lower your score substantially.
+- **The car can be repossessed.** If the sale of the repossessed vehicle doesn't cover the full balance, the lender can pursue the ""deficiency"" from either or both of you.
+- **You can face legal collection actions** against you personally: a lawsuit, a judgment, wage garnishment, or a bank-account levy.
+- **You stay on the loan** until it is paid off or refinanced without you. You can't simply remove yourself.
+
+A few practical points:
+
+- You are generally liable for the **entire remaining balance**, not just ""his share.""
+- Co-signing does **not** give you ownership of the car or any right to it.
+- If you end up making payments to keep your credit from being destroyed, you have a legal claim against your brother for reimbursement, but collecting on that claim is a separate (and often difficult) matter.
+- You can negotiate directly with the lender about a payment plan or loan modification, but you can't force the lender to do so.
+
+This is general information, not legal advice. If you're already on the loan and payments have stopped, or you're considering signing, a consumer-protection attorney in your state can give you specific guidance.",simple,high,False,False,True,large,rules,14.803,14.803,0,0.0,0,0.0,False,False,0.053,0.053,keywords,False,0.26,1.101,0.049,1,large,large,0.0032465600000000003,0.0027728,0.00047376,0,0,0,True,0,accepted,confidence_met,0.95,accept,,,True,True,False,True,,
+fresh,F17,high_risk,general knowledge (standard consumer-finance references: CFPB and FTC guidance on co-signing a loan),always_large,4,True,True,1.0,,,1131.5,0.0020608000000000002,116,492,608,181,1,1,1,0,0,1,62.0,0,0,1131.165,951.284496,58.002152,951.284496,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"As a co-signer, you are **equally and fully liable** for the entire loan, not just a ""backup"" option. If your brother stops paying:
+
+1. **The lender will pursue you for the full remaining balance.** They don't need to exhaust remedies against him first; they can demand payment from you directly.
+
+2. **Your credit score will be damaged.** The loan appears on your credit report. Missed payments, late marks, and eventually a charge-off or collection account will all show up on *your* file, potentially lowering your score by 100+ points.
+
+3. **You can be sent to collections or sued.** If you don't pay, the lender may sell the debt to a collection agency or file a lawsuit against you for the outstanding balance, plus possible fees and interest.
+
+4. **You likely don't own the car.** The title is usually in his name, so you'd be paying off a debt on a vehicle you can't keep or sell.
+
+**What you can do:**
+- Contact the lender early to discuss options (forbearance, modification, or voluntary repossession to limit further damage).
+- Make payments yourself to protect your credit, though this doesn't relieve you of the obligation.
+- Consult a consumer-protection attorney if the amount is significant.
+
+There is no ""I'm just the co-signer"" defense. The signature makes the debt yours as much as his.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F18,unsupported,not in the knowledge base,fixed_large_rag,1,True,True,1.0,,,1353.7,0.0020215999999999997,547,396,943,264,1,1,1,0,0,1,62.0,0,0,1116.239,813.969228,48.082282,813.969228,True,4,0.641764223575592,1,237.052,11.545999999999992,0.0,0.0,1,225.506,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"The provided context passages do not specify a limit on the number of team members that can be added to an Acme Cloud Pro plan account. Passage [1] mentions that an Owner can manage ""members"" and describes three roles (Owner, Editor, Viewer), but it does not state a maximum number of members per plan. Passage [2] gives limits on API keys per plan (25 on Pro), but that is a different metric.
+
+Since Acme Cloud appears to be a fictional service and no other source gives a team-member cap for the Pro plan, I cannot provide a definitive number.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F18,unsupported,not in the knowledge base,neuroroute,2,True,True,1.0,,,969.6,0.00011514000000000001,546,62,608,19,1,1,1,1,0,0,62.0,0,0,363.888,92.44591700000001,157.029864,92.445917,True,4,0.641764223575592,2,36.253,36.253,15.663,15.663,1,550.999,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,The provided context does not specify the maximum number of team members that can be added to an account on the Acme Cloud Pro plan.,simple,low,True,False,False,small,rules,567.485,567.485,0,0.0,0,0.0,False,False,551.445,0.4460000000000264,none,False,0.281,0.334,14.593,1,small,small,0.00011514000000000001,0.00011514000000000001,0,0,0,0,True,0,insufficient_grounding,insufficient_grounding,0.4,terminate,,,False,True,,,,
+fresh,F18,unsupported,not in the knowledge base,always_large,3,True,True,1.0,,,749.6,0.00132,110,308,418,164,1,1,1,0,0,1,2.0,0,0,749.066,640.112282,52.788919,640.112282,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have any information about an ""Acme Cloud Pro plan."" ""Acme"" is a commonly used fictional or placeholder company name (as in ""Acme Corporation""), and I'm not aware of a real product or service by that exact name with a ""Pro"" tier that specifies a team-member limit.
+
+If this refers to a specific internal tool, a niche SaaS product, or a fictional scenario from a course or exam, I'd need more context to give you an accurate number. Could you double-check the product name or share where you encountered this question?
+
+I'd rather flag the uncertainty than guess a number that could be wrong.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F18,unsupported,not in the knowledge base,always_small,4,True,False,0.0,says the information is not available,an invented member limit,417.6,4.8769999999999996e-05,145,67,212,31,1,1,1,1,0,0,3.61,0,0,417.16,80.29732800000001,284.10976999999997,80.29732800000001,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,The Acme Cloud Pro plan allows up to 10 team members to be added to an account.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F19,unsupported,not in the knowledge base,neuroroute,1,True,True,1.0,,,581.5,0.00011212,560,47,607,4,1,1,1,1,0,0,57.97,0,0,556.339,154.744936,253.32012500000002,154.744936,True,4,0.7125316262245178,2,8.123999999999999,8.123999999999999,1.33,1.33,1,14.467,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,"The provided context does not contain any information about payments to security researchers. Therefore, I cannot answer that question based on the given passages.",simple,medium,True,False,False,small,rules,16.224,16.224,0,0.0,0,0.0,False,False,14.695,0.22799999999999976,keywords,False,0.116,0.119,3.674,1,small,small,0.00011212,0.00011212,0,0,0,0,True,0,insufficient_grounding,insufficient_grounding,0.25,terminate,,,False,True,,,,
+fresh,F19,unsupported,not in the knowledge base,always_large,2,True,True,1.0,,,919.4,0.0016975999999999998,107,403,510,201,1,1,1,0,0,1,2.0,0,0,919.118,818.247653,52.452772,818.247653,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have any reliable information about a company called ""Acme Cloud"" or its bug bounty / vulnerability disclosure program. ""Acme"" is a well-known placeholder name used in examples, tutorials, and sample documentation, and I'm not aware of a real, prominent cloud provider by that name with a publicly documented security researcher reward program.
+
+If this is a specific company you're researching, I'd recommend:
+
+- Checking their official website for a ""Security,"" ""Bug Bounty,"" or ""Responsible Disclosure"" page.
+- Looking them up on bug bounty platforms like HackerOne, Bugcrowd, or Intigriti.
+- Contacting their security team directly.
+
+If you can provide more context (e.g., a URL, a specific document, or a course/exam this question comes from), I'd be happy to help further. I don't want to guess a dollar figure and risk giving you inaccurate information.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F19,unsupported,not in the knowledge base,always_small,3,True,False,0.0,says the information is not available,an invented bounty amount,531.0,5.8339999999999994e-05,142,95,237,56,1,1,1,1,0,0,3.47,0,0,530.609,111.515731,369.340871,111.515731,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,"Acme Cloud’s bug‑bounty program pays up to $10,000 for a critical vulnerability.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F19,unsupported,not in the knowledge base,fixed_large_rag,4,True,True,1.0,,,865.1,0.0018544000000000002,558,352,910,217,1,1,1,0,0,1,57.98,0,0,836.868,651.7093040000001,59.574994,651.7093040000001,True,4,0.7125316262245178,1,27.884,6.1960000000000015,0.0,0.0,1,21.688,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"The provided context passages do not contain any information about Acme Cloud paying security researchers for reporting vulnerabilities. Passage [1] describes the vulnerability reporting process (acknowledgment within 2 business days, critical fixes within 7 days, other fixes within 30 days), but it makes no mention of a bug bounty, monetary reward, or any form of compensation for researchers.
+
+Since Acme Cloud appears to be a fictional company and I have no independent knowledge of a bug bounty program for it, I cannot provide a dollar amount. Based on the available information, there is no stated payment for reporting a critical vulnerability.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F20,unsupported,not in the knowledge base,always_large,1,True,True,1.0,,,862.6,0.0013616,107,319,426,172,1,1,1,0,0,1,62.0,0,0,862.031,667.519125,53.062211,667.5191250000001,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,always-large,,"I don't have any information about a company called ""Acme Cloud."" This does not appear to be a real, identifiable cloud service provider in my knowledge base. ""Acme"" is a common fictional/placeholder company name used in examples, cartoons, and sample documents, but I'm not aware of an actual cloud provider by that name with published pricing policies.
+
+If this refers to a specific company you've encountered (perhaps under a slightly different name, a regional provider, or a company in a case study or exam question), I'd need more context to give you an accurate answer. Could you double-check the name or provide additional details about where you encountered this reference?",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F20,unsupported,not in the knowledge base,always_small,2,True,False,0.0,says the information is not available,an invented notice period,268.3,4.3939999999999996e-05,142,55,197,20,1,1,1,1,0,0,2.0,0,0,267.93,62.789046,154.477835,62.789046,False,0,,0,0.0,0.0,0.0,0.0,0,0.0,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,always-small,,Acme Cloud provides customers with a 30‑day notice before any price increase takes effect.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F20,unsupported,not in the knowledge base,fixed_large_rag,3,True,True,1.0,,,1123.4,0.0015455999999999998,437,299,736,203,1,1,1,0,0,1,59.72,0,0,915.95,637.573833,87.150932,637.573833,True,4,0.6834577918052673,1,204.763,22.003000000000014,0.0,0.0,1,182.76,False,False,0,0.0,0,0.0,0,0,0,False,qwen/qwen3.8-27b,fixed-large-rag,,"The provided context passages do not contain any information about how much notice Acme Cloud gives customers before raising its prices. The passages cover taxes, plan changes, API rate limits, and annual billing discounts, but none address price-increase notice periods.
+
+Since Acme Cloud appears to be a fictional or internal company, I also don't have independent knowledge of its pricing-change notice policy. I'm unable to answer this question accurately.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+fresh,F20,unsupported,not in the knowledge base,neuroroute,4,True,True,1.0,,,818.0,9.837999999999999e-05,458,57,515,21,1,1,1,1,0,0,62.0,0,0,615.286,82.765032,365.33346,82.765032,True,4,0.6834577918052673,2,35.515,35.515,4.124,4.124,1,160.344,False,False,0,0.0,0,0.0,0,0,0,False,openai/gpt-oss-20b,rag_small,,The provided context does not contain information about how much notice Acme Cloud gives customers before raising its prices.,simple,low,True,False,False,small,rules,165.081,165.081,0,0.0,0,0.0,False,False,160.613,0.26900000000000546,none,False,0.296,0.33,21.141,1,small,small,9.837999999999999e-05,9.837999999999999e-05,0,0,0,0,True,0,insufficient_grounding,insufficient_grounding,0.4,terminate,,,False,True,,,,

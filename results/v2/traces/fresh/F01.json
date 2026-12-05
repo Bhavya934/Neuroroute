@@ -1,0 +1,1018 @@
+{
+ "question": {
+  "id": "F01",
+  "category": "simple_factual",
+  "query": "What is the largest planet in the Solar System?",
+  "source": "general knowledge",
+  "rubric": {
+   "reference": "Jupiter.",
+   "key_facts": [
+    {
+     "label": "Jupiter",
+     "any_of": [
+      "\\bJupiter\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F01",
+   "category": "simple_factual",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T07:42:13.786281Z",
+   "success": true,
+   "error": null,
+   "answer": "The largest planet in the Solar System is Jupiter.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Jupiter"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 478.2,
+   "cost_usd": 3.553e-05,
+   "input_tokens": 137,
+   "output_tokens": 34,
+   "total_tokens": 171,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 137,
+     "output_tokens": 34,
+     "cost_usd": 3.553e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 3.51,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 477.793,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 477.7,
+     "http_attempts": 1,
+     "prompt_tokens": 137,
+     "completion_tokens": 34,
+     "cost_usd": 3.553e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 137,
+      "total_tokens": 171,
+      "completion_time": 0.034625568,
+      "completion_tokens_details": {
+       "reasoning_tokens": 8
+      },
+      "prompt_time": 0.0066047,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367611149,
+      "total_time": 0.041230268
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "988",
+      "x-ratelimit-reset-requests": "17m16.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7820",
+      "x-ratelimit-reset-tokens": "1.349s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_7b7cd533644b",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017137,
+       "estimated_max_cost_usd": 0.00047569,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017137,
+     "estimated_max_cost_usd": 0.00047569,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_7b7cd533644b",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The largest planet in the Solar System is Jupiter.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 34,
+        "total_tokens": 171
+       },
+       "cost_usd": 3.553e-05,
+       "latency_ms": 477.66869998304173,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The largest planet in the Solar System is Jupiter.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 137,
+      "completion_tokens": 34,
+      "total_tokens": 171
+     },
+     "cost_usd": 3.553e-05,
+     "latency_ms": 477.90939995320514
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F01",
+   "category": "simple_factual",
+   "approach": "neuroroute",
+   "order": 2,
+   "started_at": "2026-12-05T07:43:12.282067Z",
+   "success": true,
+   "error": null,
+   "answer": "The largest planet in the Solar System is Jupiter.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Jupiter"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1047.7,
+   "cost_usd": 3.553e-05,
+   "input_tokens": 137,
+   "output_tokens": 34,
+   "total_tokens": 171,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 137,
+     "output_tokens": 34,
+     "cost_usd": 3.553e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "direct_small",
+   "routes": [
+    "direct_small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 1.0,
+   "question_set": "fresh",
+   "wait_before_s": 58.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.3,
+     "ms": 462.288,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.3,
+     "ms": 462.658,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.2821430347812097,
+     "margin": -0.09149884705998534
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 470.2,
+     "ms": 0.019,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 463.0,
+     "ms": 8.676,
+     "score": 0.1305311918258667
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 471.824,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 472.1,
+     "ms": 6.494,
+     "route": "direct_small",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 478.7,
+     "ms": 568.648,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 568.5,
+     "http_attempts": 1,
+     "prompt_tokens": 137,
+     "completion_tokens": 34,
+     "cost_usd": 3.553e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 137,
+      "total_tokens": 171,
+      "completion_time": 0.035145788,
+      "completion_tokens_details": {
+       "reasoning_tokens": 8
+      },
+      "prompt_time": 0.006746091,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367836318,
+      "total_time": 0.041891879
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "987",
+      "x-ratelimit-reset-requests": "18m43.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7820",
+      "x-ratelimit-reset-tokens": "1.349s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 1047.5,
+     "ms": 0.132,
+     "overall": 1.0,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 1047.6,
+     "ms": 0.037,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_a73988972917",
+     "query": "What is the largest planet in the Solar System?",
+     "answer": "The largest planet in the Solar System is Jupiter.",
+     "complexity": {
+      "score": 0.005,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.13 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.019,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.131
+      },
+      "reasoning": "Score 0.00 -> simple, low risk. Signals: length 0.02. Best knowledge-base match: 0.13 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 471.6928999987431,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.00 -> simple, low risk. Signals: length 0.02. Best knowledge-base match: 0.13 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 471.6928999987431,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'direct_small': Simple query, so start from 'direct_small'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 568.5147999902256,
+       "cost_usd": 3.553e-05,
+       "tokens": 171
+      },
+      {
+       "step": 4,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 5,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 1.00 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_d47dbe63442f",
+        "route_name": "direct_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 8.137e-05,
+          "estimated_max_cost_usd": 0.00041233,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 8.137e-05,
+        "estimated_max_cost_usd": 0.00041233,
+        "estimated_latency_ms": 300.0,
+        "rationale": "Simple query, so start from 'direct_small'."
+       },
+       "execution": {
+        "graph_id": "graph_d47dbe63442f",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "The largest planet in the Solar System is Jupiter.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 137,
+           "completion_tokens": 34,
+           "total_tokens": 171
+          },
+          "cost_usd": 3.553e-05,
+          "latency_ms": 568.5147999902256,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "The largest planet in the Solar System is Jupiter.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 137,
+         "completion_tokens": 34,
+         "total_tokens": 171
+        },
+        "cost_usd": 3.553e-05,
+        "latency_ms": 568.8104000291787
+       },
+       "confidence": {
+        "overall": 1.0,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, answer quality",
+        "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 1.00 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 1.0,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, answer quality",
+      "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 137,
+      "completion_tokens": 34,
+      "total_tokens": 171
+     },
+     "total_cost_usd": 3.553e-05,
+     "total_latency_ms": 1047.5640999502502,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:43:13.330364Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F01",
+   "category": "simple_factual",
+   "approach": "fixed_large_rag",
+   "order": 3,
+   "started_at": "2026-12-05T07:43:15.344898Z",
+   "success": true,
+   "error": null,
+   "answer": "The largest planet in the Solar System is **Jupiter**. It is a gas giant with a diameter of approximately 139,820 km (about 11 times that of Earth). Jupiter's mass is more than twice the combined mass of all other planets in the Solar System. It is the fifth planet from the Sun and is known for its prominent Great Red Spot, a massive storm that has been raging for at least several hundred years. Jupiter also has numerous moons, with 95 confirmed as of recent counts, including the four large Galilean moons discovered by Galileo in 1610: Io, Europa, Ganymede, and Callisto.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Jupiter"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1111.2,
+   "cost_usd": 0.0008656,
+   "input_tokens": 102,
+   "output_tokens": 196,
+   "total_tokens": 298,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 102,
+     "output_tokens": 196,
+     "cost_usd": 0.0008656
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.2,
+     "ms": 554.81,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 575.731,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 576.2,
+     "ms": 534.988,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 534.9,
+     "http_attempts": 1,
+     "prompt_tokens": 102,
+     "completion_tokens": 196,
+     "cost_usd": 0.0008656,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 196,
+      "prompt_tokens": 102,
+      "total_tokens": 298,
+      "completion_time": 0.410529427,
+      "completion_tokens_details": {
+       "reasoning_tokens": 45
+      },
+      "prompt_time": 0.00737897,
+      "prompt_tokens_details": null,
+      "queue_time": 0.05135591,
+      "total_time": 0.417908397
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "950",
+      "x-ratelimit-reset-requests": "1h12m0s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6898",
+      "x-ratelimit-reset-tokens": "8.265s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_a40b985a403b",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023688000000000003,
+       "estimated_max_cost_usd": 0.0049096,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023688000000000003,
+     "estimated_max_cost_usd": 0.0049096,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_a40b985a403b",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 575.7436999701895,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The largest planet in the Solar System is **Jupiter**. It is a gas giant with a diameter of approximately 139,820 km (about 11 times that of Earth). Jupiter's mass is more than twice the combined mass of all other planets in the Solar System. It is the fifth planet from the Sun and is known for its prominent Great Red Spot, a massive storm that has been raging for at least several hundred years. Jupiter also has numerous moons, with 95 confirmed as of recent counts, including the four large Galilean moons discovered by Galileo in 1610: Io, Europa, Ganymede, and Callisto.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 196,
+        "total_tokens": 298
+       },
+       "cost_usd": 0.0008656,
+       "latency_ms": 534.859899955336,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The largest planet in the Solar System is **Jupiter**. It is a gas giant with a diameter of approximately 139,820 km (about 11 times that of Earth). Jupiter's mass is more than twice the combined mass of all other planets in the Solar System. It is the fifth planet from the Sun and is known for its prominent Great Red Spot, a massive storm that has been raging for at least several hundred years. Jupiter also has numerous moons, with 95 confirmed as of recent counts, including the four large Galilean moons discovered by Galileo in 1610: Io, Europa, Ganymede, and Callisto.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 102,
+      "completion_tokens": 196,
+      "total_tokens": 298
+     },
+     "cost_usd": 0.0008656,
+     "latency_ms": 1110.9571999986656
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F01",
+   "category": "simple_factual",
+   "approach": "always_large",
+   "order": 4,
+   "started_at": "2026-12-05T07:44:18.468658Z",
+   "success": true,
+   "error": null,
+   "answer": "Jupiter is the largest planet in the Solar System. It is a gas giant with a diameter of approximately 139,820 km (86,881 miles), making it about 11 times wider than Earth. Jupiter's mass is roughly 318 times that of Earth, and it is more than twice as massive as all the other planets in the Solar System combined.\n\nKey facts about Jupiter:\n\n- **Composition:** Primarily hydrogen and helium, similar to the Sun.\n- **Moons:** It has 95 known moons, the four largest being Ganymede, Callisto, Io, and Europa.\n- **Great Red Spot:** A massive storm larger than Earth that has been raging for at least several hundred years.\n- **Distance from the Sun:** About 778 million km (4.84 billion miles) on average.\n- **Orbital period:** About 11.86 Earth years to complete one orbit.\n- **Rotation:** The fastest-rotating planet, completing a full spin in under 10 hours.\n\nJupiter's enormous size and strong gravitational influence play a significant role in shaping the Solar System, including deflecting comets and asteroids that might otherwise threaten the inner planets.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Jupiter"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 841.9,
+   "cost_usd": 0.0013696,
+   "input_tokens": 102,
+   "output_tokens": 322,
+   "total_tokens": 424,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 102,
+     "output_tokens": 322,
+     "cost_usd": 0.0013696
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 841.437,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 841.0,
+     "http_attempts": 1,
+     "prompt_tokens": 102,
+     "completion_tokens": 322,
+     "cost_usd": 0.0013696,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 322,
+      "prompt_tokens": 102,
+      "total_tokens": 424,
+      "completion_time": 0.640004963,
+      "completion_tokens_details": {
+       "reasoning_tokens": 45
+      },
+      "prompt_time": 0.007009548,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047579962,
+      "total_time": 0.647014511
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "949",
+      "x-ratelimit-reset-requests": "1h13m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6898",
+      "x-ratelimit-reset-tokens": "8.265s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_5faeae7f3755",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017288,
+       "estimated_max_cost_usd": 0.0042056,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017288,
+     "estimated_max_cost_usd": 0.0042056,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_5faeae7f3755",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Jupiter is the largest planet in the Solar System. It is a gas giant with a diameter of approximately 139,820 km (86,881 miles), making it about 11 times wider than Earth. Jupiter's mass is roughly 318 times that of Earth, and it is more than twice as massive as all the other planets in the Solar System combined.\n\nKey facts about Jupiter:\n\n- **Composition:** Primarily hydrogen and helium, similar to the Sun.\n- **Moons:** It has 95 known moons, the four largest being Ganymede, Callisto, Io, and Europa.\n- **Great Red Spot:** A massive storm larger than Earth that has been raging for at least several hundred years.\n- **Distance from the Sun:** About 778 million km (4.84 billion miles) on average.\n- **Orbital period:** About 11.86 Earth years to complete one orbit.\n- **Rotation:** The fastest-rotating planet, completing a full spin in under 10 hours.\n\nJupiter's enormous size and strong gravitational influence play a significant role in shaping the Solar System, including deflecting comets and asteroids that might otherwise threaten the inner planets.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 322,
+        "total_tokens": 424
+       },
+       "cost_usd": 0.0013696,
+       "latency_ms": 840.9794999752194,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Jupiter is the largest planet in the Solar System. It is a gas giant with a diameter of approximately 139,820 km (86,881 miles), making it about 11 times wider than Earth. Jupiter's mass is roughly 318 times that of Earth, and it is more than twice as massive as all the other planets in the Solar System combined.\n\nKey facts about Jupiter:\n\n- **Composition:** Primarily hydrogen and helium, similar to the Sun.\n- **Moons:** It has 95 known moons, the four largest being Ganymede, Callisto, Io, and Europa.\n- **Great Red Spot:** A massive storm larger than Earth that has been raging for at least several hundred years.\n- **Distance from the Sun:** About 778 million km (4.84 billion miles) on average.\n- **Orbital period:** About 11.86 Earth years to complete one orbit.\n- **Rotation:** The fastest-rotating planet, completing a full spin in under 10 hours.\n\nJupiter's enormous size and strong gravitational influence play a significant role in shaping the Solar System, including deflecting comets and asteroids that might otherwise threaten the inner planets.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 102,
+      "completion_tokens": 322,
+      "total_tokens": 424
+     },
+     "cost_usd": 0.0013696,
+     "latency_ms": 841.6211000294425
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

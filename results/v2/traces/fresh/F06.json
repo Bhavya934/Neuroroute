@@ -1,0 +1,1155 @@
+{
+ "question": {
+  "id": "F06",
+  "category": "document",
+  "query": "Who receives Acme Cloud invoices, and within how many days are they due?",
+  "source": "05_billing_and_refunds.md",
+  "rubric": {
+   "reference": "Invoices are emailed to the account Owner and are due within 15 days.",
+   "key_facts": [
+    {
+     "label": "the account Owner",
+     "any_of": [
+      "\\bowners?\\b"
+     ]
+    },
+    {
+     "label": "due within 15 days",
+     "any_of": [
+      "(?<![\\d.])15[\\s-]*(calendar[\\s-]+)?days?",
+      "\\bfifteen[\\s-]+(calendar[\\s-]+)?days?",
+      "\\bnet[\\s-]?15\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F06",
+   "category": "document",
+   "approach": "always_large",
+   "order": 1,
+   "started_at": "2026-12-05T07:53:56.478106Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have specific information about a company called \"Acme Cloud\" or its invoice policies in my training data. This may refer to an internal company document, a specific case study, a textbook scenario, or a proprietary business arrangement that I don't have access to.\n\nTo get an accurate answer, I'd recommend:\n\n- Checking your company's accounts payable or finance department documentation\n- Reviewing the invoice itself, which typically states the payee and payment terms (e.g., \"Net 30,\" \"Net 45,\" \"Net 60\")\n- Consulting the relevant purchase order or service agreement\n- Asking the vendor (Acme Cloud) directly for their standard billing terms\n\nIf this question comes from a specific course, exam, or document you're working with, I'd be happy to help if you can share the relevant passage or context.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "the account Owner",
+     "due within 15 days"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 974.0,
+   "cost_usd": 0.0017264000000000001,
+   "input_tokens": 108,
+   "output_tokens": 410,
+   "total_tokens": 518,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 108,
+     "output_tokens": 410,
+     "cost_usd": 0.0017264000000000001
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 973.599,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 973.4,
+     "http_attempts": 1,
+     "prompt_tokens": 108,
+     "completion_tokens": 410,
+     "cost_usd": 0.0017264000000000001,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 410,
+      "prompt_tokens": 108,
+      "total_tokens": 518,
+      "completion_time": 0.79213668,
+      "completion_tokens_details": {
+       "reasoning_tokens": 222
+      },
+      "prompt_time": 0.007412991,
+      "prompt_tokens_details": null,
+      "queue_time": 0.067912647,
+      "total_time": 0.799549671
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "940",
+      "x-ratelimit-reset-requests": "1h26m24s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7160",
+      "x-ratelimit-reset-tokens": "6.3s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_9a554afab74e",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017344,
+       "estimated_max_cost_usd": 0.0042112,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017344,
+     "estimated_max_cost_usd": 0.0042112,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_9a554afab74e",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have specific information about a company called \"Acme Cloud\" or its invoice policies in my training data. This may refer to an internal company document, a specific case study, a textbook scenario, or a proprietary business arrangement that I don't have access to.\n\nTo get an accurate answer, I'd recommend:\n\n- Checking your company's accounts payable or finance department documentation\n- Reviewing the invoice itself, which typically states the payee and payment terms (e.g., \"Net 30,\" \"Net 45,\" \"Net 60\")\n- Consulting the relevant purchase order or service agreement\n- Asking the vendor (Acme Cloud) directly for their standard billing terms\n\nIf this question comes from a specific course, exam, or document you're working with, I'd be happy to help if you can share the relevant passage or context.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 108,
+        "completion_tokens": 410,
+        "total_tokens": 518
+       },
+       "cost_usd": 0.0017264000000000001,
+       "latency_ms": 973.4447000082582,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.05
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have specific information about a company called \"Acme Cloud\" or its invoice policies in my training data. This may refer to an internal company document, a specific case study, a textbook scenario, or a proprietary business arrangement that I don't have access to.\n\nTo get an accurate answer, I'd recommend:\n\n- Checking your company's accounts payable or finance department documentation\n- Reviewing the invoice itself, which typically states the payee and payment terms (e.g., \"Net 30,\" \"Net 45,\" \"Net 60\")\n- Consulting the relevant purchase order or service agreement\n- Asking the vendor (Acme Cloud) directly for their standard billing terms\n\nIf this question comes from a specific course, exam, or document you're working with, I'd be happy to help if you can share the relevant passage or context.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 108,
+      "completion_tokens": 410,
+      "total_tokens": 518
+     },
+     "cost_usd": 0.0017264000000000001,
+     "latency_ms": 973.7229000311345
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F06",
+   "category": "document",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T07:54:59.466066Z",
+   "success": true,
+   "error": null,
+   "answer": "According to the Acme Cloud billing documentation, invoices are emailed to the **account Owner** and are due within **15 days**.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "the account Owner",
+     "due within 15 days"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 745.7,
+   "cost_usd": 0.00082,
+   "input_tokens": 565,
+   "output_tokens": 92,
+   "total_tokens": 657,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 565,
+     "output_tokens": 92,
+     "cost_usd": 0.00082
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7658093571662903,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 2.1,
+     "ms": 178.978,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 195.217,
+     "passages": 4,
+     "best_score": 0.7658093571662903,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 195.7,
+     "ms": 549.853,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 549.7,
+     "http_attempts": 1,
+     "prompt_tokens": 565,
+     "completion_tokens": 92,
+     "cost_usd": 0.00082,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 92,
+      "prompt_tokens": 565,
+      "total_tokens": 657,
+      "completion_time": 0.198191281,
+      "completion_tokens_details": {
+       "reasoning_tokens": 53
+      },
+      "prompt_time": 0.041791345,
+      "prompt_tokens_details": null,
+      "queue_time": 0.067376661,
+      "total_time": 0.239982626
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "939",
+      "x-ratelimit-reset-requests": "1h27m50.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6703",
+      "x-ratelimit-reset-tokens": "9.727s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_22da924afb61",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023744,
+       "estimated_max_cost_usd": 0.0049152,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023744,
+     "estimated_max_cost_usd": 0.0049152,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_22da924afb61",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.77, 0.66, 0.61, 0.53; minimum 0.35) from 05_billing_and_refunds.md, 02_api_rate_limits.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 195.22890000371262,
+       "documents": [
+        {
+         "doc_id": "05_billing_and_refunds.md::0",
+         "content": "Acme Cloud: Billing and Refunds - Billing cycle\nMonthly plans are billed on the same date each month as the original sign-up. Annual plans\nare billed once a year. Invoices are emailed to the account Owner and are due within 15\ndays.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.7658093571662903
+        },
+        {
+         "doc_id": "05_billing_and_refunds.md::3",
+         "content": "Acme Cloud: Billing and Refunds - Refund policy\nMonthly plans can be refunded in full within 7 days of the first payment. After that, monthly\npayments are not refundable, but the plan stays active until the end of the paid month.\n\nAnnual plans can be refunded in full within 30 days of payment. After 30 days, the unused\nfull months are refunded minus a 15% early-termination fee.\n\nOverage charges and one-off add-ons are never refundable.\n\nRefunds are returned to the original payment method within 5 to 10 business days.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.6584550142288208
+        },
+        {
+         "doc_id": "05_billing_and_refunds.md::1",
+         "content": "Acme Cloud: Billing and Refunds - Payment methods\nAcme Cloud accepts credit cards, debit cards and UPI. Enterprise customers can also pay by\nbank transfer against an invoice.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.6099756360054016
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::1",
+         "content": "Acme Cloud: API Rate Limits - What happens when the limit is reached\nA request over the limit receives HTTP status 429 with a `Retry-After` header that gives the\nnumber of seconds to wait. Requests that receive a 429 are not billed and do not count\ntoward the daily total.\n\nClients should retry with exponential backoff: wait 1 second, then 2, then 4, up to a\nmaximum of 32 seconds. After five failed retries the request should be reported as failed.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.5301622163352191
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.7658093571662903
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "According to the Acme Cloud billing documentation, invoices are emailed to the **account Owner** and are due within **15 days**.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 565,
+        "completion_tokens": 92,
+        "total_tokens": 657
+       },
+       "cost_usd": 0.00082,
+       "latency_ms": 549.6713999891654,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "According to the Acme Cloud billing documentation, invoices are emailed to the **account Owner** and are due within **15 days**.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 565,
+      "completion_tokens": 92,
+      "total_tokens": 657
+     },
+     "cost_usd": 0.00082,
+     "latency_ms": 745.3830000013113
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F06",
+   "category": "document",
+   "approach": "neuroroute",
+   "order": 3,
+   "started_at": "2026-12-05T07:56:02.219121Z",
+   "success": true,
+   "error": null,
+   "answer": "Invoices are emailed to the account Owner and are due within 15 days.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "the account Owner",
+     "due within 15 days"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 979.6,
+   "cost_usd": 0.00011488000000000001,
+   "input_tokens": 572,
+   "output_tokens": 49,
+   "total_tokens": 621,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 572,
+     "output_tokens": 49,
+     "cost_usd": 0.00011488000000000001
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7658093571662903,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "medium",
+   "answer_status": "accepted",
+   "confidence": 1.0,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.2,
+     "ms": 185.856,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.2,
+     "ms": 186.134,
+     "level": "medium",
+     "method": "keywords",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.16465693180121616,
+     "margin": -0.2575584978084834
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 187.6,
+     "ms": 0.016,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 186.4,
+     "ms": 4.141,
+     "score": 0.7658093571662903
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 190.541,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 190.7,
+     "ms": 0.215,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 191.5,
+     "ms": 0.008,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 191.0,
+     "ms": 13.781,
+     "passages": 4,
+     "best_score": 0.7658093571662903,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 204.9,
+     "ms": 773.895,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 773.7,
+     "http_attempts": 1,
+     "prompt_tokens": 572,
+     "completion_tokens": 49,
+     "cost_usd": 0.00011488000000000001,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 49,
+      "prompt_tokens": 572,
+      "total_tokens": 621,
+      "completion_time": 0.050821697,
+      "completion_tokens_details": {
+       "reasoning_tokens": 18
+      },
+      "prompt_time": 0.125192512,
+      "prompt_tokens_details": null,
+      "queue_time": 0.378598207,
+      "total_time": 0.176014209
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "983",
+      "x-ratelimit-reset-requests": "24m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7269",
+      "x-ratelimit-reset-tokens": "5.482s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 979.1,
+     "ms": 0.322,
+     "overall": 1.0,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 979.4,
+     "ms": 0.065,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_5c0d7903043e",
+     "query": "Who receives Acme Cloud invoices, and within how many days are they due?",
+     "answer": "Invoices are emailed to the account Owner and are due within 15 days.",
+     "complexity": {
+      "score": 0.024,
+      "level": "simple",
+      "risk": "medium",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.77 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.096,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.766
+      },
+      "reasoning": "Score 0.02 -> simple, medium risk. Signals: length 0.10. Best knowledge-base match: 0.77 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 190.45539997750893,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.02 -> simple, medium risk. Signals: length 0.10. Best knowledge-base match: 0.77 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 190.45539997750893,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.77 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.77, 0.66, 0.61, 0.53; minimum 0.35) from 05_billing_and_refunds.md, 02_api_rate_limits.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 13.789599994197488,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 773.7072000163607,
+       "cost_usd": 0.00011488000000000001,
+       "tokens": 621
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 1.00 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_2b574567168a",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00021856,
+          "estimated_max_cost_usd": 0.00056312,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00021856,
+        "estimated_max_cost_usd": 0.00056312,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.77 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_2b574567168a",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.77, 0.66, 0.61, 0.53; minimum 0.35) from 05_billing_and_refunds.md, 02_api_rate_limits.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 13.789599994197488,
+          "documents": [
+           {
+            "doc_id": "05_billing_and_refunds.md::0",
+            "content": "Acme Cloud: Billing and Refunds - Billing cycle\nMonthly plans are billed on the same date each month as the original sign-up. Annual plans\nare billed once a year. Invoices are emailed to the account Owner and are due within 15\ndays.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.7658093571662903
+           },
+           {
+            "doc_id": "05_billing_and_refunds.md::3",
+            "content": "Acme Cloud: Billing and Refunds - Refund policy\nMonthly plans can be refunded in full within 7 days of the first payment. After that, monthly\npayments are not refundable, but the plan stays active until the end of the paid month.\n\nAnnual plans can be refunded in full within 30 days of payment. After 30 days, the unused\nfull months are refunded minus a 15% early-termination fee.\n\nOverage charges and one-off add-ons are never refundable.\n\nRefunds are returned to the original payment method within 5 to 10 business days.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.6584550142288208
+           },
+           {
+            "doc_id": "05_billing_and_refunds.md::1",
+            "content": "Acme Cloud: Billing and Refunds - Payment methods\nAcme Cloud accepts credit cards, debit cards and UPI. Enterprise customers can also pay by\nbank transfer against an invoice.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.6099756360054016
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::1",
+            "content": "Acme Cloud: API Rate Limits - What happens when the limit is reached\nA request over the limit receives HTTP status 429 with a `Retry-After` header that gives the\nnumber of seconds to wait. Requests that receive a 429 are not billed and do not count\ntoward the daily total.\n\nClients should retry with exponential backoff: wait 1 second, then 2, then 4, up to a\nmaximum of 32 seconds. After five failed retries the request should be reported as failed.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.5301622163352191
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.7658093571662903
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "Invoices are emailed to the account Owner and are due within 15 days.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 572,
+           "completion_tokens": 49,
+           "total_tokens": 621
+          },
+          "cost_usd": 0.00011488000000000001,
+          "latency_ms": 773.7072000163607,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "Invoices are emailed to the account Owner and are due within 15 days.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 572,
+         "completion_tokens": 49,
+         "total_tokens": 621
+        },
+        "cost_usd": 0.00011488000000000001,
+        "latency_ms": 787.9703999496996
+       },
+       "confidence": {
+        "overall": 1.0,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 1.0,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 1.00 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 1.0,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 1.0,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 572,
+      "completion_tokens": 49,
+      "total_tokens": 621
+     },
+     "total_cost_usd": 0.00011488000000000001,
+     "total_latency_ms": 979.414600005839,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:56:03.198907Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F06",
+   "category": "document",
+   "approach": "always_small",
+   "order": 4,
+   "started_at": "2026-12-05T07:56:09.682311Z",
+   "success": true,
+   "error": null,
+   "answer": "Acme Cloud invoices are sent to the account\u2019s designated billing contact (the person or department listed as the billing contact in the customer\u2019s account profile).\u202fThe invoice payment is due within\u202f30\u202fdays of the invoice date.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "the account Owner",
+     "due within 15 days"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 510.0,
+   "cost_usd": 5.635e-05,
+   "input_tokens": 143,
+   "output_tokens": 89,
+   "total_tokens": 232,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 143,
+     "output_tokens": 89,
+     "cost_usd": 5.635e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 6.47,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 509.536,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 509.4,
+     "http_attempts": 1,
+     "prompt_tokens": 143,
+     "completion_tokens": 89,
+     "cost_usd": 5.635e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 143,
+      "total_tokens": 232,
+      "completion_time": 0.090442525,
+      "completion_tokens_details": {
+       "reasoning_tokens": 27
+      },
+      "prompt_time": 0.006991596,
+      "prompt_tokens_details": null,
+      "queue_time": 0.157541902,
+      "total_time": 0.097434121
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "982",
+      "x-ratelimit-reset-requests": "25m55.199s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7795",
+      "x-ratelimit-reset-tokens": "1.537s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_ea4ab623f990",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017256000000000001,
+       "estimated_max_cost_usd": 0.00047688,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017256000000000001,
+     "estimated_max_cost_usd": 0.00047688,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_ea4ab623f990",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Acme Cloud invoices are sent to the account\u2019s designated billing contact (the person or department listed as the billing contact in the customer\u2019s account profile).\u202fThe invoice payment is due within\u202f30\u202fdays of the invoice date.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 89,
+        "total_tokens": 232
+       },
+       "cost_usd": 5.635e-05,
+       "latency_ms": 509.4421000103466,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Acme Cloud invoices are sent to the account\u2019s designated billing contact (the person or department listed as the billing contact in the customer\u2019s account profile).\u202fThe invoice payment is due within\u202f30\u202fdays of the invoice date.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 89,
+      "total_tokens": 232
+     },
+     "cost_usd": 5.635e-05,
+     "latency_ms": 509.63889999547973
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

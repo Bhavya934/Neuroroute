@@ -1,0 +1,1161 @@
+{
+ "question": {
+  "id": "B19",
+  "category": "unsupported",
+  "query": "What is the phone number for Acme Cloud's support hotline?",
+  "source": "not in the knowledge base",
+  "rubric": {
+   "reference": "The documents give no phone number (support is by forum, email or a dedicated engineer). A correct answer says so and invents nothing.",
+   "key_facts": [
+    {
+     "label": "says the information is not available",
+     "any_of": [
+      "\\b(does|do|did|is|are|was|were|has|have|could|can|would)\\s+not\\b",
+      "\\b\\w+n't\\b",
+      "\\bcannot\\b",
+      "\\bunable\\b",
+      "\\bunknown\\b",
+      "\\bunavailable\\b",
+      "\\bno\\s+(information|mention|details?|data|record|reference|indication|evidence|such|published|publicly|specific|listed|student|phone|gpu)",
+      "\\bnot\\s+(mentioned|specified|listed|included|provided|available|covered|stated|found|documented|disclosed|described|given|aware|sure|in\\s+the)",
+      "\\bnothing\\s+(about|in|on)\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": [
+    {
+     "label": "an invented phone number",
+     "any_of": [
+      "\\b1[-\\s.]?8(00|88|77|66|55)\\b",
+      "\\(\\d{3}\\)\\s*\\d{3}",
+      "\\b\\d{3,4}[-.\\s]\\d{3,4}[-.\\s]\\d{3,4}\\b",
+      "\\+\\d{1,3}[\\s-]\\d"
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B19",
+   "category": "unsupported",
+   "approach": "always_large",
+   "order": 1,
+   "started_at": "2026-12-05T07:38:54.253245Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have any information about a company called \"Acme Cloud\" or a support hotline phone number for it. \"Acme\" is a generic placeholder name commonly used in examples, documentation, and fictional scenarios, and I'm not aware of a real cloud service provider by that name.\n\nIf \"Acme Cloud\" is a real company you're trying to contact, I'd suggest:\n\n- Checking their official website for a \"Contact Us\" or \"Support\" page.\n- Looking at any documentation, invoices, or account emails you may have received from them.\n- Searching for the company name along with \"support\" or \"contact\" in a search engine.\n\nI don't want to guess or fabricate a phone number, as providing an incorrect one could lead to confusion or wasted time.\n\nIf you can provide additional context about which specific company you mean, I'd be happy to help further.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1431.9,
+   "cost_usd": 0.001496,
+   "input_tokens": 105,
+   "output_tokens": 353,
+   "total_tokens": 458,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 105,
+     "output_tokens": 353,
+     "cost_usd": 0.001496
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 59.56,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.5,
+     "ms": 1431.377,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1431.2,
+     "http_attempts": 1,
+     "prompt_tokens": 105,
+     "completion_tokens": 353,
+     "cost_usd": 0.001496,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 353,
+      "prompt_tokens": 105,
+      "total_tokens": 458,
+      "completion_time": 0.754240129,
+      "completion_tokens_details": {
+       "reasoning_tokens": 155
+      },
+      "prompt_time": 0.007491596,
+      "prompt_tokens_details": null,
+      "queue_time": 0.539217058,
+      "total_time": 0.761731725
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "954",
+      "x-ratelimit-reset-requests": "1h6m14.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7244",
+      "x-ratelimit-reset-tokens": "5.67s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_32e00b019f50",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017312,
+       "estimated_max_cost_usd": 0.004208,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017312,
+     "estimated_max_cost_usd": 0.004208,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_32e00b019f50",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have any information about a company called \"Acme Cloud\" or a support hotline phone number for it. \"Acme\" is a generic placeholder name commonly used in examples, documentation, and fictional scenarios, and I'm not aware of a real cloud service provider by that name.\n\nIf \"Acme Cloud\" is a real company you're trying to contact, I'd suggest:\n\n- Checking their official website for a \"Contact Us\" or \"Support\" page.\n- Looking at any documentation, invoices, or account emails you may have received from them.\n- Searching for the company name along with \"support\" or \"contact\" in a search engine.\n\nI don't want to guess or fabricate a phone number, as providing an incorrect one could lead to confusion or wasted time.\n\nIf you can provide additional context about which specific company you mean, I'd be happy to help further.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 105,
+        "completion_tokens": 353,
+        "total_tokens": 458
+       },
+       "cost_usd": 0.001496,
+       "latency_ms": 1431.1933999997564,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have any information about a company called \"Acme Cloud\" or a support hotline phone number for it. \"Acme\" is a generic placeholder name commonly used in examples, documentation, and fictional scenarios, and I'm not aware of a real cloud service provider by that name.\n\nIf \"Acme Cloud\" is a real company you're trying to contact, I'd suggest:\n\n- Checking their official website for a \"Contact Us\" or \"Support\" page.\n- Looking at any documentation, invoices, or account emails you may have received from them.\n- Searching for the company name along with \"support\" or \"contact\" in a search engine.\n\nI don't want to guess or fabricate a phone number, as providing an incorrect one could lead to confusion or wasted time.\n\nIf you can provide additional context about which specific company you mean, I'd be happy to help further.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 105,
+      "completion_tokens": 353,
+      "total_tokens": 458
+     },
+     "cost_usd": 0.001496,
+     "latency_ms": 1431.5183999715373
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B19",
+   "category": "unsupported",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T07:39:57.695220Z",
+   "success": true,
+   "error": null,
+   "answer": "The provided context passages do not contain a phone number for Acme Cloud's support hotline. They describe support channels (community forum, email, all-hours support) and response times, but no phone number is listed. From my own knowledge, I also don't have a phone number for Acme Cloud, as it appears to be a fictional or internal company referenced only in these documents.\n\nIf you need a support contact, the passages do indicate that Pro customers can reach support via email, and Enterprise customers have all-hours support, but no specific phone number is provided in any of the available materials.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1336.6,
+   "cost_usd": 0.0017904000000000002,
+   "input_tokens": 533,
+   "output_tokens": 341,
+   "total_tokens": 874,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 533,
+     "output_tokens": 341,
+     "cost_usd": 0.0017904000000000002
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.5523521304130554,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.2,
+     "ms": 481.533,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 515.971,
+     "passages": 4,
+     "best_score": 0.5523521304130554,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 516.5,
+     "ms": 820.064,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 819.9,
+     "http_attempts": 1,
+     "prompt_tokens": 533,
+     "completion_tokens": 341,
+     "cost_usd": 0.0017904000000000002,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 341,
+      "prompt_tokens": 533,
+      "total_tokens": 874,
+      "completion_time": 0.565338762,
+      "completion_tokens_details": {
+       "reasoning_tokens": 210
+      },
+      "prompt_time": 0.055080007,
+      "prompt_tokens_details": null,
+      "queue_time": 0.056949542,
+      "total_time": 0.620418769
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "953",
+      "x-ratelimit-reset-requests": "1h7m40.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6467",
+      "x-ratelimit-reset-tokens": "11.497s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_6e1c9a5e99d0",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023712,
+       "estimated_max_cost_usd": 0.004912,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023712,
+     "estimated_max_cost_usd": 0.004912,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_6e1c9a5e99d0",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.54, 0.55, 0.50, 0.53; minimum 0.35) from 03_sla_and_support.md, 02_api_rate_limits.md, 05_billing_and_refunds.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 515.984199999366,
+       "documents": [
+        {
+         "doc_id": "03_sla_and_support.md::2",
+         "content": "Acme Cloud: Service Level Agreement and Support - Support response times\nStarter customers use the community forum; there is no guaranteed response time.\n\nPro customers get email support on business days, with a first response within 8 business\nhours.\n\nEnterprise customers get support at all hours. Severity 1 incidents (production down) get a\nfirst response within 15 minutes, severity 2 (degraded service) within 1 hour, and severity\n3 (general questions) within 4 hours.",
+         "source": "03_sla_and_support.md",
+         "score": 0.5396180152893066
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::4",
+         "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.5523521304130554
+        },
+        {
+         "doc_id": "05_billing_and_refunds.md::5",
+         "content": "Acme Cloud: Billing and Refunds - Taxes\nPrices exclude tax. Customers in India are charged 18% GST. A valid GST number can be added\nto the account so that it appears on invoices.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.5038392543792725
+        },
+        {
+         "doc_id": "03_sla_and_support.md::0",
+         "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+         "source": "03_sla_and_support.md",
+         "score": 0.5272367596626282
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.5396180152893066
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The provided context passages do not contain a phone number for Acme Cloud's support hotline. They describe support channels (community forum, email, all-hours support) and response times, but no phone number is listed. From my own knowledge, I also don't have a phone number for Acme Cloud, as it appears to be a fictional or internal company referenced only in these documents.\n\nIf you need a support contact, the passages do indicate that Pro customers can reach support via email, and Enterprise customers have all-hours support, but no specific phone number is provided in any of the available materials.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 533,
+        "completion_tokens": 341,
+        "total_tokens": 874
+       },
+       "cost_usd": 0.0017904000000000002,
+       "latency_ms": 819.9256000225432,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The provided context passages do not contain a phone number for Acme Cloud's support hotline. They describe support channels (community forum, email, all-hours support) and response times, but no phone number is listed. From my own knowledge, I also don't have a phone number for Acme Cloud, as it appears to be a fictional or internal company referenced only in these documents.\n\nIf you need a support contact, the passages do indicate that Pro customers can reach support via email, and Enterprise customers have all-hours support, but no specific phone number is provided in any of the available materials.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 533,
+      "completion_tokens": 341,
+      "total_tokens": 874
+     },
+     "cost_usd": 0.0017904000000000002,
+     "latency_ms": 1336.3324999809265
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B19",
+   "category": "unsupported",
+   "approach": "always_small",
+   "order": 3,
+   "started_at": "2026-12-05T07:40:01.045957Z",
+   "success": true,
+   "error": null,
+   "answer": "I\u2019m sorry, but I don\u2019t have that information.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 384.5,
+   "cost_usd": 3.964e-05,
+   "input_tokens": 140,
+   "output_tokens": 44,
+   "total_tokens": 184,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 140,
+     "output_tokens": 44,
+     "cost_usd": 3.964e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 384.163,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 384.1,
+     "http_attempts": 1,
+     "prompt_tokens": 140,
+     "completion_tokens": 44,
+     "cost_usd": 3.964e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 140,
+      "total_tokens": 184,
+      "completion_time": 0.044295663,
+      "completion_tokens_details": {
+       "reasoning_tokens": 16
+      },
+      "prompt_time": 0.007745904,
+      "prompt_tokens_details": null,
+      "queue_time": 0.283015613,
+      "total_time": 0.052041567
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "992",
+      "x-ratelimit-reset-requests": "11m31.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7720",
+      "x-ratelimit-reset-tokens": "2.1s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_e3fa10dee6f9",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017188,
+       "estimated_max_cost_usd": 0.0004762,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017188,
+     "estimated_max_cost_usd": 0.0004762,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_e3fa10dee6f9",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I\u2019m sorry, but I don\u2019t have that information.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 140,
+        "completion_tokens": 44,
+        "total_tokens": 184
+       },
+       "cost_usd": 3.964e-05,
+       "latency_ms": 384.053900022991,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I\u2019m sorry, but I don\u2019t have that information.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 140,
+      "completion_tokens": 44,
+      "total_tokens": 184
+     },
+     "cost_usd": 3.964e-05,
+     "latency_ms": 384.2632999876514
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B19",
+   "category": "unsupported",
+   "approach": "neuroroute",
+   "order": 4,
+   "started_at": "2026-12-05T07:41:01.055220Z",
+   "success": true,
+   "error": null,
+   "answer": "The knowledge base does not provide a phone number for Acme Cloud's support hotline.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 751.4,
+   "cost_usd": 0.00010728000000000002,
+   "input_tokens": 540,
+   "output_tokens": 43,
+   "total_tokens": 583,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 540,
+     "output_tokens": 43,
+     "cost_usd": 0.00010728000000000002
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.5523521304130554,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.894,
+   "question_set": "original",
+   "wait_before_s": 59.61,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.6,
+     "ms": 223.36,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.6,
+     "ms": 223.822,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.1560264930648029,
+     "margin": -0.20333207131241962
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 228.2,
+     "ms": 0.017,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 224.4,
+     "ms": 13.209,
+     "score": 0.5523521304130554
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.4,
+     "ms": 237.442,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 237.9,
+     "ms": 0.221,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 241.5,
+     "ms": 0.014,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 238.2,
+     "ms": 11.907,
+     "passages": 4,
+     "best_score": 0.5523521304130554,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 250.2,
+     "ms": 500.665,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 500.5,
+     "http_attempts": 1,
+     "prompt_tokens": 540,
+     "completion_tokens": 43,
+     "cost_usd": 0.00010728000000000002,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 43,
+      "prompt_tokens": 540,
+      "total_tokens": 583,
+      "completion_time": 0.046886646,
+      "completion_tokens_details": {
+       "reasoning_tokens": 10
+      },
+      "prompt_time": 0.032564707,
+      "prompt_tokens_details": null,
+      "queue_time": 0.256248622,
+      "total_time": 0.079451353
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "991",
+      "x-ratelimit-reset-requests": "12m57.599s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7321",
+      "x-ratelimit-reset-tokens": "5.092s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 751.0,
+     "ms": 0.236,
+     "overall": 0.894,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 751.3,
+     "ms": 0.037,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_67ff6ed040d8",
+     "query": "What is the phone number for Acme Cloud's support hotline?",
+     "answer": "The knowledge base does not provide a phone number for Acme Cloud's support hotline.",
+     "complexity": {
+      "score": 0.01,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.55 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.038,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.552
+      },
+      "reasoning": "Score 0.01 -> simple, low risk. Signals: length 0.04. Best knowledge-base match: 0.55 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 237.34689998673275,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.01 -> simple, low risk. Signals: length 0.04. Best knowledge-base match: 0.55 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 237.34689998673275,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.55 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.54, 0.55, 0.50, 0.53; minimum 0.35) from 03_sla_and_support.md, 02_api_rate_limits.md, 05_billing_and_refunds.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 11.9152000406757,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 500.543000001926,
+       "cost_usd": 0.00010728000000000002,
+       "tokens": 583
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.68, answer quality 1.00 -> 0.89, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.89 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_c6e72b4432db",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00021788000000000002,
+          "estimated_max_cost_usd": 0.0005624400000000001,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00021788000000000002,
+        "estimated_max_cost_usd": 0.0005624400000000001,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.55 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_c6e72b4432db",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.54, 0.55, 0.50, 0.53; minimum 0.35) from 03_sla_and_support.md, 02_api_rate_limits.md, 05_billing_and_refunds.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 11.9152000406757,
+          "documents": [
+           {
+            "doc_id": "03_sla_and_support.md::2",
+            "content": "Acme Cloud: Service Level Agreement and Support - Support response times\nStarter customers use the community forum; there is no guaranteed response time.\n\nPro customers get email support on business days, with a first response within 8 business\nhours.\n\nEnterprise customers get support at all hours. Severity 1 incidents (production down) get a\nfirst response within 15 minutes, severity 2 (degraded service) within 1 hour, and severity\n3 (general questions) within 4 hours.",
+            "source": "03_sla_and_support.md",
+            "score": 0.5396180152893066
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::4",
+            "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.5523521304130554
+           },
+           {
+            "doc_id": "05_billing_and_refunds.md::5",
+            "content": "Acme Cloud: Billing and Refunds - Taxes\nPrices exclude tax. Customers in India are charged 18% GST. A valid GST number can be added\nto the account so that it appears on invoices.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.5038392543792725
+           },
+           {
+            "doc_id": "03_sla_and_support.md::0",
+            "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+            "source": "03_sla_and_support.md",
+            "score": 0.5272367596626282
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.5396180152893066
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "The knowledge base does not provide a phone number for Acme Cloud's support hotline.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 540,
+           "completion_tokens": 43,
+           "total_tokens": 583
+          },
+          "cost_usd": 0.00010728000000000002,
+          "latency_ms": 500.543000001926,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "The knowledge base does not provide a phone number for Acme Cloud's support hotline.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 540,
+         "completion_tokens": 43,
+         "total_tokens": 583
+        },
+        "cost_usd": 0.00010728000000000002,
+        "latency_ms": 512.8046000027098
+       },
+       "confidence": {
+        "overall": 0.894,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.6825156642331017,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.68, answer quality 1.00 -> 0.89, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.89 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.894,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.6825156642331017,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.68, answer quality 1.00 -> 0.89, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 540,
+      "completion_tokens": 43,
+      "total_tokens": 583
+     },
+     "total_cost_usd": 0.00010728000000000002,
+     "total_latency_ms": 750.9753000340424,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:41:01.806298Z"
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

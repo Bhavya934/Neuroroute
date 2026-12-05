@@ -1,0 +1,39 @@
+# Dashboard theme: light and minimalist. White page, soft grey surfaces,
+# near-black text and primary buttons; colour is reserved for status.
+[theme]
+base = "light"
+primaryColor = "#171717"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f7f7f8"
+textColor = "#171717"
+borderColor = "#e5e5e5"
+baseRadius = "medium"
+linkColor = "#171717"
+linkUnderline = true
+# No blue or violet anywhere: info notes are neutral grey, status keeps
+# green (success), amber (warning) and red (failure).
+blueColor = "#525252"
+blueBackgroundColor = "#f5f5f5"
+blueTextColor = "#404040"
+violetColor = "#525252"
+violetBackgroundColor = "#f5f5f5"
+violetTextColor = "#404040"
+greenColor = "#16a34a"
+greenTextColor = "#15803d"
+greenBackgroundColor = "#f0fdf4"
+yellowColor = "#d97706"
+yellowTextColor = "#92400e"
+yellowBackgroundColor = "#fffbeb"
+orangeColor = "#d97706"
+redColor = "#dc2626"
+redTextColor = "#b91c1c"
+redBackgroundColor = "#fef2f2"
+dataframeHeaderBackgroundColor = "#f7f7f8"
+
+[browser]
+gatherUsageStats = false
+
+# Largest file the upload box accepts, in MB. Keep it equal to
+# UPLOAD_MAX_FILE_MB (default 5), which the app enforces as well.
+[server]
+maxUploadSize = 5

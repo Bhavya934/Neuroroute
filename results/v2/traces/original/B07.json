@@ -1,0 +1,1188 @@
+{
+ "question": {
+  "id": "B07",
+  "category": "document",
+  "query": "In which regions can an Acme Cloud project store its data, and can the region be changed after the project is created?",
+  "source": "04_security_and_data.md",
+  "rubric": {
+   "reference": "Mumbai, Frankfurt, Virginia or Singapore. The region cannot be changed after creation; moving means creating a new project and migrating the data.",
+   "key_facts": [
+    {
+     "label": "Mumbai",
+     "any_of": [
+      "\\bMumbai\\b"
+     ]
+    },
+    {
+     "label": "Frankfurt",
+     "any_of": [
+      "\\bFrankfurt\\b"
+     ]
+    },
+    {
+     "label": "Virginia",
+     "any_of": [
+      "\\bVirginia\\b"
+     ]
+    },
+    {
+     "label": "Singapore",
+     "any_of": [
+      "\\bSingapore\\b"
+     ]
+    },
+    {
+     "label": "region cannot be changed",
+     "any_of": [
+      "(cannot|can't|can\\s+not|could\\s+not|not)\\s+(be\\s+)?(chang|modif|mov|switch|alter)",
+      "\\bno\\b[^.]{0,60}\\bchang",
+      "creat\\w*\\s+a\\s+new\\s+project",
+      "\\b(fixed|permanent|immutable|locked)\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B07",
+   "category": "document",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T07:03:50.359357Z",
+   "success": true,
+   "error": null,
+   "answer": "Acme Cloud projects can store their data in one of four regions: Mumbai, Frankfurt, Virginia, or Singapore. The region selected at project creation cannot be changed later; to move data to a different region a new project must be created and the data migrated.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Mumbai",
+     "Frankfurt",
+     "Virginia",
+     "Singapore",
+     "region cannot be changed"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 816.1,
+   "cost_usd": 0.00011232000000000001,
+   "input_tokens": 504,
+   "output_tokens": 74,
+   "total_tokens": 578,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 504,
+     "output_tokens": 74,
+     "cost_usd": 0.00011232000000000001
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8391704559326172,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.955,
+   "question_set": "original",
+   "wait_before_s": 57.92,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.4,
+     "ms": 162.58,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.3,
+     "ms": 162.98,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.17229709049966727,
+     "margin": -0.44117355996527113
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 166.2,
+     "ms": 0.01,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 163.3,
+     "ms": 3.756,
+     "score": 0.8391704559326172
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 167.113,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 167.3,
+     "ms": 0.286,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 169.9,
+     "ms": 0.012,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 167.7,
+     "ms": 13.578,
+     "passages": 4,
+     "best_score": 0.8391704559326172,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 183.3,
+     "ms": 632.098,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 631.9,
+     "http_attempts": 1,
+     "prompt_tokens": 504,
+     "completion_tokens": 74,
+     "cost_usd": 0.00011232000000000001,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 504,
+      "total_tokens": 578,
+      "completion_time": 0.077632649,
+      "completion_tokens_details": {
+       "reasoning_tokens": 6
+      },
+      "prompt_time": 0.026248175,
+      "prompt_tokens_details": null,
+      "queue_time": 0.368870612,
+      "total_time": 0.103880824
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "991",
+      "x-ratelimit-reset-requests": "12m57.599s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7344",
+      "x-ratelimit-reset-tokens": "4.92s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 815.5,
+     "ms": 0.333,
+     "overall": 0.955,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 815.9,
+     "ms": 0.05,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_8cc7898342fc",
+     "query": "In which regions can an Acme Cloud project store its data, and can the region be changed after the project is created?",
+     "answer": "Acme Cloud projects can store their data in one of four regions: Mumbai, Frankfurt, Virginia, or Singapore. The region selected at project creation cannot be changed later; to move data to a different region a new project must be created and the data migrated.",
+     "complexity": {
+      "score": 0.067,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.84 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.269,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.839
+      },
+      "reasoning": "Score 0.07 -> simple, low risk. Signals: length 0.27. Best knowledge-base match: 0.84 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 167.0109999831766,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.07 -> simple, low risk. Signals: length 0.27. Best knowledge-base match: 0.84 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 167.0109999831766,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.84 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.84, 0.53, 0.48, 0.46; minimum 0.35) from 04_security_and_data.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 13.590999995358288,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 631.9485999993049,
+       "cost_usd": 0.00011232000000000001,
+       "tokens": 578
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.86, answer quality 1.00 -> 0.95, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.95 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_56b3066cd57d",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00022043,
+          "estimated_max_cost_usd": 0.00056516,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00022043,
+        "estimated_max_cost_usd": 0.00056516,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.84 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_56b3066cd57d",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.84, 0.53, 0.48, 0.46; minimum 0.35) from 04_security_and_data.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 13.590999995358288,
+          "documents": [
+           {
+            "doc_id": "04_security_and_data.md::1",
+            "content": "Acme Cloud: Security and Data Handling - Data regions\nCustomers choose one of four regions when creating a project: Mumbai, Frankfurt, Virginia or\nSingapore. Data never leaves the chosen region unless the customer enables cross-region\nbackups. A project's region cannot be changed after creation; moving requires creating a new\nproject and migrating the data.",
+            "source": "04_security_and_data.md",
+            "score": 0.8391704559326172
+           },
+           {
+            "doc_id": "04_security_and_data.md::5",
+            "content": "Acme Cloud: Security and Data Handling - Data deletion\nWhen a customer deletes a project, the data is removed from live systems within 24 hours and\nfrom all backups within 35 days. When an account is closed, all data is deleted within 60\ndays.",
+            "source": "04_security_and_data.md",
+            "score": 0.5275397300720215
+           },
+           {
+            "doc_id": "04_security_and_data.md::3",
+            "content": "Acme Cloud: Security and Data Handling - Access control\nAccounts support three roles. An Owner can manage billing, members and all projects. An\nEditor can deploy and change projects but cannot see billing. A Viewer has read-only access.\nTwo-factor authentication is optional on Starter and Pro and mandatory for every member of\nan Enterprise account.",
+            "source": "04_security_and_data.md",
+            "score": 0.47966086864471436
+           },
+           {
+            "doc_id": "04_security_and_data.md::0",
+            "content": "Acme Cloud: Security and Data Handling - Encryption\nAll customer data is encrypted at rest with AES-256 and in transit with TLS 1.3. Encryption\nkeys are rotated every 90 days. Enterprise customers may supply and manage their own keys.",
+            "source": "04_security_and_data.md",
+            "score": 0.46265220642089844
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.8391704559326172
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "Acme Cloud projects can store their data in one of four regions: Mumbai, Frankfurt, Virginia, or Singapore. The region selected at project creation cannot be changed later; to move data to a different region a new project must be created and the data migrated.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 504,
+           "completion_tokens": 74,
+           "total_tokens": 578
+          },
+          "cost_usd": 0.00011232000000000001,
+          "latency_ms": 631.9485999993049,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "Acme Cloud projects can store their data in one of four regions: Mumbai, Frankfurt, Virginia, or Singapore. The region selected at project creation cannot be changed later; to move data to a different region a new project must be created and the data migrated.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 504,
+         "completion_tokens": 74,
+         "total_tokens": 578
+        },
+        "cost_usd": 0.00011232000000000001,
+        "latency_ms": 647.7782999863848
+       },
+       "confidence": {
+        "overall": 0.955,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.8636363636363636,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.86, answer quality 1.00 -> 0.95, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.95 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.955,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.8636363636363636,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.86, answer quality 1.00 -> 0.95, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 504,
+      "completion_tokens": 74,
+      "total_tokens": 578
+     },
+     "total_cost_usd": 0.00011232000000000001,
+     "total_latency_ms": 815.8433000207879,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:03:51.175804Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B07",
+   "category": "document",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T07:03:53.185231Z",
+   "success": true,
+   "error": null,
+   "answer": "According to the Acme Cloud documentation, customers can choose one of four regions when creating a project: **Mumbai, Frankfurt, Virginia, or Singapore**. Data never leaves the chosen region unless the customer enables cross-region backups.\n\nNo, a project's region **cannot be changed after creation**. To move to a different region, the customer must create a new project in the desired region and migrate the data.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Mumbai",
+     "Frankfurt",
+     "Virginia",
+     "Singapore",
+     "region cannot be changed"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 762.9,
+   "cost_usd": 0.0011928,
+   "input_tokens": 491,
+   "output_tokens": 200,
+   "total_tokens": 691,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 491,
+     "output_tokens": 200,
+     "cost_usd": 0.0011928
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8391704559326172,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.1,
+     "ms": 181.791,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 190.398,
+     "passages": 4,
+     "best_score": 0.8391704559326172,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 192.7,
+     "ms": 570.09,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 569.9,
+     "http_attempts": 1,
+     "prompt_tokens": 491,
+     "completion_tokens": 200,
+     "cost_usd": 0.0011928,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 200,
+      "prompt_tokens": 491,
+      "total_tokens": 691,
+      "completion_time": 0.42875373,
+      "completion_tokens_details": {
+       "reasoning_tokens": 106
+      },
+      "prompt_time": 0.035767214,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052527434,
+      "total_time": 0.464520944
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "987",
+      "x-ratelimit-reset-requests": "18m43.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7059",
+      "x-ratelimit-reset-tokens": "7.057s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_9fb75d64a138",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023832,
+       "estimated_max_cost_usd": 0.0049248,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023832,
+     "estimated_max_cost_usd": 0.0049248,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_9fb75d64a138",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.84, 0.53, 0.48, 0.46; minimum 0.35) from 04_security_and_data.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 190.40869997115806,
+       "documents": [
+        {
+         "doc_id": "04_security_and_data.md::1",
+         "content": "Acme Cloud: Security and Data Handling - Data regions\nCustomers choose one of four regions when creating a project: Mumbai, Frankfurt, Virginia or\nSingapore. Data never leaves the chosen region unless the customer enables cross-region\nbackups. A project's region cannot be changed after creation; moving requires creating a new\nproject and migrating the data.",
+         "source": "04_security_and_data.md",
+         "score": 0.8391704559326172
+        },
+        {
+         "doc_id": "04_security_and_data.md::5",
+         "content": "Acme Cloud: Security and Data Handling - Data deletion\nWhen a customer deletes a project, the data is removed from live systems within 24 hours and\nfrom all backups within 35 days. When an account is closed, all data is deleted within 60\ndays.",
+         "source": "04_security_and_data.md",
+         "score": 0.5275397300720215
+        },
+        {
+         "doc_id": "04_security_and_data.md::3",
+         "content": "Acme Cloud: Security and Data Handling - Access control\nAccounts support three roles. An Owner can manage billing, members and all projects. An\nEditor can deploy and change projects but cannot see billing. A Viewer has read-only access.\nTwo-factor authentication is optional on Starter and Pro and mandatory for every member of\nan Enterprise account.",
+         "source": "04_security_and_data.md",
+         "score": 0.47966086864471436
+        },
+        {
+         "doc_id": "04_security_and_data.md::0",
+         "content": "Acme Cloud: Security and Data Handling - Encryption\nAll customer data is encrypted at rest with AES-256 and in transit with TLS 1.3. Encryption\nkeys are rotated every 90 days. Enterprise customers may supply and manage their own keys.",
+         "source": "04_security_and_data.md",
+         "score": 0.46265220642089844
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.8391704559326172
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "According to the Acme Cloud documentation, customers can choose one of four regions when creating a project: **Mumbai, Frankfurt, Virginia, or Singapore**. Data never leaves the chosen region unless the customer enables cross-region backups.\n\nNo, a project's region **cannot be changed after creation**. To move to a different region, the customer must create a new project in the desired region and migrate the data.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 491,
+        "completion_tokens": 200,
+        "total_tokens": 691
+       },
+       "cost_usd": 0.0011928,
+       "latency_ms": 569.8883000295609,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "According to the Acme Cloud documentation, customers can choose one of four regions when creating a project: **Mumbai, Frankfurt, Virginia, or Singapore**. Data never leaves the chosen region unless the customer enables cross-region backups.\n\nNo, a project's region **cannot be changed after creation**. To move to a different region, the customer must create a new project in the desired region and migrate the data.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 491,
+      "completion_tokens": 200,
+      "total_tokens": 691
+     },
+     "cost_usd": 0.0011928,
+     "latency_ms": 762.5516999978572
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B07",
+   "category": "document",
+   "approach": "always_small",
+   "order": 3,
+   "started_at": "2026-12-05T07:03:57.104889Z",
+   "success": true,
+   "error": null,
+   "answer": "Acme Cloud projects can store data in the following regions: North America (US\u2011East, US\u2011West), Europe (EU\u2011Central, EU\u2011West), Asia\u2011Pacific (AP\u2011East, AP\u2011West), and Australia (AU\u2011East).  \n\nOnce a project is created, its data\u2011storage region is fixed and cannot be changed. New projects must be created in the desired region if a different location is required.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.2,
+    "facts_found": [
+     "region cannot be changed"
+    ],
+    "facts_missing": [
+     "Mumbai",
+     "Frankfurt",
+     "Virginia",
+     "Singapore"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 458.2,
+   "cost_usd": 7.444e-05,
+   "input_tokens": 152,
+   "output_tokens": 135,
+   "total_tokens": 287,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 152,
+     "output_tokens": 135,
+     "cost_usd": 7.444e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 3.15,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 457.768,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 457.6,
+     "http_attempts": 1,
+     "prompt_tokens": 152,
+     "completion_tokens": 135,
+     "cost_usd": 7.444e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 135,
+      "prompt_tokens": 152,
+      "total_tokens": 287,
+      "completion_time": 0.141036682,
+      "completion_tokens_details": {
+       "reasoning_tokens": 32
+      },
+      "prompt_time": 0.010122528,
+      "prompt_tokens_details": null,
+      "queue_time": 0.254710309,
+      "total_time": 0.15115921
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "990",
+      "x-ratelimit-reset-requests": "14m24s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7702",
+      "x-ratelimit-reset-tokens": "2.235s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_65e53ce997c8",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017443,
+       "estimated_max_cost_usd": 0.00047892000000000003,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017443,
+     "estimated_max_cost_usd": 0.00047892000000000003,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_65e53ce997c8",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Acme Cloud projects can store data in the following regions: North America (US\u2011East, US\u2011West), Europe (EU\u2011Central, EU\u2011West), Asia\u2011Pacific (AP\u2011East, AP\u2011West), and Australia (AU\u2011East).  \n\nOnce a project is created, its data\u2011storage region is fixed and cannot be changed. New projects must be created in the desired region if a different location is required.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 152,
+        "completion_tokens": 135,
+        "total_tokens": 287
+       },
+       "cost_usd": 7.444e-05,
+       "latency_ms": 457.55369996186346,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Acme Cloud projects can store data in the following regions: North America (US\u2011East, US\u2011West), Europe (EU\u2011Central, EU\u2011West), Asia\u2011Pacific (AP\u2011East, AP\u2011West), and Australia (AU\u2011East).  \n\nOnce a project is created, its data\u2011storage region is fixed and cannot be changed. New projects must be created in the desired region if a different location is required.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 152,
+      "completion_tokens": 135,
+      "total_tokens": 287
+     },
+     "cost_usd": 7.444e-05,
+     "latency_ms": 457.92290003737435
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B07",
+   "category": "document",
+   "approach": "always_large",
+   "order": 4,
+   "started_at": "2026-12-05T07:04:55.954923Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have specific, verified information about a cloud service called \"Acme Cloud.\" \"Acme\" is a common placeholder name used in examples, textbooks, and fictional scenarios, and it does not correspond to a widely recognized real-world cloud provider in my knowledge base.\n\nIf this refers to a specific course, textbook, or internal platform you're studying, the answer would depend on that particular material's definitions. Typically, in such educational or example contexts:\n\n- **Regions** might be listed as a small set (e.g., \"US-East,\" \"US-West,\" \"EU-Central,\" \"AP-Southeast\") or as a generic list of geographic zones.\n- **Region changeability** is often stated as either \"the region is fixed at creation and cannot be changed\" (a common design constraint in real clouds like AWS, Azure, or GCP for certain resources) or \"the region can be changed via the project settings.\"\n\nHowever, I cannot confirm the exact regions or the changeability policy for a service specifically named \"Acme Cloud\" without the source material you're referencing.\n\nIf you can share the specific document, course, or platform this question comes from, I'd be happy to help interpret the answer more precisely. Otherwise, I'd rather flag my uncertainty than risk giving you fabricated details.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.2,
+    "facts_found": [
+     "region cannot be changed"
+    ],
+    "facts_missing": [
+     "Mumbai",
+     "Frankfurt",
+     "Virginia",
+     "Singapore"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 1730.4,
+   "cost_usd": 0.0022616,
+   "input_tokens": 117,
+   "output_tokens": 542,
+   "total_tokens": 659,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 117,
+     "output_tokens": 542,
+     "cost_usd": 0.0022616
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 58.38,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.5,
+     "ms": 1729.868,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1729.8,
+     "http_attempts": 1,
+     "prompt_tokens": 117,
+     "completion_tokens": 542,
+     "cost_usd": 0.0022616,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 542,
+      "prompt_tokens": 117,
+      "total_tokens": 659,
+      "completion_time": 1.5214794999999999,
+      "completion_tokens_details": {
+       "reasoning_tokens": 261
+      },
+      "prompt_time": 0.007288631,
+      "prompt_tokens_details": null,
+      "queue_time": 0.061527627,
+      "total_time": 1.528768131
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "986",
+      "x-ratelimit-reset-requests": "20m9.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7433",
+      "x-ratelimit-reset-tokens": "4.252s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_4e6e9e0ba8b1",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017432,
+       "estimated_max_cost_usd": 0.0042208,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017432,
+     "estimated_max_cost_usd": 0.0042208,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_4e6e9e0ba8b1",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have specific, verified information about a cloud service called \"Acme Cloud.\" \"Acme\" is a common placeholder name used in examples, textbooks, and fictional scenarios, and it does not correspond to a widely recognized real-world cloud provider in my knowledge base.\n\nIf this refers to a specific course, textbook, or internal platform you're studying, the answer would depend on that particular material's definitions. Typically, in such educational or example contexts:\n\n- **Regions** might be listed as a small set (e.g., \"US-East,\" \"US-West,\" \"EU-Central,\" \"AP-Southeast\") or as a generic list of geographic zones.\n- **Region changeability** is often stated as either \"the region is fixed at creation and cannot be changed\" (a common design constraint in real clouds like AWS, Azure, or GCP for certain resources) or \"the region can be changed via the project settings.\"\n\nHowever, I cannot confirm the exact regions or the changeability policy for a service specifically named \"Acme Cloud\" without the source material you're referencing.\n\nIf you can share the specific document, course, or platform this question comes from, I'd be happy to help interpret the answer more precisely. Otherwise, I'd rather flag my uncertainty than risk giving you fabricated details.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 117,
+        "completion_tokens": 542,
+        "total_tokens": 659
+       },
+       "cost_usd": 0.0022616,
+       "latency_ms": 1729.7637999872677,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have specific, verified information about a cloud service called \"Acme Cloud.\" \"Acme\" is a common placeholder name used in examples, textbooks, and fictional scenarios, and it does not correspond to a widely recognized real-world cloud provider in my knowledge base.\n\nIf this refers to a specific course, textbook, or internal platform you're studying, the answer would depend on that particular material's definitions. Typically, in such educational or example contexts:\n\n- **Regions** might be listed as a small set (e.g., \"US-East,\" \"US-West,\" \"EU-Central,\" \"AP-Southeast\") or as a generic list of geographic zones.\n- **Region changeability** is often stated as either \"the region is fixed at creation and cannot be changed\" (a common design constraint in real clouds like AWS, Azure, or GCP for certain resources) or \"the region can be changed via the project settings.\"\n\nHowever, I cannot confirm the exact regions or the changeability policy for a service specifically named \"Acme Cloud\" without the source material you're referencing.\n\nIf you can share the specific document, course, or platform this question comes from, I'd be happy to help interpret the answer more precisely. Otherwise, I'd rather flag my uncertainty than risk giving you fabricated details.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 117,
+      "completion_tokens": 542,
+      "total_tokens": 659
+     },
+     "cost_usd": 0.0022616,
+     "latency_ms": 1730.0519999698736
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

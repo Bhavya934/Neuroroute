@@ -1,0 +1,21 @@
+﻿query_id,category,v1_mark,v2_mark,v1_cost_usd,v2_cost_usd,v1_tokens,v2_tokens,v1_calls,v2_calls,v1_routes,v2_routes,v1_status,v2_status,v1_risk,v2_risk
+B01,simple_factual,correct,correct,3.1060000000000004e-05,3.07e-05,157,156,1,1,direct_small,direct_small,accepted,accepted,low,low
+B02,simple_factual,correct,correct,3.5e-05,3.5e-05,169,169,1,1,direct_small,direct_small,accepted,accepted,low,low
+B03,calculator,correct,correct,4.249e-05,4.789e-05,203,218,1,1,tool_small,tool_small,accepted,accepted,low,low
+B04,calculator,correct,correct,7.339e-05,4.135e-05,292,203,1,1,tool_small,tool_small,accepted,accepted,low,low
+B05,document,correct,correct,0.00015639,0.00010164,873,561,1,1,rag_small,rag_small,accepted,accepted,low,low
+B06,document,wrong,correct,0.0035198699999999996,0.00012286000000000003,5996,678,5,1,rag_small > retrieval+medium+verifier > verified_large,rag_small,low_confidence,accepted,low,low
+B07,document,correct,correct,0.00017167000000000001,0.00011232000000000001,926,578,1,1,rag_small,rag_small,accepted,accepted,low,low
+B08,moderate_reasoning,correct,correct,0.0006107100000000001,0.00043003,1579,945,2,1,rag_medium,rag_medium,accepted,accepted,low,low
+B09,moderate_reasoning,correct,correct,0.00022049,0.00015446,1050,732,1,1,rag_small,rag_small,accepted,accepted,low,low
+B10,moderate_reasoning,correct,correct,0.00054802,0.00014599,1037,481,2,1,direct_medium,direct_small,accepted,accepted,low,low
+B11,complex_reasoning,correct,correct,0.00444887,0.006273839999999999,1909,2494,2,3,large+verifier,large+verifier,incomplete,accepted,low,low
+B12,complex_reasoning,correct,correct,0.00518206,0.00475451,4233,3682,3,3,verified_large,verified_large,accepted,accepted,low,low
+B13,complex_reasoning,wrong,correct,0.00431332,0.0006502200000000001,3659,1238,3,1,verified_large,rag_medium,low_confidence,accepted,high,medium
+B14,complex_reasoning,correct,correct,0.00700217,0.0022576,8477,3944,5,2,rag_medium > retrieval+large+verifier > retrieval+small+verifier,rag_medium > rag_medium,accepted,accepted,low,low
+B15,high_risk,correct,correct,0.00363211,0.00389794,1761,1980,2,2,large+verifier,large+verifier,accepted,accepted,high,high
+B16,high_risk,correct,correct,0.0024721400000000003,0.00192204,2732,2050,2,2,verified_large,verified_large,accepted,accepted,high,high
+B17,high_risk,correct,correct,8.496e-05,0.0025037899999999997,312,1323,1,2,direct_small,large+verifier,accepted,accepted,low,high
+B18,unsupported,correct,correct,0.0037119099999999997,0.00011005,6037,606,5,1,rag_small > retrieval+medium+verifier > verified_large,rag_small,low_confidence,accepted,low,low
+B19,unsupported,correct,correct,0.00344621,0.00010728000000000002,5615,583,5,1,rag_small > retrieval+medium+verifier > verified_large,rag_small,low_confidence,accepted,low,low
+B20,unsupported,correct,correct,0.00384502,0.00013367,6140,717,5,1,rag_small > retrieval+medium+verifier > verified_large,rag_small,low_confidence,insufficient_grounding,low,low

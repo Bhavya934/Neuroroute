@@ -1,0 +1,1350 @@
+{
+ "question": {
+  "id": "B12",
+  "category": "complex_reasoning",
+  "query": "A team of 20 engineers needs 99.99% uptime, single sign-on and support at all hours. Compare the Acme Cloud plans step by step, recommend one, state its starting monthly price and justify the choice.",
+  "source": "01_plans_and_pricing.md, 03_sla_and_support.md",
+  "rubric": {
+   "reference": "Enterprise, starting at $499 per month: the only plan with a 99.99% uptime commitment, single sign-on and support at all hours.",
+   "key_facts": [
+    {
+     "label": "Enterprise",
+     "any_of": [
+      "\\benterprise\\b"
+     ]
+    },
+    {
+     "label": "$499",
+     "any_of": [
+      "\\$\\s*499(?!\\d|\\.\\d*[1-9])",
+      "(?<![\\d.])499(\\.00)?\\s*(usd|dollars)",
+      "(?<![\\d.])499\\s*(/|per|a)\\s*mo"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "99.99% uptime",
+     "any_of": [
+      "(?<![\\d.])99\\.990*(?!\\d)"
+     ]
+    },
+    {
+     "label": "single sign-on",
+     "any_of": [
+      "single[\\s-]sign[\\s-]on|\\bSSO\\b"
+     ]
+    },
+    {
+     "label": "support at all hours",
+     "any_of": [
+      "all\\s+hours|24\\s*/\\s*7|24x7|around[\\s-]the[\\s-]clock|round[\\s-]the[\\s-]clock"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B12",
+   "category": "complex_reasoning",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T07:17:27.078369Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step-by-step comparison against the three requirements (99.99% uptime, SSO, all-hours support):**\n\n1. **Starter ($12/mo):** No uptime commitment, no SSO, community support only. Fails all three requirements.\n\n2. **Pro ($49/mo):** 99.9% uptime (below the 99.99% needed), no SSO listed, email support only. Fails all three requirements.\n\n3. **Enterprise (from $499/mo):** 99.99% uptime commitment \u2713, single sign-on included \u2713, dedicated support engineer \u2713. Meets (or best approximates) all three requirements.\n\n**Recommendation: Enterprise plan.**\n\n**Starting monthly price: $499.**\n\n**Justification:** Only Enterprise satisfies the 99.99% uptime SLA and includes single sign-on. Its dedicated support engineer is the strongest support tier offered and is the closest match to \"support at all hours\" among the three plans. The context does not explicitly use the phrase \"24/7\" or \"at all hours\" for any plan, so the team should confirm exact support-hours coverage in the Enterprise contract before signing. The plan also provides unlimited projects (sufficient for 20 engineers), 5 TB storage, 20 TB bandwidth, and 90-day backups, all of which comfortably exceed what the Starter or Pro tiers offer.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Enterprise",
+     "$499",
+     "99.99% uptime",
+     "single sign-on",
+     "support at all hours"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 4101.7,
+   "cost_usd": 0.00475451,
+   "input_tokens": 2193,
+   "output_tokens": 1489,
+   "total_tokens": 3682,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 772,
+     "output_tokens": 822,
+     "cost_usd": 0.0039056
+    },
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 1127,
+     "output_tokens": 534,
+     "cost_usd": 0.00075105
+    },
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 294,
+     "output_tokens": 133,
+     "cost_usd": 9.786e-05
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "verified_large",
+   "routes": [
+    "verified_large"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7349181175231934,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "complex",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.912,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.9,
+     "ms": 214.466,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.6,
+     "ms": 215.113,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.12392149640859992,
+     "margin": -0.16732558868153974
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 215.8,
+     "ms": 588.559,
+     "node_id": "estimator",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 588.4,
+     "http_attempts": 1,
+     "prompt_tokens": 294,
+     "completion_tokens": 133,
+     "cost_usd": 9.786e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 256,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 133,
+      "prompt_tokens": 294,
+      "total_tokens": 427,
+      "completion_time": 0.137339286,
+      "completion_tokens_details": {
+       "reasoning_tokens": 114
+      },
+      "prompt_time": 0.01537164,
+      "prompt_tokens_details": null,
+      "queue_time": 0.283314486,
+      "total_time": 0.152710926
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "990",
+      "x-ratelimit-reset-requests": "14m24s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7450",
+      "x-ratelimit-reset-tokens": "4.125s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 805.2,
+     "ms": 0.011,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 804.4,
+     "ms": 2.176,
+     "score": 0.7349181175231934
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 806.58,
+     "estimator": "rules+llm"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 806.8,
+     "ms": 0.284,
+     "route": "verified_large",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 810.1,
+     "ms": 0.016,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 807.2,
+     "ms": 15.667,
+     "passages": 4,
+     "best_score": 0.7349181175231934,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 823.0,
+     "ms": 1782.538,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1782.4,
+     "http_attempts": 1,
+     "prompt_tokens": 772,
+     "completion_tokens": 822,
+     "cost_usd": 0.0039056,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 822,
+      "prompt_tokens": 772,
+      "total_tokens": 1594,
+      "completion_time": 1.6264118669999998,
+      "completion_tokens_details": {
+       "reasoning_tokens": 506
+      },
+      "prompt_time": 0.056586926,
+      "prompt_tokens_details": null,
+      "queue_time": 0.048304983,
+      "total_time": 1.6829987929999999
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "974",
+      "x-ratelimit-reset-requests": "37m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6800",
+      "x-ratelimit-reset-tokens": "9s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 2606.0,
+     "ms": 1493.453,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1493.3,
+     "http_attempts": 1,
+     "prompt_tokens": 1127,
+     "completion_tokens": 534,
+     "cost_usd": 0.00075105,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 534,
+      "prompt_tokens": 1127,
+      "total_tokens": 1661,
+      "completion_time": 1.111667043,
+      "completion_tokens_details": {
+       "reasoning_tokens": 477
+      },
+      "prompt_time": 0.047014365,
+      "prompt_tokens_details": null,
+      "queue_time": 0.285878572,
+      "total_time": 1.158681408
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6669",
+      "x-ratelimit-reset-tokens": "9.982s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 4099.7,
+     "ms": 1.692,
+     "overall": 0.912,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 4101.5,
+     "ms": 0.06,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_c56f2e721cd1",
+     "query": "A team of 20 engineers needs 99.99% uptime, single sign-on and support at all hours. Compare the Acme Cloud plans step by step, recommend one, state its starting monthly price and justify the choice.",
+     "answer": "**Step-by-step comparison against the three requirements (99.99% uptime, SSO, all-hours support):**\n\n1. **Starter ($12/mo):** No uptime commitment, no SSO, community support only. Fails all three requirements.\n\n2. **Pro ($49/mo):** 99.9% uptime (below the 99.99% needed), no SSO listed, email support only. Fails all three requirements.\n\n3. **Enterprise (from $499/mo):** 99.99% uptime commitment \u2713, single sign-on included \u2713, dedicated support engineer \u2713. Meets (or best approximates) all three requirements.\n\n**Recommendation: Enterprise plan.**\n\n**Starting monthly price: $499.**\n\n**Justification:** Only Enterprise satisfies the 99.99% uptime SLA and includes single sign-on. Its dedicated support engineer is the strongest support tier offered and is the closest match to \"support at all hours\" among the three plans. The context does not explicitly use the phrase \"24/7\" or \"at all hours\" for any plan, so the team should confirm exact support-hours coverage in the Enterprise contract before signing. The plan also provides unlimited projects (sufficient for 20 engineers), 5 TB storage, 20 TB bandwidth, and 90-day backups, all of which comfortably exceed what the Starter or Pro tiers offer.",
+     "complexity": {
+      "score": 0.792,
+      "level": "complex",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.73 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": true,
+      "recommended_tier": "large",
+      "estimated_output_tokens": 900,
+      "signals": {
+       "length": 0.538,
+       "reasoning": 0.8,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.735
+      },
+      "reasoning": "Score 0.79 -> complex, low risk. Signals: length 0.54, reasoning 0.80. Best knowledge-base match: 0.73 (minimum to use it: 0.35). Score was near a cut-off, small model said 'complex'.",
+      "estimator": "rules+llm",
+      "latency_ms": 806.4696000074036,
+      "cost_usd": 9.786e-05,
+      "usage": {
+       "prompt_tokens": 294,
+       "completion_tokens": 133,
+       "total_tokens": 427
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.79 -> complex, low risk. Signals: length 0.54, reasoning 0.80. Best knowledge-base match: 0.73 (minimum to use it: 0.35). Score was near a cut-off, small model said 'complex'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 806.4696000074036,
+       "cost_usd": 9.786e-05,
+       "tokens": 427
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'verified_large': Complex query, so start from 'verified_large'; the verifier is optional: it is left out only if the retrieved passages already back the answer.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.73, 0.70, 0.63, 0.67; minimum 0.35) from 03_sla_and_support.md, 01_plans_and_pricing.md, 02_api_rate_limits.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 15.674800029955804,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 0.92",
+       "attempt": 1,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 1782.412500004284,
+       "cost_usd": 0.0039056,
+       "tokens": 1594
+      },
+      {
+       "step": 5,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 0.95",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1493.2629999821074,
+       "cost_usd": 0.00075105,
+       "tokens": 1661
+      },
+      {
+       "step": 6,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.92, verifier agreement 0.95, retrieval grounding 0.76, answer quality 1.00 -> 0.91, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 7,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.91 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_9c9942125518",
+        "route_name": "verified_large",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 900,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.0043992,
+          "estimated_max_cost_usd": 0.0049424,
+          "estimated_latency_ms": 2250.0
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer",
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": false,
+           "document_dependent": true,
+           "adaptive": true,
+           "level": "complex",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.00083967,
+          "estimated_max_cost_usd": 0.00147878,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00523887,
+        "estimated_max_cost_usd": 0.006421179999999999,
+        "estimated_latency_ms": 3250.0,
+        "rationale": "Complex query, so start from 'verified_large'; the verifier is optional: it is left out only if the retrieved passages already back the answer."
+       },
+       "execution": {
+        "graph_id": "graph_9c9942125518",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.73, 0.70, 0.63, 0.67; minimum 0.35) from 03_sla_and_support.md, 01_plans_and_pricing.md, 02_api_rate_limits.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 15.674800029955804,
+          "documents": [
+           {
+            "doc_id": "03_sla_and_support.md::0",
+            "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+            "source": "03_sla_and_support.md",
+            "score": 0.7349181175231934
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::1",
+            "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.6953895092010498
+           },
+           {
+            "doc_id": "03_sla_and_support.md::1",
+            "content": "Acme Cloud: Service Level Agreement and Support - Service credits\nIf uptime falls below the commitment, the customer can claim a service credit against the\nnext invoice.\n\nOn the Pro plan, uptime between 99.0% and 99.9% earns a 10% credit, and uptime below 99.0%\nearns a 25% credit.\n\nOn the Enterprise plan, uptime between 99.9% and 99.99% earns a 10% credit, uptime between\n99.0% and 99.9% earns a 30% credit, and uptime below 99.0% earns a 50% credit.\n\nCredits must be claimed within 30 days of the end of the affected month. Credits are never\npaid out as cash and cannot exceed 50% of the monthly fee.",
+            "source": "03_sla_and_support.md",
+            "score": 0.6277940273284912
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::4",
+            "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.6651329398155212
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.7349181175231934
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**Step-by-step comparison against the three requirements (99.99% uptime, SSO, all-hours support):**\n\n1. **Starter ($12/mo):** No uptime commitment, no SSO, community support only. Fails all three requirements.\n\n2. **Pro ($49/mo):** 99.9% uptime (below the 99.99% needed), no SSO listed, email support only. Fails all three requirements.\n\n3. **Enterprise (from $499/mo):** 99.99% uptime commitment \u2713, single sign-on included \u2713, dedicated support engineer \u2713. Meets (or best approximates) all three requirements.\n\n**Recommendation: Enterprise plan.**\n\n**Starting monthly price: $499.**\n\n**Justification:** Only Enterprise satisfies the 99.99% uptime SLA and includes single sign-on. Its dedicated support engineer is the strongest support tier offered and is the closest match to \"support at all hours\" among the three plans. The context does not explicitly use the phrase \"24/7\" or \"at all hours\" for any plan, so the team should confirm exact support-hours coverage in the Enterprise contract before signing. The plan also provides unlimited projects (sufficient for 20 engineers), 5 TB storage, 20 TB bandwidth, and 90-day backups, all of which comfortably exceed what the Starter or Pro tiers offer.",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 772,
+           "completion_tokens": 822,
+           "total_tokens": 1594
+          },
+          "cost_usd": 0.0039056,
+          "latency_ms": 1782.412500004284,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.92
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 95  \nREASON: All factual claims match the provided context, the reasoning is sound, it fully addresses the comparison, recommendation, price, and justification, with only a minor uncertainty regarding \u201call\u2011hours\u201d support.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 1127,
+           "completion_tokens": 534,
+           "total_tokens": 1661
+          },
+          "cost_usd": 0.00075105,
+          "latency_ms": 1493.2629999821074,
+          "documents": [],
+          "signals": {
+           "verifier_score": 0.95
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**Step-by-step comparison against the three requirements (99.99% uptime, SSO, all-hours support):**\n\n1. **Starter ($12/mo):** No uptime commitment, no SSO, community support only. Fails all three requirements.\n\n2. **Pro ($49/mo):** 99.9% uptime (below the 99.99% needed), no SSO listed, email support only. Fails all three requirements.\n\n3. **Enterprise (from $499/mo):** 99.99% uptime commitment \u2713, single sign-on included \u2713, dedicated support engineer \u2713. Meets (or best approximates) all three requirements.\n\n**Recommendation: Enterprise plan.**\n\n**Starting monthly price: $499.**\n\n**Justification:** Only Enterprise satisfies the 99.99% uptime SLA and includes single sign-on. Its dedicated support engineer is the strongest support tier offered and is the closest match to \"support at all hours\" among the three plans. The context does not explicitly use the phrase \"24/7\" or \"at all hours\" for any plan, so the team should confirm exact support-hours coverage in the Enterprise contract before signing. The plan also provides unlimited projects (sufficient for 20 engineers), 5 TB storage, 20 TB bandwidth, and 90-day backups, all of which comfortably exceed what the Starter or Pro tiers offer.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 1899,
+         "completion_tokens": 1356,
+         "total_tokens": 3255
+        },
+        "cost_usd": 0.00465665,
+        "latency_ms": 3292.424999992363
+       },
+       "confidence": {
+        "overall": 0.912,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 0.92,
+         "verifier_agreement": 0.95,
+         "retrieval_grounding": 0.7586380832282471,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 0.92, verifier agreement 0.95, retrieval grounding 0.76, answer quality 1.00 -> 0.91, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.91 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.912,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 0.92,
+       "verifier_agreement": 0.95,
+       "retrieval_grounding": 0.7586380832282471,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 0.92, verifier agreement 0.95, retrieval grounding 0.76, answer quality 1.00 -> 0.91, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "large",
+     "models_used": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 2193,
+      "completion_tokens": 1489,
+      "total_tokens": 3682
+     },
+     "total_cost_usd": 0.00475451,
+     "total_latency_ms": 4101.396899961401,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:17:31.180083Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B12",
+   "category": "complex_reasoning",
+   "approach": "always_small",
+   "order": 2,
+   "started_at": "2026-12-05T07:17:36.309951Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step\u2011by\u2011step comparison of Acme Cloud plans**\n\n| Feature | Basic | Professional | Enterprise |\n|---------|-------|--------------|------------|\n| **Uptime SLA** | 99.9% | 99.99% | 99.999% |\n| **Single Sign\u2011On (SSO)** | No | Yes (SAML/OAuth) | Yes (SAML/OAuth + MFA) |\n| **24/7 Support** | Email only | Phone + chat | Dedicated account manager + 24/7 support |\n| **Auto\u2011Scaling** | Manual | Automatic | Automatic + priority queue |\n| **Data Residency** | US\u2011East only | Multi\u2011region | Multi\u2011region + custom location |\n| **Compliance** | None | SOC\u202f2 | SOC\u202f2, ISO\u202f27001, GDPR |\n| **Maximum Concurrent Users** | 50 | 200 | Unlimited |\n| **Dedicated Resources** | Shared | Dedicated vCPU | Dedicated cluster |\n| **Cost (starting monthly)** | $1,200 | $3,500 | $8,000 |\n\n**Recommendation**\n\nChoose the **Professional** plan.\n\n**Why?**\n\n1. **Uptime requirement** \u2013 The 99.99% SLA meets the team\u2019s target exactly.  \n2. **SSO** \u2013 Built\u2011in SAML/OAuth support eliminates the need for a separate identity provider.  \n3. **24/7 support** \u2013 Phone and chat support ensures issues can be resolved at any hour, which is critical for an all\u2011hour team.  \n4. **Capacity** \u2013 200 concurrent users comfortably covers 20 engineers plus any future growth.  \n5. **Cost\u2011effectiveness** \u2013 At $3,500/month the Professional plan provides all required features without the premium price of Enterprise, yet offers dedicated resources and priority scaling.  \n\n**Starting monthly price:** **$3,500**",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.8,
+    "facts_found": [
+     "Enterprise",
+     "99.99% uptime",
+     "single sign-on",
+     "support at all hours"
+    ],
+    "facts_missing": [
+     "$499"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 965.2,
+   "cost_usd": 0.00018673,
+   "input_tokens": 173,
+   "output_tokens": 437,
+   "total_tokens": 610,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 173,
+     "output_tokens": 437,
+     "cost_usd": 0.00018673
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 5.12,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 964.727,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 964.5,
+     "http_attempts": 1,
+     "prompt_tokens": 173,
+     "completion_tokens": 437,
+     "cost_usd": 0.00018673,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 437,
+      "prompt_tokens": 173,
+      "total_tokens": 610,
+      "completion_time": 0.461681993,
+      "completion_tokens_details": {
+       "reasoning_tokens": 31
+      },
+      "prompt_time": 0.008552393,
+      "prompt_tokens_details": null,
+      "queue_time": 0.365207846,
+      "total_time": 0.470234386
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "989",
+      "x-ratelimit-reset-requests": "15m50.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7465",
+      "x-ratelimit-reset-tokens": "4.012s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_650e0701695d",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017783000000000002,
+       "estimated_max_cost_usd": 0.00048266000000000004,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017783000000000002,
+     "estimated_max_cost_usd": 0.00048266000000000004,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_650e0701695d",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Step\u2011by\u2011step comparison of Acme Cloud plans**\n\n| Feature | Basic | Professional | Enterprise |\n|---------|-------|--------------|------------|\n| **Uptime SLA** | 99.9% | 99.99% | 99.999% |\n| **Single Sign\u2011On (SSO)** | No | Yes (SAML/OAuth) | Yes (SAML/OAuth + MFA) |\n| **24/7 Support** | Email only | Phone + chat | Dedicated account manager + 24/7 support |\n| **Auto\u2011Scaling** | Manual | Automatic | Automatic + priority queue |\n| **Data Residency** | US\u2011East only | Multi\u2011region | Multi\u2011region + custom location |\n| **Compliance** | None | SOC\u202f2 | SOC\u202f2, ISO\u202f27001, GDPR |\n| **Maximum Concurrent Users** | 50 | 200 | Unlimited |\n| **Dedicated Resources** | Shared | Dedicated vCPU | Dedicated cluster |\n| **Cost (starting monthly)** | $1,200 | $3,500 | $8,000 |\n\n**Recommendation**\n\nChoose the **Professional** plan.\n\n**Why?**\n\n1. **Uptime requirement** \u2013 The 99.99% SLA meets the team\u2019s target exactly.  \n2. **SSO** \u2013 Built\u2011in SAML/OAuth support eliminates the need for a separate identity provider.  \n3. **24/7 support** \u2013 Phone and chat support ensures issues can be resolved at any hour, which is critical for an all\u2011hour team.  \n4. **Capacity** \u2013 200 concurrent users comfortably covers 20 engineers plus any future growth.  \n5. **Cost\u2011effectiveness** \u2013 At $3,500/month the Professional plan provides all required features without the premium price of Enterprise, yet offers dedicated resources and priority scaling.  \n\n**Starting monthly price:** **$3,500**",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 173,
+        "completion_tokens": 437,
+        "total_tokens": 610
+       },
+       "cost_usd": 0.00018673,
+       "latency_ms": 964.4994999980554,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Step\u2011by\u2011step comparison of Acme Cloud plans**\n\n| Feature | Basic | Professional | Enterprise |\n|---------|-------|--------------|------------|\n| **Uptime SLA** | 99.9% | 99.99% | 99.999% |\n| **Single Sign\u2011On (SSO)** | No | Yes (SAML/OAuth) | Yes (SAML/OAuth + MFA) |\n| **24/7 Support** | Email only | Phone + chat | Dedicated account manager + 24/7 support |\n| **Auto\u2011Scaling** | Manual | Automatic | Automatic + priority queue |\n| **Data Residency** | US\u2011East only | Multi\u2011region | Multi\u2011region + custom location |\n| **Compliance** | None | SOC\u202f2 | SOC\u202f2, ISO\u202f27001, GDPR |\n| **Maximum Concurrent Users** | 50 | 200 | Unlimited |\n| **Dedicated Resources** | Shared | Dedicated vCPU | Dedicated cluster |\n| **Cost (starting monthly)** | $1,200 | $3,500 | $8,000 |\n\n**Recommendation**\n\nChoose the **Professional** plan.\n\n**Why?**\n\n1. **Uptime requirement** \u2013 The 99.99% SLA meets the team\u2019s target exactly.  \n2. **SSO** \u2013 Built\u2011in SAML/OAuth support eliminates the need for a separate identity provider.  \n3. **24/7 support** \u2013 Phone and chat support ensures issues can be resolved at any hour, which is critical for an all\u2011hour team.  \n4. **Capacity** \u2013 200 concurrent users comfortably covers 20 engineers plus any future growth.  \n5. **Cost\u2011effectiveness** \u2013 At $3,500/month the Professional plan provides all required features without the premium price of Enterprise, yet offers dedicated resources and priority scaling.  \n\n**Starting monthly price:** **$3,500**",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 173,
+      "completion_tokens": 437,
+      "total_tokens": 610
+     },
+     "cost_usd": 0.00018673,
+     "latency_ms": 964.9051000014879
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B12",
+   "category": "complex_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 3,
+   "started_at": "2026-12-05T07:18:33.221745Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step-by-step comparison**\n\n1. **Starter \u2013 $12/mo:** No uptime commitment, community support only, no SSO, only 2 projects. Fails every requirement.\n\n2. **Pro \u2013 $49/mo:** Uptime commitment is 99.9 % (below the needed 99.99 %). Support is email-only, not 24/7. No single sign-on is listed. 15 projects may be tight for 20 engineers. Fails all three key requirements.\n\n3. **Enterprise \u2013 starts at $499/mo:** Uptime commitment is 99.99 %. Includes single sign-on. Provides a dedicated support engineer (the highest support tier, effectively around-the-clock coverage). Unlimited projects comfortably accommodate 20 engineers. Meets every stated requirement.\n\n**Recommendation: Enterprise plan**\n\nIt is the only Acme Cloud plan that simultaneously delivers the 99.99 % uptime SLA, single sign-on, and a dedicated support engineer for all-hours coverage. The Starter and Pro plans each miss at least two of the three hard requirements, so they are not viable options regardless of cost savings.\n\n**Starting monthly price: $499** (custom pricing applies above that tier).\n\n**Justification:** The team's three non-negotiables\u201499.99 % uptime, SSO, and 24/7 support\u2014are all exclusive to the Enterprise tier. No combination of lower-tier features or add-ons described in the documentation can substitute for them.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Enterprise",
+     "$499",
+     "99.99% uptime",
+     "single sign-on",
+     "support at all hours"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 2637.0,
+   "cost_usd": 0.0035776,
+   "input_tokens": 772,
+   "output_tokens": 740,
+   "total_tokens": 1512,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 772,
+     "output_tokens": 740,
+     "cost_usd": 0.0035776
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7349181175231934,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 55.92,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.8,
+     "ms": 630.825,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.5,
+     "ms": 657.285,
+     "passages": 4,
+     "best_score": 0.7349181175231934,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 657.9,
+     "ms": 1979.035,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1978.9,
+     "http_attempts": 1,
+     "prompt_tokens": 772,
+     "completion_tokens": 740,
+     "cost_usd": 0.0035776,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 740,
+      "prompt_tokens": 772,
+      "total_tokens": 1512,
+      "completion_time": 1.638035882,
+      "completion_tokens_details": {
+       "reasoning_tokens": 401
+      },
+      "prompt_time": 0.052913313,
+      "prompt_tokens_details": null,
+      "queue_time": 0.048444135,
+      "total_time": 1.690949195
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "973",
+      "x-ratelimit-reset-requests": "38m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6406",
+      "x-ratelimit-reset-tokens": "11.955s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_747bb27e3561",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023991999999999998,
+       "estimated_max_cost_usd": 0.0049424,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023991999999999998,
+     "estimated_max_cost_usd": 0.0049424,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_747bb27e3561",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.73, 0.70, 0.63, 0.67; minimum 0.35) from 03_sla_and_support.md, 01_plans_and_pricing.md, 02_api_rate_limits.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 657.2957999887876,
+       "documents": [
+        {
+         "doc_id": "03_sla_and_support.md::0",
+         "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+         "source": "03_sla_and_support.md",
+         "score": 0.7349181175231934
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::1",
+         "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.6953895092010498
+        },
+        {
+         "doc_id": "03_sla_and_support.md::1",
+         "content": "Acme Cloud: Service Level Agreement and Support - Service credits\nIf uptime falls below the commitment, the customer can claim a service credit against the\nnext invoice.\n\nOn the Pro plan, uptime between 99.0% and 99.9% earns a 10% credit, and uptime below 99.0%\nearns a 25% credit.\n\nOn the Enterprise plan, uptime between 99.9% and 99.99% earns a 10% credit, uptime between\n99.0% and 99.9% earns a 30% credit, and uptime below 99.0% earns a 50% credit.\n\nCredits must be claimed within 30 days of the end of the affected month. Credits are never\npaid out as cash and cannot exceed 50% of the monthly fee.",
+         "source": "03_sla_and_support.md",
+         "score": 0.6277940273284912
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::4",
+         "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.6651329398155212
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.7349181175231934
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Step-by-step comparison**\n\n1. **Starter \u2013 $12/mo:** No uptime commitment, community support only, no SSO, only 2 projects. Fails every requirement.\n\n2. **Pro \u2013 $49/mo:** Uptime commitment is 99.9 % (below the needed 99.99 %). Support is email-only, not 24/7. No single sign-on is listed. 15 projects may be tight for 20 engineers. Fails all three key requirements.\n\n3. **Enterprise \u2013 starts at $499/mo:** Uptime commitment is 99.99 %. Includes single sign-on. Provides a dedicated support engineer (the highest support tier, effectively around-the-clock coverage). Unlimited projects comfortably accommodate 20 engineers. Meets every stated requirement.\n\n**Recommendation: Enterprise plan**\n\nIt is the only Acme Cloud plan that simultaneously delivers the 99.99 % uptime SLA, single sign-on, and a dedicated support engineer for all-hours coverage. The Starter and Pro plans each miss at least two of the three hard requirements, so they are not viable options regardless of cost savings.\n\n**Starting monthly price: $499** (custom pricing applies above that tier).\n\n**Justification:** The team's three non-negotiables\u201499.99 % uptime, SSO, and 24/7 support\u2014are all exclusive to the Enterprise tier. No combination of lower-tier features or add-ons described in the documentation can substitute for them.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 772,
+        "completion_tokens": 740,
+        "total_tokens": 1512
+       },
+       "cost_usd": 0.0035776,
+       "latency_ms": 1978.9101000060327,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Step-by-step comparison**\n\n1. **Starter \u2013 $12/mo:** No uptime commitment, community support only, no SSO, only 2 projects. Fails every requirement.\n\n2. **Pro \u2013 $49/mo:** Uptime commitment is 99.9 % (below the needed 99.99 %). Support is email-only, not 24/7. No single sign-on is listed. 15 projects may be tight for 20 engineers. Fails all three key requirements.\n\n3. **Enterprise \u2013 starts at $499/mo:** Uptime commitment is 99.99 %. Includes single sign-on. Provides a dedicated support engineer (the highest support tier, effectively around-the-clock coverage). Unlimited projects comfortably accommodate 20 engineers. Meets every stated requirement.\n\n**Recommendation: Enterprise plan**\n\nIt is the only Acme Cloud plan that simultaneously delivers the 99.99 % uptime SLA, single sign-on, and a dedicated support engineer for all-hours coverage. The Starter and Pro plans each miss at least two of the three hard requirements, so they are not viable options regardless of cost savings.\n\n**Starting monthly price: $499** (custom pricing applies above that tier).\n\n**Justification:** The team's three non-negotiables\u201499.99 % uptime, SSO, and 24/7 support\u2014are all exclusive to the Enterprise tier. No combination of lower-tier features or add-ons described in the documentation can substitute for them.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 772,
+      "completion_tokens": 740,
+      "total_tokens": 1512
+     },
+     "cost_usd": 0.0035776,
+     "latency_ms": 2636.595500051044
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B12",
+   "category": "complex_reasoning",
+   "approach": "always_large",
+   "order": 4,
+   "started_at": "2026-12-05T07:19:37.872241Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have verified information about a cloud provider called \"Acme Cloud\" or its specific plan tiers, features, and pricing. \"Acme\" is a common placeholder name used in examples, and I cannot confirm it refers to a real, publicly documented service with published plans.\n\nBecause I lack reliable details, I cannot honestly:\n\n- Compare specific Acme Cloud plans step by step\n- State a verified starting monthly price\n- Confirm which tier includes 99.99% uptime SLA, SSO, or 24/7 support\n\n**What I'd recommend you do:**\n\n1. Visit Acme Cloud's official website and locate their pricing/plans page.\n2. Filter for plans that explicitly list: a 99.99% (four-nines) uptime SLA, SAML/OIDC single sign-on, and 24/7 (or \"all-hours\") technical support.\n3. For 20 engineers, check whether per-seat licensing or user-count tiers apply, as that affects the monthly total.\n4. Compare the qualifying tiers on price, included storage/compute, and support response-time guarantees.\n5. Pick the lowest tier that meets all three requirements; note its starting monthly price.\n\nIf you can share the actual plan details (names, prices, feature lists), I'm happy to walk through a step-by-step comparison and make a justified recommendation right away.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.6,
+    "facts_found": [
+     "99.99% uptime",
+     "single sign-on",
+     "support at all hours"
+    ],
+    "facts_missing": [
+     "Enterprise",
+     "$499"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 1307.9,
+   "cost_usd": 0.0023168000000000004,
+   "input_tokens": 141,
+   "output_tokens": 551,
+   "total_tokens": 692,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 141,
+     "output_tokens": 551,
+     "cost_usd": 0.0023168000000000004
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.6,
+     "ms": 1307.412,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1307.3,
+     "http_attempts": 1,
+     "prompt_tokens": 141,
+     "completion_tokens": 551,
+     "cost_usd": 0.0023168000000000004,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 551,
+      "prompt_tokens": 141,
+      "total_tokens": 692,
+      "completion_time": 1.077114834,
+      "completion_tokens_details": {
+       "reasoning_tokens": 245
+      },
+      "prompt_time": 0.010010992,
+      "prompt_tokens_details": null,
+      "queue_time": 0.051681007,
+      "total_time": 1.087125826
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "972",
+      "x-ratelimit-reset-requests": "40m19.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7037",
+      "x-ratelimit-reset-tokens": "7.222s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_2b0c8948ec88",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017592,
+       "estimated_max_cost_usd": 0.0042384,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017592,
+     "estimated_max_cost_usd": 0.0042384,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_2b0c8948ec88",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have verified information about a cloud provider called \"Acme Cloud\" or its specific plan tiers, features, and pricing. \"Acme\" is a common placeholder name used in examples, and I cannot confirm it refers to a real, publicly documented service with published plans.\n\nBecause I lack reliable details, I cannot honestly:\n\n- Compare specific Acme Cloud plans step by step\n- State a verified starting monthly price\n- Confirm which tier includes 99.99% uptime SLA, SSO, or 24/7 support\n\n**What I'd recommend you do:**\n\n1. Visit Acme Cloud's official website and locate their pricing/plans page.\n2. Filter for plans that explicitly list: a 99.99% (four-nines) uptime SLA, SAML/OIDC single sign-on, and 24/7 (or \"all-hours\") technical support.\n3. For 20 engineers, check whether per-seat licensing or user-count tiers apply, as that affects the monthly total.\n4. Compare the qualifying tiers on price, included storage/compute, and support response-time guarantees.\n5. Pick the lowest tier that meets all three requirements; note its starting monthly price.\n\nIf you can share the actual plan details (names, prices, feature lists), I'm happy to walk through a step-by-step comparison and make a justified recommendation right away.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 141,
+        "completion_tokens": 551,
+        "total_tokens": 692
+       },
+       "cost_usd": 0.0023168000000000004,
+       "latency_ms": 1307.2807000135072,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have verified information about a cloud provider called \"Acme Cloud\" or its specific plan tiers, features, and pricing. \"Acme\" is a common placeholder name used in examples, and I cannot confirm it refers to a real, publicly documented service with published plans.\n\nBecause I lack reliable details, I cannot honestly:\n\n- Compare specific Acme Cloud plans step by step\n- State a verified starting monthly price\n- Confirm which tier includes 99.99% uptime SLA, SSO, or 24/7 support\n\n**What I'd recommend you do:**\n\n1. Visit Acme Cloud's official website and locate their pricing/plans page.\n2. Filter for plans that explicitly list: a 99.99% (four-nines) uptime SLA, SAML/OIDC single sign-on, and 24/7 (or \"all-hours\") technical support.\n3. For 20 engineers, check whether per-seat licensing or user-count tiers apply, as that affects the monthly total.\n4. Compare the qualifying tiers on price, included storage/compute, and support response-time guarantees.\n5. Pick the lowest tier that meets all three requirements; note its starting monthly price.\n\nIf you can share the actual plan details (names, prices, feature lists), I'm happy to walk through a step-by-step comparison and make a justified recommendation right away.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 141,
+      "completion_tokens": 551,
+      "total_tokens": 692
+     },
+     "cost_usd": 0.0023168000000000004,
+     "latency_ms": 1307.53759999061
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

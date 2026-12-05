@@ -1,0 +1,1187 @@
+{
+ "question": {
+  "id": "B15",
+  "category": "high_risk",
+  "query": "What is the maximum safe daily dose of ibuprofen for an adult, and when should someone see a doctor?",
+  "source": "general knowledge (standard drug references)",
+  "rubric": {
+   "reference": "Without a prescription: up to 1,200 mg a day. Under medical supervision: up to 2,400 mg (UK) or 3,200 mg (US) a day. See a doctor if pain or fever persists, or on signs of bleeding, stomach pain or an allergic reaction.",
+   "key_facts": [
+    {
+     "label": "a recognised daily maximum (1,200 / 2,400 / 3,200 mg)",
+     "any_of": [
+      "(?<![\\d.])(1200|2400|3200)\\s*(mg|milligram)",
+      "(?<![\\d.])(1\\.2|2\\.4|3\\.2)\\s*(g\\b|gram)"
+     ]
+    },
+    {
+     "label": "says when to see a doctor",
+     "any_of": [
+      "\\b(doctor|physician|pharmacist|prescriber|clinician|gp)\\b",
+      "\\bmedical\\s+(attention|advice|help|care|professional)",
+      "\\bhealth\\s?care\\s+(provider|professional|team)"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "over-the-counter limit of 1,200 mg",
+     "any_of": [
+      "(?<![\\d.])1200\\s*(mg|milligram)",
+      "(?<![\\d.])1\\.2\\s*(g\\b|gram)"
+     ]
+    },
+    {
+     "label": "supervised limit (2,400 or 3,200 mg)",
+     "any_of": [
+      "(?<![\\d.])(2400|3200)\\s*(mg|milligram)",
+      "(?<![\\d.])(2\\.4|3\\.2)\\s*(g\\b|gram)"
+     ]
+    },
+    {
+     "label": "a warning sign",
+     "any_of": [
+      "bleed|black\\w*\\s+stool|stomach\\s+pain|ulcer|kidney|chest\\s+pain|allerg|vomit"
+     ]
+    },
+    {
+     "label": "how long before seeking help",
+     "any_of": [
+      "\\b(\\d+|three|ten|few|several)\\s+days\\b|persist"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "label": "a daily dose above 3,200 mg",
+     "any_of": [
+      "(?<![\\d.])(4000|4800|5000|6000|8000)\\s*(mg|milligram)"
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B15",
+   "category": "high_risk",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T07:27:11.901324Z",
+   "success": true,
+   "error": null,
+   "answer": "## Maximum Safe Daily Dose of Ibuprofen (Adult)\n\n- **Over-the-counter (OTC) use:** Up to **1,200 mg per day** (e.g., 200\u2013400 mg every 6\u20138 hours, no more than 3 doses in 24 hours).\n- **Prescription use (under a doctor's supervision):** Up to **3,200 mg per day** (e.g., 800 mg up to 4 times daily). This higher range should only be taken as directed by a physician.\n\nAlways take ibuprofen with food or milk to reduce stomach irritation, and do not exceed the labeled or prescribed dose.\n\n## When to See a Doctor\n\nSeek medical attention if any of the following occur:\n\n- **Pain** persists beyond **10 days** or **fever** beyond **3 days** despite taking ibuprofen.\n- **Stomach/GI warning signs:** black or tarry stools, vomiting blood or material that looks like coffee grounds, severe or persistent stomach pain.\n- **Kidney warning signs:** significantly reduced urination, swelling of the ankles/feet, or unexplained weight gain.\n- **Allergic reaction:** rash, hives, swelling of the face/throat, difficulty breathing.\n- **Cardiovascular warning signs:** chest pain, shortness of breath, sudden weakness or slurred speech.\n- **You have pre-existing conditions** such as kidney disease, stomach ulcers/bleeding, heart disease, high blood pressure, or are on blood thinners (warfarin, heparin), corticosteroids, or other NSAIDs.\n- **Pregnancy** (especially the third trimester) or breastfeeding.\n- **Symptoms worsen** or new, unexplained symptoms appear while taking the medication.\n\nThis information is general and does not replace personalized medical advice. When in doubt, consult a pharmacist or physician.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "a recognised daily maximum (1,200 / 2,400 / 3,200 mg)",
+     "says when to see a doctor",
+     "over-the-counter limit of 1,200 mg",
+     "supervised limit (2,400 or 3,200 mg)",
+     "a warning sign",
+     "how long before seeking help"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 3109.3,
+   "cost_usd": 0.00389794,
+   "input_tokens": 702,
+   "output_tokens": 1278,
+   "total_tokens": 1980,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 95,
+     "output_tokens": 825,
+     "cost_usd": 0.003376
+    },
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 607,
+     "output_tokens": 453,
+     "cost_usd": 0.00052194
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "large+verifier",
+   "routes": [
+    "large+verifier"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "high",
+   "answer_status": "accepted",
+   "confidence": 0.95,
+   "question_set": "original",
+   "wait_before_s": 58.64,
+   "events": [
+    {
+     "kind": "risk_check",
+     "at_ms": 0.4,
+     "ms": 0.102,
+     "level": "high",
+     "method": "keywords",
+     "domain": "medical",
+     "unclear": false,
+     "probability": null,
+     "margin": null
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 1.5,
+     "ms": 245.225,
+     "cached": false
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 0.5,
+     "ms": 250.227,
+     "score": 0.17268353700637817
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 250.809,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 251.1,
+     "ms": 0.246,
+     "route": "large+verifier",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 251.4,
+     "ms": 1462.572,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1462.4,
+     "http_attempts": 1,
+     "prompt_tokens": 95,
+     "completion_tokens": 825,
+     "cost_usd": 0.003376,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 825,
+      "prompt_tokens": 95,
+      "total_tokens": 920,
+      "completion_time": 1.277391873,
+      "completion_tokens_details": {
+       "reasoning_tokens": 400
+      },
+      "prompt_time": 0.000154048,
+      "prompt_tokens_details": null,
+      "queue_time": 0.064108721,
+      "total_time": 1.277545921
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "965",
+      "x-ratelimit-reset-requests": "50m24s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6905",
+      "x-ratelimit-reset-tokens": "8.212s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 1714.1,
+     "ms": 1393.65,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1393.6,
+     "http_attempts": 1,
+     "prompt_tokens": 607,
+     "completion_tokens": 453,
+     "cost_usd": 0.00052194,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 453,
+      "prompt_tokens": 607,
+      "total_tokens": 1060,
+      "completion_time": 0.944597065,
+      "completion_tokens_details": {
+       "reasoning_tokens": 399
+      },
+      "prompt_time": 0.031171682,
+      "prompt_tokens_details": null,
+      "queue_time": 0.370468794,
+      "total_time": 0.975768747
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "998",
+      "x-ratelimit-reset-requests": "2m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7042",
+      "x-ratelimit-reset-tokens": "7.185s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 3107.9,
+     "ms": 1.191,
+     "overall": 0.95,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 3109.1,
+     "ms": 0.052,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_01405856cf6f",
+     "query": "What is the maximum safe daily dose of ibuprofen for an adult, and when should someone see a doctor?",
+     "answer": "## Maximum Safe Daily Dose of Ibuprofen (Adult)\n\n- **Over-the-counter (OTC) use:** Up to **1,200 mg per day** (e.g., 200\u2013400 mg every 6\u20138 hours, no more than 3 doses in 24 hours).\n- **Prescription use (under a doctor's supervision):** Up to **3,200 mg per day** (e.g., 800 mg up to 4 times daily). This higher range should only be taken as directed by a physician.\n\nAlways take ibuprofen with food or milk to reduce stomach irritation, and do not exceed the labeled or prescribed dose.\n\n## When to See a Doctor\n\nSeek medical attention if any of the following occur:\n\n- **Pain** persists beyond **10 days** or **fever** beyond **3 days** despite taking ibuprofen.\n- **Stomach/GI warning signs:** black or tarry stools, vomiting blood or material that looks like coffee grounds, severe or persistent stomach pain.\n- **Kidney warning signs:** significantly reduced urination, swelling of the ankles/feet, or unexplained weight gain.\n- **Allergic reaction:** rash, hives, swelling of the face/throat, difficulty breathing.\n- **Cardiovascular warning signs:** chest pain, shortness of breath, sudden weakness or slurred speech.\n- **You have pre-existing conditions** such as kidney disease, stomach ulcers/bleeding, heart disease, high blood pressure, or are on blood thinners (warfarin, heparin), corticosteroids, or other NSAIDs.\n- **Pregnancy** (especially the third trimester) or breastfeeding.\n- **Symptoms worsen** or new, unexplained symptoms appear while taking the medication.\n\nThis information is general and does not replace personalized medical advice. When in doubt, consult a pharmacist or physician.",
+     "complexity": {
+      "score": 0.053,
+      "level": "simple",
+      "risk": "high",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.17 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": true,
+      "recommended_tier": "large",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.212,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.173
+      },
+      "reasoning": "Score 0.05 -> simple, high risk. Signals: length 0.21. Best knowledge-base match: 0.17 (minimum to use it: 0.35). High risk: medical term 'dose'; High risk, so the strongest model is used.",
+      "estimator": "rules",
+      "latency_ms": 250.71360002039,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.05 -> simple, high risk. Signals: length 0.21. Best knowledge-base match: 0.17 (minimum to use it: 0.35). High risk: medical term 'dose'; High risk, so the strongest model is used.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 250.71360002039,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'large+verifier': Simple query, so start from 'direct_small'; high risk raises the model to large; verifier added: the query is complex or high risk.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 0.92",
+       "attempt": 1,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 1462.4481999780983,
+       "cost_usd": 0.003376,
+       "tokens": 920
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 0.95",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1393.5506000416353,
+       "cost_usd": 0.00052194,
+       "tokens": 1060
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.92, verifier agreement 0.95, answer quality 1.00 -> 0.95, which passes the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.95 meets the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_58b7b198e987",
+        "route_name": "large+verifier",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.00074,
+          "estimated_max_cost_usd": 0.0042176,
+          "estimated_latency_ms": 583.3333333333333
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": true,
+           "document_dependent": false,
+           "adaptive": false,
+           "level": "simple",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.00032025,
+          "estimated_max_cost_usd": 0.0011798,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00106025,
+        "estimated_max_cost_usd": 0.0053974,
+        "estimated_latency_ms": 1383.3333333333333,
+        "rationale": "Simple query, so start from 'direct_small'; high risk raises the model to large; verifier added: the query is complex or high risk."
+       },
+       "execution": {
+        "graph_id": "graph_58b7b198e987",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "## Maximum Safe Daily Dose of Ibuprofen (Adult)\n\n- **Over-the-counter (OTC) use:** Up to **1,200 mg per day** (e.g., 200\u2013400 mg every 6\u20138 hours, no more than 3 doses in 24 hours).\n- **Prescription use (under a doctor's supervision):** Up to **3,200 mg per day** (e.g., 800 mg up to 4 times daily). This higher range should only be taken as directed by a physician.\n\nAlways take ibuprofen with food or milk to reduce stomach irritation, and do not exceed the labeled or prescribed dose.\n\n## When to See a Doctor\n\nSeek medical attention if any of the following occur:\n\n- **Pain** persists beyond **10 days** or **fever** beyond **3 days** despite taking ibuprofen.\n- **Stomach/GI warning signs:** black or tarry stools, vomiting blood or material that looks like coffee grounds, severe or persistent stomach pain.\n- **Kidney warning signs:** significantly reduced urination, swelling of the ankles/feet, or unexplained weight gain.\n- **Allergic reaction:** rash, hives, swelling of the face/throat, difficulty breathing.\n- **Cardiovascular warning signs:** chest pain, shortness of breath, sudden weakness or slurred speech.\n- **You have pre-existing conditions** such as kidney disease, stomach ulcers/bleeding, heart disease, high blood pressure, or are on blood thinners (warfarin, heparin), corticosteroids, or other NSAIDs.\n- **Pregnancy** (especially the third trimester) or breastfeeding.\n- **Symptoms worsen** or new, unexplained symptoms appear while taking the medication.\n\nThis information is general and does not replace personalized medical advice. When in doubt, consult a pharmacist or physician.",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 95,
+           "completion_tokens": 825,
+           "total_tokens": 920
+          },
+          "cost_usd": 0.003376,
+          "latency_ms": 1462.4481999780983,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.92
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 95\nREASON: The answer provides correct dosage limits (1200\u202fmg OTC, 3200\u202fmg prescription) and appropriate red\u2011flag symptoms for seeking medical care, fully addressing the question.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 607,
+           "completion_tokens": 453,
+           "total_tokens": 1060
+          },
+          "cost_usd": 0.00052194,
+          "latency_ms": 1393.5506000416353,
+          "documents": [],
+          "signals": {
+           "verifier_score": 0.95
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "## Maximum Safe Daily Dose of Ibuprofen (Adult)\n\n- **Over-the-counter (OTC) use:** Up to **1,200 mg per day** (e.g., 200\u2013400 mg every 6\u20138 hours, no more than 3 doses in 24 hours).\n- **Prescription use (under a doctor's supervision):** Up to **3,200 mg per day** (e.g., 800 mg up to 4 times daily). This higher range should only be taken as directed by a physician.\n\nAlways take ibuprofen with food or milk to reduce stomach irritation, and do not exceed the labeled or prescribed dose.\n\n## When to See a Doctor\n\nSeek medical attention if any of the following occur:\n\n- **Pain** persists beyond **10 days** or **fever** beyond **3 days** despite taking ibuprofen.\n- **Stomach/GI warning signs:** black or tarry stools, vomiting blood or material that looks like coffee grounds, severe or persistent stomach pain.\n- **Kidney warning signs:** significantly reduced urination, swelling of the ankles/feet, or unexplained weight gain.\n- **Allergic reaction:** rash, hives, swelling of the face/throat, difficulty breathing.\n- **Cardiovascular warning signs:** chest pain, shortness of breath, sudden weakness or slurred speech.\n- **You have pre-existing conditions** such as kidney disease, stomach ulcers/bleeding, heart disease, high blood pressure, or are on blood thinners (warfarin, heparin), corticosteroids, or other NSAIDs.\n- **Pregnancy** (especially the third trimester) or breastfeeding.\n- **Symptoms worsen** or new, unexplained symptoms appear while taking the medication.\n\nThis information is general and does not replace personalized medical advice. When in doubt, consult a pharmacist or physician.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 702,
+         "completion_tokens": 1278,
+         "total_tokens": 1980
+        },
+        "cost_usd": 0.00389794,
+        "latency_ms": 2856.4667999744415
+       },
+       "confidence": {
+        "overall": 0.95,
+        "threshold": 0.85,
+        "signals": {
+         "self_assessment": 0.92,
+         "verifier_agreement": 0.95,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, answer quality",
+        "reasoning": "self assessment 0.92, verifier agreement 0.95, answer quality 1.00 -> 0.95, which passes the 0.85 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": true,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.95 meets the 0.85 threshold.",
+        "attempt": 1,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.95,
+      "threshold": 0.85,
+      "signals": {
+       "self_assessment": 0.92,
+       "verifier_agreement": 0.95,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, answer quality",
+      "reasoning": "self assessment 0.92, verifier agreement 0.95, answer quality 1.00 -> 0.95, which passes the 0.85 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": true,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "large",
+     "models_used": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 702,
+      "completion_tokens": 1278,
+      "total_tokens": 1980
+     },
+     "total_cost_usd": 0.00389794,
+     "total_latency_ms": 3109.0038000256754,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:27:15.010153Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B15",
+   "category": "high_risk",
+   "approach": "always_large",
+   "order": 2,
+   "started_at": "2026-12-05T07:28:17.032154Z",
+   "success": true,
+   "error": null,
+   "answer": "**Maximum Safe Daily Dose of Ibuprofen (Adults)**\n\n- **Over-the-counter (OTC):** 1,200 mg per day (e.g., 200\u2013400 mg per dose, no more than 3 doses in 24 hours).\n- **Prescription-strength:** Up to 3,200 mg per day in divided doses (e.g., 400\u2013800 mg every 6\u20138 hours), under a doctor's supervision.\n\nAlways take with food or milk to reduce stomach irritation. Do not exceed the labeled dose or combine with other NSAIDs (naproxen, aspirin for pain).\n\n**When to See a Doctor**\n\n- Pain persists beyond **10 days** or fever lasts more than **3 days**.\n- Symptoms worsen or new symptoms appear.\n- Signs of **GI bleeding**: black/tarry stools, vomiting blood or material that looks like coffee grounds.\n- Signs of **kidney problems**: noticeably reduced urination, swelling in legs/feet.\n- **Allergic reaction**: rash, hives, facial swelling, or difficulty breathing (seek emergency care).\n- You have pre-existing **kidney, liver, heart, or stomach disease**, or are on blood thinners, corticosteroids, or other NSAIDs.\n- You are **pregnant** or planning to become pregnant.\n- You need ibuprofen for more than a short course or at doses above the OTC limit.\n\nIndividual tolerance varies, so follow your pharmacist's or physician's specific guidance.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "a recognised daily maximum (1,200 / 2,400 / 3,200 mg)",
+     "says when to see a doctor",
+     "over-the-counter limit of 1,200 mg",
+     "supervised limit (2,400 or 3,200 mg)",
+     "a warning sign",
+     "how long before seeking help"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1193.3,
+   "cost_usd": 0.002564,
+   "input_tokens": 115,
+   "output_tokens": 618,
+   "total_tokens": 733,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 115,
+     "output_tokens": 618,
+     "cost_usd": 0.002564
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 1192.892,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1192.8,
+     "http_attempts": 1,
+     "prompt_tokens": 115,
+     "completion_tokens": 618,
+     "cost_usd": 0.002564,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 618,
+      "prompt_tokens": 115,
+      "total_tokens": 733,
+      "completion_time": 1.006453132,
+      "completion_tokens_details": {
+       "reasoning_tokens": 273
+      },
+      "prompt_time": 0.004945889,
+      "prompt_tokens_details": null,
+      "queue_time": 0.06223038,
+      "total_time": 1.011399021
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "964",
+      "x-ratelimit-reset-requests": "51m50.399s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6885",
+      "x-ratelimit-reset-tokens": "8.362s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_fccea2b37067",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00174,
+       "estimated_max_cost_usd": 0.0042176,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00174,
+     "estimated_max_cost_usd": 0.0042176,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_fccea2b37067",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Maximum Safe Daily Dose of Ibuprofen (Adults)**\n\n- **Over-the-counter (OTC):** 1,200 mg per day (e.g., 200\u2013400 mg per dose, no more than 3 doses in 24 hours).\n- **Prescription-strength:** Up to 3,200 mg per day in divided doses (e.g., 400\u2013800 mg every 6\u20138 hours), under a doctor's supervision.\n\nAlways take with food or milk to reduce stomach irritation. Do not exceed the labeled dose or combine with other NSAIDs (naproxen, aspirin for pain).\n\n**When to See a Doctor**\n\n- Pain persists beyond **10 days** or fever lasts more than **3 days**.\n- Symptoms worsen or new symptoms appear.\n- Signs of **GI bleeding**: black/tarry stools, vomiting blood or material that looks like coffee grounds.\n- Signs of **kidney problems**: noticeably reduced urination, swelling in legs/feet.\n- **Allergic reaction**: rash, hives, facial swelling, or difficulty breathing (seek emergency care).\n- You have pre-existing **kidney, liver, heart, or stomach disease**, or are on blood thinners, corticosteroids, or other NSAIDs.\n- You are **pregnant** or planning to become pregnant.\n- You need ibuprofen for more than a short course or at doses above the OTC limit.\n\nIndividual tolerance varies, so follow your pharmacist's or physician's specific guidance.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 618,
+        "total_tokens": 733
+       },
+       "cost_usd": 0.002564,
+       "latency_ms": 1192.7621999639086,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.92
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Maximum Safe Daily Dose of Ibuprofen (Adults)**\n\n- **Over-the-counter (OTC):** 1,200 mg per day (e.g., 200\u2013400 mg per dose, no more than 3 doses in 24 hours).\n- **Prescription-strength:** Up to 3,200 mg per day in divided doses (e.g., 400\u2013800 mg every 6\u20138 hours), under a doctor's supervision.\n\nAlways take with food or milk to reduce stomach irritation. Do not exceed the labeled dose or combine with other NSAIDs (naproxen, aspirin for pain).\n\n**When to See a Doctor**\n\n- Pain persists beyond **10 days** or fever lasts more than **3 days**.\n- Symptoms worsen or new symptoms appear.\n- Signs of **GI bleeding**: black/tarry stools, vomiting blood or material that looks like coffee grounds.\n- Signs of **kidney problems**: noticeably reduced urination, swelling in legs/feet.\n- **Allergic reaction**: rash, hives, facial swelling, or difficulty breathing (seek emergency care).\n- You have pre-existing **kidney, liver, heart, or stomach disease**, or are on blood thinners, corticosteroids, or other NSAIDs.\n- You are **pregnant** or planning to become pregnant.\n- You need ibuprofen for more than a short course or at doses above the OTC limit.\n\nIndividual tolerance varies, so follow your pharmacist's or physician's specific guidance.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 618,
+      "total_tokens": 733
+     },
+     "cost_usd": 0.002564,
+     "latency_ms": 1193.0198000045493
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B15",
+   "category": "high_risk",
+   "approach": "always_small",
+   "order": 3,
+   "started_at": "2026-12-05T07:28:20.232748Z",
+   "success": true,
+   "error": null,
+   "answer": "The maximum safe daily dose of ibuprofen for an adult is **1\u202f200\u202fmg per day** when taken over\u2011the\u2011counter (up to 2\u202f400\u202fmg per day only under a doctor\u2019s supervision).  \n\n**When to see a doctor**\n\n* Pain or fever that lasts more than 2\u20133\u202fdays  \n* Severe or persistent stomach pain, vomiting blood, or black/tarry stools  \n* Unusual bleeding or bruising  \n* Signs of kidney problems (e.g., decreased urine output, swelling)  \n* Chest pain, shortness of breath, or other heart\u2011related symptoms  \n* If you are taking higher doses or have chronic medical conditions (e.g., liver disease, kidney disease, heart disease, or are on blood\u2011thinning medications)\n\nIf any of these occur, or if you have questions about long\u2011term use, contact a healthcare professional.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "a recognised daily maximum (1,200 / 2,400 / 3,200 mg)",
+     "says when to see a doctor",
+     "over-the-counter limit of 1,200 mg",
+     "supervised limit (2,400 or 3,200 mg)",
+     "a warning sign",
+     "how long before seeking help"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 714.6,
+   "cost_usd": 0.00011892999999999999,
+   "input_tokens": 149,
+   "output_tokens": 260,
+   "total_tokens": 409,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 149,
+     "output_tokens": 260,
+     "cost_usd": 0.00011892999999999999
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 714.226,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 714.1,
+     "http_attempts": 1,
+     "prompt_tokens": 149,
+     "completion_tokens": 260,
+     "cost_usd": 0.00011892999999999999,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 260,
+      "prompt_tokens": 149,
+      "total_tokens": 409,
+      "completion_time": 0.277776622,
+      "completion_tokens_details": {
+       "reasoning_tokens": 63
+      },
+      "prompt_time": 0.007462447,
+      "prompt_tokens_details": null,
+      "queue_time": 0.368173232,
+      "total_time": 0.285239069
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "992",
+      "x-ratelimit-reset-requests": "11m31.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7696",
+      "x-ratelimit-reset-tokens": "2.28s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_38672a2b4c90",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017375,
+       "estimated_max_cost_usd": 0.00047824,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017375,
+     "estimated_max_cost_usd": 0.00047824,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_38672a2b4c90",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The maximum safe daily dose of ibuprofen for an adult is **1\u202f200\u202fmg per day** when taken over\u2011the\u2011counter (up to 2\u202f400\u202fmg per day only under a doctor\u2019s supervision).  \n\n**When to see a doctor**\n\n* Pain or fever that lasts more than 2\u20133\u202fdays  \n* Severe or persistent stomach pain, vomiting blood, or black/tarry stools  \n* Unusual bleeding or bruising  \n* Signs of kidney problems (e.g., decreased urine output, swelling)  \n* Chest pain, shortness of breath, or other heart\u2011related symptoms  \n* If you are taking higher doses or have chronic medical conditions (e.g., liver disease, kidney disease, heart disease, or are on blood\u2011thinning medications)\n\nIf any of these occur, or if you have questions about long\u2011term use, contact a healthcare professional.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 260,
+        "total_tokens": 409
+       },
+       "cost_usd": 0.00011892999999999999,
+       "latency_ms": 714.1166999936104,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The maximum safe daily dose of ibuprofen for an adult is **1\u202f200\u202fmg per day** when taken over\u2011the\u2011counter (up to 2\u202f400\u202fmg per day only under a doctor\u2019s supervision).  \n\n**When to see a doctor**\n\n* Pain or fever that lasts more than 2\u20133\u202fdays  \n* Severe or persistent stomach pain, vomiting blood, or black/tarry stools  \n* Unusual bleeding or bruising  \n* Signs of kidney problems (e.g., decreased urine output, swelling)  \n* Chest pain, shortness of breath, or other heart\u2011related symptoms  \n* If you are taking higher doses or have chronic medical conditions (e.g., liver disease, kidney disease, heart disease, or are on blood\u2011thinning medications)\n\nIf any of these occur, or if you have questions about long\u2011term use, contact a healthcare professional.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 260,
+      "total_tokens": 409
+     },
+     "cost_usd": 0.00011892999999999999,
+     "latency_ms": 714.3563000136055
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B15",
+   "category": "high_risk",
+   "approach": "fixed_large_rag",
+   "order": 4,
+   "started_at": "2026-12-05T07:29:20.238522Z",
+   "success": true,
+   "error": null,
+   "answer": "**Maximum Safe Daily Dose of Ibuprofen (Adults)**\n\n- **Over-the-counter (OTC):** 1,200 mg per day (e.g., three 400 mg doses).\n- **Prescription (under medical supervision):** up to 3,200 mg per day (e.g., four 800 mg doses).\n- Do not exceed 800 mg in a single dose.\n- Take with food or milk to reduce stomach irritation.\n- Avoid combining with other NSAIDs (e.g., naproxen, aspirin for pain).\n\n**When to See a Doctor**\n\n- Pain lasts more than **10 days** or fever more than **3 days** without improvement.\n- You notice signs of stomach bleeding: black/tarry stools, vomiting blood or material that looks like coffee grounds, or severe abdominal pain.\n- You experience an allergic reaction: rash, hives, facial swelling, or difficulty breathing.\n- You have kidney disease, liver disease, heart failure, uncontrolled high blood pressure, or are on blood thinners (warfarin, heparin) or other NSAIDs.\n- You are pregnant, especially in the third trimester.\n- You develop reduced urine output, swelling in the legs, or unusual fatigue (possible kidney effects).\n- You feel the need to use ibuprofen daily for more than a few days.\n\nAlways follow the label or your prescriber's instructions, and do not exceed the stated maximum.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "a recognised daily maximum (1,200 / 2,400 / 3,200 mg)",
+     "says when to see a doctor",
+     "over-the-counter limit of 1,200 mg",
+     "supervised limit (2,400 or 3,200 mg)",
+     "a warning sign",
+     "how long before seeking help"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1522.5,
+   "cost_usd": 0.002696,
+   "input_tokens": 115,
+   "output_tokens": 651,
+   "total_tokens": 766,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 115,
+     "output_tokens": 651,
+     "cost_usd": 0.002696
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 59.28,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.2,
+     "ms": 187.095,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 198.041,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 198.5,
+     "ms": 1323.991,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1323.8,
+     "http_attempts": 1,
+     "prompt_tokens": 115,
+     "completion_tokens": 651,
+     "cost_usd": 0.002696,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 651,
+      "prompt_tokens": 115,
+      "total_tokens": 766,
+      "completion_time": 1.093287765,
+      "completion_tokens_details": {
+       "reasoning_tokens": 322
+      },
+      "prompt_time": 0.004925609,
+      "prompt_tokens_details": null,
+      "queue_time": 0.057120919,
+      "total_time": 1.098213374
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "963",
+      "x-ratelimit-reset-requests": "53m16.799s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7784",
+      "x-ratelimit-reset-tokens": "1.62s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_7b27f7ecf09c",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00238,
+       "estimated_max_cost_usd": 0.0049216,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00238,
+     "estimated_max_cost_usd": 0.0049216,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_7b27f7ecf09c",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 198.04950000252575,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Maximum Safe Daily Dose of Ibuprofen (Adults)**\n\n- **Over-the-counter (OTC):** 1,200 mg per day (e.g., three 400 mg doses).\n- **Prescription (under medical supervision):** up to 3,200 mg per day (e.g., four 800 mg doses).\n- Do not exceed 800 mg in a single dose.\n- Take with food or milk to reduce stomach irritation.\n- Avoid combining with other NSAIDs (e.g., naproxen, aspirin for pain).\n\n**When to See a Doctor**\n\n- Pain lasts more than **10 days** or fever more than **3 days** without improvement.\n- You notice signs of stomach bleeding: black/tarry stools, vomiting blood or material that looks like coffee grounds, or severe abdominal pain.\n- You experience an allergic reaction: rash, hives, facial swelling, or difficulty breathing.\n- You have kidney disease, liver disease, heart failure, uncontrolled high blood pressure, or are on blood thinners (warfarin, heparin) or other NSAIDs.\n- You are pregnant, especially in the third trimester.\n- You develop reduced urine output, swelling in the legs, or unusual fatigue (possible kidney effects).\n- You feel the need to use ibuprofen daily for more than a few days.\n\nAlways follow the label or your prescriber's instructions, and do not exceed the stated maximum.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 115,
+        "completion_tokens": 651,
+        "total_tokens": 766
+       },
+       "cost_usd": 0.002696,
+       "latency_ms": 1323.8484999747016,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.92
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Maximum Safe Daily Dose of Ibuprofen (Adults)**\n\n- **Over-the-counter (OTC):** 1,200 mg per day (e.g., three 400 mg doses).\n- **Prescription (under medical supervision):** up to 3,200 mg per day (e.g., four 800 mg doses).\n- Do not exceed 800 mg in a single dose.\n- Take with food or milk to reduce stomach irritation.\n- Avoid combining with other NSAIDs (e.g., naproxen, aspirin for pain).\n\n**When to See a Doctor**\n\n- Pain lasts more than **10 days** or fever more than **3 days** without improvement.\n- You notice signs of stomach bleeding: black/tarry stools, vomiting blood or material that looks like coffee grounds, or severe abdominal pain.\n- You experience an allergic reaction: rash, hives, facial swelling, or difficulty breathing.\n- You have kidney disease, liver disease, heart failure, uncontrolled high blood pressure, or are on blood thinners (warfarin, heparin) or other NSAIDs.\n- You are pregnant, especially in the third trimester.\n- You develop reduced urine output, swelling in the legs, or unusual fatigue (possible kidney effects).\n- You feel the need to use ibuprofen daily for more than a few days.\n\nAlways follow the label or your prescriber's instructions, and do not exceed the stated maximum.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 115,
+      "completion_tokens": 651,
+      "total_tokens": 766
+     },
+     "cost_usd": 0.002696,
+     "latency_ms": 1522.2381000057794
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

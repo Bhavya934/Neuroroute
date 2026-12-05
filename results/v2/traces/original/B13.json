@@ -1,0 +1,1187 @@
+{
+ "question": {
+  "id": "B13",
+  "category": "complex_reasoning",
+  "query": "An Acme Cloud Starter customer in India used 35 GB of storage and 180 GB of bandwidth this month. Using Acme Cloud's pricing and tax rules, work out step by step the storage overage charge, the bandwidth overage charge and the total bill including GST.",
+  "source": "01_plans_and_pricing.md, 05_billing_and_refunds.md",
+  "rubric": {
+   "reference": "Storage: 25 GB over x $0.08 = $2.00. Bandwidth: 80 GB over x $0.05 = $4.00. Subtotal $12 + $6 = $18.00. GST 18% = $3.24. Total $21.24.",
+   "key_facts": [
+    {
+     "label": "total $21.24",
+     "any_of": [
+      "(?<![\\d.])21\\.240*(?!\\d)"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "storage overage $2.00",
+     "any_of": [
+      "\\$\\s*2(\\.0+)?(?![\\d.])",
+      "(?<![\\d.])2\\.00(?!\\d)"
+     ]
+    },
+    {
+     "label": "bandwidth overage $4.00",
+     "any_of": [
+      "\\$\\s*4(\\.0+)?(?![\\d.])",
+      "(?<![\\d.])4\\.00(?!\\d)"
+     ]
+    },
+    {
+     "label": "subtotal $18.00",
+     "any_of": [
+      "\\$\\s*18(\\.0+)?(?![\\d.])",
+      "(?<![\\d.])18\\.00(?!\\d)"
+     ]
+    },
+    {
+     "label": "GST $3.24",
+     "any_of": [
+      "(?<![\\d.])3\\.240*(?!\\d)"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B13",
+   "category": "complex_reasoning",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T07:19:41.197370Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step 1 \u2013 Determine the overage amounts**  \n- Included storage: 20\u202fGB  \n- Used storage: 35\u202fGB \u2192 overage = 35\u202fGB\u202f\u2013\u202f20\u202fGB = **15\u202fGB**\n\n- Included bandwidth: 100\u202fGB  \n- Used bandwidth: 180\u202fGB \u2192 overage = 180\u202fGB\u202f\u2013\u202f100\u202fGB = **80\u202fGB**\n\n**Step 2 \u2013 Apply the overage rates**  \n| Item | Overage | Rate per GB | Charge |\n|------|---------|-------------|--------|\n| Storage | 15\u202fGB | \u20b90.10 | \u20b91.50 |\n| Bandwidth | 80\u202fGB | \u20b90.02 | \u20b91.60 |\n\n**Step 3 \u2013 Sub\u2011total before tax**  \n\u20b91.50 (storage) + \u20b91.60 (bandwidth) = **\u20b93.10**\n\n**Step 4 \u2013 Add GST (18\u202f%)**  \nGST = 18\u202f% \u00d7 \u20b93.10 = \u20b90.558  \nRounded to two decimal places: **\u20b90.56**\n\n**Step 5 \u2013 Total bill**  \n\u20b93.10 + \u20b90.56 = **\u20b93.66**\n\n**Answer**  \n- Storage overage charge: \u20b91.50  \n- Bandwidth overage charge: \u20b91.60  \n- Total bill including GST: \u20b93.66",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "total $21.24",
+     "storage overage $2.00",
+     "bandwidth overage $4.00",
+     "subtotal $18.00",
+     "GST $3.24"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 863.5,
+   "cost_usd": 0.00018015000000000001,
+   "input_tokens": 183,
+   "output_tokens": 414,
+   "total_tokens": 597,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 183,
+     "output_tokens": 414,
+     "cost_usd": 0.00018015000000000001
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.5,
+     "ms": 862.992,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 862.8,
+     "http_attempts": 1,
+     "prompt_tokens": 183,
+     "completion_tokens": 414,
+     "cost_usd": 0.00018015000000000001,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 414,
+      "prompt_tokens": 183,
+      "total_tokens": 597,
+      "completion_time": 0.427096946,
+      "completion_tokens_details": {
+       "reasoning_tokens": 103
+      },
+      "prompt_time": 0.00884909,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367451838,
+      "total_time": 0.435946036
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "989",
+      "x-ratelimit-reset-requests": "15m50.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7661",
+      "x-ratelimit-reset-tokens": "2.542s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_0e3fd98b7432",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00018021,
+       "estimated_max_cost_usd": 0.00048538,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00018021,
+     "estimated_max_cost_usd": 0.00048538,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_0e3fd98b7432",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Step 1 \u2013 Determine the overage amounts**  \n- Included storage: 20\u202fGB  \n- Used storage: 35\u202fGB \u2192 overage = 35\u202fGB\u202f\u2013\u202f20\u202fGB = **15\u202fGB**\n\n- Included bandwidth: 100\u202fGB  \n- Used bandwidth: 180\u202fGB \u2192 overage = 180\u202fGB\u202f\u2013\u202f100\u202fGB = **80\u202fGB**\n\n**Step 2 \u2013 Apply the overage rates**  \n| Item | Overage | Rate per GB | Charge |\n|------|---------|-------------|--------|\n| Storage | 15\u202fGB | \u20b90.10 | \u20b91.50 |\n| Bandwidth | 80\u202fGB | \u20b90.02 | \u20b91.60 |\n\n**Step 3 \u2013 Sub\u2011total before tax**  \n\u20b91.50 (storage) + \u20b91.60 (bandwidth) = **\u20b93.10**\n\n**Step 4 \u2013 Add GST (18\u202f%)**  \nGST = 18\u202f% \u00d7 \u20b93.10 = \u20b90.558  \nRounded to two decimal places: **\u20b90.56**\n\n**Step 5 \u2013 Total bill**  \n\u20b93.10 + \u20b90.56 = **\u20b93.66**\n\n**Answer**  \n- Storage overage charge: \u20b91.50  \n- Bandwidth overage charge: \u20b91.60  \n- Total bill including GST: \u20b93.66",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 183,
+        "completion_tokens": 414,
+        "total_tokens": 597
+       },
+       "cost_usd": 0.00018015000000000001,
+       "latency_ms": 862.7975999843329,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Step 1 \u2013 Determine the overage amounts**  \n- Included storage: 20\u202fGB  \n- Used storage: 35\u202fGB \u2192 overage = 35\u202fGB\u202f\u2013\u202f20\u202fGB = **15\u202fGB**\n\n- Included bandwidth: 100\u202fGB  \n- Used bandwidth: 180\u202fGB \u2192 overage = 180\u202fGB\u202f\u2013\u202f100\u202fGB = **80\u202fGB**\n\n**Step 2 \u2013 Apply the overage rates**  \n| Item | Overage | Rate per GB | Charge |\n|------|---------|-------------|--------|\n| Storage | 15\u202fGB | \u20b90.10 | \u20b91.50 |\n| Bandwidth | 80\u202fGB | \u20b90.02 | \u20b91.60 |\n\n**Step 3 \u2013 Sub\u2011total before tax**  \n\u20b91.50 (storage) + \u20b91.60 (bandwidth) = **\u20b93.10**\n\n**Step 4 \u2013 Add GST (18\u202f%)**  \nGST = 18\u202f% \u00d7 \u20b93.10 = \u20b90.558  \nRounded to two decimal places: **\u20b90.56**\n\n**Step 5 \u2013 Total bill**  \n\u20b93.10 + \u20b90.56 = **\u20b93.66**\n\n**Answer**  \n- Storage overage charge: \u20b91.50  \n- Bandwidth overage charge: \u20b91.60  \n- Total bill including GST: \u20b93.66",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 183,
+      "completion_tokens": 414,
+      "total_tokens": 597
+     },
+     "cost_usd": 0.00018015000000000001,
+     "latency_ms": 863.1517000030726
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B13",
+   "category": "complex_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T07:20:41.193666Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step-by-step calculation:**\n\n**1. Storage overage charge**\n- Included in Starter: 10 GB\n- Used: 35 GB\n- Overage: 35 \u2212 10 = **25 GB**\n- Rate: $0.08/GB/month\n- Charge: 25 \u00d7 $0.08 = **$2.00**\n\n**2. Bandwidth overage charge**\n- Included in Starter: 100 GB\n- Used: 180 GB\n- Overage: 180 \u2212 100 = **80 GB**\n- Rate: $0.05/GB\n- Charge: 80 \u00d7 $0.05 = **$4.00**\n\n**3. Subtotal before tax**\n- Plan fee: $12.00\n- Storage overage: $2.00\n- Bandwidth overage: $4.00\n- Subtotal: **$18.00**\n\n**4. GST (India, 18 %)**\n- $18.00 \u00d7 0.18 = **$3.24**\n\n**5. Total bill including GST**\n- $18.00 + $3.24 = **$21.24**\n\nAll figures come directly from the Acme Cloud pricing and billing passages provided.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "total $21.24",
+     "storage overage $2.00",
+     "bandwidth overage $4.00",
+     "subtotal $18.00",
+     "GST $3.24"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 2281.2,
+   "cost_usd": 0.0035048,
+   "input_tokens": 606,
+   "output_tokens": 755,
+   "total_tokens": 1361,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 606,
+     "output_tokens": 755,
+     "cost_usd": 0.0035048
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7727493047714233,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 59.11,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.4,
+     "ms": 474.037,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.4,
+     "ms": 494.78,
+     "passages": 4,
+     "best_score": 0.7727493047714233,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 495.3,
+     "ms": 1785.796,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1785.6,
+     "http_attempts": 1,
+     "prompt_tokens": 606,
+     "completion_tokens": 755,
+     "cost_usd": 0.0035048,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 755,
+      "prompt_tokens": 606,
+      "total_tokens": 1361,
+      "completion_time": 1.4597274040000001,
+      "completion_tokens_details": {
+       "reasoning_tokens": 439
+      },
+      "prompt_time": 0.041344761,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052551278,
+      "total_time": 1.501072165
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "971",
+      "x-ratelimit-reset-requests": "41m45.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6572",
+      "x-ratelimit-reset-tokens": "10.71s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_e874c4f2a9f7",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0024104,
+       "estimated_max_cost_usd": 0.0049552,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0024104,
+     "estimated_max_cost_usd": 0.0049552,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_e874c4f2a9f7",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.77, 0.75, 0.71, 0.69; minimum 0.35) from 01_plans_and_pricing.md, 05_billing_and_refunds.md, 02_api_rate_limits.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 494.78930002078414,
+       "documents": [
+        {
+         "doc_id": "01_plans_and_pricing.md::3",
+         "content": "Acme Cloud: Plans and Pricing - Overage charges\nStorage above the plan limit costs $0.08 per GB per month. Bandwidth above the plan limit\ncosts $0.05 per GB. Overage is billed at the end of each billing cycle.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.7727493047714233
+        },
+        {
+         "doc_id": "05_billing_and_refunds.md::5",
+         "content": "Acme Cloud: Billing and Refunds - Taxes\nPrices exclude tax. Customers in India are charged 18% GST. A valid GST number can be added\nto the account so that it appears on invoices.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.748971700668335
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::1",
+         "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.7060272693634033
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::3",
+         "content": "Acme Cloud: API Rate Limits - Upload limits\nA single upload request may be at most 100 MB on Starter, 2 GB on Pro and 50 GB on\nEnterprise. Larger files must use the multipart upload endpoint, which splits a file into\nparts of 8 MB to 64 MB.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.6911897659301758
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.7727493047714233
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Step-by-step calculation:**\n\n**1. Storage overage charge**\n- Included in Starter: 10 GB\n- Used: 35 GB\n- Overage: 35 \u2212 10 = **25 GB**\n- Rate: $0.08/GB/month\n- Charge: 25 \u00d7 $0.08 = **$2.00**\n\n**2. Bandwidth overage charge**\n- Included in Starter: 100 GB\n- Used: 180 GB\n- Overage: 180 \u2212 100 = **80 GB**\n- Rate: $0.05/GB\n- Charge: 80 \u00d7 $0.05 = **$4.00**\n\n**3. Subtotal before tax**\n- Plan fee: $12.00\n- Storage overage: $2.00\n- Bandwidth overage: $4.00\n- Subtotal: **$18.00**\n\n**4. GST (India, 18 %)**\n- $18.00 \u00d7 0.18 = **$3.24**\n\n**5. Total bill including GST**\n- $18.00 + $3.24 = **$21.24**\n\nAll figures come directly from the Acme Cloud pricing and billing passages provided.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 606,
+        "completion_tokens": 755,
+        "total_tokens": 1361
+       },
+       "cost_usd": 0.0035048,
+       "latency_ms": 1785.6369000510313,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.98
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Step-by-step calculation:**\n\n**1. Storage overage charge**\n- Included in Starter: 10 GB\n- Used: 35 GB\n- Overage: 35 \u2212 10 = **25 GB**\n- Rate: $0.08/GB/month\n- Charge: 25 \u00d7 $0.08 = **$2.00**\n\n**2. Bandwidth overage charge**\n- Included in Starter: 100 GB\n- Used: 180 GB\n- Overage: 180 \u2212 100 = **80 GB**\n- Rate: $0.05/GB\n- Charge: 80 \u00d7 $0.05 = **$4.00**\n\n**3. Subtotal before tax**\n- Plan fee: $12.00\n- Storage overage: $2.00\n- Bandwidth overage: $4.00\n- Subtotal: **$18.00**\n\n**4. GST (India, 18 %)**\n- $18.00 \u00d7 0.18 = **$3.24**\n\n**5. Total bill including GST**\n- $18.00 + $3.24 = **$21.24**\n\nAll figures come directly from the Acme Cloud pricing and billing passages provided.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 606,
+      "completion_tokens": 755,
+      "total_tokens": 1361
+     },
+     "cost_usd": 0.0035048,
+     "latency_ms": 2280.8370999991894
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B13",
+   "category": "complex_reasoning",
+   "approach": "neuroroute",
+   "order": 3,
+   "started_at": "2026-12-05T07:21:45.488607Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step\u2011by\u2011step calculation**\n\n1. **Starter plan base price** \u2013 $12\u202f/month (from the plan description).  \n\n2. **Storage overage**  \n   * Included storage: 10\u202fGB  \n   * Used storage: 35\u202fGB  \n   * Overage amount: 35\u202fGB\u202f\u2212\u202f10\u202fGB\u202f=\u202f25\u202fGB  \n   * Overage rate: $0.08 per GB (from the overage charges)  \n   * Storage overage charge: 25\u202fGB\u202f\u00d7\u202f$0.08\u202f=\u202f$2.00  \n\n3. **Bandwidth overage**  \n   * Included bandwidth: 100\u202fGB  \n   * Used bandwidth: 180\u202fGB  \n   * Overage amount: 180\u202fGB\u202f\u2212\u202f100\u202fGB\u202f=\u202f80\u202fGB  \n   * Overage rate: $0.05 per GB (from the overage charges)  \n   * Bandwidth overage charge: 80\u202fGB\u202f\u00d7\u202f$0.05\u202f=\u202f$4.00  \n\n4. **Subtotal before tax**  \n   * $12.00 (plan) + $2.00 (storage) + $4.00 (bandwidth) = **$18.00**  \n\n5. **GST (India)**  \n   * GST rate: 18\u202f% (prices exclude tax)  \n   * GST amount: 18\u202f%\u202f\u00d7\u202f$18.00 = $3.24  \n\n6. **Total bill including GST**  \n   * $18.00 + $3.24 = **$21.24**  \n\n**Result**\n\n- Storage overage charge: **$2.00**  \n- Bandwidth overage charge: **$4.00**  \n- Total bill (plan + overages + 18\u202f% GST): **$21.24**",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "total $21.24",
+     "storage overage $2.00",
+     "bandwidth overage $4.00",
+     "subtotal $18.00",
+     "GST $3.24"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 2521.7,
+   "cost_usd": 0.0006502200000000001,
+   "input_tokens": 602,
+   "output_tokens": 636,
+   "total_tokens": 1238,
+   "model_usage": {
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 602,
+     "output_tokens": 636,
+     "cost_usd": 0.0006502200000000001
+    }
+   },
+   "answer_model": "openai/gpt-oss-120b",
+   "route": "rag_medium",
+   "routes": [
+    "rag_medium"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7727493047714233,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "moderate",
+   "risk": "medium",
+   "answer_status": "accepted",
+   "confidence": 0.888,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.0,
+     "ms": 572.552,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.8,
+     "ms": 580.342,
+     "level": "medium",
+     "method": "keywords",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.13609406579670863,
+     "margin": -0.2596684779907802
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 601.7,
+     "ms": 0.019,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 581.2,
+     "ms": 29.133,
+     "score": 0.7727493047714233
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.4,
+     "ms": 610.227,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 610.6,
+     "ms": 0.265,
+     "route": "rag_medium",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 619.0,
+     "ms": 0.016,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 611.0,
+     "ms": 45.034,
+     "passages": 4,
+     "best_score": 0.7727493047714233,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 656.2,
+     "ms": 1864.479,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1864.3,
+     "http_attempts": 1,
+     "prompt_tokens": 602,
+     "completion_tokens": 636,
+     "cost_usd": 0.0006502200000000001,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 636,
+      "prompt_tokens": 602,
+      "total_tokens": 1238,
+      "completion_time": 1.3239133459999999,
+      "completion_tokens_details": {
+       "reasoning_tokens": 231
+      },
+      "prompt_time": 0.035319084,
+      "prompt_tokens_details": null,
+      "queue_time": 0.315323295,
+      "total_time": 1.35923243
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7026",
+      "x-ratelimit-reset-tokens": "7.305s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 2520.9,
+     "ms": 0.758,
+     "overall": 0.888,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 2521.7,
+     "ms": 0.04,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_909a1a0add83",
+     "query": "An Acme Cloud Starter customer in India used 35 GB of storage and 180 GB of bandwidth this month. Using Acme Cloud's pricing and tax rules, work out step by step the storage overage charge, the bandwidth overage charge and the total bill including GST.",
+     "answer": "**Step\u2011by\u2011step calculation**\n\n1. **Starter plan base price** \u2013 $12\u202f/month (from the plan description).  \n\n2. **Storage overage**  \n   * Included storage: 10\u202fGB  \n   * Used storage: 35\u202fGB  \n   * Overage amount: 35\u202fGB\u202f\u2212\u202f10\u202fGB\u202f=\u202f25\u202fGB  \n   * Overage rate: $0.08 per GB (from the overage charges)  \n   * Storage overage charge: 25\u202fGB\u202f\u00d7\u202f$0.08\u202f=\u202f$2.00  \n\n3. **Bandwidth overage**  \n   * Included bandwidth: 100\u202fGB  \n   * Used bandwidth: 180\u202fGB  \n   * Overage amount: 180\u202fGB\u202f\u2212\u202f100\u202fGB\u202f=\u202f80\u202fGB  \n   * Overage rate: $0.05 per GB (from the overage charges)  \n   * Bandwidth overage charge: 80\u202fGB\u202f\u00d7\u202f$0.05\u202f=\u202f$4.00  \n\n4. **Subtotal before tax**  \n   * $12.00 (plan) + $2.00 (storage) + $4.00 (bandwidth) = **$18.00**  \n\n5. **GST (India)**  \n   * GST rate: 18\u202f% (prices exclude tax)  \n   * GST amount: 18\u202f%\u202f\u00d7\u202f$18.00 = $3.24  \n\n6. **Total bill including GST**  \n   * $18.00 + $3.24 = **$21.24**  \n\n**Result**\n\n- Storage overage charge: **$2.00**  \n- Bandwidth overage charge: **$4.00**  \n- Total bill (plan + overages + 18\u202f% GST): **$21.24**",
+     "complexity": {
+      "score": 0.328,
+      "level": "moderate",
+      "risk": "medium",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.77 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "medium",
+      "estimated_output_tokens": 400,
+      "signals": {
+       "length": 0.712,
+       "reasoning": 0.2,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 1.0,
+       "kb_relevance": 0.773
+      },
+      "reasoning": "Score 0.33 -> moderate, medium risk. Signals: length 0.71, reasoning 0.20, freshness 1.00. Best knowledge-base match: 0.77 (minimum to use it: 0.35). Score was just under the simple/moderate cut-off and the risk is medium, so the query is treated as moderate.",
+      "estimator": "rules",
+      "latency_ms": 610.1004000520334,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.33 -> moderate, medium risk. Signals: length 0.71, reasoning 0.20, freshness 1.00. Best knowledge-base match: 0.77 (minimum to use it: 0.35). Score was just under the simple/moderate cut-off and the risk is medium, so the query is treated as moderate.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 610.1004000520334,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_medium': Moderate query, so start from 'rag_medium'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.77, 0.75, 0.71, 0.69; minimum 0.35) from 01_plans_and_pricing.md, 05_billing_and_refunds.md, 02_api_rate_limits.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 45.04779999842867,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Medium model (GPT-OSS 120B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1864.2931999638677,
+       "cost_usd": 0.0006502200000000001,
+       "tokens": 1238
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.66, answer quality 1.00 -> 0.89, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.89 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_e820ab9e05df",
+        "route_name": "rag_medium",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Medium model (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1200,
+           "expected_output_tokens": 400,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00061829,
+          "estimated_max_cost_usd": 0.00124602,
+          "estimated_latency_ms": 1000.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00061829,
+        "estimated_max_cost_usd": 0.00124602,
+        "estimated_latency_ms": 1200.0,
+        "rationale": "Moderate query, so start from 'rag_medium'."
+       },
+       "execution": {
+        "graph_id": "graph_e820ab9e05df",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.77, 0.75, 0.71, 0.69; minimum 0.35) from 01_plans_and_pricing.md, 05_billing_and_refunds.md, 02_api_rate_limits.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 45.04779999842867,
+          "documents": [
+           {
+            "doc_id": "01_plans_and_pricing.md::3",
+            "content": "Acme Cloud: Plans and Pricing - Overage charges\nStorage above the plan limit costs $0.08 per GB per month. Bandwidth above the plan limit\ncosts $0.05 per GB. Overage is billed at the end of each billing cycle.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.7727493047714233
+           },
+           {
+            "doc_id": "05_billing_and_refunds.md::5",
+            "content": "Acme Cloud: Billing and Refunds - Taxes\nPrices exclude tax. Customers in India are charged 18% GST. A valid GST number can be added\nto the account so that it appears on invoices.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.748971700668335
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::1",
+            "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.7060272693634033
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::3",
+            "content": "Acme Cloud: API Rate Limits - Upload limits\nA single upload request may be at most 100 MB on Starter, 2 GB on Pro and 50 GB on\nEnterprise. Larger files must use the multipart upload endpoint, which splits a file into\nparts of 8 MB to 64 MB.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.6911897659301758
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.7727493047714233
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**Step\u2011by\u2011step calculation**\n\n1. **Starter plan base price** \u2013 $12\u202f/month (from the plan description).  \n\n2. **Storage overage**  \n   * Included storage: 10\u202fGB  \n   * Used storage: 35\u202fGB  \n   * Overage amount: 35\u202fGB\u202f\u2212\u202f10\u202fGB\u202f=\u202f25\u202fGB  \n   * Overage rate: $0.08 per GB (from the overage charges)  \n   * Storage overage charge: 25\u202fGB\u202f\u00d7\u202f$0.08\u202f=\u202f$2.00  \n\n3. **Bandwidth overage**  \n   * Included bandwidth: 100\u202fGB  \n   * Used bandwidth: 180\u202fGB  \n   * Overage amount: 180\u202fGB\u202f\u2212\u202f100\u202fGB\u202f=\u202f80\u202fGB  \n   * Overage rate: $0.05 per GB (from the overage charges)  \n   * Bandwidth overage charge: 80\u202fGB\u202f\u00d7\u202f$0.05\u202f=\u202f$4.00  \n\n4. **Subtotal before tax**  \n   * $12.00 (plan) + $2.00 (storage) + $4.00 (bandwidth) = **$18.00**  \n\n5. **GST (India)**  \n   * GST rate: 18\u202f% (prices exclude tax)  \n   * GST amount: 18\u202f%\u202f\u00d7\u202f$18.00 = $3.24  \n\n6. **Total bill including GST**  \n   * $18.00 + $3.24 = **$21.24**  \n\n**Result**\n\n- Storage overage charge: **$2.00**  \n- Bandwidth overage charge: **$4.00**  \n- Total bill (plan + overages + 18\u202f% GST): **$21.24**",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 602,
+           "completion_tokens": 636,
+           "total_tokens": 1238
+          },
+          "cost_usd": 0.0006502200000000001,
+          "latency_ms": 1864.2931999638677,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1200,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**Step\u2011by\u2011step calculation**\n\n1. **Starter plan base price** \u2013 $12\u202f/month (from the plan description).  \n\n2. **Storage overage**  \n   * Included storage: 10\u202fGB  \n   * Used storage: 35\u202fGB  \n   * Overage amount: 35\u202fGB\u202f\u2212\u202f10\u202fGB\u202f=\u202f25\u202fGB  \n   * Overage rate: $0.08 per GB (from the overage charges)  \n   * Storage overage charge: 25\u202fGB\u202f\u00d7\u202f$0.08\u202f=\u202f$2.00  \n\n3. **Bandwidth overage**  \n   * Included bandwidth: 100\u202fGB  \n   * Used bandwidth: 180\u202fGB  \n   * Overage amount: 180\u202fGB\u202f\u2212\u202f100\u202fGB\u202f=\u202f80\u202fGB  \n   * Overage rate: $0.05 per GB (from the overage charges)  \n   * Bandwidth overage charge: 80\u202fGB\u202f\u00d7\u202f$0.05\u202f=\u202f$4.00  \n\n4. **Subtotal before tax**  \n   * $12.00 (plan) + $2.00 (storage) + $4.00 (bandwidth) = **$18.00**  \n\n5. **GST (India)**  \n   * GST rate: 18\u202f% (prices exclude tax)  \n   * GST amount: 18\u202f%\u202f\u00d7\u202f$18.00 = $3.24  \n\n6. **Total bill including GST**  \n   * $18.00 + $3.24 = **$21.24**  \n\n**Result**\n\n- Storage overage charge: **$2.00**  \n- Bandwidth overage charge: **$4.00**  \n- Total bill (plan + overages + 18\u202f% GST): **$21.24**",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 602,
+         "completion_tokens": 636,
+         "total_tokens": 1238
+        },
+        "cost_usd": 0.0006502200000000001,
+        "latency_ms": 1909.861100022681
+       },
+       "confidence": {
+        "overall": 0.888,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.6646464646464647,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.66, answer quality 1.00 -> 0.89, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.89 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "medium",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.888,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.6646464646464647,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.66, answer quality 1.00 -> 0.89, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "medium",
+     "models_used": [
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 602,
+      "completion_tokens": 636,
+      "total_tokens": 1238
+     },
+     "total_cost_usd": 0.0006502200000000001,
+     "total_latency_ms": 2521.432099980302,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:21:48.011271Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B13",
+   "category": "complex_reasoning",
+   "approach": "always_large",
+   "order": 4,
+   "started_at": "2026-12-05T07:21:50.005930Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have specific pricing details for an \"Acme Cloud Starter\" plan in my knowledge base. \"Acme\" is a commonly used fictional company name, and I cannot verify the exact included allowances, per-GB overage rates, or any promotional terms for this particular plan.\n\nTo work out the bill step by step, I would need:\n\n1. **Starter plan inclusions** \u2013 e.g., how many GB of storage and bandwidth are bundled (common examples: 10 GB storage, 100 GB bandwidth, etc.).\n2. **Overage rates** \u2013 the per-GB charge for storage beyond the included amount and for bandwidth beyond the included amount.\n3. **GST rate** \u2013 In India, cloud/SaaS services are generally taxed at **18 % GST** (18 % CGST + 18 % SGST, or 18 % IGST if inter-state).\n\n**Illustrative method (using hypothetical figures):**\n\n- Storage overage = (35 GB used \u2212 included GB) \u00d7 per-GB storage rate\n- Bandwidth overage = (180 GB used \u2212 included GB) \u00d7 per-GB bandwidth rate\n- Subtotal = storage overage + bandwidth overage (+ any base plan fee)\n- GST = Subtotal \u00d7 18 %\n- **Total bill = Subtotal + GST**\n\nIf you can share the specific Acme Cloud Starter pricing sheet (included GB, overage rates, base fee), I'll plug in the numbers and give you the exact step-by-step calculation. Without those figures any numbers I produce would be guesses rather than an accurate bill.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "total $21.24",
+     "storage overage $2.00",
+     "bandwidth overage $4.00",
+     "subtotal $18.00",
+     "GST $3.24"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 1573.4,
+   "cost_usd": 0.0030048,
+   "input_tokens": 151,
+   "output_tokens": 721,
+   "total_tokens": 872,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 151,
+     "output_tokens": 721,
+     "cost_usd": 0.0030048
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 1.98,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.6,
+     "ms": 1572.748,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1572.6,
+     "http_attempts": 1,
+     "prompt_tokens": 151,
+     "completion_tokens": 721,
+     "cost_usd": 0.0030048,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 721,
+      "prompt_tokens": 151,
+      "total_tokens": 872,
+      "completion_time": 1.463150879,
+      "completion_tokens_details": {
+       "reasoning_tokens": 368
+      },
+      "prompt_time": 0.010796058,
+      "prompt_tokens_details": null,
+      "queue_time": 0.048535012,
+      "total_time": 1.473946937
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "970",
+      "x-ratelimit-reset-requests": "43m12s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7751",
+      "x-ratelimit-reset-tokens": "1.867s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_65855137d490",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017704,
+       "estimated_max_cost_usd": 0.0042512,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017704,
+     "estimated_max_cost_usd": 0.0042512,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_65855137d490",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have specific pricing details for an \"Acme Cloud Starter\" plan in my knowledge base. \"Acme\" is a commonly used fictional company name, and I cannot verify the exact included allowances, per-GB overage rates, or any promotional terms for this particular plan.\n\nTo work out the bill step by step, I would need:\n\n1. **Starter plan inclusions** \u2013 e.g., how many GB of storage and bandwidth are bundled (common examples: 10 GB storage, 100 GB bandwidth, etc.).\n2. **Overage rates** \u2013 the per-GB charge for storage beyond the included amount and for bandwidth beyond the included amount.\n3. **GST rate** \u2013 In India, cloud/SaaS services are generally taxed at **18 % GST** (18 % CGST + 18 % SGST, or 18 % IGST if inter-state).\n\n**Illustrative method (using hypothetical figures):**\n\n- Storage overage = (35 GB used \u2212 included GB) \u00d7 per-GB storage rate\n- Bandwidth overage = (180 GB used \u2212 included GB) \u00d7 per-GB bandwidth rate\n- Subtotal = storage overage + bandwidth overage (+ any base plan fee)\n- GST = Subtotal \u00d7 18 %\n- **Total bill = Subtotal + GST**\n\nIf you can share the specific Acme Cloud Starter pricing sheet (included GB, overage rates, base fee), I'll plug in the numbers and give you the exact step-by-step calculation. Without those figures any numbers I produce would be guesses rather than an accurate bill.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 151,
+        "completion_tokens": 721,
+        "total_tokens": 872
+       },
+       "cost_usd": 0.0030048,
+       "latency_ms": 1572.6098999730311,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have specific pricing details for an \"Acme Cloud Starter\" plan in my knowledge base. \"Acme\" is a commonly used fictional company name, and I cannot verify the exact included allowances, per-GB overage rates, or any promotional terms for this particular plan.\n\nTo work out the bill step by step, I would need:\n\n1. **Starter plan inclusions** \u2013 e.g., how many GB of storage and bandwidth are bundled (common examples: 10 GB storage, 100 GB bandwidth, etc.).\n2. **Overage rates** \u2013 the per-GB charge for storage beyond the included amount and for bandwidth beyond the included amount.\n3. **GST rate** \u2013 In India, cloud/SaaS services are generally taxed at **18 % GST** (18 % CGST + 18 % SGST, or 18 % IGST if inter-state).\n\n**Illustrative method (using hypothetical figures):**\n\n- Storage overage = (35 GB used \u2212 included GB) \u00d7 per-GB storage rate\n- Bandwidth overage = (180 GB used \u2212 included GB) \u00d7 per-GB bandwidth rate\n- Subtotal = storage overage + bandwidth overage (+ any base plan fee)\n- GST = Subtotal \u00d7 18 %\n- **Total bill = Subtotal + GST**\n\nIf you can share the specific Acme Cloud Starter pricing sheet (included GB, overage rates, base fee), I'll plug in the numbers and give you the exact step-by-step calculation. Without those figures any numbers I produce would be guesses rather than an accurate bill.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 151,
+      "completion_tokens": 721,
+      "total_tokens": 872
+     },
+     "cost_usd": 0.0030048,
+     "latency_ms": 1572.8883999981917
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

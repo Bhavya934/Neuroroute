@@ -1,0 +1,1018 @@
+{
+ "question": {
+  "id": "B02",
+  "category": "simple_factual",
+  "query": "Who wrote the novel Pride and Prejudice?",
+  "source": "general knowledge",
+  "rubric": {
+   "reference": "Jane Austen.",
+   "key_facts": [
+    {
+     "label": "Austen",
+     "any_of": [
+      "\\bAusten\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B02",
+   "category": "simple_factual",
+   "approach": "always_large",
+   "order": 1,
+   "started_at": "2026-12-05T06:52:59.773273Z",
+   "success": true,
+   "error": null,
+   "answer": "The novel *Pride and Prejudice* was written by **Jane Austen**, an English novelist. It was first published in 1813. Austen (1775\u20131817) is one of the most celebrated authors in English literature, known for her sharp social commentary, wit, and exploration of class, marriage, and individual growth. *Pride and Prejudice* is her most famous work, following the character Elizabeth Bennet as she navigates relationships and societal expectations in early 19th-century England.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Austen"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 552.6,
+   "cost_usd": 0.0007936,
+   "input_tokens": 102,
+   "output_tokens": 178,
+   "total_tokens": 280,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 102,
+     "output_tokens": 178,
+     "cost_usd": 0.0007936
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 552.266,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 552.2,
+     "http_attempts": 1,
+     "prompt_tokens": 102,
+     "completion_tokens": 178,
+     "cost_usd": 0.0007936,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 178,
+      "prompt_tokens": 102,
+      "total_tokens": 280,
+      "completion_time": 0.457395055,
+      "completion_tokens_details": {
+       "reasoning_tokens": 52
+      },
+      "prompt_time": 0.000120279,
+      "prompt_tokens_details": null,
+      "queue_time": 0.067281891,
+      "total_time": 0.457515334
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "997",
+      "x-ratelimit-reset-requests": "4m19.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7728",
+      "x-ratelimit-reset-tokens": "2.04s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_edb629eb5a09",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.001728,
+       "estimated_max_cost_usd": 0.0042048,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.001728,
+     "estimated_max_cost_usd": 0.0042048,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_edb629eb5a09",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The novel *Pride and Prejudice* was written by **Jane Austen**, an English novelist. It was first published in 1813. Austen (1775\u20131817) is one of the most celebrated authors in English literature, known for her sharp social commentary, wit, and exploration of class, marriage, and individual growth. *Pride and Prejudice* is her most famous work, following the character Elizabeth Bennet as she navigates relationships and societal expectations in early 19th-century England.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 178,
+        "total_tokens": 280
+       },
+       "cost_usd": 0.0007936,
+       "latency_ms": 552.1679000230506,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The novel *Pride and Prejudice* was written by **Jane Austen**, an English novelist. It was first published in 1813. Austen (1775\u20131817) is one of the most celebrated authors in English literature, known for her sharp social commentary, wit, and exploration of class, marriage, and individual growth. *Pride and Prejudice* is her most famous work, following the character Elizabeth Bennet as she navigates relationships and societal expectations in early 19th-century England.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 102,
+      "completion_tokens": 178,
+      "total_tokens": 280
+     },
+     "cost_usd": 0.0007936,
+     "latency_ms": 552.352900034748
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B02",
+   "category": "simple_factual",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T06:54:02.343597Z",
+   "success": true,
+   "error": null,
+   "answer": "The novel *Pride and Prejudice* was written by **Jane Austen**. It was first published in 1813. Jane Austen (1775\u20131817) was an English novelist known for her sharp social commentary and wit. *Pride and Prejudice* is her most famous work and one of the most widely read novels in the English language.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Austen"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 670.3,
+   "cost_usd": 0.0006656,
+   "input_tokens": 102,
+   "output_tokens": 146,
+   "total_tokens": 248,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 102,
+     "output_tokens": 146,
+     "cost_usd": 0.0006656
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.1,
+     "ms": 163.521,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 169.412,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 169.9,
+     "ms": 500.356,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 500.2,
+     "http_attempts": 1,
+     "prompt_tokens": 102,
+     "completion_tokens": 146,
+     "cost_usd": 0.0006656,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 146,
+      "prompt_tokens": 102,
+      "total_tokens": 248,
+      "completion_time": 0.296943869,
+      "completion_tokens_details": {
+       "reasoning_tokens": 52
+      },
+      "prompt_time": 0.007290378,
+      "prompt_tokens_details": null,
+      "queue_time": 0.05145195,
+      "total_time": 0.304234247
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "996",
+      "x-ratelimit-reset-requests": "5m45.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7748",
+      "x-ratelimit-reset-tokens": "1.89s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_b019bd6bd186",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.002368,
+       "estimated_max_cost_usd": 0.0049088000000000005,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.002368,
+     "estimated_max_cost_usd": 0.0049088000000000005,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_b019bd6bd186",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 169.4232999579981,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The novel *Pride and Prejudice* was written by **Jane Austen**. It was first published in 1813. Jane Austen (1775\u20131817) was an English novelist known for her sharp social commentary and wit. *Pride and Prejudice* is her most famous work and one of the most widely read novels in the English language.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 102,
+        "completion_tokens": 146,
+        "total_tokens": 248
+       },
+       "cost_usd": 0.0006656,
+       "latency_ms": 500.1547999563627,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The novel *Pride and Prejudice* was written by **Jane Austen**. It was first published in 1813. Jane Austen (1775\u20131817) was an English novelist known for her sharp social commentary and wit. *Pride and Prejudice* is her most famous work and one of the most widely read novels in the English language.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 102,
+      "completion_tokens": 146,
+      "total_tokens": 248
+     },
+     "cost_usd": 0.0006656,
+     "latency_ms": 670.040600001812
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B02",
+   "category": "simple_factual",
+   "approach": "neuroroute",
+   "order": 3,
+   "started_at": "2026-12-05T06:55:05.034070Z",
+   "success": true,
+   "error": null,
+   "answer": "Pride and Prejudice was written by Jane Austen.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Austen"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 577.4,
+   "cost_usd": 3.5e-05,
+   "input_tokens": 136,
+   "output_tokens": 33,
+   "total_tokens": 169,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 136,
+     "output_tokens": 33,
+     "cost_usd": 3.5e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "direct_small",
+   "routes": [
+    "direct_small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 1.0,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.4,
+     "ms": 226.448,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.3,
+     "ms": 226.732,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.22986517727408565,
+     "margin": -0.23669643699906953
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 230.2,
+     "ms": 0.021,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 227.1,
+     "ms": 4.74,
+     "score": 0.019530951976776123
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 231.775,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 232.0,
+     "ms": 0.185,
+     "route": "direct_small",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 232.3,
+     "ms": 344.501,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 344.3,
+     "http_attempts": 1,
+     "prompt_tokens": 136,
+     "completion_tokens": 33,
+     "cost_usd": 3.5e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 136,
+      "total_tokens": 169,
+      "completion_time": 0.03342163,
+      "completion_tokens_details": {
+       "reasoning_tokens": 6
+      },
+      "prompt_time": 0.006628497,
+      "prompt_tokens_details": null,
+      "queue_time": 0.156336553,
+      "total_time": 0.040050127
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7721",
+      "x-ratelimit-reset-tokens": "2.092s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 577.0,
+     "ms": 0.182,
+     "overall": 1.0,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 577.2,
+     "ms": 0.053,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_f8b0c012fdec",
+     "query": "Who wrote the novel Pride and Prejudice?",
+     "answer": "Pride and Prejudice was written by Jane Austen.",
+     "complexity": {
+      "score": 0.0,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.02 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.0,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.02
+      },
+      "reasoning": "Score 0.00 -> simple, low risk. No complexity signals found. Best knowledge-base match: 0.02 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 231.66430002311245,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.00 -> simple, low risk. No complexity signals found. Best knowledge-base match: 0.02 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 231.66430002311245,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'direct_small': Simple query, so start from 'direct_small'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 344.32279999600723,
+       "cost_usd": 3.5e-05,
+       "tokens": 169
+      },
+      {
+       "step": 4,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 5,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 1.00 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_6bc7e898b26e",
+        "route_name": "direct_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 8.120000000000001e-05,
+          "estimated_max_cost_usd": 0.00041215999999999996,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 8.120000000000001e-05,
+        "estimated_max_cost_usd": 0.00041215999999999996,
+        "estimated_latency_ms": 300.0,
+        "rationale": "Simple query, so start from 'direct_small'."
+       },
+       "execution": {
+        "graph_id": "graph_6bc7e898b26e",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "Pride and Prejudice was written by Jane Austen.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 136,
+           "completion_tokens": 33,
+           "total_tokens": 169
+          },
+          "cost_usd": 3.5e-05,
+          "latency_ms": 344.32279999600723,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "Pride and Prejudice was written by Jane Austen.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 136,
+         "completion_tokens": 33,
+         "total_tokens": 169
+        },
+        "cost_usd": 3.5e-05,
+        "latency_ms": 344.6469000191428
+       },
+       "confidence": {
+        "overall": 1.0,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, answer quality",
+        "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 1.00 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 1.0,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, answer quality",
+      "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 33,
+      "total_tokens": 169
+     },
+     "total_cost_usd": 3.5e-05,
+     "total_latency_ms": 577.1341000217944,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T06:55:05.611215Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B02",
+   "category": "simple_factual",
+   "approach": "always_small",
+   "order": 4,
+   "started_at": "2026-12-05T06:55:08.710639Z",
+   "success": true,
+   "error": null,
+   "answer": "The novel *Pride and Prejudice* was written by Jane Austen.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "Austen"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 265.8,
+   "cost_usd": 3.751999999999999e-05,
+   "input_tokens": 136,
+   "output_tokens": 40,
+   "total_tokens": 176,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 136,
+     "output_tokens": 40,
+     "cost_usd": 3.751999999999999e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 3.09,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.7,
+     "ms": 265.06,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 265.0,
+     "http_attempts": 1,
+     "prompt_tokens": 136,
+     "completion_tokens": 40,
+     "cost_usd": 3.751999999999999e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 40,
+      "prompt_tokens": 136,
+      "total_tokens": 176,
+      "completion_time": 0.040514584,
+      "completion_tokens_details": {
+       "reasoning_tokens": 9
+      },
+      "prompt_time": 0.01028633,
+      "prompt_tokens_details": null,
+      "queue_time": 0.161575164,
+      "total_time": 0.050800914
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "998",
+      "x-ratelimit-reset-requests": "2m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7700",
+      "x-ratelimit-reset-tokens": "2.25s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_e46f3537ae0e",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0001712,
+       "estimated_max_cost_usd": 0.00047552,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0001712,
+     "estimated_max_cost_usd": 0.00047552,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_e46f3537ae0e",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The novel *Pride and Prejudice* was written by Jane Austen.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 136,
+        "completion_tokens": 40,
+        "total_tokens": 176
+       },
+       "cost_usd": 3.751999999999999e-05,
+       "latency_ms": 264.9579999851994,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The novel *Pride and Prejudice* was written by Jane Austen.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 136,
+      "completion_tokens": 40,
+      "total_tokens": 176
+     },
+     "cost_usd": 3.751999999999999e-05,
+     "latency_ms": 265.1801999891177
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

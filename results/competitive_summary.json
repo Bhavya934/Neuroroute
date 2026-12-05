@@ -1,0 +1,817 @@
+{
+  "generated_at": "2026-12-04T18:04:53.813573Z",
+  "live": true,
+  "models": {
+    "small": "openai/gpt-oss-20b",
+    "medium": "openai/gpt-oss-120b",
+    "large": "qwen/qwen3.8-27b"
+  },
+  "prices_per_million": {
+    "openai/gpt-oss-20b": {
+      "input": 0.17,
+      "output": 0.36
+    },
+    "openai/gpt-oss-120b": {
+      "input": 0.33,
+      "output": 0.71
+    },
+    "qwen/qwen3.8-27b": {
+      "input": 0.8,
+      "output": 4.0
+    }
+  },
+  "approaches": {
+    "always_small": "Small model alone for every question: no retrieval, no tool, no verifier.",
+    "fixed_large_rag": "Retrieval + the large model for every question: no tool, no verifier.",
+    "neuroroute": "Adaptive: estimates each question, then picks model, retrieval, tool and verifier."
+  },
+  "settings": {
+    "budget_max_cost_usd": 0.01,
+    "budget_max_latency_ms": 8000,
+    "budget_max_total_tokens": 16000,
+    "rag_top_k": 4,
+    "rag_min_relevance": 0.35,
+    "output_caps": {
+      "small": 65536,
+      "medium": 65536,
+      "large": 1000
+    },
+    "sdk_max_retries": 2
+  },
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "rubric_fingerprint": "d1edd3d6007255522d8ea29ecba1316f541efd736bdf6510089a8a66d035d1ef",
+  "order_policy": "Question i runs the approaches in permutation i mod 6 of all six orders.",
+  "pause_s": 20.0,
+  "duration_s": 1450.47,
+  "paused_s": 1180.39,
+  "inference_s": 269.79,
+  "provider_limits": {
+    "openai/gpt-oss-20b": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "959",
+      "x-ratelimit-reset-requests": "59m2.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "5992",
+      "x-ratelimit-reset-tokens": "15.06s",
+      "status": "200"
+    },
+    "qwen/qwen3.8-27b": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "970",
+      "x-ratelimit-reset-requests": "43m12s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6292",
+      "x-ratelimit-reset-tokens": "12.81s",
+      "status": "200"
+    },
+    "openai/gpt-oss-120b": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "991",
+      "x-ratelimit-reset-requests": "12m57.599s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "5249",
+      "x-ratelimit-reset-tokens": "20.632s",
+      "status": "200"
+    }
+  },
+  "summary": {
+    "questions": 20,
+    "paired_questions": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20"
+    ],
+    "failures": {
+      "B14/fixed_large_rag": "Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning."
+    },
+    "scopes": {
+      "all_attempted": {
+        "always_small": {
+          "approach": "always_small",
+          "label": "Always-small",
+          "attempted": 20,
+          "succeeded": 20,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 13,
+          "accuracy_pct": 65.0,
+          "mean_completeness_pct": 65.1665,
+          "total_cost_usd": 0.0022506699999999998,
+          "mean_cost_usd": 0.00011253349999999998,
+          "cost_per_correct_usd": 0.00017312846153846152,
+          "latency": {
+            "runs": 20,
+            "mean_ms": 883.7850000000001,
+            "median_ms": 767.15,
+            "p95_ms": 1593.565,
+            "min_ms": 491.8,
+            "max_ms": 1697.4
+          },
+          "retried_runs": 0,
+          "latency_without_retries": {
+            "runs": 20,
+            "mean_ms": 883.7850000000001,
+            "median_ms": 767.15,
+            "p95_ms": 1593.565,
+            "min_ms": 491.8,
+            "max_ms": 1697.4
+          },
+          "input_tokens": 3011,
+          "output_tokens": 4830,
+          "total_tokens": 7841,
+          "mean_total_tokens": 392.05,
+          "model_calls": 20,
+          "model_usage": {
+            "openai/gpt-oss-20b": {
+              "calls": 20,
+              "input_tokens": 3011,
+              "output_tokens": 4830,
+              "cost_usd": 0.0022506699999999998
+            }
+          },
+          "answer_models": {
+            "openai/gpt-oss-20b": 20
+          },
+          "routes": {
+            "always-small": 20
+          },
+          "retrieval_runs": 0,
+          "retrieval_used_runs": 0,
+          "passages_used": 0,
+          "tool_runs": 0,
+          "verifier_runs": 0,
+          "escalated_runs": 0,
+          "escalations": 0,
+          "fallback_runs": 0,
+          "failed_calls": 0,
+          "retried_calls": 0
+        },
+        "fixed_large_rag": {
+          "approach": "fixed_large_rag",
+          "label": "Fixed large + RAG",
+          "attempted": 20,
+          "succeeded": 19,
+          "failed": 1,
+          "success_rate_pct": 95.0,
+          "correct": 17,
+          "accuracy_pct": 85.0,
+          "mean_completeness_pct": 85.0,
+          "total_cost_usd": 0.0460384,
+          "mean_cost_usd": 0.00230192,
+          "cost_per_correct_usd": 0.0027081411764705884,
+          "latency": {
+            "runs": 19,
+            "mean_ms": 7395.789473684209,
+            "median_ms": 1692.4,
+            "p95_ms": 31134.52000000002,
+            "min_ms": 652.5,
+            "max_ms": 42359.5
+          },
+          "retried_runs": 5,
+          "latency_without_retries": {
+            "runs": 14,
+            "mean_ms": 1431.4571428571428,
+            "median_ms": 1476.6999999999998,
+            "p95_ms": 2191.62,
+            "min_ms": 652.5,
+            "max_ms": 2267.8
+          },
+          "input_tokens": 12533,
+          "output_tokens": 9003,
+          "total_tokens": 21536,
+          "mean_total_tokens": 1076.8,
+          "model_calls": 20,
+          "model_usage": {
+            "qwen/qwen3.8-27b": {
+              "calls": 20,
+              "input_tokens": 12533,
+              "output_tokens": 9003,
+              "cost_usd": 0.0460384
+            }
+          },
+          "answer_models": {
+            "qwen/qwen3.8-27b": 19
+          },
+          "routes": {
+            "fixed-large-rag": 20
+          },
+          "retrieval_runs": 20,
+          "retrieval_used_runs": 12,
+          "passages_used": 48,
+          "tool_runs": 0,
+          "verifier_runs": 0,
+          "escalated_runs": 0,
+          "escalations": 0,
+          "fallback_runs": 0,
+          "failed_calls": 1,
+          "retried_calls": 6
+        },
+        "neuroroute": {
+          "approach": "neuroroute",
+          "label": "NeuroRoute",
+          "attempted": 20,
+          "succeeded": 20,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 18,
+          "accuracy_pct": 90.0,
+          "mean_completeness_pct": 88.75,
+          "total_cost_usd": 0.043547859999999994,
+          "mean_cost_usd": 0.0021773929999999997,
+          "cost_per_correct_usd": 0.002419325555555555,
+          "latency": {
+            "runs": 20,
+            "mean_ms": 4555.39,
+            "median_ms": 2470.95,
+            "p95_ms": 20315.320000000003,
+            "min_ms": 453.2,
+            "max_ms": 23678.7
+          },
+          "retried_runs": 2,
+          "latency_without_retries": {
+            "runs": 18,
+            "mean_ms": 2627.266666666666,
+            "median_ms": 2300.8,
+            "p95_ms": 5780.104999999994,
+            "min_ms": 453.2,
+            "max_ms": 9037.9
+          },
+          "input_tokens": 38896,
+          "output_tokens": 14261,
+          "total_tokens": 53157,
+          "mean_total_tokens": 2657.85,
+          "model_calls": 49,
+          "model_usage": {
+            "openai/gpt-oss-20b": {
+              "calls": 23,
+              "input_tokens": 15209,
+              "output_tokens": 2516,
+              "cost_usd": 0.00349129
+            },
+            "openai/gpt-oss-120b": {
+              "calls": 16,
+              "input_tokens": 15499,
+              "output_tokens": 5650,
+              "cost_usd": 0.009126170000000001
+            },
+            "qwen/qwen3.8-27b": {
+              "calls": 10,
+              "input_tokens": 8188,
+              "output_tokens": 6095,
+              "cost_usd": 0.0309304
+            }
+          },
+          "answer_models": {
+            "openai/gpt-oss-20b": 9,
+            "qwen/qwen3.8-27b": 9,
+            "openai/gpt-oss-120b": 2
+          },
+          "routes": {
+            "direct_small": 3,
+            "tool_small": 2,
+            "rag_small": 3,
+            "verified_large": 7,
+            "rag_medium": 1,
+            "direct_medium": 1,
+            "large+verifier": 2,
+            "retrieval+small+verifier": 1
+          },
+          "retrieval_runs": 12,
+          "retrieval_used_runs": 12,
+          "passages_used": 48,
+          "tool_runs": 2,
+          "verifier_runs": 10,
+          "escalated_runs": 5,
+          "escalations": 9,
+          "fallback_runs": 1,
+          "failed_calls": 2,
+          "retried_calls": 2
+        }
+      },
+      "paired": {
+        "always_small": {
+          "approach": "always_small",
+          "label": "Always-small",
+          "attempted": 19,
+          "succeeded": 19,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 12,
+          "accuracy_pct": 63.1578947368421,
+          "mean_completeness_pct": 63.33315789473685,
+          "total_cost_usd": 0.0018703099999999998,
+          "mean_cost_usd": 9.843736842105262e-05,
+          "cost_per_correct_usd": 0.00015585916666666666,
+          "latency": {
+            "runs": 19,
+            "mean_ms": 846.7157894736843,
+            "median_ms": 763.8,
+            "p95_ms": 1565.2800000000002,
+            "min_ms": 491.8,
+            "max_ms": 1697.4
+          },
+          "retried_runs": 0,
+          "latency_without_retries": {
+            "runs": 19,
+            "mean_ms": 846.7157894736843,
+            "median_ms": 763.8,
+            "p95_ms": 1565.2800000000002,
+            "min_ms": 491.8,
+            "max_ms": 1697.4
+          },
+          "input_tokens": 2815,
+          "output_tokens": 3866,
+          "total_tokens": 6681,
+          "mean_total_tokens": 351.63157894736844,
+          "model_calls": 19,
+          "model_usage": {
+            "openai/gpt-oss-20b": {
+              "calls": 19,
+              "input_tokens": 2815,
+              "output_tokens": 3866,
+              "cost_usd": 0.0018703099999999998
+            }
+          },
+          "answer_models": {
+            "openai/gpt-oss-20b": 19
+          },
+          "routes": {
+            "always-small": 19
+          },
+          "retrieval_runs": 0,
+          "retrieval_used_runs": 0,
+          "passages_used": 0,
+          "tool_runs": 0,
+          "verifier_runs": 0,
+          "escalated_runs": 0,
+          "escalations": 0,
+          "fallback_runs": 0,
+          "failed_calls": 0,
+          "retried_calls": 0
+        },
+        "fixed_large_rag": {
+          "approach": "fixed_large_rag",
+          "label": "Fixed large + RAG",
+          "attempted": 19,
+          "succeeded": 19,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 17,
+          "accuracy_pct": 89.47368421052632,
+          "mean_completeness_pct": 89.47368421052632,
+          "total_cost_usd": 0.0411536,
+          "mean_cost_usd": 0.002165978947368421,
+          "cost_per_correct_usd": 0.0024208,
+          "latency": {
+            "runs": 19,
+            "mean_ms": 7395.789473684209,
+            "median_ms": 1692.4,
+            "p95_ms": 31134.52000000002,
+            "min_ms": 652.5,
+            "max_ms": 42359.5
+          },
+          "retried_runs": 5,
+          "latency_without_retries": {
+            "runs": 14,
+            "mean_ms": 1431.4571428571428,
+            "median_ms": 1476.6999999999998,
+            "p95_ms": 2191.62,
+            "min_ms": 652.5,
+            "max_ms": 2267.8
+          },
+          "input_tokens": 11427,
+          "output_tokens": 8003,
+          "total_tokens": 19430,
+          "mean_total_tokens": 1022.6315789473684,
+          "model_calls": 19,
+          "model_usage": {
+            "qwen/qwen3.8-27b": {
+              "calls": 19,
+              "input_tokens": 11427,
+              "output_tokens": 8003,
+              "cost_usd": 0.0411536
+            }
+          },
+          "answer_models": {
+            "qwen/qwen3.8-27b": 19
+          },
+          "routes": {
+            "fixed-large-rag": 19
+          },
+          "retrieval_runs": 19,
+          "retrieval_used_runs": 11,
+          "passages_used": 44,
+          "tool_runs": 0,
+          "verifier_runs": 0,
+          "escalated_runs": 0,
+          "escalations": 0,
+          "fallback_runs": 0,
+          "failed_calls": 0,
+          "retried_calls": 5
+        },
+        "neuroroute": {
+          "approach": "neuroroute",
+          "label": "NeuroRoute",
+          "attempted": 19,
+          "succeeded": 19,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 17,
+          "accuracy_pct": 89.47368421052632,
+          "mean_completeness_pct": 88.1578947368421,
+          "total_cost_usd": 0.03654568999999999,
+          "mean_cost_usd": 0.0019234573684210523,
+          "cost_per_correct_usd": 0.0021497464705882347,
+          "latency": {
+            "runs": 19,
+            "mean_ms": 4319.468421052632,
+            "median_ms": 2405.3,
+            "p95_ms": 20492.340000000004,
+            "min_ms": 453.2,
+            "max_ms": 23678.7
+          },
+          "retried_runs": 2,
+          "latency_without_retries": {
+            "runs": 17,
+            "mean_ms": 2250.170588235294,
+            "median_ms": 2196.3,
+            "p95_ms": 4455.12,
+            "min_ms": 453.2,
+            "max_ms": 5205.2
+          },
+          "input_tokens": 33773,
+          "output_tokens": 10907,
+          "total_tokens": 44680,
+          "mean_total_tokens": 2351.5789473684213,
+          "model_calls": 44,
+          "model_usage": {
+            "openai/gpt-oss-20b": {
+              "calls": 20,
+              "input_tokens": 12236,
+              "output_tokens": 1362,
+              "cost_usd": 0.0025704400000000007
+            },
+            "openai/gpt-oss-120b": {
+              "calls": 15,
+              "input_tokens": 14455,
+              "output_tokens": 4450,
+              "cost_usd": 0.00792965
+            },
+            "qwen/qwen3.8-27b": {
+              "calls": 9,
+              "input_tokens": 7082,
+              "output_tokens": 5095,
+              "cost_usd": 0.0260456
+            }
+          },
+          "answer_models": {
+            "openai/gpt-oss-20b": 8,
+            "qwen/qwen3.8-27b": 9,
+            "openai/gpt-oss-120b": 2
+          },
+          "routes": {
+            "direct_small": 3,
+            "tool_small": 2,
+            "rag_small": 3,
+            "verified_large": 7,
+            "rag_medium": 1,
+            "direct_medium": 1,
+            "large+verifier": 2
+          },
+          "retrieval_runs": 11,
+          "retrieval_used_runs": 11,
+          "passages_used": 44,
+          "tool_runs": 2,
+          "verifier_runs": 9,
+          "escalated_runs": 4,
+          "escalations": 8,
+          "fallback_runs": 0,
+          "failed_calls": 0,
+          "retried_calls": 2
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "baseline": "always_small",
+        "scope": "all_attempted",
+        "questions": 20,
+        "cost_saved_pct": -1834.884278903615,
+        "mean_latency_saved_pct": -415.44097263474714,
+        "median_latency_saved_pct": -222.09476634295768,
+        "p95_latency_saved_pct": -1174.8347259132827,
+        "total_tokens_saved_pct": -577.9364876928963,
+        "input_tokens_saved_pct": -1191.796745267353,
+        "output_tokens_saved_pct": -195.25879917184264,
+        "model_calls_saved_pct": -145.00000000000003,
+        "accuracy_change_pts": 25.0,
+        "completeness_change_pts": 23.5835,
+        "cost_per_correct_saved_pct": -1297.416423652611,
+        "neuroroute_worse": [],
+        "neuroroute_better": [
+          "B05",
+          "B07",
+          "B08",
+          "B12",
+          "B20"
+        ]
+      },
+      {
+        "baseline": "fixed_large_rag",
+        "scope": "all_attempted",
+        "questions": 20,
+        "cost_saved_pct": 5.409701466601802,
+        "mean_latency_saved_pct": 38.40562909194419,
+        "median_latency_saved_pct": -46.0027180335618,
+        "p95_latency_saved_pct": 34.74985321758617,
+        "total_tokens_saved_pct": -146.82856612184247,
+        "input_tokens_saved_pct": -210.34867948615656,
+        "output_tokens_saved_pct": -58.4027546373431,
+        "model_calls_saved_pct": -145.00000000000003,
+        "accuracy_change_pts": 5.0,
+        "completeness_change_pts": 3.75,
+        "cost_per_correct_saved_pct": 10.664718051790611,
+        "neuroroute_worse": [],
+        "neuroroute_better": [
+          "B14"
+        ]
+      },
+      {
+        "baseline": "always_small",
+        "scope": "paired",
+        "questions": 19,
+        "cost_saved_pct": -1853.991049612096,
+        "mean_latency_saved_pct": -410.14383748974365,
+        "median_latency_saved_pct": -214.9122807017544,
+        "p95_latency_saved_pct": -1209.180466114689,
+        "total_tokens_saved_pct": -568.7621613530908,
+        "input_tokens_saved_pct": -1099.7513321492008,
+        "output_tokens_saved_pct": -182.12622866011384,
+        "model_calls_saved_pct": -131.57894736842107,
+        "accuracy_change_pts": 26.315789473684212,
+        "completeness_change_pts": 24.824736842105246,
+        "cost_per_correct_saved_pct": -1279.2877997261853,
+        "neuroroute_worse": [],
+        "neuroroute_better": [
+          "B05",
+          "B07",
+          "B08",
+          "B12",
+          "B20"
+        ]
+      },
+      {
+        "baseline": "fixed_large_rag",
+        "scope": "paired",
+        "questions": 19,
+        "cost_saved_pct": 11.196857626064327,
+        "mean_latency_saved_pct": 41.59557358383147,
+        "median_latency_saved_pct": -42.12361143937604,
+        "p95_latency_saved_pct": 34.181288165033564,
+        "total_tokens_saved_pct": -129.95367987647967,
+        "input_tokens_saved_pct": -195.55438872845014,
+        "output_tokens_saved_pct": -36.28639260277395,
+        "model_calls_saved_pct": -131.57894736842107,
+        "accuracy_change_pts": 0.0,
+        "completeness_change_pts": -1.3157894736842195,
+        "cost_per_correct_saved_pct": 11.196857626064327,
+        "neuroroute_worse": [],
+        "neuroroute_better": []
+      }
+    ],
+    "by_category": {
+      "simple_factual": {
+        "always_small": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 3.3570000000000006e-05,
+          "median_latency_ms": 1053.35
+        },
+        "fixed_large_rag": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.0007424,
+          "median_latency_ms": 663.7
+        },
+        "neuroroute": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 3.303e-05,
+          "median_latency_ms": 596.6
+        }
+      },
+      "calculator": {
+        "always_small": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 4.8139999999999996e-05,
+          "median_latency_ms": 582.45
+        },
+        "fixed_large_rag": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.0013796,
+          "median_latency_ms": 1100.8
+        },
+        "neuroroute": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 5.7940000000000004e-05,
+          "median_latency_ms": 800.3
+        }
+      },
+      "document": {
+        "always_small": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 0,
+          "mean_completeness_pct": 6.666666666666667,
+          "mean_cost_usd": 7.123666666666666e-05,
+          "median_latency_ms": 763.8
+        },
+        "fixed_large_rag": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 66.66666666666666,
+          "mean_cost_usd": 0.0015776,
+          "median_latency_ms": 1109.0
+        },
+        "neuroroute": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 66.66666666666666,
+          "mean_cost_usd": 0.0012826433333333334,
+          "median_latency_ms": 1654.3
+        }
+      },
+      "moderate_reasoning": {
+        "always_small": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 44.44333333333333,
+          "mean_cost_usd": 0.00011533666666666666,
+          "median_latency_ms": 770.5
+        },
+        "fixed_large_rag": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.0026981333333333337,
+          "median_latency_ms": 1514.6
+        },
+        "neuroroute": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.00045974,
+          "median_latency_ms": 2405.3
+        }
+      },
+      "complex_reasoning": {
+        "always_small": {
+          "questions": 4,
+          "succeeded": 4,
+          "correct": 2,
+          "mean_completeness_pct": 75.0,
+          "mean_cost_usd": 0.00027114749999999996,
+          "median_latency_ms": 1436.6999999999998
+        },
+        "fixed_large_rag": {
+          "questions": 4,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 50.0,
+          "mean_cost_usd": 0.003922999999999999,
+          "median_latency_ms": 17399.8
+        },
+        "neuroroute": {
+          "questions": 4,
+          "succeeded": 4,
+          "correct": 3,
+          "mean_completeness_pct": 75.0,
+          "mean_cost_usd": 0.005236605,
+          "median_latency_ms": 14588.099999999999
+        }
+      },
+      "high_risk": {
+        "always_small": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 83.33333333333334,
+          "mean_cost_usd": 0.00010195666666666668,
+          "median_latency_ms": 799.4
+        },
+        "fixed_large_rag": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.0021781333333333332,
+          "median_latency_ms": 26238.0
+        },
+        "neuroroute": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 91.66666666666666,
+          "mean_cost_usd": 0.00206307,
+          "median_latency_ms": 2196.3
+        }
+      },
+      "unsupported": {
+        "always_small": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 66.66666666666666,
+          "mean_cost_usd": 4.5690000000000005e-05,
+          "median_latency_ms": 700.6
+        },
+        "fixed_large_rag": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.002246933333333333,
+          "median_latency_ms": 2150.6
+        },
+        "neuroroute": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.003667713333333333,
+          "median_latency_ms": 4267.6
+        }
+      }
+    },
+    "order_counts": {
+      "always_small": [
+        8,
+        6,
+        6
+      ],
+      "fixed_large_rag": [
+        6,
+        7,
+        7
+      ],
+      "neuroroute": [
+        6,
+        7,
+        7
+      ]
+    },
+    "neuroroute_verdicts": {
+      "accepted": {
+        "correct": 14,
+        "wrong": 0
+      },
+      "low_confidence": {
+        "correct": 3,
+        "wrong": 2
+      },
+      "incomplete": {
+        "correct": 1,
+        "wrong": 0
+      }
+    }
+  }
+}

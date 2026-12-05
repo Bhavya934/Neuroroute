@@ -1,0 +1,1071 @@
+{
+ "question": {
+  "id": "B04",
+  "category": "calculator",
+  "query": "What is 48271 * 3907?",
+  "source": "arithmetic",
+  "rubric": {
+   "reference": "188,594,797.",
+   "key_facts": [
+    {
+     "label": "188594797",
+     "any_of": [
+      "(?<![\\d.])188594797(?!\\d|\\.\\d*[1-9])"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B04",
+   "category": "calculator",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T06:57:21.545564Z",
+   "success": true,
+   "error": null,
+   "answer": "188594797",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "188594797"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 747.1,
+   "cost_usd": 4.135e-05,
+   "input_tokens": 167,
+   "output_tokens": 36,
+   "total_tokens": 203,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 167,
+     "output_tokens": 36,
+     "cost_usd": 4.135e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "tool_small",
+   "routes": [
+    "tool_small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": true,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 1.0,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.3,
+     "ms": 161.504,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.2,
+     "ms": 161.897,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.11947425459968461,
+     "margin": -0.2630158164185857
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 165.2,
+     "ms": 0.013,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 162.2,
+     "ms": 3.831,
+     "score": 0.17436671257019043
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 166.134,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 166.4,
+     "ms": 0.283,
+     "route": "tool_small",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 166.9,
+     "ms": 579.839,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 579.7,
+     "http_attempts": 1,
+     "prompt_tokens": 167,
+     "completion_tokens": 36,
+     "cost_usd": 4.135e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 36,
+      "prompt_tokens": 167,
+      "total_tokens": 203,
+      "completion_time": 0.038550866,
+      "completion_tokens_details": {
+       "reasoning_tokens": 17
+      },
+      "prompt_time": 0.008125902,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367314786,
+      "total_time": 0.046676768
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "995",
+      "x-ratelimit-reset-requests": "7m12s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7793",
+      "x-ratelimit-reset-tokens": "1.552s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 746.9,
+     "ms": 0.102,
+     "overall": 1.0,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 747.0,
+     "ms": 0.036,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_9161426c372c",
+     "query": "What is 48271 * 3907?",
+     "answer": "188594797",
+     "complexity": {
+      "score": 0.0,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.17 is below the minimum 0.35",
+      "needs_tools": true,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.0,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.174
+      },
+      "reasoning": "Score 0.00 -> simple, low risk. No complexity signals found. Best knowledge-base match: 0.17 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 166.02619999321178,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.00 -> simple, low risk. No complexity signals found. Best knowledge-base match: 0.17 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 166.02619999321178,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'tool_small': Simple query, so start from 'direct_small'; calculator added: the query contains arithmetic.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Tool: calculator",
+       "detail": "48271 * 3907 = 188594797",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.13679999392479658,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 579.7117000329308,
+       "cost_usd": 4.135e-05,
+       "tokens": 203
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 1.00 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_b2a4539ff04d",
+        "route_name": "tool_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "tool",
+          "node_type": "tool",
+          "name": "Tool: calculator",
+          "tier": null,
+          "model_id": null,
+          "tool_name": "calculator",
+          "depends_on": [],
+          "params": {},
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 1.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "tool"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 8.034999999999999e-05,
+          "estimated_max_cost_usd": 0.00041114,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 8.034999999999999e-05,
+        "estimated_max_cost_usd": 0.00041114,
+        "estimated_latency_ms": 301.0,
+        "rationale": "Simple query, so start from 'direct_small'; calculator added: the query contains arithmetic."
+       },
+       "execution": {
+        "graph_id": "graph_b2a4539ff04d",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "tool",
+          "node_type": "tool",
+          "status": "success",
+          "output": "48271 * 3907 = 188594797",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 0.13679999392479658,
+          "documents": [],
+          "signals": {},
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "188594797",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 167,
+           "completion_tokens": 36,
+           "total_tokens": 203
+          },
+          "cost_usd": 4.135e-05,
+          "latency_ms": 579.7117000329308,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "188594797",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 167,
+         "completion_tokens": 36,
+         "total_tokens": 203
+        },
+        "cost_usd": 4.135e-05,
+        "latency_ms": 580.1625999738462
+       },
+       "confidence": {
+        "overall": 1.0,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, answer quality",
+        "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 1.00 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 1.0,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, answer quality",
+      "reasoning": "self assessment 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "tool",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 167,
+      "completion_tokens": 36,
+      "total_tokens": 203
+     },
+     "total_cost_usd": 4.135e-05,
+     "total_latency_ms": 746.9798999954946,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T06:57:22.292777Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B04",
+   "category": "calculator",
+   "approach": "always_small",
+   "order": 2,
+   "started_at": "2026-12-05T06:57:24.859443Z",
+   "success": true,
+   "error": null,
+   "answer": "188,594,797",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "188594797"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 449.9,
+   "cost_usd": 6.865e-05,
+   "input_tokens": 137,
+   "output_tokens": 126,
+   "total_tokens": 263,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 137,
+     "output_tokens": 126,
+     "cost_usd": 6.865e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.55,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 449.54,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 449.4,
+     "http_attempts": 1,
+     "prompt_tokens": 137,
+     "completion_tokens": 126,
+     "cost_usd": 6.865e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 126,
+      "prompt_tokens": 137,
+      "total_tokens": 263,
+      "completion_time": 0.132475846,
+      "completion_tokens_details": {
+       "reasoning_tokens": 105
+      },
+      "prompt_time": 0.007735101,
+      "prompt_tokens_details": null,
+      "queue_time": 0.256071436,
+      "total_time": 0.140210947
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "994",
+      "x-ratelimit-reset-requests": "8m38.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7841",
+      "x-ratelimit-reset-tokens": "1.192s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_d83e17963e48",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017035,
+       "estimated_max_cost_usd": 0.0004745,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017035,
+     "estimated_max_cost_usd": 0.0004745,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_d83e17963e48",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "188,594,797",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 126,
+        "total_tokens": 263
+       },
+       "cost_usd": 6.865e-05,
+       "latency_ms": 449.36349999625236,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "188,594,797",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 137,
+      "completion_tokens": 126,
+      "total_tokens": 263
+     },
+     "cost_usd": 6.865e-05,
+     "latency_ms": 449.66199999907985
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B04",
+   "category": "calculator",
+   "approach": "always_large",
+   "order": 3,
+   "started_at": "2026-12-05T06:57:27.318281Z",
+   "success": true,
+   "error": null,
+   "answer": "48271 \u00d7 3907 = 188,594,797",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "188594797"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 968.0,
+   "cost_usd": 0.0018696,
+   "input_tokens": 107,
+   "output_tokens": 446,
+   "total_tokens": 553,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 107,
+     "output_tokens": 446,
+     "cost_usd": 0.0018696
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 967.584,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 967.4,
+     "http_attempts": 1,
+     "prompt_tokens": 107,
+     "completion_tokens": 446,
+     "cost_usd": 0.0018696,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 446,
+      "prompt_tokens": 107,
+      "total_tokens": 553,
+      "completion_time": 0.860140021,
+      "completion_tokens_details": {
+       "reasoning_tokens": 411
+      },
+      "prompt_time": 0.007280366,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047730594,
+      "total_time": 0.867420387
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "993",
+      "x-ratelimit-reset-requests": "10m4.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7738",
+      "x-ratelimit-reset-tokens": "1.965s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_3f9d6a83ec6b",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.001724,
+       "estimated_max_cost_usd": 0.0042,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.001724,
+     "estimated_max_cost_usd": 0.0042,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_3f9d6a83ec6b",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "48271 \u00d7 3907 = 188,594,797",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 107,
+        "completion_tokens": 446,
+        "total_tokens": 553
+       },
+       "cost_usd": 0.0018696,
+       "latency_ms": 967.3972000018694,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.98
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "48271 \u00d7 3907 = 188,594,797",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 446,
+      "total_tokens": 553
+     },
+     "cost_usd": 0.0018696,
+     "latency_ms": 967.7245999919251
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B04",
+   "category": "calculator",
+   "approach": "fixed_large_rag",
+   "order": 4,
+   "started_at": "2026-12-05T06:58:30.312252Z",
+   "success": true,
+   "error": null,
+   "answer": "To compute 48271 \u00d7 3907:\n\n- 48271 \u00d7 3000 = 144,813,000\n- 48271 \u00d7 900 = 43,443,900\n- 48271 \u00d7 7 = 337,897\n\nAdding these: 144,813,000 + 43,443,900 + 337,897 = **188,594,797**",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "188594797"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1336.8,
+   "cost_usd": 0.0020736,
+   "input_tokens": 107,
+   "output_tokens": 497,
+   "total_tokens": 604,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 107,
+     "output_tokens": 497,
+     "cost_usd": 0.0020736
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.7,
+     "ms": 186.085,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.5,
+     "ms": 191.873,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 192.5,
+     "ms": 1144.387,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1144.3,
+     "http_attempts": 1,
+     "prompt_tokens": 107,
+     "completion_tokens": 497,
+     "cost_usd": 0.0020736,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 497,
+      "prompt_tokens": 107,
+      "total_tokens": 604,
+      "completion_time": 0.946953582,
+      "completion_tokens_details": {
+       "reasoning_tokens": 348
+      },
+      "prompt_time": 0.007358354,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052617276,
+      "total_time": 0.954311936
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "992",
+      "x-ratelimit-reset-requests": "11m31.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7447",
+      "x-ratelimit-reset-tokens": "4.147s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_91fa4e21a1e7",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.002364,
+       "estimated_max_cost_usd": 0.004904,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.002364,
+     "estimated_max_cost_usd": 0.004904,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_91fa4e21a1e7",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 191.88470003427938,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "To compute 48271 \u00d7 3907:\n\n- 48271 \u00d7 3000 = 144,813,000\n- 48271 \u00d7 900 = 43,443,900\n- 48271 \u00d7 7 = 337,897\n\nAdding these: 144,813,000 + 43,443,900 + 337,897 = **188,594,797**",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 107,
+        "completion_tokens": 497,
+        "total_tokens": 604
+       },
+       "cost_usd": 0.0020736,
+       "latency_ms": 1144.3082999903709,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.97
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "To compute 48271 \u00d7 3907:\n\n- 48271 \u00d7 3000 = 144,813,000\n- 48271 \u00d7 900 = 43,443,900\n- 48271 \u00d7 7 = 337,897\n\nAdding these: 144,813,000 + 43,443,900 + 337,897 = **188,594,797**",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 497,
+      "total_tokens": 604
+     },
+     "cost_usd": 0.0020736,
+     "latency_ms": 1336.4512999542058
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

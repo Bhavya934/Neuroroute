@@ -1,0 +1,1143 @@
+{
+ "question": {
+  "id": "B05",
+  "category": "document",
+  "query": "How many requests per minute does the Pro plan allow?",
+  "source": "02_api_rate_limits.md",
+  "rubric": {
+   "reference": "600 requests per minute.",
+   "key_facts": [
+    {
+     "label": "600 requests per minute",
+     "any_of": [
+      "(?<![\\d.])600(?!\\d|\\.\\d*[1-9])"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B05",
+   "category": "document",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T06:58:33.650269Z",
+   "success": true,
+   "error": null,
+   "answer": "The Pro plan allows up to **60 requests per minute**.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "600 requests per minute"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 727.2,
+   "cost_usd": 0.00012858,
+   "input_tokens": 138,
+   "output_tokens": 292,
+   "total_tokens": 430,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 138,
+     "output_tokens": 292,
+     "cost_usd": 0.00012858
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.2,
+     "ms": 726.996,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 726.9,
+     "http_attempts": 1,
+     "prompt_tokens": 138,
+     "completion_tokens": 292,
+     "cost_usd": 0.00012858,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 292,
+      "prompt_tokens": 138,
+      "total_tokens": 430,
+      "completion_time": 0.306714118,
+      "completion_tokens_details": {
+       "reasoning_tokens": 263
+      },
+      "prompt_time": 0.006982174,
+      "prompt_tokens_details": null,
+      "queue_time": 0.366380972,
+      "total_time": 0.313696292
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "993",
+      "x-ratelimit-reset-requests": "10m4.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7736",
+      "x-ratelimit-reset-tokens": "1.98s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_44e9192a11b3",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017171000000000002,
+       "estimated_max_cost_usd": 0.00047602999999999995,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017171000000000002,
+     "estimated_max_cost_usd": 0.00047602999999999995,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_44e9192a11b3",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The Pro plan allows up to **60 requests per minute**.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 138,
+        "completion_tokens": 292,
+        "total_tokens": 430
+       },
+       "cost_usd": 0.00012858,
+       "latency_ms": 726.9254999700934,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The Pro plan allows up to **60 requests per minute**.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 138,
+      "completion_tokens": 292,
+      "total_tokens": 430
+     },
+     "cost_usd": 0.00012858,
+     "latency_ms": 727.0526000065729
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B05",
+   "category": "document",
+   "approach": "always_large",
+   "order": 2,
+   "started_at": "2026-12-05T06:59:33.684974Z",
+   "success": true,
+   "error": null,
+   "answer": "I'm unable to give a definitive answer because \"the Pro plan\" could refer to many different services or products (e.g., OpenAI, Stripe, GitHub, various SaaS platforms, API providers, etc.), each with its own rate limits.\n\nCould you clarify which specific service or product's Pro plan you're asking about? For example:\n\n- **OpenAI API** \u2013 uses tiered rate limits (e.g., Tier 1, Tier 2, etc.) rather than a \"Pro plan.\"\n- **GitHub** \u2013 has rate limits that vary by authentication method.\n- **A specific SaaS or API provider** \u2013 many use \"Pro\" as a pricing tier name with set RPM (requests per minute) limits.\n\nIf you let me know the exact product or service, I can provide the precise requests-per-minute allowance for its Pro tier.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "600 requests per minute"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 1036.5,
+   "cost_usd": 0.0018824,
+   "input_tokens": 103,
+   "output_tokens": 450,
+   "total_tokens": 553,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 103,
+     "output_tokens": 450,
+     "cost_usd": 0.0018824
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 59.28,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 1036.223,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1036.1,
+     "http_attempts": 1,
+     "prompt_tokens": 103,
+     "completion_tokens": 450,
+     "cost_usd": 0.0018824,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 450,
+      "prompt_tokens": 103,
+      "total_tokens": 553,
+      "completion_time": 0.855269329,
+      "completion_tokens_details": {
+       "reasoning_tokens": 262
+      },
+      "prompt_time": 0.00681546,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047997148,
+      "total_time": 0.862084789
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "991",
+      "x-ratelimit-reset-requests": "12m57.599s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7701",
+      "x-ratelimit-reset-tokens": "2.242s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_e586da4fa012",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017304,
+       "estimated_max_cost_usd": 0.0042071999999999995,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017304,
+     "estimated_max_cost_usd": 0.0042071999999999995,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_e586da4fa012",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I'm unable to give a definitive answer because \"the Pro plan\" could refer to many different services or products (e.g., OpenAI, Stripe, GitHub, various SaaS platforms, API providers, etc.), each with its own rate limits.\n\nCould you clarify which specific service or product's Pro plan you're asking about? For example:\n\n- **OpenAI API** \u2013 uses tiered rate limits (e.g., Tier 1, Tier 2, etc.) rather than a \"Pro plan.\"\n- **GitHub** \u2013 has rate limits that vary by authentication method.\n- **A specific SaaS or API provider** \u2013 many use \"Pro\" as a pricing tier name with set RPM (requests per minute) limits.\n\nIf you let me know the exact product or service, I can provide the precise requests-per-minute allowance for its Pro tier.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 103,
+        "completion_tokens": 450,
+        "total_tokens": 553
+       },
+       "cost_usd": 0.0018824,
+       "latency_ms": 1036.1308999708854,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.1
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I'm unable to give a definitive answer because \"the Pro plan\" could refer to many different services or products (e.g., OpenAI, Stripe, GitHub, various SaaS platforms, API providers, etc.), each with its own rate limits.\n\nCould you clarify which specific service or product's Pro plan you're asking about? For example:\n\n- **OpenAI API** \u2013 uses tiered rate limits (e.g., Tier 1, Tier 2, etc.) rather than a \"Pro plan.\"\n- **GitHub** \u2013 has rate limits that vary by authentication method.\n- **A specific SaaS or API provider** \u2013 many use \"Pro\" as a pricing tier name with set RPM (requests per minute) limits.\n\nIf you let me know the exact product or service, I can provide the precise requests-per-minute allowance for its Pro tier.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 103,
+      "completion_tokens": 450,
+      "total_tokens": 553
+     },
+     "cost_usd": 0.0018824,
+     "latency_ms": 1036.3019999931566
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B05",
+   "category": "document",
+   "approach": "neuroroute",
+   "order": 3,
+   "started_at": "2026-12-05T07:00:36.741504Z",
+   "success": true,
+   "error": null,
+   "answer": "The Pro plan allows 600 requests per minute.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "600 requests per minute"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 719.9,
+   "cost_usd": 0.00010164,
+   "input_tokens": 528,
+   "output_tokens": 33,
+   "total_tokens": 561,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 528,
+     "output_tokens": 33,
+     "cost_usd": 0.00010164
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.6993026733398438,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 1.0,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.2,
+     "ms": 13.784,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.2,
+     "ms": 14.008,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.12524309278355023,
+     "margin": -0.24837668785492273
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 15.0,
+     "ms": 0.009,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 14.2,
+     "ms": 1.688,
+     "score": 0.6993026733398438
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 15.912,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 16.1,
+     "ms": 0.173,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 16.7,
+     "ms": 0.007,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 16.3,
+     "ms": 4.438,
+     "passages": 4,
+     "best_score": 0.6993026733398438,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 20.8,
+     "ms": 698.852,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 698.8,
+     "http_attempts": 1,
+     "prompt_tokens": 528,
+     "completion_tokens": 33,
+     "cost_usd": 0.00010164,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 528,
+      "total_tokens": 561,
+      "completion_time": 0.034447478,
+      "completion_tokens_details": {
+       "reasoning_tokens": 7
+      },
+      "prompt_time": 0.210056018,
+      "prompt_tokens_details": null,
+      "queue_time": 0.256496961,
+      "total_time": 0.244503496
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "993",
+      "x-ratelimit-reset-requests": "10m4.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7415",
+      "x-ratelimit-reset-tokens": "4.387s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 719.8,
+     "ms": 0.099,
+     "overall": 1.0,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 719.9,
+     "ms": 0.02,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_4282f453b87f",
+     "query": "How many requests per minute does the Pro plan allow?",
+     "answer": "The Pro plan allows 600 requests per minute.",
+     "complexity": {
+      "score": 0.01,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.70 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.038,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.699
+      },
+      "reasoning": "Score 0.01 -> simple, low risk. Signals: length 0.04. Best knowledge-base match: 0.70 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 15.844899986404926,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.01 -> simple, low risk. Signals: length 0.04. Best knowledge-base match: 0.70 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 15.844899986404926,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.70 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.70, 0.54, 0.44, 0.45; minimum 0.35) from 02_api_rate_limits.md, 04_security_and_data.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 4.444499965757132,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 698.7761000054888,
+       "cost_usd": 0.00010164,
+       "tokens": 561
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 1.00 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_6e3b56aa634c",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.00021771,
+          "estimated_max_cost_usd": 0.00056227,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00021771,
+        "estimated_max_cost_usd": 0.00056227,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.70 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_6e3b56aa634c",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.70, 0.54, 0.44, 0.45; minimum 0.35) from 02_api_rate_limits.md, 04_security_and_data.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 4.444499965757132,
+          "documents": [
+           {
+            "doc_id": "02_api_rate_limits.md::0",
+            "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.6993026733398438
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::4",
+            "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.5440170168876648
+           },
+           {
+            "doc_id": "04_security_and_data.md::2",
+            "content": "Acme Cloud: Security and Data Handling - Backups\nThe Starter plan has no automatic backups. The Pro plan takes a backup every day and keeps\nit for 14 days. The Enterprise plan takes a backup every 6 hours and keeps it for 90 days.\nRestoring a backup takes about 10 minutes per 50 GB of data.",
+            "source": "04_security_and_data.md",
+            "score": 0.43624305725097656
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::2",
+            "content": "Acme Cloud: API Rate Limits - Burst allowance\nEach key may briefly exceed its per-minute limit by 20% for up to 10 seconds. The burst\nallowance refills after 60 seconds of traffic below the limit.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.45428240299224854
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.6993026733398438
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "The Pro plan allows 600 requests per minute.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 528,
+           "completion_tokens": 33,
+           "total_tokens": 561
+          },
+          "cost_usd": 0.00010164,
+          "latency_ms": 698.7761000054888,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "The Pro plan allows 600 requests per minute.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 528,
+         "completion_tokens": 33,
+         "total_tokens": 561
+        },
+        "cost_usd": 0.00010164,
+        "latency_ms": 703.4659999771975
+       },
+       "confidence": {
+        "overall": 1.0,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 1.0,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 1.00 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 1.0,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 1.0,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 528,
+      "completion_tokens": 33,
+      "total_tokens": 561
+     },
+     "total_cost_usd": 0.00010164,
+     "total_latency_ms": 719.8124999995343,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:00:37.461087Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B05",
+   "category": "document",
+   "approach": "fixed_large_rag",
+   "order": 4,
+   "started_at": "2026-12-05T07:00:39.468304Z",
+   "success": true,
+   "error": null,
+   "answer": "According to the Acme Cloud API Rate Limits documentation, the Pro plan allows **600 requests per minute** (and 250,000 requests per day).",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "600 requests per minute"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 433.0,
+   "cost_usd": 0.0008712,
+   "input_tokens": 534,
+   "output_tokens": 111,
+   "total_tokens": 645,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 534,
+     "output_tokens": 111,
+     "cost_usd": 0.0008712
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.6993026733398438,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.7,
+     "ms": 12.639,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.2,
+     "ms": 19.564,
+     "passages": 4,
+     "best_score": 0.6993026733398438,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 19.9,
+     "ms": 413.146,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 413.1,
+     "http_attempts": 1,
+     "prompt_tokens": 534,
+     "completion_tokens": 111,
+     "cost_usd": 0.0008712,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 111,
+      "prompt_tokens": 534,
+      "total_tokens": 645,
+      "completion_time": 0.222671365,
+      "completion_tokens_details": {
+       "reasoning_tokens": 62
+      },
+      "prompt_time": 0.042503592,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052526986,
+      "total_time": 0.265174957
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "990",
+      "x-ratelimit-reset-requests": "14m24s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7314",
+      "x-ratelimit-reset-tokens": "5.145s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_6793246b5fc2",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023704,
+       "estimated_max_cost_usd": 0.0049112,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023704,
+     "estimated_max_cost_usd": 0.0049112,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_6793246b5fc2",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.70, 0.54, 0.44, 0.45; minimum 0.35) from 02_api_rate_limits.md, 04_security_and_data.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 19.570100004784763,
+       "documents": [
+        {
+         "doc_id": "02_api_rate_limits.md::0",
+         "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.6993026733398438
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::4",
+         "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.5440170168876648
+        },
+        {
+         "doc_id": "04_security_and_data.md::2",
+         "content": "Acme Cloud: Security and Data Handling - Backups\nThe Starter plan has no automatic backups. The Pro plan takes a backup every day and keeps\nit for 14 days. The Enterprise plan takes a backup every 6 hours and keeps it for 90 days.\nRestoring a backup takes about 10 minutes per 50 GB of data.",
+         "source": "04_security_and_data.md",
+         "score": 0.43624305725097656
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::2",
+         "content": "Acme Cloud: API Rate Limits - Burst allowance\nEach key may briefly exceed its per-minute limit by 20% for up to 10 seconds. The burst\nallowance refills after 60 seconds of traffic below the limit.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.45428240299224854
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.6993026733398438
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "According to the Acme Cloud API Rate Limits documentation, the Pro plan allows **600 requests per minute** (and 250,000 requests per day).",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 534,
+        "completion_tokens": 111,
+        "total_tokens": 645
+       },
+       "cost_usd": 0.0008712,
+       "latency_ms": 413.06720004649833,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "According to the Acme Cloud API Rate Limits documentation, the Pro plan allows **600 requests per minute** (and 250,000 requests per day).",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 534,
+      "completion_tokens": 111,
+      "total_tokens": 645
+     },
+     "cost_usd": 0.0008712,
+     "latency_ms": 432.85199999809265
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

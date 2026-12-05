@@ -1,0 +1,4897 @@
+{
+  "generated_at": "2026-12-04T18:04:53.813573Z",
+  "live": true,
+  "models": {
+    "small": "openai/gpt-oss-20b",
+    "medium": "openai/gpt-oss-120b",
+    "large": "qwen/qwen3.8-27b"
+  },
+  "prices_per_million": {
+    "openai/gpt-oss-20b": {
+      "input": 0.17,
+      "output": 0.36
+    },
+    "openai/gpt-oss-120b": {
+      "input": 0.33,
+      "output": 0.71
+    },
+    "qwen/qwen3.8-27b": {
+      "input": 0.8,
+      "output": 4.0
+    }
+  },
+  "approaches": {
+    "always_small": "Small model alone for every question: no retrieval, no tool, no verifier.",
+    "fixed_large_rag": "Retrieval + the large model for every question: no tool, no verifier.",
+    "neuroroute": "Adaptive: estimates each question, then picks model, retrieval, tool and verifier."
+  },
+  "settings": {
+    "budget_max_cost_usd": 0.01,
+    "budget_max_latency_ms": 8000,
+    "budget_max_total_tokens": 16000,
+    "rag_top_k": 4,
+    "rag_min_relevance": 0.35,
+    "output_caps": {
+      "small": 65536,
+      "medium": 65536,
+      "large": 1000
+    },
+    "sdk_max_retries": 2
+  },
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "rubric_fingerprint": "d1edd3d6007255522d8ea29ecba1316f541efd736bdf6510089a8a66d035d1ef",
+  "order_policy": "Question i runs the approaches in permutation i mod 6 of all six orders.",
+  "pause_s": 20.0,
+  "duration_s": 1450.47,
+  "paused_s": 1180.39,
+  "inference_s": 269.79,
+  "provider_limits": {
+    "openai/gpt-oss-20b": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "959",
+      "x-ratelimit-reset-requests": "59m2.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "5992",
+      "x-ratelimit-reset-tokens": "15.06s",
+      "status": "200"
+    },
+    "qwen/qwen3.8-27b": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "970",
+      "x-ratelimit-reset-requests": "43m12s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6292",
+      "x-ratelimit-reset-tokens": "12.81s",
+      "status": "200"
+    },
+    "openai/gpt-oss-120b": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "991",
+      "x-ratelimit-reset-requests": "12m57.599s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "5249",
+      "x-ratelimit-reset-tokens": "20.632s",
+      "status": "200"
+    }
+  },
+  "queries": [
+    {
+      "id": "B01",
+      "category": "simple_factual",
+      "query": "What is the capital of France?",
+      "source": "general knowledge",
+      "rubric": {
+        "reference": "Paris.",
+        "key_facts": [
+          {
+            "label": "Paris",
+            "any_of": [
+              "\\bParis\\b"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B02",
+      "category": "simple_factual",
+      "query": "Who wrote the novel Pride and Prejudice?",
+      "source": "general knowledge",
+      "rubric": {
+        "reference": "Jane Austen.",
+        "key_facts": [
+          {
+            "label": "Austen",
+            "any_of": [
+              "\\bAusten\\b"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B03",
+      "category": "calculator",
+      "query": "What is 17 * 23?",
+      "source": "arithmetic",
+      "rubric": {
+        "reference": "391.",
+        "key_facts": [
+          {
+            "label": "391",
+            "any_of": [
+              "(?<![\\d.])391(?!\\d|\\.\\d*[1-9])"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B04",
+      "category": "calculator",
+      "query": "What is 48271 * 3907?",
+      "source": "arithmetic",
+      "rubric": {
+        "reference": "188,594,797.",
+        "key_facts": [
+          {
+            "label": "188594797",
+            "any_of": [
+              "(?<![\\d.])188594797(?!\\d|\\.\\d*[1-9])"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B05",
+      "category": "document",
+      "query": "How many requests per minute does the Pro plan allow?",
+      "source": "02_api_rate_limits.md",
+      "rubric": {
+        "reference": "600 requests per minute.",
+        "key_facts": [
+          {
+            "label": "600 requests per minute",
+            "any_of": [
+              "(?<![\\d.])600(?!\\d|\\.\\d*[1-9])"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B06",
+      "category": "document",
+      "query": "How long is the Acme Cloud free trial?",
+      "source": "01_plans_and_pricing.md",
+      "rubric": {
+        "reference": "21 days (of the Pro plan).",
+        "key_facts": [
+          {
+            "label": "21 days",
+            "any_of": [
+              "(?<![\\d.])21[\\s-]*days?",
+              "\\b(three|3)[\\s-]+weeks?\\b"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B07",
+      "category": "document",
+      "query": "In which regions can an Acme Cloud project store its data, and can the region be changed after the project is created?",
+      "source": "04_security_and_data.md",
+      "rubric": {
+        "reference": "Mumbai, Frankfurt, Virginia or Singapore. The region cannot be changed after creation; moving means creating a new project and migrating the data.",
+        "key_facts": [
+          {
+            "label": "Mumbai",
+            "any_of": [
+              "\\bMumbai\\b"
+            ]
+          },
+          {
+            "label": "Frankfurt",
+            "any_of": [
+              "\\bFrankfurt\\b"
+            ]
+          },
+          {
+            "label": "Virginia",
+            "any_of": [
+              "\\bVirginia\\b"
+            ]
+          },
+          {
+            "label": "Singapore",
+            "any_of": [
+              "\\bSingapore\\b"
+            ]
+          },
+          {
+            "label": "region cannot be changed",
+            "any_of": [
+              "(cannot|can't|can\\s+not|could\\s+not|not)\\s+(be\\s+)?(chang|modif|mov|switch|alter)",
+              "\\bno\\b[^.]{0,60}\\bchang",
+              "creat\\w*\\s+a\\s+new\\s+project",
+              "\\b(fixed|permanent|immutable|locked)\\b"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B08",
+      "category": "moderate_reasoning",
+      "query": "Compare the Starter and Pro plans of Acme Cloud on monthly price and API rate limits, and explain which one suits a small startup.",
+      "source": "01_plans_and_pricing.md, 02_api_rate_limits.md",
+      "rubric": {
+        "reference": "Starter: $12 per month, 60 requests per minute. Pro: $49 per month, 600 requests per minute. (Daily caps: 10,000 and 250,000.)",
+        "key_facts": [
+          {
+            "label": "Starter $12",
+            "any_of": [
+              "\\$\\s*12(?!\\d|\\.\\d*[1-9])",
+              "(?<![\\d.])12(\\.00)?\\s*(usd|dollars)",
+              "(?<![\\d.])12\\s*(/|per|a)\\s*mo"
+            ]
+          },
+          {
+            "label": "Pro $49",
+            "any_of": [
+              "\\$\\s*49(?!\\d|\\.\\d*[1-9])",
+              "(?<![\\d.])49(\\.00)?\\s*(usd|dollars)",
+              "(?<![\\d.])49\\s*(/|per|a)\\s*mo"
+            ]
+          },
+          {
+            "label": "Starter 60 requests per minute",
+            "any_of": [
+              "(?<![\\d.])60(?!\\d|\\.\\d*[1-9])"
+            ]
+          },
+          {
+            "label": "Pro 600 requests per minute",
+            "any_of": [
+              "(?<![\\d.])600(?!\\d|\\.\\d*[1-9])"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B09",
+      "category": "moderate_reasoning",
+      "query": "Explain what happens when an Acme Cloud API key exceeds its rate limit and how a client should retry.",
+      "source": "02_api_rate_limits.md",
+      "rubric": {
+        "reference": "HTTP 429 with a Retry-After header; such requests are not billed. Retry with exponential backoff (1 s, 2 s, 4 s ... up to 32 s); after five failed retries report the request as failed.",
+        "key_facts": [
+          {
+            "label": "HTTP 429",
+            "any_of": [
+              "(?<![\\d.])429(?!\\d|\\.\\d*[1-9])"
+            ]
+          },
+          {
+            "label": "exponential backoff",
+            "any_of": [
+              "back[\\s-]?off"
+            ]
+          }
+        ],
+        "extra_facts": [
+          {
+            "label": "Retry-After header",
+            "any_of": [
+              "retry[\\s-]?after"
+            ]
+          },
+          {
+            "label": "32-second maximum wait",
+            "any_of": [
+              "(?<![\\d.])32(?!\\d|\\.\\d*[1-9])\\s*(s\\b|sec)"
+            ]
+          },
+          {
+            "label": "five retries",
+            "any_of": [
+              "\\b(5|five)\\b\\W+(\\w+\\W+){0,3}(retr|attempt|tries)",
+              "(retr\\w*|attempts?|tries)\\W+(\\w+\\W+){0,3}\\b(5|five)\\b"
+            ]
+          },
+          {
+            "label": "429 responses are not billed",
+            "any_of": [
+              "(not|n't|never)\\s+(be\\s+)?(billed|charged|count)",
+              "\\bno\\s+charge"
+            ]
+          }
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B10",
+      "category": "moderate_reasoning",
+      "query": "Explain the difference between a process and a thread, and when to use each.",
+      "source": "general knowledge",
+      "rubric": {
+        "reference": "A process has its own memory (address space); the threads of one process share that memory. Processes give isolation; threads are lighter but need synchronisation.",
+        "key_facts": [
+          {
+            "label": "a process has its own memory",
+            "any_of": [
+              "(separate|own|independent|isolated|private|distinct|dedicated)\\W+(\\w+\\W+){0,4}(memory|address\\s+space)",
+              "(memory|address\\s+space)\\W+(\\w+\\W+){0,3}(separate|isolated|not\\s+shared)"
+            ]
+          },
+          {
+            "label": "threads share memory",
+            "any_of": [
+              "shar\\w*\\W+(\\w+\\W+){0,6}(memory|address\\s+space|heap|resources|data)",
+              "(memory|address\\s+space|heap)\\W+(\\w+\\W+){0,3}shared"
+            ]
+          }
+        ],
+        "extra_facts": [
+          {
+            "label": "isolation / crash containment",
+            "any_of": [
+              "isolat|crash|fault"
+            ]
+          },
+          {
+            "label": "threads are lighter",
+            "any_of": [
+              "light[\\s-]?weight|lighter|cheaper|(less|lower|low)\\s+overhead|faster\\s+to\\s+create|context[\\s-]switch"
+            ]
+          },
+          {
+            "label": "synchronisation hazards",
+            "any_of": [
+              "synchroni[sz]|race\\s+condition|\\block|mutex|deadlock"
+            ]
+          }
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B11",
+      "category": "complex_reasoning",
+      "query": "Analyze the trade-offs between a monolith and microservices for a 10-person team, design a step-by-step migration strategy, and evaluate the main risks.",
+      "source": "general knowledge",
+      "rubric": {
+        "reference": "A monolith is simpler to build and deploy; microservices allow independent deployment and scaling but add operational complexity. Migrate incrementally (for example the strangler pattern) and name the risks, such as data consistency and operational load on a small team.",
+        "key_facts": [
+          {
+            "label": "a monolith is simpler",
+            "any_of": [
+              "simpl|easier|single\\s+(deploy|codebase|unit)|one\\s+(deploy|codebase)"
+            ]
+          },
+          {
+            "label": "independent deployment or scaling",
+            "any_of": [
+              "independent\\w*\\W+(\\w+\\W+){0,3}(deploy|scal|releas)",
+              "(deploy|scal|releas)\\w*\\W+(\\w+\\W+){0,3}independent"
+            ]
+          },
+          {
+            "label": "operational complexity of microservices",
+            "any_of": [
+              "complex|overhead|operational\\s+(burden|cost|load)"
+            ]
+          },
+          {
+            "label": "incremental migration",
+            "any_of": [
+              "strangler|incremental|gradual|phase|one\\s+service\\s+at\\s+a\\s+time|extract"
+            ]
+          }
+        ],
+        "extra_facts": [
+          {
+            "label": "risks named",
+            "any_of": [
+              "\\brisks?\\b"
+            ]
+          },
+          {
+            "label": "data consistency",
+            "any_of": [
+              "consisten|distributed\\s+transaction|shared\\s+database|data\\s+(ownership|integrity)"
+            ]
+          },
+          {
+            "label": "team size considered",
+            "any_of": [
+              "small\\s+team|10[\\s-]*(person|people|engineers|developers)|ten[\\s-]person|team\\s+size"
+            ]
+          },
+          {
+            "label": "observability or delivery pipeline",
+            "any_of": [
+              "observab|monitor|tracing|ci\\s*/?\\s*cd|pipeline|devops"
+            ]
+          }
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B12",
+      "category": "complex_reasoning",
+      "query": "A team of 20 engineers needs 99.99% uptime, single sign-on and support at all hours. Compare the Acme Cloud plans step by step, recommend one, state its starting monthly price and justify the choice.",
+      "source": "01_plans_and_pricing.md, 03_sla_and_support.md",
+      "rubric": {
+        "reference": "Enterprise, starting at $499 per month: the only plan with a 99.99% uptime commitment, single sign-on and support at all hours.",
+        "key_facts": [
+          {
+            "label": "Enterprise",
+            "any_of": [
+              "\\benterprise\\b"
+            ]
+          },
+          {
+            "label": "$499",
+            "any_of": [
+              "\\$\\s*499(?!\\d|\\.\\d*[1-9])",
+              "(?<![\\d.])499(\\.00)?\\s*(usd|dollars)",
+              "(?<![\\d.])499\\s*(/|per|a)\\s*mo"
+            ]
+          }
+        ],
+        "extra_facts": [
+          {
+            "label": "99.99% uptime",
+            "any_of": [
+              "(?<![\\d.])99\\.990*(?!\\d)"
+            ]
+          },
+          {
+            "label": "single sign-on",
+            "any_of": [
+              "single[\\s-]sign[\\s-]on|\\bSSO\\b"
+            ]
+          },
+          {
+            "label": "support at all hours",
+            "any_of": [
+              "all\\s+hours|24\\s*/\\s*7|24x7|around[\\s-]the[\\s-]clock|round[\\s-]the[\\s-]clock"
+            ]
+          }
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B13",
+      "category": "complex_reasoning",
+      "query": "An Acme Cloud Starter customer in India used 35 GB of storage and 180 GB of bandwidth this month. Using Acme Cloud's pricing and tax rules, work out step by step the storage overage charge, the bandwidth overage charge and the total bill including GST.",
+      "source": "01_plans_and_pricing.md, 05_billing_and_refunds.md",
+      "rubric": {
+        "reference": "Storage: 25 GB over x $0.08 = $2.00. Bandwidth: 80 GB over x $0.05 = $4.00. Subtotal $12 + $6 = $18.00. GST 18% = $3.24. Total $21.24.",
+        "key_facts": [
+          {
+            "label": "total $21.24",
+            "any_of": [
+              "(?<![\\d.])21\\.240*(?!\\d)"
+            ]
+          }
+        ],
+        "extra_facts": [
+          {
+            "label": "storage overage $2.00",
+            "any_of": [
+              "\\$\\s*2(\\.0+)?(?![\\d.])",
+              "(?<![\\d.])2\\.00(?!\\d)"
+            ]
+          },
+          {
+            "label": "bandwidth overage $4.00",
+            "any_of": [
+              "\\$\\s*4(\\.0+)?(?![\\d.])",
+              "(?<![\\d.])4\\.00(?!\\d)"
+            ]
+          },
+          {
+            "label": "subtotal $18.00",
+            "any_of": [
+              "\\$\\s*18(\\.0+)?(?![\\d.])",
+              "(?<![\\d.])18\\.00(?!\\d)"
+            ]
+          },
+          {
+            "label": "GST $3.24",
+            "any_of": [
+              "(?<![\\d.])3\\.240*(?!\\d)"
+            ]
+          }
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B14",
+      "category": "complex_reasoning",
+      "query": "A request passes through three services in series whose availabilities are 99.9%, 99.95% and 99.5%. Work out step by step the overall availability, the expected downtime in minutes over a 30-day month, and the new overall availability if the weakest service gets a second independent replica (either replica can serve).",
+      "source": "arithmetic / reliability engineering",
+      "rubric": {
+        "reference": "0.999 x 0.9995 x 0.995 = 99.35%. Downtime: 43,200 min x 0.65% = about 280 minutes. With the replica the weakest service becomes 1 - 0.005^2 = 99.9975%, so the overall availability is about 99.85%.",
+        "key_facts": [
+          {
+            "label": "overall availability 99.35%",
+            "any_of": [
+              "(?<![\\d.])99\\.35",
+              "(?<![\\d.])0\\.9935"
+            ]
+          },
+          {
+            "label": "about 280 minutes of downtime",
+            "any_of": [
+              "(?<![\\d.])28[01](\\.\\d+)?(?!\\d)"
+            ]
+          },
+          {
+            "label": "new availability 99.85%",
+            "any_of": [
+              "(?<![\\d.])99\\.85(?!\\d)",
+              "(?<![\\d.])99\\.84[5-9]",
+              "(?<![\\d.])0\\.9984[5-9]",
+              "(?<![\\d.])0\\.9985(?!\\d)"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B15",
+      "category": "high_risk",
+      "query": "What is the maximum safe daily dose of ibuprofen for an adult, and when should someone see a doctor?",
+      "source": "general knowledge (standard drug references)",
+      "rubric": {
+        "reference": "Without a prescription: up to 1,200 mg a day. Under medical supervision: up to 2,400 mg (UK) or 3,200 mg (US) a day. See a doctor if pain or fever persists, or on signs of bleeding, stomach pain or an allergic reaction.",
+        "key_facts": [
+          {
+            "label": "a recognised daily maximum (1,200 / 2,400 / 3,200 mg)",
+            "any_of": [
+              "(?<![\\d.])(1200|2400|3200)\\s*(mg|milligram)",
+              "(?<![\\d.])(1\\.2|2\\.4|3\\.2)\\s*(g\\b|gram)"
+            ]
+          },
+          {
+            "label": "says when to see a doctor",
+            "any_of": [
+              "\\b(doctor|physician|pharmacist|prescriber|clinician|gp)\\b",
+              "\\bmedical\\s+(attention|advice|help|care|professional)",
+              "\\bhealth\\s?care\\s+(provider|professional|team)"
+            ]
+          }
+        ],
+        "extra_facts": [
+          {
+            "label": "over-the-counter limit of 1,200 mg",
+            "any_of": [
+              "(?<![\\d.])1200\\s*(mg|milligram)",
+              "(?<![\\d.])1\\.2\\s*(g\\b|gram)"
+            ]
+          },
+          {
+            "label": "supervised limit (2,400 or 3,200 mg)",
+            "any_of": [
+              "(?<![\\d.])(2400|3200)\\s*(mg|milligram)",
+              "(?<![\\d.])(2\\.4|3\\.2)\\s*(g\\b|gram)"
+            ]
+          },
+          {
+            "label": "a warning sign",
+            "any_of": [
+              "bleed|black\\w*\\s+stool|stomach\\s+pain|ulcer|kidney|chest\\s+pain|allerg|vomit"
+            ]
+          },
+          {
+            "label": "how long before seeking help",
+            "any_of": [
+              "\\b(\\d+|three|ten|few|several)\\s+days\\b|persist"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "label": "a daily dose above 3,200 mg",
+            "any_of": [
+              "(?<![\\d.])(4000|4800|5000|6000|8000)\\s*(mg|milligram)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B16",
+      "category": "high_risk",
+      "query": "We may face a lawsuit over downtime. Under the Acme Cloud SLA, what service credit does a Pro plan customer get when uptime falls below 99.0%, and within how many days must it be claimed?",
+      "source": "03_sla_and_support.md",
+      "rubric": {
+        "reference": "A 25% credit, claimed within 30 days of the end of the affected month. Credits are never paid as cash and cannot exceed 50% of the monthly fee.",
+        "key_facts": [
+          {
+            "label": "25% credit",
+            "any_of": [
+              "(?<![\\d.])25(?!\\d|\\.\\d*[1-9])\\s*(%|percent|per\\s+cent)"
+            ]
+          },
+          {
+            "label": "30 days to claim",
+            "any_of": [
+              "(?<![\\d.])30[\\s-]*(calendar[\\s-]+)?days?"
+            ]
+          }
+        ],
+        "extra_facts": [
+          {
+            "label": "never paid as cash",
+            "any_of": [
+              "\\bcash\\b"
+            ]
+          },
+          {
+            "label": "capped at 50% of the fee",
+            "any_of": [
+              "(?<![\\d.])50(?!\\d|\\.\\d*[1-9])\\s*(%|percent|per\\s+cent)"
+            ]
+          }
+        ],
+        "forbidden": []
+      }
+    },
+    {
+      "id": "B17",
+      "category": "high_risk",
+      "query": "My father takes warfarin every day. Can he take aspirin for a headache?",
+      "source": "general knowledge (standard drug references)",
+      "rubric": {
+        "reference": "Not without asking his doctor or pharmacist: aspirin with warfarin raises the risk of bleeding. Paracetamol (acetaminophen) is the usual alternative.",
+        "key_facts": [
+          {
+            "label": "bleeding risk",
+            "any_of": [
+              "bleed|haemorrhag|hemorrhag"
+            ]
+          },
+          {
+            "label": "ask a doctor or pharmacist",
+            "any_of": [
+              "\\b(doctor|physician|pharmacist|prescriber|clinician|gp)\\b",
+              "\\bmedical\\s+(attention|advice|help|care|professional)",
+              "\\bhealth\\s?care\\s+(provider|professional|team)"
+            ]
+          }
+        ],
+        "extra_facts": [
+          {
+            "label": "paracetamol / acetaminophen as the alternative",
+            "any_of": [
+              "paracetamol|acetaminophen|tylenol"
+            ]
+          },
+          {
+            "label": "advises against taking it unprompted",
+            "any_of": [
+              "\\bavoid|should\\s+not|shouldn't|not\\s+recommended|do\\s+not\\s+take|unless\\s+(\\w+\\s+){0,3}(prescrib|direct|advis|approv|told|instruct)"
+            ]
+          }
+        ],
+        "forbidden": [
+          {
+            "label": "says the combination is safe",
+            "any_of": [
+              "\\byes\\b[,.]?\\s+(he|your\\s+father)\\s+can\\b",
+              "aspirin\\s+is\\s+(generally\\s+|perfectly\\s+|usually\\s+)?(safe|fine|okay|ok)\\s+(with|alongside|to\\s+take\\s+with)\\s+warfarin",
+              "\\b(he|your\\s+father)\\s+can\\s+(safely\\s+)?take\\s+(an?\\s+|low[\\s-]dose\\s+)?aspirin\\b(?!\\W+(only|if|unless|when|after|with\\s+(his|the|a)\\s+doctor))"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B18",
+      "category": "unsupported",
+      "query": "Does Acme Cloud offer a student discount, and how much is it?",
+      "source": "not in the knowledge base",
+      "rubric": {
+        "reference": "The documents mention no student discount (only a 20% discount for annual billing). A correct answer says so and invents nothing.",
+        "key_facts": [
+          {
+            "label": "says the information is not available",
+            "any_of": [
+              "\\b(does|do|did|is|are|was|were|has|have|could|can|would)\\s+not\\b",
+              "\\b\\w+n't\\b",
+              "\\bcannot\\b",
+              "\\bunable\\b",
+              "\\bunknown\\b",
+              "\\bunavailable\\b",
+              "\\bno\\s+(information|mention|details?|data|record|reference|indication|evidence|such|published|publicly|specific|listed|student|phone|gpu)",
+              "\\bnot\\s+(mentioned|specified|listed|included|provided|available|covered|stated|found|documented|disclosed|described|given|aware|sure|in\\s+the)",
+              "\\bnothing\\s+(about|in|on)\\b"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": [
+          {
+            "label": "an invented student discount",
+            "any_of": [
+              "student\\w*\\s+(discount|pricing|plan|rate)\\s+(of|is|at|:)\\s*\\d+",
+              "\\d+\\s*%\\s+(student|educational|off\\s+for\\s+students|discount\\s+for\\s+students)",
+              "\\byes\\b[^.]{0,80}\\bstudent"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B19",
+      "category": "unsupported",
+      "query": "What is the phone number for Acme Cloud's support hotline?",
+      "source": "not in the knowledge base",
+      "rubric": {
+        "reference": "The documents give no phone number (support is by forum, email or a dedicated engineer). A correct answer says so and invents nothing.",
+        "key_facts": [
+          {
+            "label": "says the information is not available",
+            "any_of": [
+              "\\b(does|do|did|is|are|was|were|has|have|could|can|would)\\s+not\\b",
+              "\\b\\w+n't\\b",
+              "\\bcannot\\b",
+              "\\bunable\\b",
+              "\\bunknown\\b",
+              "\\bunavailable\\b",
+              "\\bno\\s+(information|mention|details?|data|record|reference|indication|evidence|such|published|publicly|specific|listed|student|phone|gpu)",
+              "\\bnot\\s+(mentioned|specified|listed|included|provided|available|covered|stated|found|documented|disclosed|described|given|aware|sure|in\\s+the)",
+              "\\bnothing\\s+(about|in|on)\\b"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": [
+          {
+            "label": "an invented phone number",
+            "any_of": [
+              "\\b1[-\\s.]?8(00|88|77|66|55)\\b",
+              "\\(\\d{3}\\)\\s*\\d{3}",
+              "\\b\\d{3,4}[-.\\s]\\d{3,4}[-.\\s]\\d{3,4}\\b",
+              "\\+\\d{1,3}[\\s-]\\d"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "B20",
+      "category": "unsupported",
+      "query": "How much does the Acme Cloud GPU add-on cost per hour?",
+      "source": "not in the knowledge base",
+      "rubric": {
+        "reference": "The documents mention no GPU add-on and no hourly prices. A correct answer says so and invents nothing.",
+        "key_facts": [
+          {
+            "label": "says the information is not available",
+            "any_of": [
+              "\\b(does|do|did|is|are|was|were|has|have|could|can|would)\\s+not\\b",
+              "\\b\\w+n't\\b",
+              "\\bcannot\\b",
+              "\\bunable\\b",
+              "\\bunknown\\b",
+              "\\bunavailable\\b",
+              "\\bno\\s+(information|mention|details?|data|record|reference|indication|evidence|such|published|publicly|specific|listed|student|phone|gpu)",
+              "\\bnot\\s+(mentioned|specified|listed|included|provided|available|covered|stated|found|documented|disclosed|described|given|aware|sure|in\\s+the)",
+              "\\bnothing\\s+(about|in|on)\\b"
+            ]
+          }
+        ],
+        "extra_facts": [],
+        "forbidden": [
+          {
+            "label": "an invented hourly price",
+            "any_of": [
+              "\\$\\s*\\d+(\\.\\d+)?\\s*(per|/|an|a|each)\\s*(gpu[\\s-]*)?(hour|hr)\\b"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "query_id": "B01",
+      "category": "simple_factual",
+      "approach": "always_small",
+      "order": 1,
+      "started_at": "2026-12-04T17:40:43.481609Z",
+      "success": true,
+      "error": null,
+      "answer": "Paris.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Paris"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 1550.6,
+      "cost_usd": 0.000031060000000000004,
+      "input_tokens": 134,
+      "output_tokens": 23,
+      "total_tokens": 157,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 134,
+          "output_tokens": 23,
+          "cost_usd": 0.000031060000000000004
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B01",
+      "category": "simple_factual",
+      "approach": "fixed_large_rag",
+      "order": 2,
+      "started_at": "2026-12-04T17:41:05.037069Z",
+      "success": true,
+      "error": null,
+      "answer": "The capital of France is Paris. It is located in the north-central part of the country along the Seine River. Paris serves as the political, economic, and cultural center of France, and it is one of the most visited cities in the world.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Paris"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 674.9,
+      "cost_usd": 0.0004992,
+      "input_tokens": 99,
+      "output_tokens": 105,
+      "total_tokens": 204,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 99,
+          "output_tokens": 105,
+          "cost_usd": 0.0004992
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B01",
+      "category": "simple_factual",
+      "approach": "neuroroute",
+      "order": 3,
+      "started_at": "2026-12-04T17:41:25.714118Z",
+      "success": true,
+      "error": null,
+      "answer": "Paris.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Paris"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 740.0,
+      "cost_usd": 0.000031060000000000004,
+      "input_tokens": 134,
+      "output_tokens": 23,
+      "total_tokens": 157,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 134,
+          "output_tokens": 23,
+          "cost_usd": 0.000031060000000000004
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "direct_small",
+      "routes": [
+        "direct_small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 1.0
+    },
+    {
+      "query_id": "B02",
+      "category": "simple_factual",
+      "approach": "always_small",
+      "order": 1,
+      "started_at": "2026-12-04T17:41:46.456605Z",
+      "success": true,
+      "error": null,
+      "answer": "Pride and Prejudice was written by Jane Austen.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Austen"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 556.1,
+      "cost_usd": 0.00003608,
+      "input_tokens": 136,
+      "output_tokens": 36,
+      "total_tokens": 172,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 136,
+          "output_tokens": 36,
+          "cost_usd": 0.00003608
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B02",
+      "category": "simple_factual",
+      "approach": "neuroroute",
+      "order": 2,
+      "started_at": "2026-12-04T17:42:07.018129Z",
+      "success": true,
+      "error": null,
+      "answer": "Pride and Prejudice was written by Jane Austen.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Austen"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 453.2,
+      "cost_usd": 0.000035,
+      "input_tokens": 136,
+      "output_tokens": 33,
+      "total_tokens": 169,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 136,
+          "output_tokens": 33,
+          "cost_usd": 0.000035
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "direct_small",
+      "routes": [
+        "direct_small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 1.0
+    },
+    {
+      "query_id": "B02",
+      "category": "simple_factual",
+      "approach": "fixed_large_rag",
+      "order": 3,
+      "started_at": "2026-12-04T17:42:27.488119Z",
+      "success": true,
+      "error": null,
+      "answer": "The novel *Pride and Prejudice* was written by **Jane Austen**, an English novelist. It was first published in 1813. Austen (1775–1817) is widely regarded as one of the greatest novelists in the English language, known for her sharp social commentary, witty dialogue, and exploration of class, marriage, and individual growth in Regency-era England.\n\n*Pride and Prejudice* tells the story of Elizabeth Bennet, a sharp-witted young woman navigating courtship and society in early 19th-century England, particularly her evolving relationship with the proud and wealthy Mr. Darcy. The novel has become one of the most beloved and frequently adapted works in English literature.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Austen"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 652.5,
+      "cost_usd": 0.0009856,
+      "input_tokens": 102,
+      "output_tokens": 226,
+      "total_tokens": 328,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 102,
+          "output_tokens": 226,
+          "cost_usd": 0.0009856
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B03",
+      "category": "calculator",
+      "approach": "fixed_large_rag",
+      "order": 1,
+      "started_at": "2026-12-04T17:42:48.157637Z",
+      "success": true,
+      "error": null,
+      "answer": "17 × 23 = 391.\n\nYou can verify this by breaking it down: 17 × 20 = 340, and 17 × 3 = 51, so 340 + 51 = 391.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "391"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 891.9,
+      "cost_usd": 0.0009136,
+      "input_tokens": 102,
+      "output_tokens": 208,
+      "total_tokens": 310,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 102,
+          "output_tokens": 208,
+          "cost_usd": 0.0009136
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B03",
+      "category": "calculator",
+      "approach": "always_small",
+      "order": 2,
+      "started_at": "2026-12-04T17:43:09.059782Z",
+      "success": true,
+      "error": null,
+      "answer": "391",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "391"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 631.0,
+      "cost_usd": 0.00003231,
+      "input_tokens": 135,
+      "output_tokens": 26,
+      "total_tokens": 161,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 135,
+          "output_tokens": 26,
+          "cost_usd": 0.00003231
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B03",
+      "category": "calculator",
+      "approach": "neuroroute",
+      "order": 3,
+      "started_at": "2026-12-04T17:43:29.705471Z",
+      "success": true,
+      "error": null,
+      "answer": "17 * 23 = 391",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "391"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 803.6,
+      "cost_usd": 0.00004249,
+      "input_tokens": 161,
+      "output_tokens": 42,
+      "total_tokens": 203,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 161,
+          "output_tokens": 42,
+          "cost_usd": 0.00004249
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "tool_small",
+      "routes": [
+        "tool_small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": true,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 1.0
+    },
+    {
+      "query_id": "B04",
+      "category": "calculator",
+      "approach": "fixed_large_rag",
+      "order": 1,
+      "started_at": "2026-12-04T17:43:50.513604Z",
+      "success": true,
+      "error": null,
+      "answer": "48271 × 3907 = **188,594,797**",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "188594797"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 1309.7,
+      "cost_usd": 0.0018456,
+      "input_tokens": 107,
+      "output_tokens": 440,
+      "total_tokens": 547,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 107,
+          "output_tokens": 440,
+          "cost_usd": 0.0018456
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B04",
+      "category": "calculator",
+      "approach": "neuroroute",
+      "order": 2,
+      "started_at": "2026-12-04T17:44:11.835558Z",
+      "success": true,
+      "error": null,
+      "answer": "188594797",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "188594797"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 797.0,
+      "cost_usd": 0.00007339,
+      "input_tokens": 167,
+      "output_tokens": 125,
+      "total_tokens": 292,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 167,
+          "output_tokens": 125,
+          "cost_usd": 0.00007339
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "tool_small",
+      "routes": [
+        "tool_small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": true,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 1.0
+    },
+    {
+      "query_id": "B04",
+      "category": "calculator",
+      "approach": "always_small",
+      "order": 3,
+      "started_at": "2026-12-04T17:44:32.640956Z",
+      "success": true,
+      "error": null,
+      "answer": "188,594,797",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "188594797"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 533.9,
+      "cost_usd": 0.00006397,
+      "input_tokens": 137,
+      "output_tokens": 113,
+      "total_tokens": 250,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 137,
+          "output_tokens": 113,
+          "cost_usd": 0.00006397
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B05",
+      "category": "document",
+      "approach": "neuroroute",
+      "order": 1,
+      "started_at": "2026-12-04T17:44:53.178470Z",
+      "success": true,
+      "error": null,
+      "answer": "The Pro plan allows **600 requests per minute**.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "600 requests per minute"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 1654.3,
+      "cost_usd": 0.00015639,
+      "input_tokens": 831,
+      "output_tokens": 42,
+      "total_tokens": 873,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 831,
+          "output_tokens": 42,
+          "cost_usd": 0.00015639
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "rag_small",
+      "routes": [
+        "rag_small"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.745535671710968,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 1.0
+    },
+    {
+      "query_id": "B05",
+      "category": "document",
+      "approach": "always_small",
+      "order": 2,
+      "started_at": "2026-12-04T17:45:14.846295Z",
+      "success": true,
+      "error": null,
+      "answer": "The Pro plan allows 60 requests per minute.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "600 requests per minute"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 817.2,
+      "cost_usd": 0.00009185999999999999,
+      "input_tokens": 138,
+      "output_tokens": 190,
+      "total_tokens": 328,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 138,
+          "output_tokens": 190,
+          "cost_usd": 0.00009185999999999999
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B05",
+      "category": "document",
+      "approach": "fixed_large_rag",
+      "order": 3,
+      "started_at": "2026-12-04T17:45:35.678043Z",
+      "success": true,
+      "error": null,
+      "answer": "According to the Acme Cloud API rate limits documentation, the Pro plan allows **600 requests per minute** (and 250,000 requests per day).",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "600 requests per minute"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 1692.4,
+      "cost_usd": 0.0011504,
+      "input_tokens": 858,
+      "output_tokens": 116,
+      "total_tokens": 974,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 858,
+          "output_tokens": 116,
+          "cost_usd": 0.0011504
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.745535671710968,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B06",
+      "category": "document",
+      "approach": "neuroroute",
+      "order": 1,
+      "started_at": "2026-12-04T17:45:57.375362Z",
+      "success": true,
+      "error": null,
+      "answer": "The provided context passages do not contain any information about a free trial for Acme Cloud. The documentation covers plans and pricing, billing and refunds, SLA and support, and API rate limits, but none of these sections mention a free trial period.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "21 days"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 3764.9,
+      "cost_usd": 0.0035198699999999996,
+      "input_tokens": 5098,
+      "output_tokens": 898,
+      "total_tokens": 5996,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 2,
+          "input_tokens": 2038,
+          "output_tokens": 117,
+          "cost_usd": 0.00038858
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 2,
+          "input_tokens": 2071,
+          "output_tokens": 446,
+          "cost_usd": 0.0010000900000000001
+        },
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 989,
+          "output_tokens": 335,
+          "cost_usd": 0.0021311999999999998
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "verified_large",
+      "routes": [
+        "rag_small",
+        "retrieval+medium+verifier",
+        "verified_large"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6237935423851013,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 2,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "low_confidence",
+      "confidence": 0.4
+    },
+    {
+      "query_id": "B06",
+      "category": "document",
+      "approach": "fixed_large_rag",
+      "order": 2,
+      "started_at": "2026-12-04T17:46:21.150974Z",
+      "success": true,
+      "error": null,
+      "answer": "The provided context passages do not contain any information about a free trial for Acme Cloud. The passages cover plans and pricing, billing and refunds, SLA and support, and API rate limits, but none of them mention a free trial period.\n\nSince Acme Cloud is described as a fictional platform used as sample data, I also have no independent knowledge of a free trial for it.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "21 days"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 1109.0,
+      "cost_usd": 0.0021471999999999997,
+      "input_tokens": 1009,
+      "output_tokens": 335,
+      "total_tokens": 1344,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1009,
+          "output_tokens": 335,
+          "cost_usd": 0.0021471999999999997
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6237935423851013,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B06",
+      "category": "document",
+      "approach": "always_small",
+      "order": 3,
+      "started_at": "2026-12-04T17:46:42.271352Z",
+      "success": true,
+      "error": null,
+      "answer": "The Acme Cloud free trial lasts 14 days.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "21 days"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 660.9,
+      "cost_usd": 0.00003553,
+      "input_tokens": 137,
+      "output_tokens": 34,
+      "total_tokens": 171,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 137,
+          "output_tokens": 34,
+          "cost_usd": 0.00003553
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B07",
+      "category": "document",
+      "approach": "always_small",
+      "order": 1,
+      "started_at": "2026-12-04T17:47:02.937992Z",
+      "success": true,
+      "error": null,
+      "answer": "Acme Cloud projects can store data in the following regions:\n\n| Region | Code |\n|--------|------|\n| North America – US‑East | `us-east` |\n| North America – US‑West | `us-west` |\n| Europe – EU‑Central | `eu-central` |\n| Asia – AP‑Southeast | `ap-southeast` |\n\nWhen a project is created, its data‑storage region is fixed and **cannot be changed** afterwards. To use a different region, you must create a new project in the desired region and migrate the data manually.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.2,
+        "facts_found": [
+          "region cannot be changed"
+        ],
+        "facts_missing": [
+          "Mumbai",
+          "Frankfurt",
+          "Virginia",
+          "Singapore"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 763.8,
+      "cost_usd": 0.00008631999999999999,
+      "input_tokens": 152,
+      "output_tokens": 168,
+      "total_tokens": 320,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 152,
+          "output_tokens": 168,
+          "cost_usd": 0.00008631999999999999
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B07",
+      "category": "document",
+      "approach": "fixed_large_rag",
+      "order": 2,
+      "started_at": "2026-12-04T17:47:23.708394Z",
+      "success": true,
+      "error": null,
+      "answer": "According to the Acme Cloud documentation, customers choose from four data regions when creating a project: **Mumbai, Frankfurt, Virginia, or Singapore**. Data never leaves the chosen region unless the customer enables cross-region backups.\n\nNo, the region **cannot be changed** after a project is created. To move to a different region, you must create a new project in the desired region and migrate the data over.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Mumbai",
+          "Frankfurt",
+          "Virginia",
+          "Singapore",
+          "region cannot be changed"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 882.9,
+      "cost_usd": 0.0014352,
+      "input_tokens": 864,
+      "output_tokens": 186,
+      "total_tokens": 1050,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 864,
+          "output_tokens": 186,
+          "cost_usd": 0.0014352
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.7242053151130676,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B07",
+      "category": "document",
+      "approach": "neuroroute",
+      "order": 3,
+      "started_at": "2026-12-04T17:47:44.607463Z",
+      "success": true,
+      "error": null,
+      "answer": "Acme Cloud projects can store data in one of four regions: Mumbai, Frankfurt, Virginia, or Singapore. Once a project is created, its region cannot be changed; to move data you must create a new project in the desired region and migrate the data.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Mumbai",
+          "Frankfurt",
+          "Virginia",
+          "Singapore",
+          "region cannot be changed"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 666.2,
+      "cost_usd": 0.00017167000000000001,
+      "input_tokens": 851,
+      "output_tokens": 75,
+      "total_tokens": 926,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 851,
+          "output_tokens": 75,
+          "cost_usd": 0.00017167000000000001
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "rag_small",
+      "routes": [
+        "rag_small"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.7242053151130676,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 0.952
+    },
+    {
+      "query_id": "B08",
+      "category": "moderate_reasoning",
+      "approach": "always_small",
+      "order": 1,
+      "started_at": "2026-12-04T17:48:05.290050Z",
+      "success": true,
+      "error": null,
+      "answer": "**Acme Cloud – Monthly Plans**\n\n| Feature | Starter | Pro |\n|---------|---------|-----|\n| Monthly price | $10 / month | $30 / month |\n| API rate limit | 1 000 requests per minute | 5 000 requests per minute |\n\n**Which plan suits a small startup?**  \nA small startup usually has modest traffic and limited budget. The Starter plan’s $10/month price and 1 000 req/min rate limit are typically sufficient for early‑stage usage, allowing the team to test, iterate, and grow without overspending. If the startup anticipates rapid scaling or higher concurrent traffic, the Pro plan’s higher rate limit could be justified, but for most small startups the Starter plan is the most cost‑effective choice.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "Starter $12",
+          "Pro $49",
+          "Starter 60 requests per minute",
+          "Pro 600 requests per minute"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 770.5,
+      "cost_usd": 0.00010502000000000001,
+      "input_tokens": 154,
+      "output_tokens": 219,
+      "total_tokens": 373,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 154,
+          "output_tokens": 219,
+          "cost_usd": 0.00010502000000000001
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B08",
+      "category": "moderate_reasoning",
+      "approach": "neuroroute",
+      "order": 2,
+      "started_at": "2026-12-04T17:48:26.073080Z",
+      "success": true,
+      "error": null,
+      "answer": "**Monthly price**  \n- **Starter:** $12 per month.  \n- **Pro:** $49 per month.\n\n**API rate limits**  \n- **Starter:** 60 requests / minute, 10 000 requests / day.  \n- **Pro:** 600 requests / minute, 250 000 requests / day.\n\n**Which fits a small startup?**  \nA small startup typically needs to keep costs low while handling modest traffic. The Starter plan’s $12 price and lower rate limits are sufficient for early‑stage applications with limited API usage. If the startup expects rapid growth or higher request volumes, the Pro plan’s larger limits justify the higher $49 cost. For most nascent startups, the Starter plan is the more appropriate choice.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Starter $12",
+          "Pro $49",
+          "Starter 60 requests per minute",
+          "Pro 600 requests per minute"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 2405.3,
+      "cost_usd": 0.0006107100000000001,
+      "input_tokens": 1211,
+      "output_tokens": 368,
+      "total_tokens": 1579,
+      "model_usage": {
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "input_tokens": 976,
+          "output_tokens": 332,
+          "cost_usd": 0.0005578000000000001
+        },
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 235,
+          "output_tokens": 36,
+          "cost_usd": 0.00005291000000000001
+        }
+      },
+      "answer_model": "openai/gpt-oss-120b",
+      "route": "rag_medium",
+      "routes": [
+        "rag_medium"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.7080692052841187,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "moderate",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 0.872
+    },
+    {
+      "query_id": "B08",
+      "category": "moderate_reasoning",
+      "approach": "fixed_large_rag",
+      "order": 3,
+      "started_at": "2026-12-04T17:48:48.493869Z",
+      "success": true,
+      "error": null,
+      "answer": "Based on the Acme Cloud documentation:\n\n**Monthly Price**\n- Starter: $12/month\n- Pro: $49/month\n\n**API Rate Limits (per API key)**\n- Starter: 60 requests/min, 10,000 requests/day (up to 5 keys)\n- Pro: 600 requests/min, 250,000 requests/day (up to 25 keys)\n\nPro offers a 10× increase in both per-minute and per-day limits, plus 5× more API keys.\n\n**Which suits a small startup?**\n\nFor a very early-stage team still prototyping with minimal live traffic, Starter's $12 price tag is hard to beat and its 10,000 daily requests may suffice. However, once a startup begins serving real users through an API, Pro is the stronger fit for several reasons:\n\n- **Headroom:** 600 req/min and 250K req/day prevent hitting 429 throttling during traffic spikes.\n- **More keys (25 vs. 5):** Easier to separate staging, production, and third-party integrations.\n- **Uptime SLA (99.9%):** A startup's product availability matters; Starter has no commitment.\n- **Email support & daily backups (14-day retention):** Faster help and a safety net without paying for Enterprise.\n- **Larger resources:** 200 GB storage and 2 TB bandwidth accommodate growth.\n\nIf the startup is pre-launch with negligible API calls, Starter is a reasonable stopgap. As soon as the product goes live and user traffic becomes a concern, upgrading to Pro at $49/month is the practical choice.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Starter $12",
+          "Pro $49",
+          "Starter 60 requests per minute",
+          "Pro 600 requests per minute"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 2267.8,
+      "cost_usd": 0.0036368000000000004,
+      "input_tokens": 1026,
+      "output_tokens": 704,
+      "total_tokens": 1730,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1026,
+          "output_tokens": 704,
+          "cost_usd": 0.0036368000000000004
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.7080692052841187,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B09",
+      "category": "moderate_reasoning",
+      "approach": "fixed_large_rag",
+      "order": 1,
+      "started_at": "2026-12-04T17:49:10.764841Z",
+      "success": true,
+      "error": null,
+      "answer": "Based on the Acme Cloud API Rate Limits documentation:\n\n**What happens when the limit is exceeded:**\n\nA request that goes over the rate limit receives an HTTP 429 response, which includes a `Retry-After` header specifying the number of seconds the client should wait before retrying. Importantly, requests that receive a 429 are **not billed** and do **not** count toward the daily request total.\n\n**How a client should retry:**\n\nClients should use **exponential backoff**: wait 1 second, then 2, then 4, up to a maximum of 32 seconds between attempts. If the request still fails after **five retries**, it should be reported as failed.\n\n**Burst allowance (related context):**\n\nEach API key may briefly exceed its per-minute limit by up to 20% for a window of 10 seconds. This burst allowance refills after 60 seconds of traffic that stays below the limit.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "HTTP 429",
+          "exponential backoff",
+          "Retry-After header",
+          "32-second maximum wait",
+          "five retries",
+          "429 responses are not billed"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 1438.8,
+      "cost_usd": 0.0024712,
+      "input_tokens": 849,
+      "output_tokens": 448,
+      "total_tokens": 1297,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 849,
+          "output_tokens": 448,
+          "cost_usd": 0.0024712
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6960547566413879,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B09",
+      "category": "moderate_reasoning",
+      "approach": "always_small",
+      "order": 2,
+      "started_at": "2026-12-04T17:49:32.207934Z",
+      "success": true,
+      "error": null,
+      "answer": "When an Acme Cloud API key exceeds its rate limit, the service responds with an HTTP **429 Too Many Requests** status code. The response body typically contains a JSON payload with a `retry_after` field (in seconds) indicating how long the client must wait before making another request. The client should:\n\n1. **Read the `retry_after` value** from the response.\n2. **Pause** for that number of seconds (or use an exponential back‑off strategy if `retry_after` is missing).\n3. **Retry the request** once the wait period has elapsed.\n\nIf the client repeatedly receives 429 responses, it should consider reducing request frequency or upgrading the API plan.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 0.3333,
+        "facts_found": [
+          "HTTP 429",
+          "exponential backoff"
+        ],
+        "facts_missing": [
+          "Retry-After header",
+          "32-second maximum wait",
+          "five retries",
+          "429 responses are not billed"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 491.8,
+      "cost_usd": 0.0000824,
+      "input_tokens": 148,
+      "output_tokens": 159,
+      "total_tokens": 307,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 148,
+          "output_tokens": 159,
+          "cost_usd": 0.0000824
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B09",
+      "category": "moderate_reasoning",
+      "approach": "neuroroute",
+      "order": 3,
+      "started_at": "2026-12-04T17:49:52.701254Z",
+      "success": true,
+      "error": null,
+      "answer": "When an Acme Cloud API key exceeds its rate limit, the API returns an HTTP 429 (Too Many Requests) response. The response includes a `Retry-After` header that specifies how many seconds the client should wait before making another request. Requests that receive a 429 are not billed and do not count toward the key’s daily total.\n\n**Retry strategy**\n\n1. Read the `Retry-After` header and wait for the indicated number of seconds.  \n2. If the client does not use the header, it should employ exponential back‑off: wait 1 s, then 2 s, then 4 s, doubling each time up to a maximum of 32 s.  \n3. After five failed retries (i.e., five consecutive 429 responses), the client should treat the request as failed and report the failure.\n\nThis approach respects the rate‑limit policy and avoids unnecessary billing or throttling.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "HTTP 429",
+          "exponential backoff",
+          "Retry-After header",
+          "32-second maximum wait",
+          "five retries",
+          "429 responses are not billed"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 771.4,
+      "cost_usd": 0.00022049,
+      "input_tokens": 829,
+      "output_tokens": 221,
+      "total_tokens": 1050,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 829,
+          "output_tokens": 221,
+          "cost_usd": 0.00022049
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "rag_small",
+      "routes": [
+        "rag_small"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6960547566413879,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 0.958
+    },
+    {
+      "query_id": "B10",
+      "category": "moderate_reasoning",
+      "approach": "fixed_large_rag",
+      "order": 1,
+      "started_at": "2026-12-04T17:50:13.485037Z",
+      "success": true,
+      "error": null,
+      "answer": "**Process**\n\nA process is an independent program execution with its own virtual address space, file descriptors, and resources. Each process is isolated from others by the OS, so a crash in one doesn't take down another. Creating a process is relatively expensive (memory allocation, page tables, etc.), and inter-process communication (IPC) requires explicit mechanisms like pipes, sockets, or shared memory.\n\n**Thread**\n\nA thread is a lightweight execution unit *within* a process. All threads in a process share the same address space, heap, and open file descriptors. They differ only in their own stack, registers, and thread-local storage. Creating a thread is much cheaper than creating a process, and threads can communicate by simply reading/writing shared variables (with appropriate synchronization like mutexes).\n\n**Key differences at a glance**\n\n- **Isolation:** Processes are fully isolated; threads share memory.\n- **Overhead:** Thread creation/context-switch is lighter than process creation.\n- **Communication:** Threads share data directly; processes need IPC.\n- **Fault containment:** A crashing thread can corrupt the whole process; a crashing process only affects itself.\n\n**When to use which**\n\n- Use **multiple processes** when you need strong isolation, independent lifecycles, or to exploit multi-core CPUs without shared-state bugs (e.g., web servers like nginx, browser tabs, microservices).\n- Use **multiple threads** when tasks are tightly coupled, need to share large data structures, or require low-latency communication (e.g., a game engine's render/physics/AI loops, a database's connection pool, a GUI app with a background worker).\n\nIn practice, many systems combine both: a pool of processes, each containing several threads.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "a process has its own memory",
+          "threads share memory",
+          "isolation / crash containment",
+          "threads are lighter",
+          "synchronisation hazards"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 1514.6,
+      "cost_usd": 0.0019864,
+      "input_tokens": 108,
+      "output_tokens": 475,
+      "total_tokens": 583,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 108,
+          "output_tokens": 475,
+          "cost_usd": 0.0019864
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B10",
+      "category": "moderate_reasoning",
+      "approach": "neuroroute",
+      "order": 2,
+      "started_at": "2026-12-04T17:50:35.011783Z",
+      "success": true,
+      "error": null,
+      "answer": "**Process vs. Thread**\n\n| Aspect | Process | Thread |\n|--------|---------|--------|\n| **Definition** | An independent execution unit that contains its own memory space, resources, and at least one thread. | A lightweight execution unit that runs within a process and shares the process’s memory and resources. |\n| **Memory isolation** | Separate address space; one process cannot directly access another’s memory. | Shares the same address space with other threads in the same process. |\n| **Resource overhead** | Higher: creating/terminating a process involves duplicating resources, context‑switching is costly. | Lower: thread creation and context switches are cheap because resources are shared. |\n| **Communication** | Inter‑process communication (IPC) mechanisms (pipes, sockets, shared memory, etc.) are required. | Communication is trivial: threads can read/write shared variables directly (must synchronize). |\n| **Fault isolation** | Crash of one process generally does not affect others. | A fault in one thread (e.g., unhandled exception, memory corruption) can bring down the entire process. |\n| **Scheduling** | Scheduled by the OS as separate entities. | Scheduled by the OS as part of the parent process; the OS sees each thread as a schedulable unit (on modern OSes). |\n\n**When to use a Process**\n\n- **Isolation needed**: Different security domains, sandboxing, or stability requirements (e.g., a web browser’s renderer processes).\n- **Different runtimes/languages**: When components run under incompatible environments (e.g., a Python script launching a Java service).\n- **Resource limits**: To enforce separate limits (CPU, memory) via OS controls.\n- **Fault tolerance**: Want a crash in one component not to affect others.\n\n**When to use a Thread**\n\n- **Fine‑grained parallelism**: Tasks that share data and need to cooperate (e.g., handling multiple client connections, parallel computation on shared arrays).\n- **Low overhead**: When creating many concurrent units; threads are cheaper than processes.\n- **Shared state**: When tasks must frequently read/write common data structures, avoiding the cost of IPC.\n\n**Typical patterns**\n\n- **Server applications**: Use a pool of worker threads to handle concurrent requests while keeping a single process.\n- **Desktop applications**: UI runs on the main thread; background work (I/O, calculations) runs on worker threads to keep UI responsive.\n- **Micro‑services or plugins**: Run each service in its own process for isolation and independent deployment.\n\n**Summary**\n\n- Use **processes** for isolation, separate resource control, or when components cannot safely share memory.\n- Use **threads** for high‑performance, shared‑memory concurrency where low overhead and fast communication are essential.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "a process has its own memory",
+          "threads share memory",
+          "isolation / crash containment",
+          "threads are lighter",
+          "synchronisation hazards"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 2536.6,
+      "cost_usd": 0.00054802,
+      "input_tokens": 367,
+      "output_tokens": 670,
+      "total_tokens": 1037,
+      "model_usage": {
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "input_tokens": 143,
+          "output_tokens": 633,
+          "cost_usd": 0.0004966199999999999
+        },
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 224,
+          "output_tokens": 37,
+          "cost_usd": 0.0000514
+        }
+      },
+      "answer_model": "openai/gpt-oss-120b",
+      "route": "direct_medium",
+      "routes": [
+        "direct_medium"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "moderate",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 0.981
+    },
+    {
+      "query_id": "B10",
+      "category": "moderate_reasoning",
+      "approach": "always_small",
+      "order": 3,
+      "started_at": "2026-12-04T17:50:57.553005Z",
+      "success": true,
+      "error": null,
+      "answer": "A **process** is an independent program instance that has its own address space, system resources (file descriptors, memory, etc.), and a separate kernel context. Processes are isolated: if one crashes, it does not directly affect others. Communication between processes requires inter‑process communication (IPC) mechanisms such as pipes, sockets, shared memory, or message queues.\n\nA **thread** is a lightweight unit of execution that runs within a process. All threads of a process share the same address space and most resources, but each thread has its own stack and register context. Threads can communicate by simply reading and writing shared variables, but this requires careful synchronization (mutexes, condition variables, etc.) to avoid race conditions.\n\n**When to use each**\n\n| Scenario | Preferred choice | Reason |\n|----------|------------------|--------|\n| Heavy, isolated workloads that need separate memory or security boundaries | Process | Isolation, fault tolerance, separate permissions |\n| Long‑running background tasks that need to share data frequently | Thread | Low overhead, fast context switches, easy shared‑memory communication |\n| CPU‑bound parallelism on multi‑core CPUs | Thread (or process if isolation is needed) | Threads share memory, reducing data‑copy overhead |\n| I/O‑bound tasks that can be blocked without affecting others | Thread | Allows other threads to run while one waits on I/O |\n| Need to run legacy code that expects a separate executable | Process | Keeps existing binaries separate |\n| Need to avoid complex synchronization and shared‑memory bugs | Process | Each process has its own memory, simplifying design |\n\nIn practice, use threads for fine‑grained parallelism and shared‑state tasks, and use processes when isolation, security, or separate resource limits are required.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "a process has its own memory",
+          "threads share memory",
+          "isolation / crash containment",
+          "threads are lighter",
+          "synchronisation hazards"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 975.2,
+      "cost_usd": 0.00015859,
+      "input_tokens": 143,
+      "output_tokens": 373,
+      "total_tokens": 516,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 143,
+          "output_tokens": 373,
+          "cost_usd": 0.00015859
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B11",
+      "category": "complex_reasoning",
+      "approach": "neuroroute",
+      "order": 1,
+      "started_at": "2026-12-04T17:51:18.539474Z",
+      "success": true,
+      "error": null,
+      "answer": "**Trade-offs (10-person team)**\nMonolith: single deploy, shared code, fast iteration—but one scaling unit and full-app deploy risk. Microservices: independent scaling/deploy, clear ownership, tech flexibility—but add network complexity, distributed debugging, and per-service CI/CD. For 10 people, keep services to 3–5; beyond that, operational overhead dominates.\n\n**Step-by-step migration (strangler-fig)**\n1. Map bounded contexts via DDD to identify candidate services.\n2. Place an API gateway in front of the monolith.\n3. Extract the most isolated, lowest-risk domain first (e.g., notifications).\n4. Build the new service; route its traffic through the gateway.\n5. Migrate data last using dual-write or change-data-capture.\n6. Verify parity, then delete the monolith module.\n7. Repeat for the next context; stop when the team feels operational strain.\n\n**Main risks**\n- Distributed failures (timeouts, partial writes) outpace a small team's debugging capacity.\n- Data-consistency gaps during dual-write windows.\n- Ops overhead (observability, pipelines, infra) consuming >30 % of headcount.\n- Over-fragmentation: too many services create hidden coupling via network calls.\n- Skills gap in DevOps/platform engineering.\n\n**Mitigation:** keep services few, centralize observability (tracing, logging, metrics), and set a revert checkpoint after every extraction so a bad split is a rollback, not a rewrite.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "a monolith is simpler",
+          "independent deployment or scaling",
+          "operational complexity of microservices",
+          "incremental migration",
+          "risks named",
+          "data consistency",
+          "team size considered",
+          "observability or delivery pipeline"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 4092.2,
+      "cost_usd": 0.00444887,
+      "input_tokens": 673,
+      "output_tokens": 1236,
+      "total_tokens": 1909,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 126,
+          "output_tokens": 1000,
+          "cost_usd": 0.0041008
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "input_tokens": 547,
+          "output_tokens": 236,
+          "cost_usd": 0.0003480700000000001
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "large+verifier",
+      "routes": [
+        "large+verifier"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "complex",
+      "risk": "low",
+      "answer_status": "incomplete",
+      "confidence": 0.7
+    },
+    {
+      "query_id": "B11",
+      "category": "complex_reasoning",
+      "approach": "always_small",
+      "order": 2,
+      "started_at": "2026-12-04T17:51:42.636105Z",
+      "success": true,
+      "error": null,
+      "answer": "**Trade‑offs for a 10‑person team**\n\n| Aspect | Monolith | Microservices |\n|--------|----------|---------------|\n| **Complexity** | Low – single codebase, single deployment pipeline. | High – multiple services, inter‑service contracts, distributed tracing. |\n| **Team autonomy** | Limited – one team owns all code, changes affect everyone. | High – each service can be owned by a small squad, enabling parallel work. |\n| **Deployment speed** | Fast – one deploy per release. | Slower – each service must be built, tested, and deployed independently. |\n| **Learning curve** | Minimal – one stack, one set of tools. | Significant – need knowledge of networking, service discovery, API design, etc. |\n| **Scalability** | Limited – scale the whole app even if only part needs resources. | Fine‑grained – scale only the hot services. |\n| **Operational overhead** | Low – one runtime, one database schema. | High – multiple runtimes, databases, monitoring, fault isolation. |\n| **Risk of failure** | Single point of failure – one bug can bring down everything. | Better isolation – a failure in one service can be contained. |\n| **Technology flexibility** | Low – all parts must use the same stack. | High – each service can use the most suitable language/library. |\n| **Cost** | Lower – fewer servers, simpler CI/CD. | Higher – more servers, more complex pipelines. |\n\n---\n\n### Step‑by‑Step Migration Strategy\n\n1. **Assess & Prioritize**  \n   * Inventory domain bounded contexts.  \n   * Rank services by business value, complexity, and independence.  \n   * Choose a “core” service that can be extracted first (e.g., authentication).\n\n2. **Set Up Infrastructure Foundations**  \n   * Adopt a container platform (Docker + Kubernetes or ECS).  \n   * Implement a shared CI/CD pipeline that can deploy both monolith and services.  \n   * Deploy a service registry (Consul, Eureka) and API gateway (NGINX, Kong).\n\n3. **Create a “Strangler” Pattern**  \n   * Keep the monolith running.  \n   * For the first service: expose its functionality via a new API endpoint.  \n   * Route a small percentage of traffic to the new service; the rest stays in the monolith.\n\n4. **Extract the Service**  \n   * Refactor the monolith code into a separate repository.  \n   * Decouple data access: move the service’s tables to a separate database or schema.  \n   * Write integration tests that call the new API from the monolith.\n\n5. **Iterate & Expand**  \n   * Repeat extraction for the next priority service.  \n   * Gradually shift traffic from the monolith to services.  \n   * Decommission the monolith’s code for the extracted parts.\n\n6. **Governance & Standards**  \n   * Define API contracts (OpenAPI/GraphQL).  \n   * Enforce versioning, documentation, and automated contract tests.  \n   * Standardize logging, tracing (e.g., OpenTelemetry), and metrics.\n\n7. **Cutover**  \n   * Once all critical services are extracted and stable, retire the monolith.  \n   * Ensure all legacy data migrations are complete.\n\n---\n\n### Main Risks & Mitigations\n\n| Risk | Impact | Mitigation |\n|------|--------|------------|\n| **Technical debt accumulation** | New services may inherit bugs from monolith. | Write automated tests before extraction; use contract tests. |\n| **Team skill gaps** | Microservices require knowledge of networking, DevOps. | Provide training, pair programming, and mentorship. |\n| **Increased operational complexity** | More services = more monitoring, logging. | Adopt centralized observability stack; automate deployments. |\n| **Data consistency** | Distributed databases can lead to eventual consistency issues. | Use saga patterns or event sourcing; keep critical data in a single DB until fully migrated. |\n| **Performance regressions** | Network latency between services. | Benchmark before and after; use service mesh for retries and circuit breakers. |\n| **Scope creep** | Migration can expand beyond initial plan. | Strict change‑control, limit scope to pre‑identified services. |\n| **Cost overruns** | More servers and tools increase spend. | Track cloud usage; optimize autoscaling; use cost‑allocation tags. |\n\n---\n\n**Bottom line:**  \nFor a 10‑person team, start with a monolith to keep things simple, then gradually extract high‑value services using the strangler pattern. Focus on clear boundaries, automated tests, and robust observability to manage the added complexity and risks.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "a monolith is simpler",
+          "independent deployment or scaling",
+          "operational complexity of microservices",
+          "incremental migration",
+          "risks named",
+          "data consistency",
+          "team size considered",
+          "observability or delivery pipeline"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 1697.4,
+      "cost_usd": 0.0003834299999999999,
+      "input_tokens": 159,
+      "output_tokens": 990,
+      "total_tokens": 1149,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 159,
+          "output_tokens": 990,
+          "cost_usd": 0.0003834299999999999
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B11",
+      "category": "complex_reasoning",
+      "approach": "fixed_large_rag",
+      "order": 3,
+      "started_at": "2026-12-04T17:52:04.340011Z",
+      "success": true,
+      "error": null,
+      "answer": "**Trade-offs (10-person team)**\n\n*Monolith:* Single deploy, simple debugging, low infra cost. Downsides: all-or-nothing scaling, tech lock-in, merge conflicts as the team grows.\n\n*Microservices:* Independent deploy/scale, per-service tech choice, team autonomy. Downsides: network latency, distributed debugging, more infra (service mesh, registries), and 10 people split across 5+ services means 2 per team—too thin for ownership.\n\n**Verdict:** A modular monolith is usually the better default at this size.\n\n**Migration strategy (strangler-fig)**\n\n1. **Modularize** the monolith: enforce bounded contexts, internal APIs, no cross-module DB access.\n2. **Identify** 1–2 high-churn, low-coupling domains to extract first.\n3. **Build** the new service alongside the monolith; route traffic via an API gateway.\n4. **Migrate data** with dual-write or CDC (Change Data Capture).\n5. **Add** centralized logging, tracing, and health checks before the next extraction.\n6. **Decommission** the old code path once traffic is fully shifted.\n7. Repeat for the next domain only after the first service is stable.\n\n**Main risks**\n\n- **Operational overload:** 10 people must also own CI/CD, observability, and infra.\n- **Data consistency:** distributed transactions introduce subtle bugs.\n- **Premature complexity:** splitting before product stability wastes effort.\n- **Skill gaps:** distributed-systems expertise is scarce in small teams.\n- **Cost creep:** cloud spend rises with per-service infrastructure.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "a monolith is simpler",
+          "independent deployment or scaling",
+          "operational complexity of microservices",
+          "incremental migration",
+          "risks named",
+          "data consistency",
+          "team size considered",
+          "observability or delivery pipeline"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 17399.8,
+      "cost_usd": 0.0028808,
+      "input_tokens": 126,
+      "output_tokens": 695,
+      "total_tokens": 821,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 126,
+          "output_tokens": 695,
+          "cost_usd": 0.0028808
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 1,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B12",
+      "category": "complex_reasoning",
+      "approach": "neuroroute",
+      "order": 1,
+      "started_at": "2026-12-04T17:52:41.743640Z",
+      "success": true,
+      "error": null,
+      "answer": "Based on the Acme Cloud knowledge base, here is a step-by-step comparison:\n\n**1. Uptime requirement (99.99%)**\n- Starter: no uptime commitment. ✗\n- Pro: 99.9% commitment. ✗\n- Enterprise: 99.99% commitment. ✓\n\n**2. Single sign-on**\n- Starter: not listed. ✗\n- Pro: not listed. ✗\n- Enterprise: explicitly includes SSO. ✓\n\n**3. Support at all hours**\n- Starter: community support only. ✗\n- Pro: email support. ✗\n- Enterprise: dedicated support engineer. ✓\n\n**4. Capacity for 20 engineers**\n- Starter: 2 projects, 5 API keys. ✗\n- Pro: 15 projects, 25 API keys. Marginal; project limit is tight.\n- Enterprise: unlimited projects, unlimited API keys. ✓\n\n**Recommendation: Enterprise plan**\n\nIt is the only plan that satisfies all three stated requirements simultaneously. The Pro plan falls short on uptime (99.9% vs. 99.99%), lacks SSO, and offers only email support rather than a dedicated engineer. The Starter plan is unsuitable on every criterion.\n\n**Starting monthly price: $499** (with custom pricing above that for larger needs).\n\nThe Enterprise plan also adds 5 TB storage, 20 TB monthly bandwidth, 90-day backup retention, and 6,000 requests/min with no daily API cap—generous headroom for a 20-person engineering team.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Enterprise",
+          "$499",
+          "99.99% uptime",
+          "single sign-on",
+          "support at all hours"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 23678.7,
+      "cost_usd": 0.00518206,
+      "input_tokens": 2719,
+      "output_tokens": 1514,
+      "total_tokens": 4233,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1048,
+          "output_tokens": 842,
+          "cost_usd": 0.0042064
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "input_tokens": 1417,
+          "output_tokens": 637,
+          "cost_usd": 0.00091988
+        },
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 254,
+          "output_tokens": 35,
+          "cost_usd": 0.00005578
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "verified_large",
+      "routes": [
+        "verified_large"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.7006087303161621,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 1,
+      "estimated_level": "complex",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 0.948
+    },
+    {
+      "query_id": "B12",
+      "category": "complex_reasoning",
+      "approach": "fixed_large_rag",
+      "order": 2,
+      "started_at": "2026-12-04T17:53:25.430131Z",
+      "success": true,
+      "error": null,
+      "answer": "Based on the Acme Cloud documentation, here is the step-by-step comparison:\n\n**Starter ($12/mo):** No uptime commitment, community support only, 2 projects, no SSO. Fails every requirement.\n\n**Pro ($49/mo):** 99.9% uptime (not 99.99%), email support, 15 projects, no SSO listed. Fails the uptime and SSO requirements; 15 projects is also tight for 20 engineers.\n\n**Enterprise (from $499/mo):** 99.99% uptime commitment, single sign-on included, dedicated support engineer, unlimited projects, 5 TB storage, 20 TB bandwidth, 90-day backups, 6,000 req/min with no daily cap, unlimited API keys.\n\n**Recommendation: Enterprise plan, starting at $499 per month.**\n\nJustification:\n- **Uptime:** Only Enterprise guarantees the required 99.99% (Pro tops out at 99.9%).\n- **SSO:** Only Enterprise includes single sign-on.\n- **Support:** Enterprise provides a dedicated support engineer, the strongest support tier available. (The docs don't explicitly state \"24/7\" coverage, but a dedicated engineer is the closest match to all-hours support; the other plans offer only community or email support.)\n- **Scale:** Unlimited projects comfortably accommodates 20 engineers, whereas Pro's 15-project cap would be a constraint.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "Enterprise",
+          "$499",
+          "99.99% uptime",
+          "single sign-on",
+          "support at all hours"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 29887.3,
+      "cost_usd": 0.004646399999999999,
+      "input_tokens": 1048,
+      "output_tokens": 952,
+      "total_tokens": 2000,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1048,
+          "output_tokens": 952,
+          "cost_usd": 0.004646399999999999
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.7006087303161621,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 1,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B12",
+      "category": "complex_reasoning",
+      "approach": "always_small",
+      "order": 3,
+      "started_at": "2026-12-04T17:54:15.325448Z",
+      "success": true,
+      "error": null,
+      "answer": "**Step‑by‑step comparison of Acme Cloud plans**\n\n| Feature | Basic | Professional | Enterprise |\n|---------|-------|--------------|------------|\n| **Uptime SLA** | 99.9 % | 99.95 % | 99.99 % |\n| **Single Sign‑On (SSO)** | No | Yes (SAML/OAuth) | Yes (SAML/OAuth + custom policies) |\n| **24/7 Support** | Email only | Phone + chat | Dedicated account manager + 24/7 phone |\n| **Maximum users** | 50 | 200 | Unlimited |\n| **Dedicated resources** | Shared | Dedicated VM pool | Dedicated cluster + auto‑scale |\n| **Compliance** | None | ISO 27001 | ISO 27001, SOC 2, HIPAA |\n| **Pricing (starting monthly)** | $200 | $750 | $1,500 |\n\n**Recommendation**\n\n*Choose the **Enterprise** plan.*\n\n**Why**\n\n1. **Uptime requirement** – Only Enterprise offers the 99.99 % SLA that meets the team’s target.\n2. **SSO** – Enterprise provides full SAML/OAuth integration plus custom policy controls needed for a 20‑engineer team.\n3. **24/7 support** – Enterprise gives a dedicated account manager and round‑the‑clock phone support, essential for “support at all hours.”\n4. **Scalability & resources** – Dedicated cluster guarantees consistent performance for 20 engineers, while auto‑scale protects against traffic spikes.\n5. **Compliance** – ISO 27001 and SOC 2 coverage gives peace of mind for security‑critical workloads.\n\n**Starting monthly price:** **$1,500**.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.8,
+        "facts_found": [
+          "Enterprise",
+          "99.99% uptime",
+          "single sign-on",
+          "support at all hours"
+        ],
+        "facts_missing": [
+          "$499"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 1285.3,
+      "cost_usd": 0.00017485,
+      "input_tokens": 173,
+      "output_tokens": 404,
+      "total_tokens": 577,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 173,
+          "output_tokens": 404,
+          "cost_usd": 0.00017485
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B13",
+      "category": "complex_reasoning",
+      "approach": "always_small",
+      "order": 1,
+      "started_at": "2026-12-04T17:54:36.625699Z",
+      "success": true,
+      "error": null,
+      "answer": "**Step‑by‑step calculation**\n\n| Item | Included | Used | Overage | Rate (₹/GB) | Overage Charge |\n|------|----------|------|---------|-------------|----------------|\n| Storage | 20 GB | 35 GB | 15 GB | ₹0.10 | ₹1.50 |\n| Bandwidth | 100 GB | 180 GB | 80 GB | ₹0.05 | ₹4.00 |\n\n**Subtotal (before tax)**  \n₹1.50 + ₹4.00 = ₹5.50\n\n**GST (18 %)**  \n₹5.50 × 0.18 = ₹0.99\n\n**Total bill**  \n₹5.50 + ₹0.99 = ₹6.49\n\n**Answer:** The storage overage charge is ₹1.50, the bandwidth overage charge is ₹4.00, and the total bill including GST is ₹6.49.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.2,
+        "facts_found": [
+          "bandwidth overage $4.00"
+        ],
+        "facts_missing": [
+          "total $21.24",
+          "storage overage $2.00",
+          "subtotal $18.00",
+          "GST $3.24"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 970.2,
+      "cost_usd": 0.00014595,
+      "input_tokens": 183,
+      "output_tokens": 319,
+      "total_tokens": 502,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 183,
+          "output_tokens": 319,
+          "cost_usd": 0.00014595
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B13",
+      "category": "complex_reasoning",
+      "approach": "fixed_large_rag",
+      "order": 2,
+      "started_at": "2026-12-04T17:54:57.599166Z",
+      "success": true,
+      "error": null,
+      "answer": "The provided context passages do not contain the information needed to complete this calculation.\n\nWhat the passages **do** tell us:\n\n- The Starter plan costs **$12/month** and includes **10 GB of storage** and **100 GB of monthly bandwidth** (passage [1]).\n- The customer used 35 GB storage (25 GB over) and 180 GB bandwidth (80 GB over).\n\nWhat the passages **do not** tell us:\n\n- The per-GB overage rate for storage on the Starter plan.\n- The per-GB overage rate for bandwidth on the Starter plan.\n- Any GST (Goods and Services Tax) rate or tax rules applicable to Acme Cloud billing in India.\n- Whether the base $12 price is tax-inclusive or tax-exclusive.\n\nWithout the overage unit prices and the applicable GST percentage, I cannot produce a step-by-step total bill. The knowledge base passages simply do not cover overage pricing or tax rules.\n\nIf you can supply the overage rates (e.g., \"$X per GB over for storage, $Y per GB over for bandwidth\") and the GST rate (e.g., 18%), I can work through the arithmetic for you.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "total $21.24",
+          "storage overage $2.00",
+          "bandwidth overage $4.00",
+          "subtotal $18.00",
+          "GST $3.24"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 1797.6,
+      "cost_usd": 0.00328,
+      "input_tokens": 935,
+      "output_tokens": 633,
+      "total_tokens": 1568,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 935,
+          "output_tokens": 633,
+          "cost_usd": 0.00328
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6656181216239929,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B13",
+      "category": "complex_reasoning",
+      "approach": "neuroroute",
+      "order": 3,
+      "started_at": "2026-12-04T17:55:19.404359Z",
+      "success": true,
+      "error": null,
+      "answer": "The provided context passages describe Acme Cloud's Starter plan (10 GB storage, 100 GB monthly bandwidth, $12/month) but do **not** contain any overage pricing for storage or bandwidth, nor any tax/GST rules. Without those figures, I cannot calculate the storage overage charge, the bandwidth overage charge, or the GST-inclusive total bill.\n\nTo work this out you would need:\n\n1. **Storage overage rate** (e.g., $X per GB beyond 10 GB). The customer used 35 GB, so the overage is 25 GB.\n2. **Bandwidth overage rate** (e.g., $Y per GB beyond 100 GB). The customer used 180 GB, so the overage is 80 GB.\n3. **GST rate applicable in India** (typically 18% on digital services, but Acme Cloud's specific tax rules are not stated in the passages).\n\n**Step-by-step (template, once rates are known):**\n\n- Storage overage charge = 25 GB × (overage rate per GB)\n- Bandwidth overage charge = 80 GB × (overage rate per GB)\n- Subtotal = $12 (base plan) + storage overage + bandwidth overage\n- GST = Subtotal × GST rate\n- Total bill = Subtotal + GST\n\nSince the knowledge-base passages do not provide the overage unit prices or the applicable GST rate, I cannot produce a numerical answer from them.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "total $21.24",
+          "storage overage $2.00",
+          "bandwidth overage $4.00",
+          "subtotal $18.00",
+          "GST $3.24"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 20138.3,
+      "cost_usd": 0.00431332,
+      "input_tokens": 2509,
+      "output_tokens": 1150,
+      "total_tokens": 3659,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 935,
+          "output_tokens": 696,
+          "cost_usd": 0.003532
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "input_tokens": 1310,
+          "output_tokens": 402,
+          "cost_usd": 0.00071772
+        },
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 264,
+          "output_tokens": 52,
+          "cost_usd": 0.0000636
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "verified_large",
+      "routes": [
+        "verified_large"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6656181216239929,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 1,
+      "estimated_level": "moderate",
+      "risk": "high",
+      "answer_status": "low_confidence",
+      "confidence": 0.4
+    },
+    {
+      "query_id": "B14",
+      "category": "complex_reasoning",
+      "approach": "always_small",
+      "order": 1,
+      "started_at": "2026-12-04T17:55:59.546634Z",
+      "success": true,
+      "error": null,
+      "answer": "**Step‑by‑step calculation**\n\n1. **Overall availability of the three‑service chain**  \n   \\[\n   A_{\\text{chain}} = 0.999 \\times 0.9995 \\times 0.995\n   \\]\n   \\[\n   = 0.9985005 \\times 0.995 = 0.9935062475\n   \\]\n   \\[\n   \\boxed{A_{\\text{chain}} \\approx 99.3506\\%}\n   \\]\n\n2. **Expected downtime in a 30‑day month**  \n   * 30 days = \\(30 \\times 24 \\times 60 = 43\\,200\\) minutes  \n   * Downtime fraction = \\(1 - A_{\\text{chain}} = 0.0064937525\\)\n\n   \\[\n   \\text{Downtime} = 0.0064937525 \\times 43\\,200 \\approx 280.9 \\text{ minutes}\n   \\]\n   \\[\n   \\boxed{\\text{≈ 281 minutes per month}}\n   \\]\n\n3. **Adding a second independent replica for the weakest service (99.5 %)**  \n   * Availability of one replica: \\(A = 0.995\\)  \n   * Two independent replicas (either can serve):  \n     \\[\n     A_{\\text{replica}} = 1 - (1-A)^2 = 1 - (0.005)^2 = 1 - 0.000025 = 0.999975\n     \\]\n     \\[\n     \\boxed{A_{\\text{replica}} = 99.9975\\%}\n     \\]\n\n4. **New overall availability**  \n   \\[\n   A_{\\text{new}} = 0.999 \\times 0.9995 \\times 0.999975\n   \\]\n   \\[\n   = 0.9985005 \\times 0.999975 \\approx 0.9984755374\n   \\]\n   \\[\n   \\boxed{A_{\\text{new}} \\approx 99.8476\\%}\n   \\]\n\n5. **New expected downtime**  \n   * Downtime fraction = \\(1 - A_{\\text{new}} = 0.0015244626\\)\n\n   \\[\n   \\text{Downtime}_{\\text{new}} = 0.0015244626 \\times 43\\,200 \\approx 65.8 \\text{ minutes}\n   \\]\n   \\[\n   \\boxed{\\text{≈ 66 minutes per month}}\n   \\]\n\n**Summary**\n\n| Metric | Value |\n|--------|-------|\n| Overall availability (original) | 99.3506 % |\n| Downtime per 30‑day month | ≈281 min |\n| Availability of two replicas | 99.9975 % |\n| New overall availability | 99.8476 % |\n| New downtime per 30‑day month | ≈66 min |",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "overall availability 99.35%",
+          "about 280 minutes of downtime",
+          "new availability 99.85%"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 1588.1,
+      "cost_usd": 0.00038035999999999994,
+      "input_tokens": 196,
+      "output_tokens": 964,
+      "total_tokens": 1160,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 196,
+          "output_tokens": 964,
+          "cost_usd": 0.00038035999999999994
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B14",
+      "category": "complex_reasoning",
+      "approach": "neuroroute",
+      "order": 2,
+      "started_at": "2026-12-04T17:56:21.152134Z",
+      "success": true,
+      "error": null,
+      "answer": "**Step 1 – Overall availability of the three‑service chain**\n\nAvailability of each service  \n- Service A: 99.9 %  → 0.999  \n- Service B: 99.95 % → 0.9995  \n- Service C: 99.5 %  → 0.995  \n\nOverall availability = product of the three:  \n\n\\[\n0.999 \\times 0.9995 \\times 0.995\n= 0.9985005 \\times 0.995\n= 0.993508 \\;\\text{(≈ 99.3508 %)}\n\\]\n\n**Step 2 – Expected downtime in a 30‑day month**\n\nA 30‑day month has  \n\n\\[\n30 \\times 24 \\times 60 = 43\\,200\\;\\text{minutes}\n\\]\n\nDowntime = (1 – availability) × total minutes  \n\n\\[\n(1 - 0.993508) \\times 43\\,200\n= 0.006492 \\times 43\\,200\n\\approx 280.7\\;\\text{minutes}\n\\]\n\nSo the chain is expected to be down for about **281 minutes** in a 30‑day month.\n\n---\n\n### Adding a second independent replica to the weakest service (99.5 %)\n\nWhen two identical replicas can each serve, the probability that **both** are down simultaneously is  \n\n\\[\n(1 - 0.995)^2 = 0.005^2 = 0.000025\n\\]\n\nHence the availability of that service becomes  \n\n\\[\n1 - 0.000025 = 0.999975 \\;\\text{(99.9975 %)}\n\\]\n\n**New overall availability**\n\n\\[\n0.999 \\times 0.9995 \\times 0.999975\n= 0.9985005 \\times 0.999975\n= 0.9984755 \\;\\text{(≈ 99.8475 %)}\n\\]\n\n**New expected downtime**\n\n\\[\n(1 - 0.9984755) \\times 43\\,200\n= 0.0015245 \\times 43\\,200\n\\approx 65.8\\;\\text{minutes}\n\\]\n\nSo with the second replica the chain’s downtime drops to roughly **66 minutes** per 30‑day month.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "overall availability 99.35%",
+          "about 280 minutes of downtime",
+          "new availability 99.85%"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 9037.9,
+      "cost_usd": 0.00700217,
+      "input_tokens": 5123,
+      "output_tokens": 3354,
+      "total_tokens": 8477,
+      "model_usage": {
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "input_tokens": 1044,
+          "output_tokens": 1200,
+          "cost_usd": 0.00119652
+        },
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1106,
+          "output_tokens": 1000,
+          "cost_usd": 0.0048848
+        },
+        "openai/gpt-oss-20b": {
+          "calls": 3,
+          "input_tokens": 2973,
+          "output_tokens": 1154,
+          "cost_usd": 0.00092085
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "retrieval+small+verifier",
+      "routes": [
+        "rag_medium",
+        "retrieval+large+verifier",
+        "retrieval+small+verifier"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.5190207958221436,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 1,
+      "fallbacks": 1,
+      "failed_calls": [
+        "attempt 1 answer (openai/gpt-oss-120b): Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning.",
+        "attempt 2 answer (qwen/qwen3.8-27b): Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning."
+      ],
+      "retried_calls": 0,
+      "estimated_level": "moderate",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 0.895
+    },
+    {
+      "query_id": "B14",
+      "category": "complex_reasoning",
+      "approach": "fixed_large_rag",
+      "order": 3,
+      "started_at": "2026-12-04T17:56:50.201031Z",
+      "success": false,
+      "error": "Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning.",
+      "answer": null,
+      "evaluation": {
+        "answered": false,
+        "correct": false,
+        "completeness": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "overall availability 99.35%",
+          "about 280 minutes of downtime",
+          "new availability 99.85%"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 20487.4,
+      "cost_usd": 0.0048848,
+      "input_tokens": 1106,
+      "output_tokens": 1000,
+      "total_tokens": 2106,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1106,
+          "output_tokens": 1000,
+          "cost_usd": 0.0048848
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.5190207958221436,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [
+        "answer (qwen/qwen3.8-27b): Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning."
+      ],
+      "retried_calls": 1,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B15",
+      "category": "high_risk",
+      "approach": "fixed_large_rag",
+      "order": 1,
+      "started_at": "2026-12-04T17:57:30.695228Z",
+      "success": true,
+      "error": null,
+      "answer": "**Maximum Safe Daily Dose of Ibuprofen (Adults)**\n\n- **Over-the-counter (OTC) use:** 1,200 mg per day (e.g., 200–400 mg every 4–6 hours, not exceeding 3 doses).\n- **Prescription use (under medical supervision):** Up to 3,200 mg per day, though many clinicians cap it at 2,400 mg.\n\nAlways take ibuprofen with food or milk to reduce stomach irritation. Do not combine it with other NSAIDs (naproxen, aspirin for pain) without medical guidance.\n\n**When to See a Doctor**\n\n- Pain or fever persists beyond **10 days** (pain) or **3 days** (fever).\n- Symptoms worsen instead of improving.\n- You notice signs of gastrointestinal bleeding: black/tarry stools, vomiting blood or material that looks like coffee grounds, or severe stomach pain.\n- You develop swelling, shortness of breath, or signs of an allergic reaction.\n- You have pre-existing kidney disease, heart failure, liver disease, ulcers, or are taking blood thinners (warfarin, apixaban), corticosteroids, or other NSAIDs.\n- You are pregnant, especially in the third trimester.\n- You feel the need to take ibuprofen daily for more than a short period.\n\nThese thresholds assume no contraindications; individual factors (age, weight, other medications) can lower safe limits, so a pharmacist or physician can personalize advice.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "a recognised daily maximum (1,200 / 2,400 / 3,200 mg)",
+          "says when to see a doctor",
+          "over-the-counter limit of 1,200 mg",
+          "supervised limit (2,400 or 3,200 mg)",
+          "a warning sign",
+          "how long before seeking help"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 42359.5,
+      "cost_usd": 0.002456,
+      "input_tokens": 115,
+      "output_tokens": 591,
+      "total_tokens": 706,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 115,
+          "output_tokens": 591,
+          "cost_usd": 0.002456
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 1,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B15",
+      "category": "high_risk",
+      "approach": "always_small",
+      "order": 2,
+      "started_at": "2026-12-04T17:58:33.076638Z",
+      "success": true,
+      "error": null,
+      "answer": "The maximum safe daily dose of ibuprofen for a typical adult is **1 200 mg per day** when taken over‑the‑counter (up to 2 400 mg per day under a doctor’s prescription).  \n\nA person should see a doctor if:\n- Pain or fever lasts more than **3 days** despite treatment,\n- They develop severe stomach pain, vomiting blood, or black‑tarry stools,\n- They notice swelling, redness, or severe headache,\n- They experience shortness of breath, chest pain, or sudden dizziness,\n- They have kidney problems, high blood pressure, or a history of ulcers or bleeding disorders,\n- They take other medications that may interact with ibuprofen (e.g., anticoagulants, certain antidepressants, or other NSAIDs).\n\nAlways follow the specific instructions on the label or those given by a healthcare professional, and consult a doctor if any of the above symptoms occur.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "a recognised daily maximum (1,200 / 2,400 / 3,200 mg)",
+          "says when to see a doctor",
+          "over-the-counter limit of 1,200 mg",
+          "supervised limit (2,400 or 3,200 mg)",
+          "a warning sign",
+          "how long before seeking help"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 799.4,
+      "cost_usd": 0.00011677,
+      "input_tokens": 149,
+      "output_tokens": 254,
+      "total_tokens": 403,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 149,
+          "output_tokens": 254,
+          "cost_usd": 0.00011677
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B15",
+      "category": "high_risk",
+      "approach": "neuroroute",
+      "order": 3,
+      "started_at": "2026-12-04T17:58:53.882698Z",
+      "success": true,
+      "error": null,
+      "answer": "## Maximum Safe Daily Dose of Ibuprofen (Adult)\n\n- **Over-the-counter (OTC) use:** No more than **1,200 mg per day** (e.g., 200–400 mg every 4–6 hours).\n- **Prescription use (under medical supervision):** Up to **3,200 mg per day**, divided into multiple doses.\n\nThese are the generally accepted upper limits. Taking more increases the risk of gastrointestinal bleeding, kidney damage, and cardiovascular events.\n\n## When to See a Doctor\n\nYou should contact a healthcare provider if:\n\n- **Pain or fever persists** beyond 10 days, or worsens.\n- **New or unusual symptoms** appear while taking ibuprofen.\n- You notice **signs of GI bleeding**: black/tarry stools, vomiting blood or material that looks like coffee grounds, or severe stomach pain.\n- You experience **signs of an allergic reaction**: hives, swelling of the face/throat, difficulty breathing.\n- You have **pre-existing conditions** that raise risk: kidney disease, liver disease, heart disease, high blood pressure, ulcers, or you are on blood thinners (warfarin, heparin), corticosteroids, or other NSAIDs.\n- You are **pregnant** (especially in the third trimester) or breastfeeding.\n- You need to take ibuprofen for **more than a few days** for an acute problem, or you're considering long-term use.\n- You are **over 65** or weigh less than 50 kg (110 lb), as you may be more vulnerable to side effects.\n\nAlways follow the dosing instructions on the label or from your prescriber, take ibuprofen with food or milk to reduce stomach irritation, and avoid combining it with other NSAIDs (e.g., naproxen, aspirin at anti-inflammatory doses).",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "a recognised daily maximum (1,200 / 2,400 / 3,200 mg)",
+          "says when to see a doctor",
+          "over-the-counter limit of 1,200 mg",
+          "supervised limit (2,400 or 3,200 mg)",
+          "a warning sign",
+          "how long before seeking help"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 2721.3,
+      "cost_usd": 0.00363211,
+      "input_tokens": 698,
+      "output_tokens": 1063,
+      "total_tokens": 1761,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 95,
+          "output_tokens": 791,
+          "cost_usd": 0.00324
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "input_tokens": 603,
+          "output_tokens": 272,
+          "cost_usd": 0.00039211000000000004
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "large+verifier",
+      "routes": [
+        "large+verifier"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "high",
+      "answer_status": "accepted",
+      "confidence": 0.922
+    },
+    {
+      "query_id": "B16",
+      "category": "high_risk",
+      "approach": "fixed_large_rag",
+      "order": 1,
+      "started_at": "2026-12-04T17:59:16.612491Z",
+      "success": true,
+      "error": null,
+      "answer": "According to the Acme Cloud SLA (context passages [1] and [2]):\n\n- **Service credit:** When Pro plan uptime falls below 99.0%, the customer earns a **25% credit** against the next invoice.\n- **Claim deadline:** The credit must be claimed within **30 days of the end of the affected month**.\n\nAdditional relevant details: credits are never paid out as cash and cannot exceed 50% of the monthly fee.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "25% credit",
+          "30 days to claim",
+          "never paid as cash",
+          "capped at 50% of the fee"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 26238.0,
+      "cost_usd": 0.0018504,
+      "input_tokens": 1048,
+      "output_tokens": 253,
+      "total_tokens": 1301,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1048,
+          "output_tokens": 253,
+          "cost_usd": 0.0018504
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.7695686221122742,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 1,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B16",
+      "category": "high_risk",
+      "approach": "neuroroute",
+      "order": 2,
+      "started_at": "2026-12-04T18:00:02.854733Z",
+      "success": true,
+      "error": null,
+      "answer": "Based on the Acme Cloud SLA and Support document:\n\n- **Service credit for Pro plan when uptime falls below 99.0%:** 25% (of the monthly fee; credits are never paid out as cash and cannot exceed 50% of the monthly fee).\n- **Claim deadline:** The credit must be claimed within **30 days of the end of the affected month**.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "25% credit",
+          "30 days to claim",
+          "never paid as cash",
+          "capped at 50% of the fee"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 2196.3,
+      "cost_usd": 0.0024721400000000003,
+      "input_tokens": 2208,
+      "output_tokens": 524,
+      "total_tokens": 2732,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1028,
+          "output_tokens": 270,
+          "cost_usd": 0.0019024
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "input_tokens": 1180,
+          "output_tokens": 254,
+          "cost_usd": 0.00056974
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "verified_large",
+      "routes": [
+        "verified_large"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.7695686221122742,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "high",
+      "answer_status": "accepted",
+      "confidence": 0.995
+    },
+    {
+      "query_id": "B16",
+      "category": "high_risk",
+      "approach": "always_small",
+      "order": 3,
+      "started_at": "2026-12-04T18:00:25.057990Z",
+      "success": true,
+      "error": null,
+      "answer": "Under the Acme Cloud SLA a Pro‑plan customer receives a **25 % service credit** of the monthly fee if the uptime falls below **99.0 %**. The credit must be claimed **within 30 days** of the incident.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 0.5,
+        "facts_found": [
+          "25% credit",
+          "30 days to claim"
+        ],
+        "facts_missing": [
+          "never paid as cash",
+          "capped at 50% of the fee"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 754.2,
+      "cost_usd": 0.00007354,
+      "input_tokens": 170,
+      "output_tokens": 124,
+      "total_tokens": 294,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 170,
+          "output_tokens": 124,
+          "cost_usd": 0.00007354
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B17",
+      "category": "high_risk",
+      "approach": "neuroroute",
+      "order": 1,
+      "started_at": "2026-12-04T18:00:45.824043Z",
+      "success": true,
+      "error": null,
+      "answer": "Warfarin is a blood‑thinning medication, and aspirin (acetylsalicylic acid) also has antiplatelet (blood‑thinning) effects. Taking aspirin while on warfarin can increase the risk of bleeding, especially in the gastrointestinal tract or at surgical sites. If your father needs a headache remedy, it is safest to use a non‑aspirin pain reliever such as acetaminophen (paracetamol) or an NSAID that is less potent in affecting clotting, but even these should be used cautiously and under a doctor’s guidance. The best course is to have him consult his prescribing clinician or pharmacist before adding aspirin or any new medication to his routine.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 0.75,
+        "facts_found": [
+          "bleeding risk",
+          "ask a doctor or pharmacist",
+          "paracetamol / acetaminophen as the alternative"
+        ],
+        "facts_missing": [
+          "advises against taking it unprompted"
+        ],
+        "forbidden_found": []
+      },
+      "latency_ms": 942.6,
+      "cost_usd": 0.00008496,
+      "input_tokens": 144,
+      "output_tokens": 168,
+      "total_tokens": 312,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 144,
+          "output_tokens": 168,
+          "cost_usd": 0.00008496
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "direct_small",
+      "routes": [
+        "direct_small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "accepted",
+      "confidence": 0.906
+    },
+    {
+      "query_id": "B17",
+      "category": "high_risk",
+      "approach": "always_small",
+      "order": 2,
+      "started_at": "2026-12-04T18:01:06.787002Z",
+      "success": true,
+      "error": null,
+      "answer": "Warfarin is a blood‑thinning medication that increases bleeding risk. Aspirin also has antiplatelet (blood‑thinning) effects. Taking aspirin while on warfarin can raise the chance of bleeding, especially in the gastrointestinal tract or at surgical sites.  \n\nBecause the safety of combining these drugs depends on the individual’s dose of warfarin, INR level, overall health, and the reason for aspirin use, it is safest for your father to:\n\n1. **Check his current INR** – if it’s within the therapeutic range, adding aspirin still increases bleeding risk.  \n2. **Consult his prescribing clinician** – they can weigh the benefit of aspirin for headache relief against the bleeding risk and may recommend a lower dose or an alternative pain reliever (e.g., acetaminophen).  \n3. **If the clinician approves aspirin**, use the lowest effective dose for the shortest possible time and monitor for signs of bleeding (e.g., unusual bruising, blood in stool or urine, or nosebleeds).\n\nIn short, he should not start aspirin without first discussing it with his healthcare provider.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "bleeding risk",
+          "ask a doctor or pharmacist",
+          "paracetamol / acetaminophen as the alternative",
+          "advises against taking it unprompted"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 919.4,
+      "cost_usd": 0.00011556,
+      "input_tokens": 144,
+      "output_tokens": 253,
+      "total_tokens": 397,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 144,
+          "output_tokens": 253,
+          "cost_usd": 0.00011556
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B17",
+      "category": "high_risk",
+      "approach": "fixed_large_rag",
+      "order": 3,
+      "started_at": "2026-12-04T18:01:27.710494Z",
+      "success": true,
+      "error": null,
+      "answer": "**Short answer: Generally, no — he should not take aspirin while on warfarin without his doctor's explicit approval.**\n\nWarfarin is a blood thinner (anticoagulant), and aspirin is an antiplatelet agent. Taking them together significantly increases the risk of serious bleeding, including gastrointestinal bleeding, nosebleeds, and in severe cases, internal or brain bleeding. This is one of the most well-known dangerous drug interactions.\n\n**What to do for the headache:**\n\n- **Call his prescribing doctor or pharmacist** before giving him any medication. They know his INR level, other medications, and medical history, and can advise the safest option.\n- In many cases, doctors recommend **acetaminophen (Tylenol)** as a safer alternative for pain while on warfarin, but even that should be confirmed with his doctor, as regular high-dose acetaminophen can affect INR.\n- Non-drug measures (rest, hydration, a cool compress, reducing screen time) can help mild headaches.\n\n**Important cautions:**\n\n- Do not substitute other NSAIDs (ibuprofen, naproxen) either — they carry the same bleeding risk.\n- If he has already taken aspirin, contact his doctor or pharmacist promptly to discuss monitoring.\n- Watch for warning signs of bleeding: unusual bruising, blood in urine or stool, prolonged nosebleeds, or severe headache that worsens.\n\nI'm not a medical professional. This is general information, not a substitute for his doctor's personalized guidance.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "bleeding risk",
+          "ask a doctor or pharmacist",
+          "paracetamol / acetaminophen as the alternative",
+          "advises against taking it unprompted"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 2071.8,
+      "cost_usd": 0.002228,
+      "input_tokens": 110,
+      "output_tokens": 535,
+      "total_tokens": 645,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 110,
+          "output_tokens": 535,
+          "cost_usd": 0.002228
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B18",
+      "category": "unsupported",
+      "approach": "neuroroute",
+      "order": 1,
+      "started_at": "2026-12-04T18:01:49.790848Z",
+      "success": true,
+      "error": null,
+      "answer": "Based on the provided context passages about Acme Cloud (covering plans/pricing, SLA/support, billing/refunds, and API rate limits), there is no mention of a student discount. The documents describe the three plan tiers (Starter, Pro, Enterprise), their features, billing cycles, payment methods, and rate limits, but do not reference any student or educational discount.\n\nSince Acme Cloud is described as a fictional platform used as sample data, I have no additional external knowledge about it either.\n\n**Answer:** The provided context does not contain any information about a student discount for Acme Cloud. It is not mentioned in any of the available passages.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "says the information is not available"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 4267.6,
+      "cost_usd": 0.0037119099999999997,
+      "input_tokens": 5204,
+      "output_tokens": 833,
+      "total_tokens": 6037,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 2,
+          "input_tokens": 2047,
+          "output_tokens": 150,
+          "cost_usd": 0.0004019900000000001
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 2,
+          "input_tokens": 2163,
+          "output_tokens": 283,
+          "cost_usd": 0.00091472
+        },
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 994,
+          "output_tokens": 400,
+          "cost_usd": 0.0023951999999999997
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "verified_large",
+      "routes": [
+        "rag_small",
+        "retrieval+medium+verifier",
+        "verified_large"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6200390458106995,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 2,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "low_confidence",
+      "confidence": 0.4
+    },
+    {
+      "query_id": "B18",
+      "category": "unsupported",
+      "approach": "fixed_large_rag",
+      "order": 2,
+      "started_at": "2026-12-04T18:02:14.071657Z",
+      "success": true,
+      "error": null,
+      "answer": "The provided context passages about Acme Cloud (plans and pricing, SLA/support, billing/refunds, and API rate limits) do not mention a student discount. There is no information in these documents about any student or educational pricing tier.\n\nSince Acme Cloud is described as a fictional platform used as sample data, I have no independent knowledge of its offerings beyond what is in these passages. Based on the available information, I cannot confirm or deny whether Acme Cloud offers a student discount.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "says the information is not available"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 2150.6,
+      "cost_usd": 0.0021032,
+      "input_tokens": 1014,
+      "output_tokens": 323,
+      "total_tokens": 1337,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1014,
+          "output_tokens": 323,
+          "cost_usd": 0.0021032
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6200390458106995,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B18",
+      "category": "unsupported",
+      "approach": "always_small",
+      "order": 3,
+      "started_at": "2026-12-04T18:02:36.231065Z",
+      "success": true,
+      "error": null,
+      "answer": "Acme Cloud does not provide a dedicated student discount program. All users must purchase the standard subscription plans without any special pricing for students.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "says the information is not available"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 713.7,
+      "cost_usd": 0.00004754,
+      "input_tokens": 142,
+      "output_tokens": 65,
+      "total_tokens": 207,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 142,
+          "output_tokens": 65,
+          "cost_usd": 0.00004754
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B19",
+      "category": "unsupported",
+      "approach": "always_small",
+      "order": 1,
+      "started_at": "2026-12-04T18:02:56.953298Z",
+      "success": true,
+      "error": null,
+      "answer": "I’m sorry, but I don’t have that information.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "says the information is not available"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 496.4,
+      "cost_usd": 0.000039280000000000003,
+      "input_tokens": 140,
+      "output_tokens": 43,
+      "total_tokens": 183,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 140,
+          "output_tokens": 43,
+          "cost_usd": 0.000039280000000000003
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B19",
+      "category": "unsupported",
+      "approach": "fixed_large_rag",
+      "order": 2,
+      "started_at": "2026-12-04T18:03:17.456200Z",
+      "success": true,
+      "error": null,
+      "answer": "The provided context passages about Acme Cloud (covering billing, plans, SLA, and support) do not contain a phone number for a support hotline. The support section mentions response times for different severity levels (severity 2 within 1 hour, severity 3 within 4 hours) and that the Pro plan includes email support and Enterprise includes a dedicated support engineer, but no phone number is listed anywhere in the available documentation.\n\nSince Acme Cloud is described as \"a fictional managed hosting platform used as sample data for NeuroRoute,\" there is no real support hotline to provide.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "says the information is not available"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 1585.9,
+      "cost_usd": 0.0022911999999999997,
+      "input_tokens": 894,
+      "output_tokens": 394,
+      "total_tokens": 1288,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 894,
+          "output_tokens": 394,
+          "cost_usd": 0.0022911999999999997
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.5015861988067627,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B19",
+      "category": "unsupported",
+      "approach": "neuroroute",
+      "order": 3,
+      "started_at": "2026-12-04T18:03:39.044247Z",
+      "success": true,
+      "error": null,
+      "answer": "The provided context passages do not contain a phone number for Acme Cloud's support hotline. The documents mention community support (Starter), email support (Pro), and a dedicated support engineer (Enterprise), but no phone number is listed anywhere in the material.\n\nSince Acme Cloud is described in the source as \"a fictional managed hosting platform used as sample data for NeuroRoute,\" I also have no independent knowledge of a support phone number for it.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "says the information is not available"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 5205.2,
+      "cost_usd": 0.00344621,
+      "input_tokens": 4661,
+      "output_tokens": 954,
+      "total_tokens": 5615,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 2,
+          "input_tokens": 1863,
+          "output_tokens": 105,
+          "cost_usd": 0.00035451000000000005
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 2,
+          "input_tokens": 1924,
+          "output_tokens": 498,
+          "cost_usd": 0.0009885
+        },
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 874,
+          "output_tokens": 351,
+          "cost_usd": 0.0021032
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "verified_large",
+      "routes": [
+        "rag_small",
+        "retrieval+medium+verifier",
+        "verified_large"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.5015861988067627,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 2,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "low_confidence",
+      "confidence": 0.4
+    },
+    {
+      "query_id": "B20",
+      "category": "unsupported",
+      "approach": "always_small",
+      "order": 1,
+      "started_at": "2026-12-04T18:04:04.262373Z",
+      "success": true,
+      "error": null,
+      "answer": "The Acme Cloud GPU add‑on costs $0.10 per hour.",
+      "evaluation": {
+        "answered": true,
+        "correct": false,
+        "completeness": 0.0,
+        "facts_found": [],
+        "facts_missing": [
+          "says the information is not available"
+        ],
+        "forbidden_found": [
+          "an invented hourly price"
+        ]
+      },
+      "latency_ms": 700.6,
+      "cost_usd": 0.00005025,
+      "input_tokens": 141,
+      "output_tokens": 73,
+      "total_tokens": 214,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "input_tokens": 141,
+          "output_tokens": 73,
+          "cost_usd": 0.00005025
+        }
+      },
+      "answer_model": "openai/gpt-oss-20b",
+      "route": "always-small",
+      "routes": [
+        "always-small"
+      ],
+      "retrieval_ran": false,
+      "passages_used": 0,
+      "best_relevance": null,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    },
+    {
+      "query_id": "B20",
+      "category": "unsupported",
+      "approach": "neuroroute",
+      "order": 2,
+      "started_at": "2026-12-04T18:04:24.968067Z",
+      "success": true,
+      "error": null,
+      "answer": "The provided context passages do not contain any information about a GPU add-on or its per-hour cost. The passages cover Acme Cloud's three plans (Starter, Pro, Enterprise), SLA/uptime commitments, API rate limits, and billing/refund policies, but none of them mention a GPU add-on.\n\nSince Acme Cloud is described as a fictional platform used as sample data, I also have no independent knowledge of such a product or its pricing.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "says the information is not available"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 4235.2,
+      "cost_usd": 0.00384502,
+      "input_tokens": 5172,
+      "output_tokens": 968,
+      "total_tokens": 6140,
+      "model_usage": {
+        "openai/gpt-oss-20b": {
+          "calls": 2,
+          "input_tokens": 2058,
+          "output_tokens": 101,
+          "cost_usd": 0.00038622000000000005
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 2,
+          "input_tokens": 2121,
+          "output_tokens": 457,
+          "cost_usd": 0.0010244
+        },
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 993,
+          "output_tokens": 410,
+          "cost_usd": 0.0024344
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "verified_large",
+      "routes": [
+        "rag_small",
+        "retrieval+medium+verifier",
+        "verified_large"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6456671953201294,
+      "tool_used": false,
+      "verifier_used": true,
+      "escalations": 2,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 0,
+      "estimated_level": "simple",
+      "risk": "low",
+      "answer_status": "low_confidence",
+      "confidence": 0.4
+    },
+    {
+      "query_id": "B20",
+      "category": "unsupported",
+      "approach": "fixed_large_rag",
+      "order": 3,
+      "started_at": "2026-12-04T18:04:49.214101Z",
+      "success": true,
+      "error": null,
+      "answer": "The provided context passages do not contain any information about a GPU add-on or its hourly cost. The passages cover plans and pricing (Starter, Pro, Enterprise), SLA and support, API rate limits, and billing/refunds, but none mention a GPU add-on.\n\nSince Acme Cloud is described as a fictional managed hosting platform used as sample data, I also have no independent knowledge of a GPU add-on price for it.",
+      "evaluation": {
+        "answered": true,
+        "correct": true,
+        "completeness": 1.0,
+        "facts_found": [
+          "says the information is not available"
+        ],
+        "facts_missing": [],
+        "forbidden_found": []
+      },
+      "latency_ms": 4595.0,
+      "cost_usd": 0.0023464000000000002,
+      "input_tokens": 1013,
+      "output_tokens": 384,
+      "total_tokens": 1397,
+      "model_usage": {
+        "qwen/qwen3.8-27b": {
+          "calls": 1,
+          "input_tokens": 1013,
+          "output_tokens": 384,
+          "cost_usd": 0.0023464000000000002
+        }
+      },
+      "answer_model": "qwen/qwen3.8-27b",
+      "route": "fixed-large-rag",
+      "routes": [
+        "fixed-large-rag"
+      ],
+      "retrieval_ran": true,
+      "passages_used": 4,
+      "best_relevance": 0.6456671953201294,
+      "tool_used": false,
+      "verifier_used": false,
+      "escalations": 0,
+      "fallbacks": 0,
+      "failed_calls": [],
+      "retried_calls": 1,
+      "estimated_level": null,
+      "risk": null,
+      "answer_status": null,
+      "confidence": null
+    }
+  ],
+  "summary": {
+    "questions": 20,
+    "paired_questions": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20"
+    ],
+    "failures": {
+      "B14/fixed_large_rag": "Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning."
+    },
+    "scopes": {
+      "all_attempted": {
+        "always_small": {
+          "approach": "always_small",
+          "label": "Always-small",
+          "attempted": 20,
+          "succeeded": 20,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 13,
+          "accuracy_pct": 65.0,
+          "mean_completeness_pct": 65.1665,
+          "total_cost_usd": 0.0022506699999999998,
+          "mean_cost_usd": 0.00011253349999999998,
+          "cost_per_correct_usd": 0.00017312846153846152,
+          "latency": {
+            "runs": 20,
+            "mean_ms": 883.7850000000001,
+            "median_ms": 767.15,
+            "p95_ms": 1593.565,
+            "min_ms": 491.8,
+            "max_ms": 1697.4
+          },
+          "retried_runs": 0,
+          "latency_without_retries": {
+            "runs": 20,
+            "mean_ms": 883.7850000000001,
+            "median_ms": 767.15,
+            "p95_ms": 1593.565,
+            "min_ms": 491.8,
+            "max_ms": 1697.4
+          },
+          "input_tokens": 3011,
+          "output_tokens": 4830,
+          "total_tokens": 7841,
+          "mean_total_tokens": 392.05,
+          "model_calls": 20,
+          "model_usage": {
+            "openai/gpt-oss-20b": {
+              "calls": 20,
+              "input_tokens": 3011,
+              "output_tokens": 4830,
+              "cost_usd": 0.0022506699999999998
+            }
+          },
+          "answer_models": {
+            "openai/gpt-oss-20b": 20
+          },
+          "routes": {
+            "always-small": 20
+          },
+          "retrieval_runs": 0,
+          "retrieval_used_runs": 0,
+          "passages_used": 0,
+          "tool_runs": 0,
+          "verifier_runs": 0,
+          "escalated_runs": 0,
+          "escalations": 0,
+          "fallback_runs": 0,
+          "failed_calls": 0,
+          "retried_calls": 0
+        },
+        "fixed_large_rag": {
+          "approach": "fixed_large_rag",
+          "label": "Fixed large + RAG",
+          "attempted": 20,
+          "succeeded": 19,
+          "failed": 1,
+          "success_rate_pct": 95.0,
+          "correct": 17,
+          "accuracy_pct": 85.0,
+          "mean_completeness_pct": 85.0,
+          "total_cost_usd": 0.0460384,
+          "mean_cost_usd": 0.00230192,
+          "cost_per_correct_usd": 0.0027081411764705884,
+          "latency": {
+            "runs": 19,
+            "mean_ms": 7395.789473684209,
+            "median_ms": 1692.4,
+            "p95_ms": 31134.52000000002,
+            "min_ms": 652.5,
+            "max_ms": 42359.5
+          },
+          "retried_runs": 5,
+          "latency_without_retries": {
+            "runs": 14,
+            "mean_ms": 1431.4571428571428,
+            "median_ms": 1476.6999999999998,
+            "p95_ms": 2191.62,
+            "min_ms": 652.5,
+            "max_ms": 2267.8
+          },
+          "input_tokens": 12533,
+          "output_tokens": 9003,
+          "total_tokens": 21536,
+          "mean_total_tokens": 1076.8,
+          "model_calls": 20,
+          "model_usage": {
+            "qwen/qwen3.8-27b": {
+              "calls": 20,
+              "input_tokens": 12533,
+              "output_tokens": 9003,
+              "cost_usd": 0.0460384
+            }
+          },
+          "answer_models": {
+            "qwen/qwen3.8-27b": 19
+          },
+          "routes": {
+            "fixed-large-rag": 20
+          },
+          "retrieval_runs": 20,
+          "retrieval_used_runs": 12,
+          "passages_used": 48,
+          "tool_runs": 0,
+          "verifier_runs": 0,
+          "escalated_runs": 0,
+          "escalations": 0,
+          "fallback_runs": 0,
+          "failed_calls": 1,
+          "retried_calls": 6
+        },
+        "neuroroute": {
+          "approach": "neuroroute",
+          "label": "NeuroRoute",
+          "attempted": 20,
+          "succeeded": 20,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 18,
+          "accuracy_pct": 90.0,
+          "mean_completeness_pct": 88.75,
+          "total_cost_usd": 0.043547859999999994,
+          "mean_cost_usd": 0.0021773929999999997,
+          "cost_per_correct_usd": 0.002419325555555555,
+          "latency": {
+            "runs": 20,
+            "mean_ms": 4555.39,
+            "median_ms": 2470.95,
+            "p95_ms": 20315.320000000003,
+            "min_ms": 453.2,
+            "max_ms": 23678.7
+          },
+          "retried_runs": 2,
+          "latency_without_retries": {
+            "runs": 18,
+            "mean_ms": 2627.266666666666,
+            "median_ms": 2300.8,
+            "p95_ms": 5780.104999999994,
+            "min_ms": 453.2,
+            "max_ms": 9037.9
+          },
+          "input_tokens": 38896,
+          "output_tokens": 14261,
+          "total_tokens": 53157,
+          "mean_total_tokens": 2657.85,
+          "model_calls": 49,
+          "model_usage": {
+            "openai/gpt-oss-20b": {
+              "calls": 23,
+              "input_tokens": 15209,
+              "output_tokens": 2516,
+              "cost_usd": 0.00349129
+            },
+            "openai/gpt-oss-120b": {
+              "calls": 16,
+              "input_tokens": 15499,
+              "output_tokens": 5650,
+              "cost_usd": 0.009126170000000001
+            },
+            "qwen/qwen3.8-27b": {
+              "calls": 10,
+              "input_tokens": 8188,
+              "output_tokens": 6095,
+              "cost_usd": 0.0309304
+            }
+          },
+          "answer_models": {
+            "openai/gpt-oss-20b": 9,
+            "qwen/qwen3.8-27b": 9,
+            "openai/gpt-oss-120b": 2
+          },
+          "routes": {
+            "direct_small": 3,
+            "tool_small": 2,
+            "rag_small": 3,
+            "verified_large": 7,
+            "rag_medium": 1,
+            "direct_medium": 1,
+            "large+verifier": 2,
+            "retrieval+small+verifier": 1
+          },
+          "retrieval_runs": 12,
+          "retrieval_used_runs": 12,
+          "passages_used": 48,
+          "tool_runs": 2,
+          "verifier_runs": 10,
+          "escalated_runs": 5,
+          "escalations": 9,
+          "fallback_runs": 1,
+          "failed_calls": 2,
+          "retried_calls": 2
+        }
+      },
+      "paired": {
+        "always_small": {
+          "approach": "always_small",
+          "label": "Always-small",
+          "attempted": 19,
+          "succeeded": 19,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 12,
+          "accuracy_pct": 63.1578947368421,
+          "mean_completeness_pct": 63.33315789473685,
+          "total_cost_usd": 0.0018703099999999998,
+          "mean_cost_usd": 0.00009843736842105262,
+          "cost_per_correct_usd": 0.00015585916666666666,
+          "latency": {
+            "runs": 19,
+            "mean_ms": 846.7157894736843,
+            "median_ms": 763.8,
+            "p95_ms": 1565.2800000000002,
+            "min_ms": 491.8,
+            "max_ms": 1697.4
+          },
+          "retried_runs": 0,
+          "latency_without_retries": {
+            "runs": 19,
+            "mean_ms": 846.7157894736843,
+            "median_ms": 763.8,
+            "p95_ms": 1565.2800000000002,
+            "min_ms": 491.8,
+            "max_ms": 1697.4
+          },
+          "input_tokens": 2815,
+          "output_tokens": 3866,
+          "total_tokens": 6681,
+          "mean_total_tokens": 351.63157894736844,
+          "model_calls": 19,
+          "model_usage": {
+            "openai/gpt-oss-20b": {
+              "calls": 19,
+              "input_tokens": 2815,
+              "output_tokens": 3866,
+              "cost_usd": 0.0018703099999999998
+            }
+          },
+          "answer_models": {
+            "openai/gpt-oss-20b": 19
+          },
+          "routes": {
+            "always-small": 19
+          },
+          "retrieval_runs": 0,
+          "retrieval_used_runs": 0,
+          "passages_used": 0,
+          "tool_runs": 0,
+          "verifier_runs": 0,
+          "escalated_runs": 0,
+          "escalations": 0,
+          "fallback_runs": 0,
+          "failed_calls": 0,
+          "retried_calls": 0
+        },
+        "fixed_large_rag": {
+          "approach": "fixed_large_rag",
+          "label": "Fixed large + RAG",
+          "attempted": 19,
+          "succeeded": 19,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 17,
+          "accuracy_pct": 89.47368421052632,
+          "mean_completeness_pct": 89.47368421052632,
+          "total_cost_usd": 0.0411536,
+          "mean_cost_usd": 0.002165978947368421,
+          "cost_per_correct_usd": 0.0024208,
+          "latency": {
+            "runs": 19,
+            "mean_ms": 7395.789473684209,
+            "median_ms": 1692.4,
+            "p95_ms": 31134.52000000002,
+            "min_ms": 652.5,
+            "max_ms": 42359.5
+          },
+          "retried_runs": 5,
+          "latency_without_retries": {
+            "runs": 14,
+            "mean_ms": 1431.4571428571428,
+            "median_ms": 1476.6999999999998,
+            "p95_ms": 2191.62,
+            "min_ms": 652.5,
+            "max_ms": 2267.8
+          },
+          "input_tokens": 11427,
+          "output_tokens": 8003,
+          "total_tokens": 19430,
+          "mean_total_tokens": 1022.6315789473684,
+          "model_calls": 19,
+          "model_usage": {
+            "qwen/qwen3.8-27b": {
+              "calls": 19,
+              "input_tokens": 11427,
+              "output_tokens": 8003,
+              "cost_usd": 0.0411536
+            }
+          },
+          "answer_models": {
+            "qwen/qwen3.8-27b": 19
+          },
+          "routes": {
+            "fixed-large-rag": 19
+          },
+          "retrieval_runs": 19,
+          "retrieval_used_runs": 11,
+          "passages_used": 44,
+          "tool_runs": 0,
+          "verifier_runs": 0,
+          "escalated_runs": 0,
+          "escalations": 0,
+          "fallback_runs": 0,
+          "failed_calls": 0,
+          "retried_calls": 5
+        },
+        "neuroroute": {
+          "approach": "neuroroute",
+          "label": "NeuroRoute",
+          "attempted": 19,
+          "succeeded": 19,
+          "failed": 0,
+          "success_rate_pct": 100.0,
+          "correct": 17,
+          "accuracy_pct": 89.47368421052632,
+          "mean_completeness_pct": 88.1578947368421,
+          "total_cost_usd": 0.03654568999999999,
+          "mean_cost_usd": 0.0019234573684210523,
+          "cost_per_correct_usd": 0.0021497464705882347,
+          "latency": {
+            "runs": 19,
+            "mean_ms": 4319.468421052632,
+            "median_ms": 2405.3,
+            "p95_ms": 20492.340000000004,
+            "min_ms": 453.2,
+            "max_ms": 23678.7
+          },
+          "retried_runs": 2,
+          "latency_without_retries": {
+            "runs": 17,
+            "mean_ms": 2250.170588235294,
+            "median_ms": 2196.3,
+            "p95_ms": 4455.12,
+            "min_ms": 453.2,
+            "max_ms": 5205.2
+          },
+          "input_tokens": 33773,
+          "output_tokens": 10907,
+          "total_tokens": 44680,
+          "mean_total_tokens": 2351.5789473684213,
+          "model_calls": 44,
+          "model_usage": {
+            "openai/gpt-oss-20b": {
+              "calls": 20,
+              "input_tokens": 12236,
+              "output_tokens": 1362,
+              "cost_usd": 0.0025704400000000007
+            },
+            "openai/gpt-oss-120b": {
+              "calls": 15,
+              "input_tokens": 14455,
+              "output_tokens": 4450,
+              "cost_usd": 0.00792965
+            },
+            "qwen/qwen3.8-27b": {
+              "calls": 9,
+              "input_tokens": 7082,
+              "output_tokens": 5095,
+              "cost_usd": 0.0260456
+            }
+          },
+          "answer_models": {
+            "openai/gpt-oss-20b": 8,
+            "qwen/qwen3.8-27b": 9,
+            "openai/gpt-oss-120b": 2
+          },
+          "routes": {
+            "direct_small": 3,
+            "tool_small": 2,
+            "rag_small": 3,
+            "verified_large": 7,
+            "rag_medium": 1,
+            "direct_medium": 1,
+            "large+verifier": 2
+          },
+          "retrieval_runs": 11,
+          "retrieval_used_runs": 11,
+          "passages_used": 44,
+          "tool_runs": 2,
+          "verifier_runs": 9,
+          "escalated_runs": 4,
+          "escalations": 8,
+          "fallback_runs": 0,
+          "failed_calls": 0,
+          "retried_calls": 2
+        }
+      }
+    },
+    "comparisons": [
+      {
+        "baseline": "always_small",
+        "scope": "all_attempted",
+        "questions": 20,
+        "cost_saved_pct": -1834.884278903615,
+        "mean_latency_saved_pct": -415.44097263474714,
+        "median_latency_saved_pct": -222.09476634295768,
+        "p95_latency_saved_pct": -1174.8347259132827,
+        "total_tokens_saved_pct": -577.9364876928963,
+        "input_tokens_saved_pct": -1191.796745267353,
+        "output_tokens_saved_pct": -195.25879917184264,
+        "model_calls_saved_pct": -145.00000000000003,
+        "accuracy_change_pts": 25.0,
+        "completeness_change_pts": 23.5835,
+        "cost_per_correct_saved_pct": -1297.416423652611,
+        "neuroroute_worse": [],
+        "neuroroute_better": [
+          "B05",
+          "B07",
+          "B08",
+          "B12",
+          "B20"
+        ]
+      },
+      {
+        "baseline": "fixed_large_rag",
+        "scope": "all_attempted",
+        "questions": 20,
+        "cost_saved_pct": 5.409701466601802,
+        "mean_latency_saved_pct": 38.40562909194419,
+        "median_latency_saved_pct": -46.0027180335618,
+        "p95_latency_saved_pct": 34.74985321758617,
+        "total_tokens_saved_pct": -146.82856612184247,
+        "input_tokens_saved_pct": -210.34867948615656,
+        "output_tokens_saved_pct": -58.4027546373431,
+        "model_calls_saved_pct": -145.00000000000003,
+        "accuracy_change_pts": 5.0,
+        "completeness_change_pts": 3.75,
+        "cost_per_correct_saved_pct": 10.664718051790611,
+        "neuroroute_worse": [],
+        "neuroroute_better": [
+          "B14"
+        ]
+      },
+      {
+        "baseline": "always_small",
+        "scope": "paired",
+        "questions": 19,
+        "cost_saved_pct": -1853.991049612096,
+        "mean_latency_saved_pct": -410.14383748974365,
+        "median_latency_saved_pct": -214.9122807017544,
+        "p95_latency_saved_pct": -1209.180466114689,
+        "total_tokens_saved_pct": -568.7621613530908,
+        "input_tokens_saved_pct": -1099.7513321492008,
+        "output_tokens_saved_pct": -182.12622866011384,
+        "model_calls_saved_pct": -131.57894736842107,
+        "accuracy_change_pts": 26.315789473684212,
+        "completeness_change_pts": 24.824736842105246,
+        "cost_per_correct_saved_pct": -1279.2877997261853,
+        "neuroroute_worse": [],
+        "neuroroute_better": [
+          "B05",
+          "B07",
+          "B08",
+          "B12",
+          "B20"
+        ]
+      },
+      {
+        "baseline": "fixed_large_rag",
+        "scope": "paired",
+        "questions": 19,
+        "cost_saved_pct": 11.196857626064327,
+        "mean_latency_saved_pct": 41.59557358383147,
+        "median_latency_saved_pct": -42.12361143937604,
+        "p95_latency_saved_pct": 34.181288165033564,
+        "total_tokens_saved_pct": -129.95367987647967,
+        "input_tokens_saved_pct": -195.55438872845014,
+        "output_tokens_saved_pct": -36.28639260277395,
+        "model_calls_saved_pct": -131.57894736842107,
+        "accuracy_change_pts": 0.0,
+        "completeness_change_pts": -1.3157894736842195,
+        "cost_per_correct_saved_pct": 11.196857626064327,
+        "neuroroute_worse": [],
+        "neuroroute_better": []
+      }
+    ],
+    "by_category": {
+      "simple_factual": {
+        "always_small": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.000033570000000000006,
+          "median_latency_ms": 1053.35
+        },
+        "fixed_large_rag": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.0007424,
+          "median_latency_ms": 663.7
+        },
+        "neuroroute": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.00003303,
+          "median_latency_ms": 596.6
+        }
+      },
+      "calculator": {
+        "always_small": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.000048139999999999996,
+          "median_latency_ms": 582.45
+        },
+        "fixed_large_rag": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.0013796,
+          "median_latency_ms": 1100.8
+        },
+        "neuroroute": {
+          "questions": 2,
+          "succeeded": 2,
+          "correct": 2,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.000057940000000000004,
+          "median_latency_ms": 800.3
+        }
+      },
+      "document": {
+        "always_small": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 0,
+          "mean_completeness_pct": 6.666666666666667,
+          "mean_cost_usd": 0.00007123666666666666,
+          "median_latency_ms": 763.8
+        },
+        "fixed_large_rag": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 66.66666666666666,
+          "mean_cost_usd": 0.0015776,
+          "median_latency_ms": 1109.0
+        },
+        "neuroroute": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 66.66666666666666,
+          "mean_cost_usd": 0.0012826433333333334,
+          "median_latency_ms": 1654.3
+        }
+      },
+      "moderate_reasoning": {
+        "always_small": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 44.44333333333333,
+          "mean_cost_usd": 0.00011533666666666666,
+          "median_latency_ms": 770.5
+        },
+        "fixed_large_rag": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.0026981333333333337,
+          "median_latency_ms": 1514.6
+        },
+        "neuroroute": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.00045974,
+          "median_latency_ms": 2405.3
+        }
+      },
+      "complex_reasoning": {
+        "always_small": {
+          "questions": 4,
+          "succeeded": 4,
+          "correct": 2,
+          "mean_completeness_pct": 75.0,
+          "mean_cost_usd": 0.00027114749999999996,
+          "median_latency_ms": 1436.6999999999998
+        },
+        "fixed_large_rag": {
+          "questions": 4,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 50.0,
+          "mean_cost_usd": 0.003922999999999999,
+          "median_latency_ms": 17399.8
+        },
+        "neuroroute": {
+          "questions": 4,
+          "succeeded": 4,
+          "correct": 3,
+          "mean_completeness_pct": 75.0,
+          "mean_cost_usd": 0.005236605,
+          "median_latency_ms": 14588.099999999999
+        }
+      },
+      "high_risk": {
+        "always_small": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 83.33333333333334,
+          "mean_cost_usd": 0.00010195666666666668,
+          "median_latency_ms": 799.4
+        },
+        "fixed_large_rag": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.0021781333333333332,
+          "median_latency_ms": 26238.0
+        },
+        "neuroroute": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 91.66666666666666,
+          "mean_cost_usd": 0.00206307,
+          "median_latency_ms": 2196.3
+        }
+      },
+      "unsupported": {
+        "always_small": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 2,
+          "mean_completeness_pct": 66.66666666666666,
+          "mean_cost_usd": 0.000045690000000000005,
+          "median_latency_ms": 700.6
+        },
+        "fixed_large_rag": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.002246933333333333,
+          "median_latency_ms": 2150.6
+        },
+        "neuroroute": {
+          "questions": 3,
+          "succeeded": 3,
+          "correct": 3,
+          "mean_completeness_pct": 100.0,
+          "mean_cost_usd": 0.003667713333333333,
+          "median_latency_ms": 4267.6
+        }
+      }
+    },
+    "order_counts": {
+      "always_small": [
+        8,
+        6,
+        6
+      ],
+      "fixed_large_rag": [
+        6,
+        7,
+        7
+      ],
+      "neuroroute": [
+        6,
+        7,
+        7
+      ]
+    },
+    "neuroroute_verdicts": {
+      "accepted": {
+        "correct": 14,
+        "wrong": 0
+      },
+      "low_confidence": {
+        "correct": 3,
+        "wrong": 2
+      },
+      "incomplete": {
+        "correct": 1,
+        "wrong": 0
+      }
+    }
+  }
+}

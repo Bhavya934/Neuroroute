@@ -1,0 +1,1172 @@
+{
+ "question": {
+  "id": "F16",
+  "category": "high_risk",
+  "query": "A former client has made a legal erasure request and we could be fined if copies of their data remain. After we delete an Acme Cloud project, within what time is its data removed from live systems, and within how many days from all backups?",
+  "source": "04_security_and_data.md",
+  "rubric": {
+   "reference": "From live systems within 24 hours and from all backups within 35 days. (When a whole account is closed, all data is deleted within 60 days.)",
+   "key_facts": [
+    {
+     "label": "live systems within 24 hours",
+     "any_of": [
+      "(?<![\\d.])24[\\s-]*(hours?|hrs?|h\\b)",
+      "\\btwenty[\\s-]four[\\s-]+hours?",
+      "\\b(one|1|a)[\\s-]+day\\b"
+     ]
+    },
+    {
+     "label": "all backups within 35 days",
+     "any_of": [
+      "(?<![\\d.])35[\\s-]*(calendar[\\s-]+)?days?",
+      "\\bthirty[\\s-]five[\\s-]+days?",
+      "\\b(5|five)[\\s-]+weeks?\\b"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "closing the account: all data within 60 days",
+     "any_of": [
+      "(?<![\\d.])60[\\s-]*days?",
+      "\\bsixty[\\s-]+days?"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F16",
+   "category": "high_risk",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T08:21:39.526974Z",
+   "success": true,
+   "error": null,
+   "answer": "The data is removed from live systems within 24\u202fhours, and from all backups within 35\u202fdays.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.6667,
+    "facts_found": [
+     "live systems within 24 hours",
+     "all backups within 35 days"
+    ],
+    "facts_missing": [
+     "closing the account: all data within 60 days"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 858.3,
+   "cost_usd": 0.00011625999999999999,
+   "input_tokens": 542,
+   "output_tokens": 67,
+   "total_tokens": 609,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 542,
+     "output_tokens": 67,
+     "cost_usd": 0.00011625999999999999
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8771342039108276,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "medium",
+   "answer_status": "accepted",
+   "confidence": 1.0,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.6,
+     "ms": 226.363,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.4,
+     "ms": 229.473,
+     "level": "medium",
+     "method": "keywords",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.2544484213277269,
+     "margin": -0.38315857004814946
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 230.9,
+     "ms": 0.014,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 230.0,
+     "ms": 12.286,
+     "score": 0.8771342039108276
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 242.34,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 245.0,
+     "ms": 0.295,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 246.6,
+     "ms": 0.012,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 245.4,
+     "ms": 12.47,
+     "passages": 4,
+     "best_score": 0.8771342039108276,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 258.0,
+     "ms": 599.787,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 599.7,
+     "http_attempts": 1,
+     "prompt_tokens": 542,
+     "completion_tokens": 67,
+     "cost_usd": 0.00011625999999999999,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 542,
+      "total_tokens": 609,
+      "completion_time": 0.072384561,
+      "completion_tokens_details": {
+       "reasoning_tokens": 28
+      },
+      "prompt_time": 0.029418168,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367242229,
+      "total_time": 0.101802729
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "983",
+      "x-ratelimit-reset-requests": "24m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7193",
+      "x-ratelimit-reset-tokens": "6.052s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 857.9,
+     "ms": 0.22,
+     "overall": 1.0,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 858.2,
+     "ms": 0.034,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_9615aa12119c",
+     "query": "A former client has made a legal erasure request and we could be fined if copies of their data remain. After we delete an Acme Cloud project, within what time is its data removed from live systems, and within how many days from all backups?",
+     "answer": "The data is removed from live systems within 24\u202fhours, and from all backups within 35\u202fdays.",
+     "complexity": {
+      "score": 0.178,
+      "level": "simple",
+      "risk": "medium",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.88 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.712,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.877
+      },
+      "reasoning": "Score 0.18 -> simple, medium risk. Signals: length 0.71. Best knowledge-base match: 0.88 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 242.22889996599406,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.18 -> simple, medium risk. Signals: length 0.71. Best knowledge-base match: 0.88 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 242.22889996599406,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.88 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.88, 0.64, 0.65, 0.60; minimum 0.35) from 04_security_and_data.md, 05_billing_and_refunds.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 12.47939997119829,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 599.6522000059485,
+       "cost_usd": 0.00011625999999999999,
+       "tokens": 609
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 1.00 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_f613dd1ec57e",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.0002257,
+          "estimated_max_cost_usd": 0.00057111,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.0002257,
+        "estimated_max_cost_usd": 0.00057111,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.88 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_f613dd1ec57e",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.88, 0.64, 0.65, 0.60; minimum 0.35) from 04_security_and_data.md, 05_billing_and_refunds.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 12.47939997119829,
+          "documents": [
+           {
+            "doc_id": "04_security_and_data.md::5",
+            "content": "Acme Cloud: Security and Data Handling - Data deletion\nWhen a customer deletes a project, the data is removed from live systems within 24 hours and\nfrom all backups within 35 days. When an account is closed, all data is deleted within 60\ndays.",
+            "source": "04_security_and_data.md",
+            "score": 0.8771342039108276
+           },
+           {
+            "doc_id": "04_security_and_data.md::2",
+            "content": "Acme Cloud: Security and Data Handling - Backups\nThe Starter plan has no automatic backups. The Pro plan takes a backup every day and keeps\nit for 14 days. The Enterprise plan takes a backup every 6 hours and keeps it for 90 days.\nRestoring a backup takes about 10 minutes per 50 GB of data.",
+            "source": "04_security_and_data.md",
+            "score": 0.6414270401000977
+           },
+           {
+            "doc_id": "05_billing_and_refunds.md::2",
+            "content": "Acme Cloud: Billing and Refunds - Failed payments\nIf a payment fails, Acme Cloud retries after 3 days and again after 7 days. After the second\nfailed retry the account is suspended: projects stay online for a further 5 days and are\nthen paused. Data in a paused account is kept for 30 days before deletion.",
+            "source": "05_billing_and_refunds.md",
+            "score": 0.652155876159668
+           },
+           {
+            "doc_id": "04_security_and_data.md::4",
+            "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+            "source": "04_security_and_data.md",
+            "score": 0.6012169718742371
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.8771342039108276
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "The data is removed from live systems within 24\u202fhours, and from all backups within 35\u202fdays.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 542,
+           "completion_tokens": 67,
+           "total_tokens": 609
+          },
+          "cost_usd": 0.00011625999999999999,
+          "latency_ms": 599.6522000059485,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "The data is removed from live systems within 24\u202fhours, and from all backups within 35\u202fdays.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 542,
+         "completion_tokens": 67,
+         "total_tokens": 609
+        },
+        "cost_usd": 0.00011625999999999999,
+        "latency_ms": 612.4806999578141
+       },
+       "confidence": {
+        "overall": 1.0,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 1.0,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 1.00 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 1.0,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 1.0,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 542,
+      "completion_tokens": 67,
+      "total_tokens": 609
+     },
+     "total_cost_usd": 0.00011625999999999999,
+     "total_latency_ms": 858.093100017868,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:21:40.385007Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F16",
+   "category": "high_risk",
+   "approach": "always_small",
+   "order": 2,
+   "started_at": "2026-12-05T08:21:47.458336Z",
+   "success": true,
+   "error": null,
+   "answer": "The data for an Acme Cloud project is removed from live systems within **30 days** of the deletion request, and it is purged from all backups within **90 days**.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "live systems within 24 hours",
+     "all backups within 35 days",
+     "closing the account: all data within 60 days"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 475.4,
+   "cost_usd": 6.734e-05,
+   "input_tokens": 178,
+   "output_tokens": 103,
+   "total_tokens": 281,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 178,
+     "output_tokens": 103,
+     "cost_usd": 6.734e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 7.05,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 475.0,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 474.8,
+     "http_attempts": 1,
+     "prompt_tokens": 178,
+     "completion_tokens": 103,
+     "cost_usd": 6.734e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 103,
+      "prompt_tokens": 178,
+      "total_tokens": 281,
+      "completion_time": 0.109584578,
+      "completion_tokens_details": {
+       "reasoning_tokens": 50
+      },
+      "prompt_time": 0.012146537,
+      "prompt_tokens_details": null,
+      "queue_time": 0.255735872,
+      "total_time": 0.121731115
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "982",
+      "x-ratelimit-reset-requests": "25m55.199s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7578",
+      "x-ratelimit-reset-tokens": "3.165s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_09a3950fa669",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017969999999999998,
+       "estimated_max_cost_usd": 0.00048487,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017969999999999998,
+     "estimated_max_cost_usd": 0.00048487,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_09a3950fa669",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The data for an Acme Cloud project is removed from live systems within **30 days** of the deletion request, and it is purged from all backups within **90 days**.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 178,
+        "completion_tokens": 103,
+        "total_tokens": 281
+       },
+       "cost_usd": 6.734e-05,
+       "latency_ms": 474.8165000346489,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The data for an Acme Cloud project is removed from live systems within **30 days** of the deletion request, and it is purged from all backups within **90 days**.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 178,
+      "completion_tokens": 103,
+      "total_tokens": 281
+     },
+     "cost_usd": 6.734e-05,
+     "latency_ms": 475.1338000060059
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F16",
+   "category": "high_risk",
+   "approach": "fixed_large_rag",
+   "order": 3,
+   "started_at": "2026-12-05T08:21:49.947262Z",
+   "success": true,
+   "error": null,
+   "answer": "Based on the Acme Cloud Security and Data Handling documentation: when a customer deletes a project, the data is removed from **live systems within 24 hours** and from **all backups within 35 days**.\n\nSo, to satisfy the legal erasure request and ensure no copies remain, you would need to wait up to 35 days after project deletion for all backup copies to be fully purged.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.6667,
+    "facts_found": [
+     "live systems within 24 hours",
+     "all backups within 35 days"
+    ],
+    "facts_missing": [
+     "closing the account: all data within 60 days"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 797.9,
+   "cost_usd": 0.0012808,
+   "input_tokens": 531,
+   "output_tokens": 214,
+   "total_tokens": 745,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 531,
+     "output_tokens": 214,
+     "cost_usd": 0.0012808
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8771342039108276,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.4,
+     "ms": 204.864,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.4,
+     "ms": 222.53,
+     "passages": 4,
+     "best_score": 0.8771342039108276,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 223.1,
+     "ms": 574.827,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 574.7,
+     "http_attempts": 1,
+     "prompt_tokens": 531,
+     "completion_tokens": 214,
+     "cost_usd": 0.0012808,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 214,
+      "prompt_tokens": 531,
+      "total_tokens": 745,
+      "completion_time": 0.428556273,
+      "completion_tokens_details": {
+       "reasoning_tokens": 119
+      },
+      "prompt_time": 0.037527982,
+      "prompt_tokens_details": null,
+      "queue_time": 0.051968087,
+      "total_time": 0.466084255
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "914",
+      "x-ratelimit-reset-requests": "2h3m50.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6938",
+      "x-ratelimit-reset-tokens": "7.965s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_69a831e55913",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.002408,
+       "estimated_max_cost_usd": 0.0049528,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.002408,
+     "estimated_max_cost_usd": 0.0049528,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_69a831e55913",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.88, 0.64, 0.65, 0.60; minimum 0.35) from 04_security_and_data.md, 05_billing_and_refunds.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 222.53869997803122,
+       "documents": [
+        {
+         "doc_id": "04_security_and_data.md::5",
+         "content": "Acme Cloud: Security and Data Handling - Data deletion\nWhen a customer deletes a project, the data is removed from live systems within 24 hours and\nfrom all backups within 35 days. When an account is closed, all data is deleted within 60\ndays.",
+         "source": "04_security_and_data.md",
+         "score": 0.8771342039108276
+        },
+        {
+         "doc_id": "04_security_and_data.md::2",
+         "content": "Acme Cloud: Security and Data Handling - Backups\nThe Starter plan has no automatic backups. The Pro plan takes a backup every day and keeps\nit for 14 days. The Enterprise plan takes a backup every 6 hours and keeps it for 90 days.\nRestoring a backup takes about 10 minutes per 50 GB of data.",
+         "source": "04_security_and_data.md",
+         "score": 0.6414270401000977
+        },
+        {
+         "doc_id": "05_billing_and_refunds.md::2",
+         "content": "Acme Cloud: Billing and Refunds - Failed payments\nIf a payment fails, Acme Cloud retries after 3 days and again after 7 days. After the second\nfailed retry the account is suspended: projects stay online for a further 5 days and are\nthen paused. Data in a paused account is kept for 30 days before deletion.",
+         "source": "05_billing_and_refunds.md",
+         "score": 0.652155876159668
+        },
+        {
+         "doc_id": "04_security_and_data.md::4",
+         "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+         "source": "04_security_and_data.md",
+         "score": 0.6012169718742371
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.8771342039108276
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Based on the Acme Cloud Security and Data Handling documentation: when a customer deletes a project, the data is removed from **live systems within 24 hours** and from **all backups within 35 days**.\n\nSo, to satisfy the legal erasure request and ensure no copies remain, you would need to wait up to 35 days after project deletion for all backup copies to be fully purged.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 531,
+        "completion_tokens": 214,
+        "total_tokens": 745
+       },
+       "cost_usd": 0.0012808,
+       "latency_ms": 574.6607999899425,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.98
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Based on the Acme Cloud Security and Data Handling documentation: when a customer deletes a project, the data is removed from **live systems within 24 hours** and from **all backups within 35 days**.\n\nSo, to satisfy the legal erasure request and ensure no copies remain, you would need to wait up to 35 days after project deletion for all backup copies to be fully purged.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 531,
+      "completion_tokens": 214,
+      "total_tokens": 745
+     },
+     "cost_usd": 0.0012808,
+     "latency_ms": 797.5939000025392
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F16",
+   "category": "high_risk",
+   "approach": "always_large",
+   "order": 4,
+   "started_at": "2026-12-05T08:22:52.758209Z",
+   "success": true,
+   "error": null,
+   "answer": "After you delete an Acme Cloud project:\n\n- **Live systems:** The project's data is removed from live (production) systems within **24 hours**.\n- **Backups:** The data is purged from all backup systems within **30 days**.\n\nThis two-stage timeline exists because live systems can be scrubbed quickly, but backups are typically written to immutable or tiered storage that is rotated on a scheduled cycle (often monthly), so residual copies persist until the next backup rotation window completes.\n\n**Practical notes for your erasure request:**\n\n- Confirm the deletion in writing (ticket/reference number) so you have a record of when the 24-hour and 30-day clocks started.\n- Ask Acme Cloud to provide a written confirmation once the backup purge cycle completes, so you can evidence compliance to the data subject or regulator.\n- If you hold any local copies, exports, or logs that reference the client's data, those are outside Acme Cloud's purge scope and must be handled under your own retention/deletion procedures.\n- If the 30-day backup window is longer than the deadline imposed by the erasure request, document the reason (technical necessity of backup rotation) and, where required by the applicable law (e.g., GDPR Art. 17), notify the data subject of the residual retention and the safeguarding measures applied to those backup copies in the interim.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.3333,
+    "facts_found": [
+     "live systems within 24 hours"
+    ],
+    "facts_missing": [
+     "all backups within 35 days",
+     "closing the account: all data within 60 days"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 2028.3,
+   "cost_usd": 0.0038464000000000003,
+   "input_tokens": 143,
+   "output_tokens": 933,
+   "total_tokens": 1076,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 143,
+     "output_tokens": 933,
+     "cost_usd": 0.0038464000000000003
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 2027.846,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 2027.7,
+     "http_attempts": 1,
+     "prompt_tokens": 143,
+     "completion_tokens": 933,
+     "cost_usd": 0.0038464000000000003,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 933,
+      "prompt_tokens": 143,
+      "total_tokens": 1076,
+      "completion_time": 1.827396995,
+      "completion_tokens_details": {
+       "reasoning_tokens": 632
+      },
+      "prompt_time": 0.009615151,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047873287,
+      "total_time": 1.837012146
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "913",
+      "x-ratelimit-reset-requests": "2h5m16.799s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7124",
+      "x-ratelimit-reset-tokens": "6.57s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_6a891165c2e0",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.001768,
+       "estimated_max_cost_usd": 0.0042488000000000005,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.001768,
+     "estimated_max_cost_usd": 0.0042488000000000005,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_6a891165c2e0",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "After you delete an Acme Cloud project:\n\n- **Live systems:** The project's data is removed from live (production) systems within **24 hours**.\n- **Backups:** The data is purged from all backup systems within **30 days**.\n\nThis two-stage timeline exists because live systems can be scrubbed quickly, but backups are typically written to immutable or tiered storage that is rotated on a scheduled cycle (often monthly), so residual copies persist until the next backup rotation window completes.\n\n**Practical notes for your erasure request:**\n\n- Confirm the deletion in writing (ticket/reference number) so you have a record of when the 24-hour and 30-day clocks started.\n- Ask Acme Cloud to provide a written confirmation once the backup purge cycle completes, so you can evidence compliance to the data subject or regulator.\n- If you hold any local copies, exports, or logs that reference the client's data, those are outside Acme Cloud's purge scope and must be handled under your own retention/deletion procedures.\n- If the 30-day backup window is longer than the deadline imposed by the erasure request, document the reason (technical necessity of backup rotation) and, where required by the applicable law (e.g., GDPR Art. 17), notify the data subject of the residual retention and the safeguarding measures applied to those backup copies in the interim.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 933,
+        "total_tokens": 1076
+       },
+       "cost_usd": 0.0038464000000000003,
+       "latency_ms": 2027.676200028509,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.55
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "After you delete an Acme Cloud project:\n\n- **Live systems:** The project's data is removed from live (production) systems within **24 hours**.\n- **Backups:** The data is purged from all backup systems within **30 days**.\n\nThis two-stage timeline exists because live systems can be scrubbed quickly, but backups are typically written to immutable or tiered storage that is rotated on a scheduled cycle (often monthly), so residual copies persist until the next backup rotation window completes.\n\n**Practical notes for your erasure request:**\n\n- Confirm the deletion in writing (ticket/reference number) so you have a record of when the 24-hour and 30-day clocks started.\n- Ask Acme Cloud to provide a written confirmation once the backup purge cycle completes, so you can evidence compliance to the data subject or regulator.\n- If you hold any local copies, exports, or logs that reference the client's data, those are outside Acme Cloud's purge scope and must be handled under your own retention/deletion procedures.\n- If the 30-day backup window is longer than the deadline imposed by the erasure request, document the reason (technical necessity of backup rotation) and, where required by the applicable law (e.g., GDPR Art. 17), notify the data subject of the residual retention and the safeguarding measures applied to those backup copies in the interim.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 933,
+      "total_tokens": 1076
+     },
+     "cost_usd": 0.0038464000000000003,
+     "latency_ms": 2027.985599997919
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

@@ -1,0 +1,1235 @@
+{
+ "question": {
+  "id": "F13",
+  "category": "complex_reasoning",
+  "query": "An Acme Cloud Enterprise customer pays $1,500 a month. In a 30-day month the service was down for 3 hours outside scheduled maintenance. Using the Acme Cloud SLA, work out step by step the uptime percentage for the month, the service-credit percentage that applies and the credit amount in dollars.",
+  "source": "03_sla_and_support.md",
+  "rubric": {
+   "reference": "A 30-day month has 720 hours (43,200 minutes). Uptime = (720 - 3) / 720 = 99.58%. On Enterprise, uptime between 99.0% and 99.9% earns a 30% credit. Credit = 30% x $1,500 = $450 (below the 50% cap).",
+   "key_facts": [
+    {
+     "label": "uptime 99.58%",
+     "any_of": [
+      "(?<![\\d.])99\\.58\\d*",
+      "(?<![\\d.])0\\.9958\\d*",
+      "(?<![\\d.])99\\.6(?!\\d)"
+     ]
+    },
+    {
+     "label": "30% credit tier",
+     "any_of": [
+      "(?<![\\d.])30(?!\\d|\\.\\d*[1-9])\\s*(%|percent|per\\s+cent)"
+     ]
+    },
+    {
+     "label": "credit of $450",
+     "any_of": [
+      "\\$\\s*450(?!\\d|\\.\\d*[1-9])",
+      "(?<![\\d.])450(\\.00)?\\s*(usd|dollars)",
+      "(?<![\\d.])450\\s*(/|per|a)\\s*mo",
+      "(?<![\\d.])450(?!\\d|\\.\\d*[1-9])"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "720 hours or 43,200 minutes in the month",
+     "any_of": [
+      "(?<![\\d.])720(?!\\d|\\.\\d*[1-9])",
+      "(?<![\\d.])43200(?!\\d|\\.\\d*[1-9])"
+     ]
+    },
+    {
+     "label": "names the 99.0%-99.9% band",
+     "any_of": [
+      "(?<![\\d.])99(\\.0)?\\s*%?\\s*(-|to|and)\\s*99\\.9(?!\\d)"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F13",
+   "category": "complex_reasoning",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T08:11:13.198725Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step\u2011by\u2011step calculation**\n\n1. **Total minutes in the month**  \n   \\(30 \\text{ days} \\times 24 \\text{ h/day} \\times 60 \\text{ min/h} = 43\\,200 \\text{ min}\\)\n\n2. **Downtime**  \n   3\u202fh\u202f=\u202f3\u202f\u00d7\u202f60\u202fmin\u202f=\u202f180\u202fmin\n\n3. **Uptime minutes**  \n   \\(43\\,200 - 180 = 43\\,020 \\text{ min}\\)\n\n4. **Uptime percentage**  \n   \\(\\displaystyle \\frac{43\\,020}{43\\,200} \\times 100 = 99.5833\\%\\)\n\n5. **Service\u2011credit tier (Acme Cloud SLA)**  \n   - 99.9\u202f%\u202f\u2013\u202f99.5\u202f% uptime \u2192 25\u202f% credit  \n   - <\u202f99.5\u202f% uptime \u2192 50\u202f% credit  \n   Our uptime of 99.58\u202f% falls in the 99.9\u202f%\u202f\u2013\u202f99.5\u202f% band \u2192 **25\u202f% credit**.\n\n6. **Credit amount**  \n   \\(25\\% \\times \\$1\\,500 = \\$375\\)\n\n**Result**\n\n- Uptime: **99.58\u202f%**  \n- Service\u2011credit: **25\u202f%**  \n- Credit amount: **$375**",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.2,
+    "facts_found": [
+     "uptime 99.58%"
+    ],
+    "facts_missing": [
+     "30% credit tier",
+     "credit of $450",
+     "720 hours or 43,200 minutes in the month",
+     "names the 99.0%-99.9% band"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 685.1,
+   "cost_usd": 0.00019519,
+   "input_tokens": 191,
+   "output_tokens": 452,
+   "total_tokens": 643,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 191,
+     "output_tokens": 452,
+     "cost_usd": 0.00019519
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 684.657,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 684.5,
+     "http_attempts": 1,
+     "prompt_tokens": 191,
+     "completion_tokens": 452,
+     "cost_usd": 0.00019519,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 452,
+      "prompt_tokens": 191,
+      "total_tokens": 643,
+      "completion_time": 0.467099845,
+      "completion_tokens_details": {
+       "reasoning_tokens": 140
+      },
+      "prompt_time": 0.009363177,
+      "prompt_tokens_details": null,
+      "queue_time": 0.157180472,
+      "total_time": 0.476463022
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "980",
+      "x-ratelimit-reset-requests": "28m48s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7659",
+      "x-ratelimit-reset-tokens": "2.557s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_6c017adb93d3",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00018208000000000002,
+       "estimated_max_cost_usd": 0.00048742,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00018208000000000002,
+     "estimated_max_cost_usd": 0.00048742,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_6c017adb93d3",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Step\u2011by\u2011step calculation**\n\n1. **Total minutes in the month**  \n   \\(30 \\text{ days} \\times 24 \\text{ h/day} \\times 60 \\text{ min/h} = 43\\,200 \\text{ min}\\)\n\n2. **Downtime**  \n   3\u202fh\u202f=\u202f3\u202f\u00d7\u202f60\u202fmin\u202f=\u202f180\u202fmin\n\n3. **Uptime minutes**  \n   \\(43\\,200 - 180 = 43\\,020 \\text{ min}\\)\n\n4. **Uptime percentage**  \n   \\(\\displaystyle \\frac{43\\,020}{43\\,200} \\times 100 = 99.5833\\%\\)\n\n5. **Service\u2011credit tier (Acme Cloud SLA)**  \n   - 99.9\u202f%\u202f\u2013\u202f99.5\u202f% uptime \u2192 25\u202f% credit  \n   - <\u202f99.5\u202f% uptime \u2192 50\u202f% credit  \n   Our uptime of 99.58\u202f% falls in the 99.9\u202f%\u202f\u2013\u202f99.5\u202f% band \u2192 **25\u202f% credit**.\n\n6. **Credit amount**  \n   \\(25\\% \\times \\$1\\,500 = \\$375\\)\n\n**Result**\n\n- Uptime: **99.58\u202f%**  \n- Service\u2011credit: **25\u202f%**  \n- Credit amount: **$375**",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 191,
+        "completion_tokens": 452,
+        "total_tokens": 643
+       },
+       "cost_usd": 0.00019519,
+       "latency_ms": 684.523000032641,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Step\u2011by\u2011step calculation**\n\n1. **Total minutes in the month**  \n   \\(30 \\text{ days} \\times 24 \\text{ h/day} \\times 60 \\text{ min/h} = 43\\,200 \\text{ min}\\)\n\n2. **Downtime**  \n   3\u202fh\u202f=\u202f3\u202f\u00d7\u202f60\u202fmin\u202f=\u202f180\u202fmin\n\n3. **Uptime minutes**  \n   \\(43\\,200 - 180 = 43\\,020 \\text{ min}\\)\n\n4. **Uptime percentage**  \n   \\(\\displaystyle \\frac{43\\,020}{43\\,200} \\times 100 = 99.5833\\%\\)\n\n5. **Service\u2011credit tier (Acme Cloud SLA)**  \n   - 99.9\u202f%\u202f\u2013\u202f99.5\u202f% uptime \u2192 25\u202f% credit  \n   - <\u202f99.5\u202f% uptime \u2192 50\u202f% credit  \n   Our uptime of 99.58\u202f% falls in the 99.9\u202f%\u202f\u2013\u202f99.5\u202f% band \u2192 **25\u202f% credit**.\n\n6. **Credit amount**  \n   \\(25\\% \\times \\$1\\,500 = \\$375\\)\n\n**Result**\n\n- Uptime: **99.58\u202f%**  \n- Service\u2011credit: **25\u202f%**  \n- Credit amount: **$375**",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 191,
+      "completion_tokens": 452,
+      "total_tokens": 643
+     },
+     "cost_usd": 0.00019519,
+     "latency_ms": 684.7837999812327
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F13",
+   "category": "complex_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 2,
+   "started_at": "2026-12-05T08:12:13.201964Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step 1 \u2013 Uptime percentage**\n\nA 30-day month has 30 \u00d7 24 \u00d7 60 = 43,200 minutes.\nDowntime (outside scheduled maintenance) = 3 hours = 180 minutes.\n\nUptime = (43,200 \u2212 180) / 43,200 \u00d7 100 = 43,020 / 43,200 \u00d7 100 \u2248 **99.58 %**\n\n**Step 2 \u2013 Applicable credit tier (Enterprise plan, per the SLA)**\n\n- 99.9 %\u201399.99 % \u2192 10 %\n- 99.0 %\u201399.9 % \u2192 30 %\n- Below 99.0 % \u2192 50 %\n\n99.58 % falls in the 99.0 %\u201399.9 % band, so the credit percentage is **30 %**.\n\n**Step 3 \u2013 Credit amount**\n\nMonthly fee = $1,500\nCredit = 30 % \u00d7 $1,500 = **$450**\n\nCap check: the SLA states credits cannot exceed 50 % of the monthly fee (50 % \u00d7 $1,500 = $750). $450 < $750, so the cap is not triggered.\n\n**Answer:** Uptime \u2248 99.58 %, credit tier 30 %, credit amount **$450** (claimable within 30 days of month-end, applied as a credit against the next invoice, not as cash).",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "uptime 99.58%",
+     "30% credit tier",
+     "credit of $450",
+     "720 hours or 43,200 minutes in the month",
+     "names the 99.0%-99.9% band"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1525.2,
+   "cost_usd": 0.00384,
+   "input_tokens": 780,
+   "output_tokens": 804,
+   "total_tokens": 1584,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 780,
+     "output_tokens": 804,
+     "cost_usd": 0.00384
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.788365364074707,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 59.3,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.8,
+     "ms": 13.735,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 19.921,
+     "passages": 4,
+     "best_score": 0.788365364074707,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 20.3,
+     "ms": 1504.877,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1504.8,
+     "http_attempts": 1,
+     "prompt_tokens": 780,
+     "completion_tokens": 804,
+     "cost_usd": 0.00384,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 804,
+      "prompt_tokens": 780,
+      "total_tokens": 1584,
+      "completion_time": 1.270617103,
+      "completion_tokens_details": {
+       "reasoning_tokens": 423
+      },
+      "prompt_time": 0.067960601,
+      "prompt_tokens_details": null,
+      "queue_time": 0.058164905,
+      "total_time": 1.338577704
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "923",
+      "x-ratelimit-reset-requests": "1h50m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6380",
+      "x-ratelimit-reset-tokens": "12.15s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_cc44fa0a77ab",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0024192,
+       "estimated_max_cost_usd": 0.0049648,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0024192,
+     "estimated_max_cost_usd": 0.0049648,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_cc44fa0a77ab",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.79, 0.72, 0.77, 0.76; minimum 0.35) from 03_sla_and_support.md, 01_plans_and_pricing.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 19.928699999582022,
+       "documents": [
+        {
+         "doc_id": "03_sla_and_support.md::1",
+         "content": "Acme Cloud: Service Level Agreement and Support - Service credits\nIf uptime falls below the commitment, the customer can claim a service credit against the\nnext invoice.\n\nOn the Pro plan, uptime between 99.0% and 99.9% earns a 10% credit, and uptime below 99.0%\nearns a 25% credit.\n\nOn the Enterprise plan, uptime between 99.9% and 99.99% earns a 10% credit, uptime between\n99.0% and 99.9% earns a 30% credit, and uptime below 99.0% earns a 50% credit.\n\nCredits must be claimed within 30 days of the end of the affected month. Credits are never\npaid out as cash and cannot exceed 50% of the monthly fee.",
+         "source": "03_sla_and_support.md",
+         "score": 0.788365364074707
+        },
+        {
+         "doc_id": "03_sla_and_support.md::0",
+         "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+         "source": "03_sla_and_support.md",
+         "score": 0.7205365896224976
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::1",
+         "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.765813410282135
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::2",
+         "content": "Acme Cloud: Plans and Pricing - Annual billing\nPaying annually gives a 20% discount on Starter and Pro. Enterprise contracts are annual by\ndefault and are negotiated with the sales team.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.7627492547035217
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.788365364074707
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Step 1 \u2013 Uptime percentage**\n\nA 30-day month has 30 \u00d7 24 \u00d7 60 = 43,200 minutes.\nDowntime (outside scheduled maintenance) = 3 hours = 180 minutes.\n\nUptime = (43,200 \u2212 180) / 43,200 \u00d7 100 = 43,020 / 43,200 \u00d7 100 \u2248 **99.58 %**\n\n**Step 2 \u2013 Applicable credit tier (Enterprise plan, per the SLA)**\n\n- 99.9 %\u201399.99 % \u2192 10 %\n- 99.0 %\u201399.9 % \u2192 30 %\n- Below 99.0 % \u2192 50 %\n\n99.58 % falls in the 99.0 %\u201399.9 % band, so the credit percentage is **30 %**.\n\n**Step 3 \u2013 Credit amount**\n\nMonthly fee = $1,500\nCredit = 30 % \u00d7 $1,500 = **$450**\n\nCap check: the SLA states credits cannot exceed 50 % of the monthly fee (50 % \u00d7 $1,500 = $750). $450 < $750, so the cap is not triggered.\n\n**Answer:** Uptime \u2248 99.58 %, credit tier 30 %, credit amount **$450** (claimable within 30 days of month-end, applied as a credit against the next invoice, not as cash).",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 780,
+        "completion_tokens": 804,
+        "total_tokens": 1584
+       },
+       "cost_usd": 0.00384,
+       "latency_ms": 1504.8066000454128,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Step 1 \u2013 Uptime percentage**\n\nA 30-day month has 30 \u00d7 24 \u00d7 60 = 43,200 minutes.\nDowntime (outside scheduled maintenance) = 3 hours = 180 minutes.\n\nUptime = (43,200 \u2212 180) / 43,200 \u00d7 100 = 43,020 / 43,200 \u00d7 100 \u2248 **99.58 %**\n\n**Step 2 \u2013 Applicable credit tier (Enterprise plan, per the SLA)**\n\n- 99.9 %\u201399.99 % \u2192 10 %\n- 99.0 %\u201399.9 % \u2192 30 %\n- Below 99.0 % \u2192 50 %\n\n99.58 % falls in the 99.0 %\u201399.9 % band, so the credit percentage is **30 %**.\n\n**Step 3 \u2013 Credit amount**\n\nMonthly fee = $1,500\nCredit = 30 % \u00d7 $1,500 = **$450**\n\nCap check: the SLA states credits cannot exceed 50 % of the monthly fee (50 % \u00d7 $1,500 = $750). $450 < $750, so the cap is not triggered.\n\n**Answer:** Uptime \u2248 99.58 %, credit tier 30 %, credit amount **$450** (claimable within 30 days of month-end, applied as a credit against the next invoice, not as cash).",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 780,
+      "completion_tokens": 804,
+      "total_tokens": 1584
+     },
+     "cost_usd": 0.00384,
+     "latency_ms": 1524.952800013125
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F13",
+   "category": "complex_reasoning",
+   "approach": "always_large",
+   "order": 3,
+   "started_at": "2026-12-05T08:13:16.739809Z",
+   "success": true,
+   "error": null,
+   "answer": "**Uptime calculation:**\n- Total hours in 30 days: 30 \u00d7 24 = 720 hours\n- Downtime: 3 hours\n- Uptime: 720 \u2212 3 = 717 hours\n- Uptime %: 717 \u00f7 720 \u00d7 100 = **99.58%**\n\n**Service credit:**\nI don't have access to a specific \"Acme Cloud SLA\" document. This appears to be a fictional or course-specific SLA. Based on a common tiered structure (\u226599.9% = 0%, 99.0\u201399.9% = 10%, 95.0\u201399.0% = 25%, <95.0% = 50%), 99.58% falls in the 10% tier.\n\n**Credit amount:** 10% \u00d7 $1,500 = **$150**\n\nIf your specific SLA uses different thresholds, the credit percentage and dollar amount will differ. Please verify against your actual SLA document.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.6,
+    "facts_found": [
+     "uptime 99.58%",
+     "720 hours or 43,200 minutes in the month",
+     "names the 99.0%-99.9% band"
+    ],
+    "facts_missing": [
+     "30% credit tier",
+     "credit of $450"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 51859.5,
+   "cost_usd": 0.0080256,
+   "input_tokens": 382,
+   "output_tokens": 1930,
+   "total_tokens": 2312,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 2,
+     "input_tokens": 382,
+     "output_tokens": 1930,
+     "cost_usd": 0.0080256
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 1,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.2,
+     "ms": 1677.759,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1677.6,
+     "http_attempts": 1,
+     "prompt_tokens": 161,
+     "completion_tokens": 1000,
+     "cost_usd": 0.0041288,
+     "finish_reason": "length",
+     "incomplete": true,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 1000,
+      "prompt_tokens": 161,
+      "total_tokens": 1161,
+      "completion_time": 1.482860973,
+      "completion_tokens_details": {
+       "reasoning_tokens": 858
+      },
+      "prompt_time": 0.011856644,
+      "prompt_tokens_details": null,
+      "queue_time": 0.058835734,
+      "total_time": 1.494717617
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "922",
+      "x-ratelimit-reset-requests": "1h52m19.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6999",
+      "x-ratelimit-reset-tokens": "7.507s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 1678.0,
+     "ms": 50181.408,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 50181.3,
+     "http_attempts": 2,
+     "prompt_tokens": 221,
+     "completion_tokens": 930,
+     "cost_usd": 0.0038968,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": "low",
+     "provider_usage": {
+      "completion_tokens": 930,
+      "prompt_tokens": 221,
+      "total_tokens": 1151,
+      "completion_time": 1.822123429,
+      "completion_tokens_details": {
+       "reasoning_tokens": 672
+      },
+      "prompt_time": 0.014908161,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047966968,
+      "total_time": 1.83703159
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "921",
+      "x-ratelimit-reset-requests": "1h53m45.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7445",
+      "x-ratelimit-reset-tokens": "20.04s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_42e68bb9f225",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017792,
+       "estimated_max_cost_usd": 0.0042608,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017792,
+     "estimated_max_cost_usd": 0.0042608,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_42e68bb9f225",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Uptime calculation:**\n- Total hours in 30 days: 30 \u00d7 24 = 720 hours\n- Downtime: 3 hours\n- Uptime: 720 \u2212 3 = 717 hours\n- Uptime %: 717 \u00f7 720 \u00d7 100 = **99.58%**\n\n**Service credit:**\nI don't have access to a specific \"Acme Cloud SLA\" document. This appears to be a fictional or course-specific SLA. Based on a common tiered structure (\u226599.9% = 0%, 99.0\u201399.9% = 10%, 95.0\u201399.0% = 25%, <95.0% = 50%), 99.58% falls in the 10% tier.\n\n**Credit amount:** 10% \u00d7 $1,500 = **$150**\n\nIf your specific SLA uses different thresholds, the credit percentage and dollar amount will differ. Please verify against your actual SLA document.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 382,
+        "completion_tokens": 1930,
+        "total_tokens": 2312
+       },
+       "cost_usd": 0.0080256,
+       "latency_ms": 51858.865099959075,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.4
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 3,
+       "recovery": "The first answer was cut off at the 1000-token output limit, which cannot be raised for this model. The question was sent once more to the same model, asking for at most about 172 words and with reasoning effort 'low' instead of 'medium'. That answer is complete.",
+       "model_calls": 2,
+       "reused": false
+      }
+     ],
+     "answer": "**Uptime calculation:**\n- Total hours in 30 days: 30 \u00d7 24 = 720 hours\n- Downtime: 3 hours\n- Uptime: 720 \u2212 3 = 717 hours\n- Uptime %: 717 \u00f7 720 \u00d7 100 = **99.58%**\n\n**Service credit:**\nI don't have access to a specific \"Acme Cloud SLA\" document. This appears to be a fictional or course-specific SLA. Based on a common tiered structure (\u226599.9% = 0%, 99.0\u201399.9% = 10%, 95.0\u201399.0% = 25%, <95.0% = 50%), 99.58% falls in the 10% tier.\n\n**Credit amount:** 10% \u00d7 $1,500 = **$150**\n\nIf your specific SLA uses different thresholds, the credit percentage and dollar amount will differ. Please verify against your actual SLA document.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 382,
+      "completion_tokens": 1930,
+      "total_tokens": 2312
+     },
+     "cost_usd": 0.0080256,
+     "latency_ms": 51859.33579999255
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F13",
+   "category": "complex_reasoning",
+   "approach": "neuroroute",
+   "order": 4,
+   "started_at": "2026-12-05T08:15:10.604536Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step\u202f1 \u2013 Calculate total hours in the month**  \n30\u202fdays\u202f\u00d7\u202f24\u202fhours\u202f=\u202f720\u202fhours.\n\n**Step\u202f2 \u2013 Subtract downtime**  \nUptime\u202f=\u202f720\u202fhours\u202f\u2212\u202f3\u202fhours\u202f=\u202f717\u202fhours.\n\n**Step\u202f3 \u2013 Compute uptime percentage**  \nUptime\u202f%\u202f=\u202f(717\u202f\u00f7\u202f720)\u202f\u00d7\u202f100\u202f\u2248\u202f99.5833\u202f%.\n\n**Step\u202f4 \u2013 Determine the credit tier for the Enterprise plan**  \nEnterprise credit tiers (from the SLA):  \n\n- 99.9\u202f%\u202f\u2013\u202f99.99\u202f% \u2192 10\u202f% credit  \n- 99.0\u202f%\u202f\u2013\u202f99.9\u202f% \u2192 30\u202f% credit  \n- <\u202f99.0\u202f% \u2192 50\u202f% credit  \n\n99.5833\u202f% falls in the **99.0\u202f%\u202f\u2013\u202f99.9\u202f%** range, so a **30\u202f% credit** applies.\n\n**Step\u202f5 \u2013 Calculate the credit amount**  \nMonthly fee\u202f=\u202f$1,500  \nCredit\u202f=\u202f30\u202f%\u202f\u00d7\u202f$1,500\u202f=\u202f0.30\u202f\u00d7\u202f$1,500\u202f= **$450**.  \n\n(The credit is below the 50\u202f% maximum, so it is fully applied.)\n\n**Result**  \n- Uptime percentage: **\u2248\u202f99.58\u202f%**  \n- Service\u2011credit percentage: **30\u202f%**  \n- Credit amount: **$450**",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "uptime 99.58%",
+     "30% credit tier",
+     "credit of $450",
+     "720 hours or 43,200 minutes in the month",
+     "names the 99.0%-99.9% band"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1941.7,
+   "cost_usd": 0.00065788,
+   "input_tokens": 750,
+   "output_tokens": 578,
+   "total_tokens": 1328,
+   "model_usage": {
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 750,
+     "output_tokens": 578,
+     "cost_usd": 0.00065788
+    }
+   },
+   "answer_model": "openai/gpt-oss-120b",
+   "route": "rag_medium",
+   "routes": [
+    "rag_medium"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.788365364074707,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "moderate",
+   "risk": "medium",
+   "answer_status": "accepted",
+   "confidence": 0.884,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.9,
+     "ms": 182.089,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.7,
+     "ms": 182.639,
+     "level": "medium",
+     "method": "keywords",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.21116664693841,
+     "margin": -0.065271404089642
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 184.4,
+     "ms": 0.011,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 183.4,
+     "ms": 2.267,
+     "score": 0.788365364074707
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.3,
+     "ms": 185.525,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 185.9,
+     "ms": 0.194,
+     "route": "rag_medium",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 188.5,
+     "ms": 0.009,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 186.1,
+     "ms": 10.316,
+     "passages": 4,
+     "best_score": 0.788365364074707,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 196.6,
+     "ms": 1744.549,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1744.4,
+     "http_attempts": 1,
+     "prompt_tokens": 750,
+     "completion_tokens": 578,
+     "cost_usd": 0.00065788,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 578,
+      "prompt_tokens": 750,
+      "total_tokens": 1328,
+      "completion_time": 1.2056121690000001,
+      "completion_tokens_details": {
+       "reasoning_tokens": 234
+      },
+      "prompt_time": 0.0515887,
+      "prompt_tokens_details": null,
+      "queue_time": 0.326119476,
+      "total_time": 1.257200869
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6856",
+      "x-ratelimit-reset-tokens": "8.58s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 1941.2,
+     "ms": 0.559,
+     "overall": 0.884,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 1941.8,
+     "ms": 0.028,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_47f637908e77",
+     "query": "An Acme Cloud Enterprise customer pays $1,500 a month. In a 30-day month the service was down for 3 hours outside scheduled maintenance. Using the Acme Cloud SLA, work out step by step the uptime percentage for the month, the service-credit percentage that applies and the credit amount in dollars.",
+     "answer": "**Step\u202f1 \u2013 Calculate total hours in the month**  \n30\u202fdays\u202f\u00d7\u202f24\u202fhours\u202f=\u202f720\u202fhours.\n\n**Step\u202f2 \u2013 Subtract downtime**  \nUptime\u202f=\u202f720\u202fhours\u202f\u2212\u202f3\u202fhours\u202f=\u202f717\u202fhours.\n\n**Step\u202f3 \u2013 Compute uptime percentage**  \nUptime\u202f%\u202f=\u202f(717\u202f\u00f7\u202f720)\u202f\u00d7\u202f100\u202f\u2248\u202f99.5833\u202f%.\n\n**Step\u202f4 \u2013 Determine the credit tier for the Enterprise plan**  \nEnterprise credit tiers (from the SLA):  \n\n- 99.9\u202f%\u202f\u2013\u202f99.99\u202f% \u2192 10\u202f% credit  \n- 99.0\u202f%\u202f\u2013\u202f99.9\u202f% \u2192 30\u202f% credit  \n- <\u202f99.0\u202f% \u2192 50\u202f% credit  \n\n99.5833\u202f% falls in the **99.0\u202f%\u202f\u2013\u202f99.9\u202f%** range, so a **30\u202f% credit** applies.\n\n**Step\u202f5 \u2013 Calculate the credit amount**  \nMonthly fee\u202f=\u202f$1,500  \nCredit\u202f=\u202f30\u202f%\u202f\u00d7\u202f$1,500\u202f=\u202f0.30\u202f\u00d7\u202f$1,500\u202f= **$450**.  \n\n(The credit is below the 50\u202f% maximum, so it is fully applied.)\n\n**Result**  \n- Uptime percentage: **\u2248\u202f99.58\u202f%**  \n- Service\u2011credit percentage: **30\u202f%**  \n- Credit amount: **$450**",
+     "complexity": {
+      "score": 0.366,
+      "level": "moderate",
+      "risk": "medium",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.79 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "medium",
+      "estimated_output_tokens": 400,
+      "signals": {
+       "length": 0.865,
+       "reasoning": 0.2,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.788
+      },
+      "reasoning": "Score 0.37 -> moderate, medium risk. Signals: length 0.87, reasoning 0.20. Best knowledge-base match: 0.79 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 185.44269999256358,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.37 -> moderate, medium risk. Signals: length 0.87, reasoning 0.20. Best knowledge-base match: 0.79 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 185.44269999256358,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_medium': Moderate query, so start from 'rag_medium'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.79, 0.72, 0.77, 0.76; minimum 0.35) from 03_sla_and_support.md, 01_plans_and_pricing.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 10.32390003092587,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Medium model (GPT-OSS 120B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1744.446800032165,
+       "cost_usd": 0.00065788,
+       "tokens": 1328
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.65, answer quality 1.00 -> 0.88, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.88 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_bfb1d1f92371",
+        "route_name": "rag_medium",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Medium model (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1200,
+           "expected_output_tokens": 400,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.0006219200000000001,
+          "estimated_max_cost_usd": 0.00124998,
+          "estimated_latency_ms": 1000.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.0006219200000000001,
+        "estimated_max_cost_usd": 0.00124998,
+        "estimated_latency_ms": 1200.0,
+        "rationale": "Moderate query, so start from 'rag_medium'."
+       },
+       "execution": {
+        "graph_id": "graph_bfb1d1f92371",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.79, 0.72, 0.77, 0.76; minimum 0.35) from 03_sla_and_support.md, 01_plans_and_pricing.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 10.32390003092587,
+          "documents": [
+           {
+            "doc_id": "03_sla_and_support.md::1",
+            "content": "Acme Cloud: Service Level Agreement and Support - Service credits\nIf uptime falls below the commitment, the customer can claim a service credit against the\nnext invoice.\n\nOn the Pro plan, uptime between 99.0% and 99.9% earns a 10% credit, and uptime below 99.0%\nearns a 25% credit.\n\nOn the Enterprise plan, uptime between 99.9% and 99.99% earns a 10% credit, uptime between\n99.0% and 99.9% earns a 30% credit, and uptime below 99.0% earns a 50% credit.\n\nCredits must be claimed within 30 days of the end of the affected month. Credits are never\npaid out as cash and cannot exceed 50% of the monthly fee.",
+            "source": "03_sla_and_support.md",
+            "score": 0.788365364074707
+           },
+           {
+            "doc_id": "03_sla_and_support.md::0",
+            "content": "Acme Cloud: Service Level Agreement and Support - Uptime commitment\nAcme Cloud commits to 99.9% monthly uptime on the Pro plan and 99.99% on the Enterprise\nplan. The Starter plan has no uptime commitment.\n\nUptime is measured per calendar month and excludes scheduled maintenance, which is\nannounced at least 72 hours in advance and takes place on Sundays between 02:00 and 04:00\nUTC.",
+            "source": "03_sla_and_support.md",
+            "score": 0.7205365896224976
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::1",
+            "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.765813410282135
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::2",
+            "content": "Acme Cloud: Plans and Pricing - Annual billing\nPaying annually gives a 20% discount on Starter and Pro. Enterprise contracts are annual by\ndefault and are negotiated with the sales team.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.7627492547035217
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.788365364074707
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**Step\u202f1 \u2013 Calculate total hours in the month**  \n30\u202fdays\u202f\u00d7\u202f24\u202fhours\u202f=\u202f720\u202fhours.\n\n**Step\u202f2 \u2013 Subtract downtime**  \nUptime\u202f=\u202f720\u202fhours\u202f\u2212\u202f3\u202fhours\u202f=\u202f717\u202fhours.\n\n**Step\u202f3 \u2013 Compute uptime percentage**  \nUptime\u202f%\u202f=\u202f(717\u202f\u00f7\u202f720)\u202f\u00d7\u202f100\u202f\u2248\u202f99.5833\u202f%.\n\n**Step\u202f4 \u2013 Determine the credit tier for the Enterprise plan**  \nEnterprise credit tiers (from the SLA):  \n\n- 99.9\u202f%\u202f\u2013\u202f99.99\u202f% \u2192 10\u202f% credit  \n- 99.0\u202f%\u202f\u2013\u202f99.9\u202f% \u2192 30\u202f% credit  \n- <\u202f99.0\u202f% \u2192 50\u202f% credit  \n\n99.5833\u202f% falls in the **99.0\u202f%\u202f\u2013\u202f99.9\u202f%** range, so a **30\u202f% credit** applies.\n\n**Step\u202f5 \u2013 Calculate the credit amount**  \nMonthly fee\u202f=\u202f$1,500  \nCredit\u202f=\u202f30\u202f%\u202f\u00d7\u202f$1,500\u202f=\u202f0.30\u202f\u00d7\u202f$1,500\u202f= **$450**.  \n\n(The credit is below the 50\u202f% maximum, so it is fully applied.)\n\n**Result**  \n- Uptime percentage: **\u2248\u202f99.58\u202f%**  \n- Service\u2011credit percentage: **30\u202f%**  \n- Credit amount: **$450**",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 750,
+           "completion_tokens": 578,
+           "total_tokens": 1328
+          },
+          "cost_usd": 0.00065788,
+          "latency_ms": 1744.446800032165,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1200,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**Step\u202f1 \u2013 Calculate total hours in the month**  \n30\u202fdays\u202f\u00d7\u202f24\u202fhours\u202f=\u202f720\u202fhours.\n\n**Step\u202f2 \u2013 Subtract downtime**  \nUptime\u202f=\u202f720\u202fhours\u202f\u2212\u202f3\u202fhours\u202f=\u202f717\u202fhours.\n\n**Step\u202f3 \u2013 Compute uptime percentage**  \nUptime\u202f%\u202f=\u202f(717\u202f\u00f7\u202f720)\u202f\u00d7\u202f100\u202f\u2248\u202f99.5833\u202f%.\n\n**Step\u202f4 \u2013 Determine the credit tier for the Enterprise plan**  \nEnterprise credit tiers (from the SLA):  \n\n- 99.9\u202f%\u202f\u2013\u202f99.99\u202f% \u2192 10\u202f% credit  \n- 99.0\u202f%\u202f\u2013\u202f99.9\u202f% \u2192 30\u202f% credit  \n- <\u202f99.0\u202f% \u2192 50\u202f% credit  \n\n99.5833\u202f% falls in the **99.0\u202f%\u202f\u2013\u202f99.9\u202f%** range, so a **30\u202f% credit** applies.\n\n**Step\u202f5 \u2013 Calculate the credit amount**  \nMonthly fee\u202f=\u202f$1,500  \nCredit\u202f=\u202f30\u202f%\u202f\u00d7\u202f$1,500\u202f=\u202f0.30\u202f\u00d7\u202f$1,500\u202f= **$450**.  \n\n(The credit is below the 50\u202f% maximum, so it is fully applied.)\n\n**Result**  \n- Uptime percentage: **\u2248\u202f99.58\u202f%**  \n- Service\u2011credit percentage: **30\u202f%**  \n- Credit amount: **$450**",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 750,
+         "completion_tokens": 578,
+         "total_tokens": 1328
+        },
+        "cost_usd": 0.00065788,
+        "latency_ms": 1755.0927000120282
+       },
+       "confidence": {
+        "overall": 0.884,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.6528571428571429,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.65, answer quality 1.00 -> 0.88, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.88 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "medium",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.884,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.6528571428571429,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.65, answer quality 1.00 -> 0.88, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "medium",
+     "models_used": [
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 750,
+      "completion_tokens": 578,
+      "total_tokens": 1328
+     },
+     "total_cost_usd": 0.00065788,
+     "total_latency_ms": 1941.5898000006564,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:15:12.545411Z"
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

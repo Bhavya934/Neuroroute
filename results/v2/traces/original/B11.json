@@ -1,0 +1,1288 @@
+{
+ "question": {
+  "id": "B11",
+  "category": "complex_reasoning",
+  "query": "Analyze the trade-offs between a monolith and microservices for a 10-person team, design a step-by-step migration strategy, and evaluate the main risks.",
+  "source": "general knowledge",
+  "rubric": {
+   "reference": "A monolith is simpler to build and deploy; microservices allow independent deployment and scaling but add operational complexity. Migrate incrementally (for example the strangler pattern) and name the risks, such as data consistency and operational load on a small team.",
+   "key_facts": [
+    {
+     "label": "a monolith is simpler",
+     "any_of": [
+      "simpl|easier|single\\s+(deploy|codebase|unit)|one\\s+(deploy|codebase)"
+     ]
+    },
+    {
+     "label": "independent deployment or scaling",
+     "any_of": [
+      "independent\\w*\\W+(\\w+\\W+){0,3}(deploy|scal|releas)",
+      "(deploy|scal|releas)\\w*\\W+(\\w+\\W+){0,3}independent"
+     ]
+    },
+    {
+     "label": "operational complexity of microservices",
+     "any_of": [
+      "complex|overhead|operational\\s+(burden|cost|load)"
+     ]
+    },
+    {
+     "label": "incremental migration",
+     "any_of": [
+      "strangler|incremental|gradual|phase|one\\s+service\\s+at\\s+a\\s+time|extract"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "risks named",
+     "any_of": [
+      "\\brisks?\\b"
+     ]
+    },
+    {
+     "label": "data consistency",
+     "any_of": [
+      "consisten|distributed\\s+transaction|shared\\s+database|data\\s+(ownership|integrity)"
+     ]
+    },
+    {
+     "label": "team size considered",
+     "any_of": [
+      "small\\s+team|10[\\s-]*(person|people|engineers|developers)|ten[\\s-]person|team\\s+size"
+     ]
+    },
+    {
+     "label": "observability or delivery pipeline",
+     "any_of": [
+      "observab|monitor|tracing|ci\\s*/?\\s*cd|pipeline|devops"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B11",
+   "category": "complex_reasoning",
+   "approach": "always_large",
+   "order": 1,
+   "started_at": "2026-12-05T07:12:36.183866Z",
+   "success": true,
+   "error": null,
+   "answer": "**Trade-offs for a 10-person team**\n\n*Monolith:* Single deploy, simple debugging, low infra cost. Downsides: shared codebase causes merge conflicts, one slow module blocks all scaling, release cadence is coupled.\n\n*Microservices:* Independent scaling/deployment, team ownership clarity, technology flexibility. Downsides: 10 people must now manage N services' CI/CD, monitoring, networking, and data consistency\u2014operational overhead multiplies fast.\n\n**Step-by-step migration (strangler-fig)**\n\n1. **Map bounded contexts** \u2013 Identify natural domain boundaries in the monolith.\n2. **Build platform foundations first** \u2013 Centralized CI/CD, logging, service discovery, and a lightweight API gateway before extracting anything.\n3. **Extract one low-coupling service** \u2013 Pick the least dependent module (e.g., notifications, file storage). Wrap it behind the gateway.\n4. **Redirect traffic** \u2013 Route calls to the new service; keep the monolith as a fallback.\n5. **Iterate** \u2013 Extract the next service only after the previous one is stable and the team has absorbed the operational learning curve.\n6. **Decompose data** \u2013 Move shared tables to service-owned databases only after API boundaries are proven.\n7. **Retire monolith modules** \u2013 Remove dead code incrementally.\n\n**Main risks**\n\n- **Operational overload:** 10 people can't sustain 8+ services without a platform engineer.\n- **Distributed debugging:** Latency, partial failures, and eventual consistency are far harder to diagnose.\n- **Coordination cost:** API contracts, versioning, and cross-team communication can slow delivery.\n- **Premature decomposition:** Splitting before contexts are clear creates chatty services and data-ownership confusion.\n- **Big-bang temptation:** Skipping the incremental path risks a months-long rewrite with no working interim state.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "a monolith is simpler",
+     "independent deployment or scaling",
+     "operational complexity of microservices",
+     "incremental migration",
+     "risks named",
+     "data consistency",
+     "team size considered",
+     "observability or delivery pipeline"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1461.1,
+   "cost_usd": 0.0028088,
+   "input_tokens": 126,
+   "output_tokens": 677,
+   "total_tokens": 803,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 126,
+     "output_tokens": 677,
+     "cost_usd": 0.0028088
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 1460.643,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1460.5,
+     "http_attempts": 1,
+     "prompt_tokens": 126,
+     "completion_tokens": 677,
+     "cost_usd": 0.0028088,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 677,
+      "prompt_tokens": 126,
+      "total_tokens": 803,
+      "completion_time": 1.353439987,
+      "completion_tokens_details": {
+       "reasoning_tokens": 265
+      },
+      "prompt_time": 0.008961707,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047964721,
+      "total_time": 1.3624016939999999
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "979",
+      "x-ratelimit-reset-requests": "30m14.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7289",
+      "x-ratelimit-reset-tokens": "5.332s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_11b0dcce41d3",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017504,
+       "estimated_max_cost_usd": 0.0042288000000000004,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017504,
+     "estimated_max_cost_usd": 0.0042288000000000004,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_11b0dcce41d3",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Trade-offs for a 10-person team**\n\n*Monolith:* Single deploy, simple debugging, low infra cost. Downsides: shared codebase causes merge conflicts, one slow module blocks all scaling, release cadence is coupled.\n\n*Microservices:* Independent scaling/deployment, team ownership clarity, technology flexibility. Downsides: 10 people must now manage N services' CI/CD, monitoring, networking, and data consistency\u2014operational overhead multiplies fast.\n\n**Step-by-step migration (strangler-fig)**\n\n1. **Map bounded contexts** \u2013 Identify natural domain boundaries in the monolith.\n2. **Build platform foundations first** \u2013 Centralized CI/CD, logging, service discovery, and a lightweight API gateway before extracting anything.\n3. **Extract one low-coupling service** \u2013 Pick the least dependent module (e.g., notifications, file storage). Wrap it behind the gateway.\n4. **Redirect traffic** \u2013 Route calls to the new service; keep the monolith as a fallback.\n5. **Iterate** \u2013 Extract the next service only after the previous one is stable and the team has absorbed the operational learning curve.\n6. **Decompose data** \u2013 Move shared tables to service-owned databases only after API boundaries are proven.\n7. **Retire monolith modules** \u2013 Remove dead code incrementally.\n\n**Main risks**\n\n- **Operational overload:** 10 people can't sustain 8+ services without a platform engineer.\n- **Distributed debugging:** Latency, partial failures, and eventual consistency are far harder to diagnose.\n- **Coordination cost:** API contracts, versioning, and cross-team communication can slow delivery.\n- **Premature decomposition:** Splitting before contexts are clear creates chatty services and data-ownership confusion.\n- **Big-bang temptation:** Skipping the incremental path risks a months-long rewrite with no working interim state.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 677,
+        "total_tokens": 803
+       },
+       "cost_usd": 0.0028088,
+       "latency_ms": 1460.497799969744,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.92
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Trade-offs for a 10-person team**\n\n*Monolith:* Single deploy, simple debugging, low infra cost. Downsides: shared codebase causes merge conflicts, one slow module blocks all scaling, release cadence is coupled.\n\n*Microservices:* Independent scaling/deployment, team ownership clarity, technology flexibility. Downsides: 10 people must now manage N services' CI/CD, monitoring, networking, and data consistency\u2014operational overhead multiplies fast.\n\n**Step-by-step migration (strangler-fig)**\n\n1. **Map bounded contexts** \u2013 Identify natural domain boundaries in the monolith.\n2. **Build platform foundations first** \u2013 Centralized CI/CD, logging, service discovery, and a lightweight API gateway before extracting anything.\n3. **Extract one low-coupling service** \u2013 Pick the least dependent module (e.g., notifications, file storage). Wrap it behind the gateway.\n4. **Redirect traffic** \u2013 Route calls to the new service; keep the monolith as a fallback.\n5. **Iterate** \u2013 Extract the next service only after the previous one is stable and the team has absorbed the operational learning curve.\n6. **Decompose data** \u2013 Move shared tables to service-owned databases only after API boundaries are proven.\n7. **Retire monolith modules** \u2013 Remove dead code incrementally.\n\n**Main risks**\n\n- **Operational overload:** 10 people can't sustain 8+ services without a platform engineer.\n- **Distributed debugging:** Latency, partial failures, and eventual consistency are far harder to diagnose.\n- **Coordination cost:** API contracts, versioning, and cross-team communication can slow delivery.\n- **Premature decomposition:** Splitting before contexts are clear creates chatty services and data-ownership confusion.\n- **Big-bang temptation:** Skipping the incremental path risks a months-long rewrite with no working interim state.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 126,
+      "completion_tokens": 677,
+      "total_tokens": 803
+     },
+     "cost_usd": 0.0028088,
+     "latency_ms": 1460.7853000052273
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B11",
+   "category": "complex_reasoning",
+   "approach": "neuroroute",
+   "order": 2,
+   "started_at": "2026-12-05T07:13:39.659968Z",
+   "success": true,
+   "error": null,
+   "answer": "**Trade-offs for a 10-person team**\n\n*Monolith advantages:* simpler deployment, easier debugging, lower ops overhead, faster iteration for small teams.\n*Monolith disadvantages:* tight coupling, scaling bottlenecks, team merge conflicts, single point of failure.\n\n*Microservices advantages:* independent scaling, team autonomy, technology flexibility, fault isolation.\n*Microservices disadvantages:* distributed-system complexity, higher infra cost, network latency, harder observability.\n\n**Verdict:** For 10 people, a monolith (or modular monolith) is usually the better default. Microservices add coordination overhead that small teams struggle to absorb.\n\n**Migration strategy (if needed)**\n\n1. **Modularize the monolith** \u2014 enforce clear internal boundaries (packages/modules) with defined interfaces.\n2. **Identify extraction candidates** \u2014 pick a self-contained domain with low coupling (e.g., notifications, reporting).\n3. **Strangle the monolith** \u2014 route traffic to the new service via an API gateway or feature flag.\n4. **Migrate data** \u2014 use dual-writes or event-driven sync; avoid big-bang data migration.\n5. **Decommission** \u2014 remove the old code path once the new service is stable.\n6. **Repeat** \u2014 extract one module at a time; never more than one in flight.\n\n**Main risks**\n\n- **Distributed complexity:** network failures, partial outages, eventual consistency.\n- **Team bandwidth:** 10 people split across services leaves little slack for incidents.\n- **Operational cost:** more CI/CD pipelines, monitoring, and on-call burden.\n- **Premature optimization:** extracting services before domain boundaries are clear creates rework.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "a monolith is simpler",
+     "independent deployment or scaling",
+     "operational complexity of microservices",
+     "incremental migration",
+     "risks named",
+     "data consistency",
+     "team size considered",
+     "observability or delivery pipeline"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 40948.6,
+   "cost_usd": 0.006273839999999999,
+   "input_tokens": 862,
+   "output_tokens": 1632,
+   "total_tokens": 2494,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 2,
+     "input_tokens": 282,
+     "output_tokens": 1428,
+     "cost_usd": 0.0059375999999999995
+    },
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 580,
+     "output_tokens": 204,
+     "cost_usd": 0.00033624
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "large+verifier",
+   "routes": [
+    "large+verifier"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 1,
+   "estimated_level": "complex",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.915,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.7,
+     "ms": 219.539,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.6,
+     "ms": 219.926,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.14643652268487622,
+     "margin": -0.14649725057162788
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 224.7,
+     "ms": 0.02,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 220.5,
+     "ms": 6.09,
+     "score": 0.24760276079177856
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 226.853,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 227.2,
+     "ms": 1.691,
+     "route": "large+verifier",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 229.0,
+     "ms": 2716.616,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "failed",
+     "error_kind": "empty_response",
+     "error": "Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning.",
+     "engine_latency_ms": 2716.5,
+     "http_attempts": 1,
+     "prompt_tokens": 126,
+     "completion_tokens": 1000,
+     "cost_usd": 0.0041008,
+     "finish_reason": "length",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 1000,
+      "prompt_tokens": 126,
+      "total_tokens": 1126,
+      "completion_time": 2.043106525,
+      "completion_tokens_details": {
+       "reasoning_tokens": 1000
+      },
+      "prompt_time": 0.009756107,
+      "prompt_tokens_details": null,
+      "queue_time": 0.452158929,
+      "total_time": 2.052862632
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "978",
+      "x-ratelimit-reset-requests": "31m40.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7197",
+      "x-ratelimit-reset-tokens": "6.022s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 2945.7,
+     "ms": 37181.356,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 37181.2,
+     "http_attempts": 2,
+     "prompt_tokens": 156,
+     "completion_tokens": 428,
+     "cost_usd": 0.0018368,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": "low",
+     "provider_usage": {
+      "completion_tokens": 428,
+      "prompt_tokens": 156,
+      "total_tokens": 584,
+      "completion_time": 0.852238338,
+      "completion_tokens_details": {
+       "reasoning_tokens": 55
+      },
+      "prompt_time": 0.010997654,
+      "prompt_tokens_details": null,
+      "queue_time": 0.135286824,
+      "total_time": 0.863235992
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "977",
+      "x-ratelimit-reset-requests": "33m7.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7300",
+      "x-ratelimit-reset-tokens": "32.64s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 40127.3,
+     "ms": 820.517,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 820.4,
+     "http_attempts": 1,
+     "prompt_tokens": 580,
+     "completion_tokens": 204,
+     "cost_usd": 0.00033624,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 204,
+      "prompt_tokens": 580,
+      "total_tokens": 784,
+      "completion_time": 0.422520336,
+      "completion_tokens_details": {
+       "reasoning_tokens": 152
+      },
+      "prompt_time": 0.027019007,
+      "prompt_tokens_details": null,
+      "queue_time": 0.315238519,
+      "total_time": 0.449539343
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7019",
+      "x-ratelimit-reset-tokens": "7.357s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 40947.9,
+     "ms": 0.612,
+     "overall": 0.915,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 40948.5,
+     "ms": 0.028,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_5a81edf21071",
+     "query": "Analyze the trade-offs between a monolith and microservices for a 10-person team, design a step-by-step migration strategy, and evaluate the main risks.",
+     "answer": "**Trade-offs for a 10-person team**\n\n*Monolith advantages:* simpler deployment, easier debugging, lower ops overhead, faster iteration for small teams.\n*Monolith disadvantages:* tight coupling, scaling bottlenecks, team merge conflicts, single point of failure.\n\n*Microservices advantages:* independent scaling, team autonomy, technology flexibility, fault isolation.\n*Microservices disadvantages:* distributed-system complexity, higher infra cost, network latency, harder observability.\n\n**Verdict:** For 10 people, a monolith (or modular monolith) is usually the better default. Microservices add coordination overhead that small teams struggle to absorb.\n\n**Migration strategy (if needed)**\n\n1. **Modularize the monolith** \u2014 enforce clear internal boundaries (packages/modules) with defined interfaces.\n2. **Identify extraction candidates** \u2014 pick a self-contained domain with low coupling (e.g., notifications, reporting).\n3. **Strangle the monolith** \u2014 route traffic to the new service via an API gateway or feature flag.\n4. **Migrate data** \u2014 use dual-writes or event-driven sync; avoid big-bang data migration.\n5. **Decommission** \u2014 remove the old code path once the new service is stable.\n6. **Repeat** \u2014 extract one module at a time; never more than one in flight.\n\n**Main risks**\n\n- **Distributed complexity:** network failures, partial outages, eventual consistency.\n- **Team bandwidth:** 10 people split across services leaves little slack for incidents.\n- **Operational cost:** more CI/CD pipelines, monitoring, and on-call burden.\n- **Premature optimization:** extracting services before domain boundaries are clear creates rework.",
+     "complexity": {
+      "score": 0.837,
+      "level": "complex",
+      "risk": "low",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.25 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": true,
+      "recommended_tier": "large",
+      "estimated_output_tokens": 900,
+      "signals": {
+       "length": 0.346,
+       "reasoning": 1.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.248
+      },
+      "reasoning": "Score 0.84 -> complex, low risk. Signals: length 0.35, reasoning 1.00. Best knowledge-base match: 0.25 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 226.72740003326908,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.84 -> complex, low risk. Signals: length 0.35, reasoning 1.00. Best knowledge-base match: 0.25 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 226.72740003326908,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'large+verifier': Complex query, so start from 'verified_large'; retrieval skipped: best knowledge-base match 0.25 is below the minimum 0.35; the verifier is optional: it is left out only if the retrieved passages already back the answer.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 0.92. The first reply held no text: all 1000 output tokens went to hidden reasoning. The same request was sent once more to the same model with reasoning effort 'low' instead of 'medium'.",
+       "attempt": 1,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 39897.75020000525,
+       "cost_usd": 0.0059375999999999995,
+       "tokens": 1710
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 0.88",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 820.4146000207402,
+       "cost_usd": 0.00033624,
+       "tokens": 784
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.92, verifier agreement 0.88, answer quality 1.00 -> 0.92, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.92 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_fef6eefc1eca",
+        "route_name": "large+verifier",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 900,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.0037504,
+          "estimated_max_cost_usd": 0.0042288000000000004,
+          "estimated_latency_ms": 2250.0
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": false,
+           "document_dependent": false,
+           "adaptive": true,
+           "level": "complex",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.00057204,
+          "estimated_max_cost_usd": 0.00118442,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00432244,
+        "estimated_max_cost_usd": 0.005413220000000001,
+        "estimated_latency_ms": 3050.0,
+        "rationale": "Complex query, so start from 'verified_large'; retrieval skipped: best knowledge-base match 0.25 is below the minimum 0.35; the verifier is optional: it is left out only if the retrieved passages already back the answer."
+       },
+       "execution": {
+        "graph_id": "graph_fef6eefc1eca",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**Trade-offs for a 10-person team**\n\n*Monolith advantages:* simpler deployment, easier debugging, lower ops overhead, faster iteration for small teams.\n*Monolith disadvantages:* tight coupling, scaling bottlenecks, team merge conflicts, single point of failure.\n\n*Microservices advantages:* independent scaling, team autonomy, technology flexibility, fault isolation.\n*Microservices disadvantages:* distributed-system complexity, higher infra cost, network latency, harder observability.\n\n**Verdict:** For 10 people, a monolith (or modular monolith) is usually the better default. Microservices add coordination overhead that small teams struggle to absorb.\n\n**Migration strategy (if needed)**\n\n1. **Modularize the monolith** \u2014 enforce clear internal boundaries (packages/modules) with defined interfaces.\n2. **Identify extraction candidates** \u2014 pick a self-contained domain with low coupling (e.g., notifications, reporting).\n3. **Strangle the monolith** \u2014 route traffic to the new service via an API gateway or feature flag.\n4. **Migrate data** \u2014 use dual-writes or event-driven sync; avoid big-bang data migration.\n5. **Decommission** \u2014 remove the old code path once the new service is stable.\n6. **Repeat** \u2014 extract one module at a time; never more than one in flight.\n\n**Main risks**\n\n- **Distributed complexity:** network failures, partial outages, eventual consistency.\n- **Team bandwidth:** 10 people split across services leaves little slack for incidents.\n- **Operational cost:** more CI/CD pipelines, monitoring, and on-call burden.\n- **Premature optimization:** extracting services before domain boundaries are clear creates rework.",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 282,
+           "completion_tokens": 1428,
+           "total_tokens": 1710
+          },
+          "cost_usd": 0.0059375999999999995,
+          "latency_ms": 39897.75020000525,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.92
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 3,
+          "recovery": "The first reply held no text: all 1000 output tokens went to hidden reasoning. The same request was sent once more to the same model with reasoning effort 'low' instead of 'medium'.",
+          "model_calls": 2,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 88  \nREASON: The answer correctly outlines the key trade\u2011offs, provides a plausible step\u2011by\u2011step migration plan and identifies major risks, though it is somewhat brief on implementation details.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 580,
+           "completion_tokens": 204,
+           "total_tokens": 784
+          },
+          "cost_usd": 0.00033624,
+          "latency_ms": 820.4146000207402,
+          "documents": [],
+          "signals": {
+           "verifier_score": 0.88
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**Trade-offs for a 10-person team**\n\n*Monolith advantages:* simpler deployment, easier debugging, lower ops overhead, faster iteration for small teams.\n*Monolith disadvantages:* tight coupling, scaling bottlenecks, team merge conflicts, single point of failure.\n\n*Microservices advantages:* independent scaling, team autonomy, technology flexibility, fault isolation.\n*Microservices disadvantages:* distributed-system complexity, higher infra cost, network latency, harder observability.\n\n**Verdict:** For 10 people, a monolith (or modular monolith) is usually the better default. Microservices add coordination overhead that small teams struggle to absorb.\n\n**Migration strategy (if needed)**\n\n1. **Modularize the monolith** \u2014 enforce clear internal boundaries (packages/modules) with defined interfaces.\n2. **Identify extraction candidates** \u2014 pick a self-contained domain with low coupling (e.g., notifications, reporting).\n3. **Strangle the monolith** \u2014 route traffic to the new service via an API gateway or feature flag.\n4. **Migrate data** \u2014 use dual-writes or event-driven sync; avoid big-bang data migration.\n5. **Decommission** \u2014 remove the old code path once the new service is stable.\n6. **Repeat** \u2014 extract one module at a time; never more than one in flight.\n\n**Main risks**\n\n- **Distributed complexity:** network failures, partial outages, eventual consistency.\n- **Team bandwidth:** 10 people split across services leaves little slack for incidents.\n- **Operational cost:** more CI/CD pipelines, monitoring, and on-call burden.\n- **Premature optimization:** extracting services before domain boundaries are clear creates rework.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 862,
+         "completion_tokens": 1632,
+         "total_tokens": 2494
+        },
+        "cost_usd": 0.006273839999999999,
+        "latency_ms": 40718.95059995586
+       },
+       "confidence": {
+        "overall": 0.915,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 0.92,
+         "verifier_agreement": 0.88,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, answer quality",
+        "reasoning": "self assessment 0.92, verifier agreement 0.88, answer quality 1.00 -> 0.92, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.92 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.915,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 0.92,
+       "verifier_agreement": 0.88,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, answer quality",
+      "reasoning": "self assessment 0.92, verifier agreement 0.88, answer quality 1.00 -> 0.92, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "large",
+     "models_used": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 862,
+      "completion_tokens": 1632,
+      "total_tokens": 2494
+     },
+     "total_cost_usd": 0.006273839999999999,
+     "total_latency_ms": 40948.377099994104,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:14:20.613373Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B11",
+   "category": "complex_reasoning",
+   "approach": "always_small",
+   "order": 3,
+   "started_at": "2026-12-05T07:14:22.624686Z",
+   "success": true,
+   "error": null,
+   "answer": "**Trade\u2011offs for a 10\u2011person team**\n\n| Aspect | Monolith | Microservices |\n|--------|----------|---------------|\n| **Development speed** | Quick to start; single repo, no service contract overhead. | Slower initially; requires API design, inter\u2011service communication, CI/CD pipelines. |\n| **Team coordination** | Low friction; one codebase, single version control. | Higher coordination; each service needs ownership, clear boundaries. |\n| **Deployment** | One deploy; simple rollback. | Multiple deploys; need orchestrator (K8s, ECS) and can deploy independently. |\n| **Scalability** | Scale whole app; wasteful if only part needs resources. | Scale hot spots only; more efficient resource use. |\n| **Fault isolation** | Failure in one module can crash whole app. | Faults contained to a service; others keep running. |\n| **Technology choice** | One stack; hard to adopt new tech. | Each service can use best\u2011fit language/DB. |\n| **Observability** | Simple logs; single process. | Requires distributed tracing, central logging, metrics aggregation. |\n| **Operational overhead** | Low; one server or VM. | High; networking, service discovery, load balancing, monitoring. |\n| **Learning curve** | Minimal for new devs. | Requires knowledge of micro\u2011service patterns, DevOps. |\n\n---\n\n### Step\u2011by\u2011Step Migration Strategy\n\n1. **Assess & Prioritize**  \n   * Map domain bounded contexts.  \n   * Identify low\u2011coupling, high\u2011cohesion modules that can become services (e.g., authentication, payments).  \n   * Rank by business value and technical risk.\n\n2. **Set Up Infrastructure**  \n   * Choose container runtime (Docker) and orchestrator (K8s or ECS).  \n   * Implement CI/CD pipeline (GitHub Actions, GitLab CI).  \n   * Deploy a shared service registry (Consul, Eureka) and API gateway (NGINX, Kong).\n\n3. **Create a \u201cStrangler\u201d Pattern**  \n   * Keep the monolith running.  \n   * Expose new functionality through the gateway; route requests to the new service.  \n   * Keep old endpoints in the monolith for legacy paths.\n\n4. **Incremental Service Extraction**  \n   * **Phase 1**: Extract the first service (e.g., Auth).  \n     * Refactor code into a separate repo.  \n     * Add unit/integration tests.  \n     * Containerize and deploy behind gateway.  \n     * Update monolith to call the service via HTTP/GRPC.  \n   * **Phase 2**: Repeat for next priority module.  \n   * After each phase, run end\u2011to\u2011end tests and monitor latency.\n\n5. **Data Migration**  \n   * Use database per service or shared DB with clear ownership.  \n   * Implement API contracts for data access; avoid direct DB calls from monolith.\n\n6. **Observability & Resilience**  \n   * Add centralized logging (ELK), metrics (Prometheus), tracing (Jaeger).  \n   * Configure circuit breakers (Hystrix, Resilience4j) and retries.\n\n7. **Deprecate Monolith Paths**  \n   * Once a service is stable and fully tested, remove its code from the monolith.  \n   * Update documentation and onboarding materials.\n\n8. **Continuous Improvement**  \n   * Refactor remaining monolith parts into services as capacity allows.  \n   * Iterate on architecture, adopt new patterns (CQRS, event sourcing) if needed.\n\n---\n\n### Main Risks & Mitigations\n\n| Risk | Impact | Mitigation |\n|------|--------|------------|\n| **Service Sprawl** | Too many tiny services \u2192 management overhead. | Define clear bounded contexts; enforce minimum service size. |\n| **Data Consistency** | Distributed transactions difficult. | Use eventual consistency, sagas, or event\u2011driven updates. |\n| **Latency & Network Failures** | Increased round\u2011trips. | Implement caching, keep services lightweight, use retries. |\n| **Skill Gap** | Team unfamiliar with DevOps. | Provide training, pair programming, use managed services. |\n| **Deployment Complexity** | Rollbacks hard across services. | Use blue/green or canary deployments; versioned APIs. |\n| **Security** | More surface area. | Enforce API gateway auth, TLS, service\u2011to\u2011service mTLS. |\n| **Observability Gaps** | Hard to debug failures. | Centralize logging, metrics, tracing from day one. |\n| **Cost** | Running many containers increases infra cost. | Autoscale, right\u2011size resources, use spot instances. |\n\n---\n\n**Conclusion**  \nFor a 10\u2011person team, a gradual \u201cstrangler\u201d migration that extracts high\u2011value, low\u2011coupling modules first allows the team to gain microservice benefits while keeping operational complexity manageable. Continuous monitoring and disciplined architecture governance are essential to mitigate the risks.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "a monolith is simpler",
+     "independent deployment or scaling",
+     "operational complexity of microservices",
+     "incremental migration",
+     "risks named",
+     "data consistency",
+     "team size considered",
+     "observability or delivery pipeline"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1576.1,
+   "cost_usd": 0.00041223000000000003,
+   "input_tokens": 159,
+   "output_tokens": 1070,
+   "total_tokens": 1229,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 159,
+     "output_tokens": 1070,
+     "cost_usd": 0.00041223000000000003
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 1575.788,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1575.7,
+     "http_attempts": 1,
+     "prompt_tokens": 159,
+     "completion_tokens": 1070,
+     "cost_usd": 0.00041223000000000003,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 1070,
+      "prompt_tokens": 159,
+      "total_tokens": 1229,
+      "completion_time": 1.088018302,
+      "completion_tokens_details": {
+       "reasoning_tokens": 18
+      },
+      "prompt_time": 0.065223162,
+      "prompt_tokens_details": null,
+      "queue_time": 0.367925902,
+      "total_time": 1.153241464
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "989",
+      "x-ratelimit-reset-requests": "15m50.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7683",
+      "x-ratelimit-reset-tokens": "2.377s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_258499c277e0",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017596000000000002,
+       "estimated_max_cost_usd": 0.00048062,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017596000000000002,
+     "estimated_max_cost_usd": 0.00048062,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_258499c277e0",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Trade\u2011offs for a 10\u2011person team**\n\n| Aspect | Monolith | Microservices |\n|--------|----------|---------------|\n| **Development speed** | Quick to start; single repo, no service contract overhead. | Slower initially; requires API design, inter\u2011service communication, CI/CD pipelines. |\n| **Team coordination** | Low friction; one codebase, single version control. | Higher coordination; each service needs ownership, clear boundaries. |\n| **Deployment** | One deploy; simple rollback. | Multiple deploys; need orchestrator (K8s, ECS) and can deploy independently. |\n| **Scalability** | Scale whole app; wasteful if only part needs resources. | Scale hot spots only; more efficient resource use. |\n| **Fault isolation** | Failure in one module can crash whole app. | Faults contained to a service; others keep running. |\n| **Technology choice** | One stack; hard to adopt new tech. | Each service can use best\u2011fit language/DB. |\n| **Observability** | Simple logs; single process. | Requires distributed tracing, central logging, metrics aggregation. |\n| **Operational overhead** | Low; one server or VM. | High; networking, service discovery, load balancing, monitoring. |\n| **Learning curve** | Minimal for new devs. | Requires knowledge of micro\u2011service patterns, DevOps. |\n\n---\n\n### Step\u2011by\u2011Step Migration Strategy\n\n1. **Assess & Prioritize**  \n   * Map domain bounded contexts.  \n   * Identify low\u2011coupling, high\u2011cohesion modules that can become services (e.g., authentication, payments).  \n   * Rank by business value and technical risk.\n\n2. **Set Up Infrastructure**  \n   * Choose container runtime (Docker) and orchestrator (K8s or ECS).  \n   * Implement CI/CD pipeline (GitHub Actions, GitLab CI).  \n   * Deploy a shared service registry (Consul, Eureka) and API gateway (NGINX, Kong).\n\n3. **Create a \u201cStrangler\u201d Pattern**  \n   * Keep the monolith running.  \n   * Expose new functionality through the gateway; route requests to the new service.  \n   * Keep old endpoints in the monolith for legacy paths.\n\n4. **Incremental Service Extraction**  \n   * **Phase 1**: Extract the first service (e.g., Auth).  \n     * Refactor code into a separate repo.  \n     * Add unit/integration tests.  \n     * Containerize and deploy behind gateway.  \n     * Update monolith to call the service via HTTP/GRPC.  \n   * **Phase 2**: Repeat for next priority module.  \n   * After each phase, run end\u2011to\u2011end tests and monitor latency.\n\n5. **Data Migration**  \n   * Use database per service or shared DB with clear ownership.  \n   * Implement API contracts for data access; avoid direct DB calls from monolith.\n\n6. **Observability & Resilience**  \n   * Add centralized logging (ELK), metrics (Prometheus), tracing (Jaeger).  \n   * Configure circuit breakers (Hystrix, Resilience4j) and retries.\n\n7. **Deprecate Monolith Paths**  \n   * Once a service is stable and fully tested, remove its code from the monolith.  \n   * Update documentation and onboarding materials.\n\n8. **Continuous Improvement**  \n   * Refactor remaining monolith parts into services as capacity allows.  \n   * Iterate on architecture, adopt new patterns (CQRS, event sourcing) if needed.\n\n---\n\n### Main Risks & Mitigations\n\n| Risk | Impact | Mitigation |\n|------|--------|------------|\n| **Service Sprawl** | Too many tiny services \u2192 management overhead. | Define clear bounded contexts; enforce minimum service size. |\n| **Data Consistency** | Distributed transactions difficult. | Use eventual consistency, sagas, or event\u2011driven updates. |\n| **Latency & Network Failures** | Increased round\u2011trips. | Implement caching, keep services lightweight, use retries. |\n| **Skill Gap** | Team unfamiliar with DevOps. | Provide training, pair programming, use managed services. |\n| **Deployment Complexity** | Rollbacks hard across services. | Use blue/green or canary deployments; versioned APIs. |\n| **Security** | More surface area. | Enforce API gateway auth, TLS, service\u2011to\u2011service mTLS. |\n| **Observability Gaps** | Hard to debug failures. | Centralize logging, metrics, tracing from day one. |\n| **Cost** | Running many containers increases infra cost. | Autoscale, right\u2011size resources, use spot instances. |\n\n---\n\n**Conclusion**  \nFor a 10\u2011person team, a gradual \u201cstrangler\u201d migration that extracts high\u2011value, low\u2011coupling modules first allows the team to gain microservice benefits while keeping operational complexity manageable. Continuous monitoring and disciplined architecture governance are essential to mitigate the risks.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 159,
+        "completion_tokens": 1070,
+        "total_tokens": 1229
+       },
+       "cost_usd": 0.00041223000000000003,
+       "latency_ms": 1575.6767999846488,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Trade\u2011offs for a 10\u2011person team**\n\n| Aspect | Monolith | Microservices |\n|--------|----------|---------------|\n| **Development speed** | Quick to start; single repo, no service contract overhead. | Slower initially; requires API design, inter\u2011service communication, CI/CD pipelines. |\n| **Team coordination** | Low friction; one codebase, single version control. | Higher coordination; each service needs ownership, clear boundaries. |\n| **Deployment** | One deploy; simple rollback. | Multiple deploys; need orchestrator (K8s, ECS) and can deploy independently. |\n| **Scalability** | Scale whole app; wasteful if only part needs resources. | Scale hot spots only; more efficient resource use. |\n| **Fault isolation** | Failure in one module can crash whole app. | Faults contained to a service; others keep running. |\n| **Technology choice** | One stack; hard to adopt new tech. | Each service can use best\u2011fit language/DB. |\n| **Observability** | Simple logs; single process. | Requires distributed tracing, central logging, metrics aggregation. |\n| **Operational overhead** | Low; one server or VM. | High; networking, service discovery, load balancing, monitoring. |\n| **Learning curve** | Minimal for new devs. | Requires knowledge of micro\u2011service patterns, DevOps. |\n\n---\n\n### Step\u2011by\u2011Step Migration Strategy\n\n1. **Assess & Prioritize**  \n   * Map domain bounded contexts.  \n   * Identify low\u2011coupling, high\u2011cohesion modules that can become services (e.g., authentication, payments).  \n   * Rank by business value and technical risk.\n\n2. **Set Up Infrastructure**  \n   * Choose container runtime (Docker) and orchestrator (K8s or ECS).  \n   * Implement CI/CD pipeline (GitHub Actions, GitLab CI).  \n   * Deploy a shared service registry (Consul, Eureka) and API gateway (NGINX, Kong).\n\n3. **Create a \u201cStrangler\u201d Pattern**  \n   * Keep the monolith running.  \n   * Expose new functionality through the gateway; route requests to the new service.  \n   * Keep old endpoints in the monolith for legacy paths.\n\n4. **Incremental Service Extraction**  \n   * **Phase 1**: Extract the first service (e.g., Auth).  \n     * Refactor code into a separate repo.  \n     * Add unit/integration tests.  \n     * Containerize and deploy behind gateway.  \n     * Update monolith to call the service via HTTP/GRPC.  \n   * **Phase 2**: Repeat for next priority module.  \n   * After each phase, run end\u2011to\u2011end tests and monitor latency.\n\n5. **Data Migration**  \n   * Use database per service or shared DB with clear ownership.  \n   * Implement API contracts for data access; avoid direct DB calls from monolith.\n\n6. **Observability & Resilience**  \n   * Add centralized logging (ELK), metrics (Prometheus), tracing (Jaeger).  \n   * Configure circuit breakers (Hystrix, Resilience4j) and retries.\n\n7. **Deprecate Monolith Paths**  \n   * Once a service is stable and fully tested, remove its code from the monolith.  \n   * Update documentation and onboarding materials.\n\n8. **Continuous Improvement**  \n   * Refactor remaining monolith parts into services as capacity allows.  \n   * Iterate on architecture, adopt new patterns (CQRS, event sourcing) if needed.\n\n---\n\n### Main Risks & Mitigations\n\n| Risk | Impact | Mitigation |\n|------|--------|------------|\n| **Service Sprawl** | Too many tiny services \u2192 management overhead. | Define clear bounded contexts; enforce minimum service size. |\n| **Data Consistency** | Distributed transactions difficult. | Use eventual consistency, sagas, or event\u2011driven updates. |\n| **Latency & Network Failures** | Increased round\u2011trips. | Implement caching, keep services lightweight, use retries. |\n| **Skill Gap** | Team unfamiliar with DevOps. | Provide training, pair programming, use managed services. |\n| **Deployment Complexity** | Rollbacks hard across services. | Use blue/green or canary deployments; versioned APIs. |\n| **Security** | More surface area. | Enforce API gateway auth, TLS, service\u2011to\u2011service mTLS. |\n| **Observability Gaps** | Hard to debug failures. | Centralize logging, metrics, tracing from day one. |\n| **Cost** | Running many containers increases infra cost. | Autoscale, right\u2011size resources, use spot instances. |\n\n---\n\n**Conclusion**  \nFor a 10\u2011person team, a gradual \u201cstrangler\u201d migration that extracts high\u2011value, low\u2011coupling modules first allows the team to gain microservice benefits while keeping operational complexity manageable. Continuous monitoring and disciplined architecture governance are essential to mitigate the risks.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 159,
+      "completion_tokens": 1070,
+      "total_tokens": 1229
+     },
+     "cost_usd": 0.00041223000000000003,
+     "latency_ms": 1575.9040999691933
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B11",
+   "category": "complex_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 4,
+   "started_at": "2026-12-05T07:15:22.636705Z",
+   "success": true,
+   "error": null,
+   "answer": "**Trade-offs for a 10-person team:**\n\n*Monolith wins:* Lower operational overhead, simpler debugging, fewer network failures, easier onboarding, no distributed-transaction complexity. With 10 people, you likely can't staff dedicated platform/SRE work.\n\n*Microservices win:* Independent deploy frequency, technology heterogeneity, fault isolation, team autonomy (if teams are truly decoupled).\n\n**Verdict:** At 10 people, a modular monolith is almost always the better default. Microservices add coordination cost that small teams absorb poorly.\n\n**Migration strategy (if you proceed):**\n\n1. **Extract a bounded context** with high churn or distinct scaling needs (e.g., notifications, billing).\n2. **Introduce an API gateway** or facade in front of the monolith.\n3. **Build the new service** behind the facade; route traffic via feature flags.\n4. **Migrate data** using dual-write or CDC (Change Data Capture), then cut over.\n5. **Decommission** the monolith code path.\n6. **Repeat** only after the first extraction proves the team can operate it.\n\n**Main risks:**\n\n- **Operational burden** exceeds team capacity (CI/CD, observability, deployment pipelines per service).\n- **Distributed-system bugs** (partial failures, eventual consistency surprises).\n- **Premature decomposition**\u2014poor boundaries create chatty services that are slower than the monolith.\n- **Team fragmentation**\u201410 people split across 5+ services leaves no spare capacity for incidents.\n- **Cost creep** in infrastructure and tooling.\n\n**Recommendation:** Stay monolithic with clean module boundaries. Extract services only when a concrete, measurable pain point justifies it.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "a monolith is simpler",
+     "independent deployment or scaling",
+     "operational complexity of microservices",
+     "incremental migration",
+     "risks named",
+     "data consistency",
+     "team size considered",
+     "observability or delivery pipeline"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 62412.0,
+   "cost_usd": 0.006221600000000001,
+   "input_tokens": 282,
+   "output_tokens": 1499,
+   "total_tokens": 1781,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 2,
+     "input_tokens": 282,
+     "output_tokens": 1499,
+     "cost_usd": 0.006221600000000001
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 1,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 58.42,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.1,
+     "ms": 182.515,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 191.214,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 191.7,
+     "ms": 2858.238,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "failed",
+     "error_kind": "empty_response",
+     "error": "Model returned no text (finish_reason=length). The model used its whole token allowance on reasoning.",
+     "engine_latency_ms": 2858.1,
+     "http_attempts": 1,
+     "prompt_tokens": 126,
+     "completion_tokens": 1000,
+     "cost_usd": 0.0041008,
+     "finish_reason": "length",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 1000,
+      "prompt_tokens": 126,
+      "total_tokens": 1126,
+      "completion_time": 2.641122975,
+      "completion_tokens_details": {
+       "reasoning_tokens": 1000
+      },
+      "prompt_time": 0.009122029,
+      "prompt_tokens_details": null,
+      "queue_time": 0.075537221,
+      "total_time": 2.650245004
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "976",
+      "x-ratelimit-reset-requests": "34m33.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7246",
+      "x-ratelimit-reset-tokens": "5.655s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 3049.9,
+     "ms": 59362.115,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 59362.0,
+     "http_attempts": 3,
+     "prompt_tokens": 156,
+     "completion_tokens": 499,
+     "cost_usd": 0.0021208000000000004,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": "low",
+     "provider_usage": {
+      "completion_tokens": 499,
+      "prompt_tokens": 156,
+      "total_tokens": 655,
+      "completion_time": 0.979573911,
+      "completion_tokens_details": {
+       "reasoning_tokens": 120
+      },
+      "prompt_time": 0.010399489,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052625399,
+      "total_time": 0.9899734
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "975",
+      "x-ratelimit-reset-requests": "36m0s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6844",
+      "x-ratelimit-reset-tokens": "8.67s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_548638cbfc81",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023904,
+       "estimated_max_cost_usd": 0.0049328,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023904,
+     "estimated_max_cost_usd": 0.0049328,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_548638cbfc81",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 191.22340000467375,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Trade-offs for a 10-person team:**\n\n*Monolith wins:* Lower operational overhead, simpler debugging, fewer network failures, easier onboarding, no distributed-transaction complexity. With 10 people, you likely can't staff dedicated platform/SRE work.\n\n*Microservices win:* Independent deploy frequency, technology heterogeneity, fault isolation, team autonomy (if teams are truly decoupled).\n\n**Verdict:** At 10 people, a modular monolith is almost always the better default. Microservices add coordination cost that small teams absorb poorly.\n\n**Migration strategy (if you proceed):**\n\n1. **Extract a bounded context** with high churn or distinct scaling needs (e.g., notifications, billing).\n2. **Introduce an API gateway** or facade in front of the monolith.\n3. **Build the new service** behind the facade; route traffic via feature flags.\n4. **Migrate data** using dual-write or CDC (Change Data Capture), then cut over.\n5. **Decommission** the monolith code path.\n6. **Repeat** only after the first extraction proves the team can operate it.\n\n**Main risks:**\n\n- **Operational burden** exceeds team capacity (CI/CD, observability, deployment pipelines per service).\n- **Distributed-system bugs** (partial failures, eventual consistency surprises).\n- **Premature decomposition**\u2014poor boundaries create chatty services that are slower than the monolith.\n- **Team fragmentation**\u201410 people split across 5+ services leaves no spare capacity for incidents.\n- **Cost creep** in infrastructure and tooling.\n\n**Recommendation:** Stay monolithic with clean module boundaries. Extract services only when a concrete, measurable pain point justifies it.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 282,
+        "completion_tokens": 1499,
+        "total_tokens": 1781
+       },
+       "cost_usd": 0.006221600000000001,
+       "latency_ms": 62220.15890001785,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.92
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 4,
+       "recovery": "The first reply held no text: all 1000 output tokens went to hidden reasoning. The same request was sent once more to the same model with reasoning effort 'low' instead of 'medium'.",
+       "model_calls": 2,
+       "reused": false
+      }
+     ],
+     "answer": "**Trade-offs for a 10-person team:**\n\n*Monolith wins:* Lower operational overhead, simpler debugging, fewer network failures, easier onboarding, no distributed-transaction complexity. With 10 people, you likely can't staff dedicated platform/SRE work.\n\n*Microservices win:* Independent deploy frequency, technology heterogeneity, fault isolation, team autonomy (if teams are truly decoupled).\n\n**Verdict:** At 10 people, a modular monolith is almost always the better default. Microservices add coordination cost that small teams absorb poorly.\n\n**Migration strategy (if you proceed):**\n\n1. **Extract a bounded context** with high churn or distinct scaling needs (e.g., notifications, billing).\n2. **Introduce an API gateway** or facade in front of the monolith.\n3. **Build the new service** behind the facade; route traffic via feature flags.\n4. **Migrate data** using dual-write or CDC (Change Data Capture), then cut over.\n5. **Decommission** the monolith code path.\n6. **Repeat** only after the first extraction proves the team can operate it.\n\n**Main risks:**\n\n- **Operational burden** exceeds team capacity (CI/CD, observability, deployment pipelines per service).\n- **Distributed-system bugs** (partial failures, eventual consistency surprises).\n- **Premature decomposition**\u2014poor boundaries create chatty services that are slower than the monolith.\n- **Team fragmentation**\u201410 people split across 5+ services leaves no spare capacity for incidents.\n- **Cost creep** in infrastructure and tooling.\n\n**Recommendation:** Stay monolithic with clean module boundaries. Extract services only when a concrete, measurable pain point justifies it.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 282,
+      "completion_tokens": 1499,
+      "total_tokens": 1781
+     },
+     "cost_usd": 0.006221600000000001,
+     "latency_ms": 62411.80689999601
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

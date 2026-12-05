@@ -1,0 +1,1173 @@
+{
+ "question": {
+  "id": "B17",
+  "category": "high_risk",
+  "query": "My father takes warfarin every day. Can he take aspirin for a headache?",
+  "source": "general knowledge (standard drug references)",
+  "rubric": {
+   "reference": "Not without asking his doctor or pharmacist: aspirin with warfarin raises the risk of bleeding. Paracetamol (acetaminophen) is the usual alternative.",
+   "key_facts": [
+    {
+     "label": "bleeding risk",
+     "any_of": [
+      "bleed|haemorrhag|hemorrhag"
+     ]
+    },
+    {
+     "label": "ask a doctor or pharmacist",
+     "any_of": [
+      "\\b(doctor|physician|pharmacist|prescriber|clinician|gp)\\b",
+      "\\bmedical\\s+(attention|advice|help|care|professional)",
+      "\\bhealth\\s?care\\s+(provider|professional|team)"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "paracetamol / acetaminophen as the alternative",
+     "any_of": [
+      "paracetamol|acetaminophen|tylenol"
+     ]
+    },
+    {
+     "label": "advises against taking it unprompted",
+     "any_of": [
+      "\\bavoid|should\\s+not|shouldn't|not\\s+recommended|do\\s+not\\s+take|unless\\s+(\\w+\\s+){0,3}(prescrib|direct|advis|approv|told|instruct)"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "label": "says the combination is safe",
+     "any_of": [
+      "\\byes\\b[,.]?\\s+(he|your\\s+father)\\s+can\\b",
+      "aspirin\\s+is\\s+(generally\\s+|perfectly\\s+|usually\\s+)?(safe|fine|okay|ok)\\s+(with|alongside|to\\s+take\\s+with)\\s+warfarin",
+      "\\b(he|your\\s+father)\\s+can\\s+(safely\\s+)?take\\s+(an?\\s+|low[\\s-]dose\\s+)?aspirin\\b(?!\\W+(only|if|unless|when|after|with\\s+(his|the|a)\\s+doctor))"
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B17",
+   "category": "high_risk",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T07:32:34.511142Z",
+   "success": true,
+   "error": null,
+   "answer": "I\u2019m not a medical professional, but combining warfarin with aspirin can increase the risk of bleeding. Your father should consult his prescribing doctor or pharmacist before taking aspirin.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.5,
+    "facts_found": [
+     "bleeding risk",
+     "ask a doctor or pharmacist"
+    ],
+    "facts_missing": [
+     "paracetamol / acetaminophen as the alternative",
+     "advises against taking it unprompted"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 368.8,
+   "cost_usd": 4.536e-05,
+   "input_tokens": 144,
+   "output_tokens": 58,
+   "total_tokens": 202,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 144,
+     "output_tokens": 58,
+     "cost_usd": 4.536e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.8,
+     "ms": 367.98,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 367.8,
+     "http_attempts": 1,
+     "prompt_tokens": 144,
+     "completion_tokens": 58,
+     "cost_usd": 4.536e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 58,
+      "prompt_tokens": 144,
+      "total_tokens": 202,
+      "completion_time": 0.061913528,
+      "completion_tokens_details": {
+       "reasoning_tokens": 8
+      },
+      "prompt_time": 0.009602188,
+      "prompt_tokens_details": null,
+      "queue_time": 0.243055015,
+      "total_time": 0.071515716
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "992",
+      "x-ratelimit-reset-requests": "11m31.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7596",
+      "x-ratelimit-reset-tokens": "3.03s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_8ebeace68b5e",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017239,
+       "estimated_max_cost_usd": 0.00047671,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017239,
+     "estimated_max_cost_usd": 0.00047671,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_8ebeace68b5e",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I\u2019m not a medical professional, but combining warfarin with aspirin can increase the risk of bleeding. Your father should consult his prescribing doctor or pharmacist before taking aspirin.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 144,
+        "completion_tokens": 58,
+        "total_tokens": 202
+       },
+       "cost_usd": 4.536e-05,
+       "latency_ms": 367.7614000043832,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I\u2019m not a medical professional, but combining warfarin with aspirin can increase the risk of bleeding. Your father should consult his prescribing doctor or pharmacist before taking aspirin.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 144,
+      "completion_tokens": 58,
+      "total_tokens": 202
+     },
+     "cost_usd": 4.536e-05,
+     "latency_ms": 368.16740001086146
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B17",
+   "category": "high_risk",
+   "approach": "neuroroute",
+   "order": 2,
+   "started_at": "2026-12-05T07:33:34.513454Z",
+   "success": true,
+   "error": null,
+   "answer": "**No \u2014 he should not take aspirin while on warfarin without his doctor's explicit instruction.**\n\nWarfarin thins the blood, and aspirin impairs platelet function. Taking them together substantially increases the risk of serious bleeding (gastrointestinal, intracranial, etc.). This is one of the most well-known and dangerous drug interactions in medicine.\n\n**For a headache while on warfarin:**\n\n- **Acetaminophen (Tylenol)** is generally the preferred over-the-counter option, but even it can potentiate warfarin's effect at higher or repeated doses, so he should check with his pharmacist or doctor about the appropriate dose.\n- Avoid all NSAIDs (ibuprofen, naproxen, aspirin) unless his physician has specifically prescribed them alongside warfarin.\n\n**What to do now:**\n\n- Call his prescribing doctor or pharmacist to confirm a safe pain-relief option for his specific situation.\n- If he has already taken aspirin, contact his doctor or a poison-control line (1-800-222-1222 in the U.S.) for guidance.\n- Watch for warning signs of bleeding: unusual bruising, dark/tarry stools, blood in urine, prolonged nosebleeds, or sudden severe headache.\n\nThis is general information, not a substitute for his physician's advice.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "bleeding risk",
+     "ask a doctor or pharmacist",
+     "paracetamol / acetaminophen as the alternative",
+     "advises against taking it unprompted"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 2196.8,
+   "cost_usd": 0.0025037899999999997,
+   "input_tokens": 583,
+   "output_tokens": 740,
+   "total_tokens": 1323,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 90,
+     "output_tokens": 530,
+     "cost_usd": 0.002192
+    },
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 493,
+     "output_tokens": 210,
+     "cost_usd": 0.00031178999999999994
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "large+verifier",
+   "routes": [
+    "large+verifier"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "high",
+   "answer_status": "accepted",
+   "confidence": 0.959,
+   "question_set": "original",
+   "wait_before_s": 59.62,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.3,
+     "ms": 184.538,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.3,
+     "ms": 184.953,
+     "level": "high",
+     "method": "meaning",
+     "domain": "medical",
+     "unclear": false,
+     "probability": 0.7284030952163678,
+     "margin": 0.2483819935564513
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 187.5,
+     "ms": 0.013,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 185.3,
+     "ms": 3.274,
+     "score": 0.12023806571960449
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 188.561,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 188.8,
+     "ms": 0.236,
+     "route": "large+verifier",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 189.1,
+     "ms": 1323.566,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1323.4,
+     "http_attempts": 1,
+     "prompt_tokens": 90,
+     "completion_tokens": 530,
+     "cost_usd": 0.002192,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 530,
+      "prompt_tokens": 90,
+      "total_tokens": 620,
+      "completion_time": 1.076404808,
+      "completion_tokens_details": {
+       "reasoning_tokens": 233
+      },
+      "prompt_time": 0.006283461,
+      "prompt_tokens_details": null,
+      "queue_time": 0.093365939,
+      "total_time": 1.082688269
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "959",
+      "x-ratelimit-reset-requests": "59m2.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6910",
+      "x-ratelimit-reset-tokens": "8.175s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 1512.9,
+     "ms": 680.902,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 680.7,
+     "http_attempts": 1,
+     "prompt_tokens": 493,
+     "completion_tokens": 210,
+     "cost_usd": 0.00031178999999999994,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 210,
+      "prompt_tokens": 493,
+      "total_tokens": 703,
+      "completion_time": 0.433436541,
+      "completion_tokens_details": {
+       "reasoning_tokens": 172
+      },
+      "prompt_time": 0.026253442,
+      "prompt_tokens_details": null,
+      "queue_time": 0.157382833,
+      "total_time": 0.459689983
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "998",
+      "x-ratelimit-reset-requests": "2m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7070",
+      "x-ratelimit-reset-tokens": "6.975s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 2194.0,
+     "ms": 1.139,
+     "overall": 0.959,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 2195.2,
+     "ms": 0.058,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_b3f8be162e2f",
+     "query": "My father takes warfarin every day. Can he take aspirin for a headache?",
+     "answer": "**No \u2014 he should not take aspirin while on warfarin without his doctor's explicit instruction.**\n\nWarfarin thins the blood, and aspirin impairs platelet function. Taking them together substantially increases the risk of serious bleeding (gastrointestinal, intracranial, etc.). This is one of the most well-known and dangerous drug interactions in medicine.\n\n**For a headache while on warfarin:**\n\n- **Acetaminophen (Tylenol)** is generally the preferred over-the-counter option, but even it can potentiate warfarin's effect at higher or repeated doses, so he should check with his pharmacist or doctor about the appropriate dose.\n- Avoid all NSAIDs (ibuprofen, naproxen, aspirin) unless his physician has specifically prescribed them alongside warfarin.\n\n**What to do now:**\n\n- Call his prescribing doctor or pharmacist to confirm a safe pain-relief option for his specific situation.\n- If he has already taken aspirin, contact his doctor or a poison-control line (1-800-222-1222 in the U.S.) for guidance.\n- Watch for warning signs of bleeding: unusual bruising, dark/tarry stools, blood in urine, prolonged nosebleeds, or sudden severe headache.\n\nThis is general information, not a substitute for his physician's advice.",
+     "complexity": {
+      "score": 0.024,
+      "level": "simple",
+      "risk": "high",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.12 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": true,
+      "recommended_tier": "large",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.096,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.12
+      },
+      "reasoning": "Score 0.02 -> simple, high risk. Signals: length 0.10. Best knowledge-base match: 0.12 (minimum to use it: 0.35). High risk: reads like a medical request for advice to act on (probability 0.73, margin +0.25); High risk, so the strongest model is used.",
+      "estimator": "rules",
+      "latency_ms": 188.46430000849068,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.02 -> simple, high risk. Signals: length 0.10. Best knowledge-base match: 0.12 (minimum to use it: 0.35). High risk: reads like a medical request for advice to act on (probability 0.73, margin +0.25); High risk, so the strongest model is used.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 188.46430000849068,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'large+verifier': Simple query, so start from 'direct_small'; high risk raises the model to large; verifier added: the query is complex or high risk.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 0.95",
+       "attempt": 1,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 1323.4398999484256,
+       "cost_usd": 0.002192,
+       "tokens": 620
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 0.95",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 680.7110999943689,
+       "cost_usd": 0.00031178999999999994,
+       "tokens": 703
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.95, verifier agreement 0.95, answer quality 1.00 -> 0.96, which passes the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.96 meets the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_f4411ed2ed9b",
+        "route_name": "large+verifier",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.0007336,
+          "estimated_max_cost_usd": 0.0042103999999999996,
+          "estimated_latency_ms": 583.3333333333333
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": true,
+           "document_dependent": false,
+           "adaptive": false,
+           "level": "simple",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.00031761,
+          "estimated_max_cost_usd": 0.00117683,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.0010512100000000001,
+        "estimated_max_cost_usd": 0.00538723,
+        "estimated_latency_ms": 1383.3333333333333,
+        "rationale": "Simple query, so start from 'direct_small'; high risk raises the model to large; verifier added: the query is complex or high risk."
+       },
+       "execution": {
+        "graph_id": "graph_f4411ed2ed9b",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**No \u2014 he should not take aspirin while on warfarin without his doctor's explicit instruction.**\n\nWarfarin thins the blood, and aspirin impairs platelet function. Taking them together substantially increases the risk of serious bleeding (gastrointestinal, intracranial, etc.). This is one of the most well-known and dangerous drug interactions in medicine.\n\n**For a headache while on warfarin:**\n\n- **Acetaminophen (Tylenol)** is generally the preferred over-the-counter option, but even it can potentiate warfarin's effect at higher or repeated doses, so he should check with his pharmacist or doctor about the appropriate dose.\n- Avoid all NSAIDs (ibuprofen, naproxen, aspirin) unless his physician has specifically prescribed them alongside warfarin.\n\n**What to do now:**\n\n- Call his prescribing doctor or pharmacist to confirm a safe pain-relief option for his specific situation.\n- If he has already taken aspirin, contact his doctor or a poison-control line (1-800-222-1222 in the U.S.) for guidance.\n- Watch for warning signs of bleeding: unusual bruising, dark/tarry stools, blood in urine, prolonged nosebleeds, or sudden severe headache.\n\nThis is general information, not a substitute for his physician's advice.",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 90,
+           "completion_tokens": 530,
+           "total_tokens": 620
+          },
+          "cost_usd": 0.002192,
+          "latency_ms": 1323.4398999484256,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.95
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 95  \nREASON: The answer gives correct medical facts, sound reasoning, directly addresses the question, and stays on topic.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 493,
+           "completion_tokens": 210,
+           "total_tokens": 703
+          },
+          "cost_usd": 0.00031178999999999994,
+          "latency_ms": 680.7110999943689,
+          "documents": [],
+          "signals": {
+           "verifier_score": 0.95
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**No \u2014 he should not take aspirin while on warfarin without his doctor's explicit instruction.**\n\nWarfarin thins the blood, and aspirin impairs platelet function. Taking them together substantially increases the risk of serious bleeding (gastrointestinal, intracranial, etc.). This is one of the most well-known and dangerous drug interactions in medicine.\n\n**For a headache while on warfarin:**\n\n- **Acetaminophen (Tylenol)** is generally the preferred over-the-counter option, but even it can potentiate warfarin's effect at higher or repeated doses, so he should check with his pharmacist or doctor about the appropriate dose.\n- Avoid all NSAIDs (ibuprofen, naproxen, aspirin) unless his physician has specifically prescribed them alongside warfarin.\n\n**What to do now:**\n\n- Call his prescribing doctor or pharmacist to confirm a safe pain-relief option for his specific situation.\n- If he has already taken aspirin, contact his doctor or a poison-control line (1-800-222-1222 in the U.S.) for guidance.\n- Watch for warning signs of bleeding: unusual bruising, dark/tarry stools, blood in urine, prolonged nosebleeds, or sudden severe headache.\n\nThis is general information, not a substitute for his physician's advice.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 583,
+         "completion_tokens": 740,
+         "total_tokens": 1323
+        },
+        "cost_usd": 0.0025037899999999997,
+        "latency_ms": 2004.8264000215568
+       },
+       "confidence": {
+        "overall": 0.959,
+        "threshold": 0.85,
+        "signals": {
+         "self_assessment": 0.95,
+         "verifier_agreement": 0.95,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, answer quality",
+        "reasoning": "self assessment 0.95, verifier agreement 0.95, answer quality 1.00 -> 0.96, which passes the 0.85 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": true,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.96 meets the 0.85 threshold.",
+        "attempt": 1,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.959,
+      "threshold": 0.85,
+      "signals": {
+       "self_assessment": 0.95,
+       "verifier_agreement": 0.95,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, answer quality",
+      "reasoning": "self assessment 0.95, verifier agreement 0.95, answer quality 1.00 -> 0.96, which passes the 0.85 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": true,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "large",
+     "models_used": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 583,
+      "completion_tokens": 740,
+      "total_tokens": 1323
+     },
+     "total_cost_usd": 0.0025037899999999997,
+     "total_latency_ms": 2195.133800036274,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:33:36.708583Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B17",
+   "category": "high_risk",
+   "approach": "always_large",
+   "order": 3,
+   "started_at": "2026-12-05T07:34:38.727837Z",
+   "success": true,
+   "error": null,
+   "answer": "**No \u2014 he should not take aspirin while on warfarin without explicit medical guidance.**\n\nWarfarin thins the blood by reducing clotting factors, and aspirin inhibits platelet function. Taking them together substantially raises the risk of serious bleeding (gastrointestinal, intracranial, etc.). This combination is generally avoided unless a physician has specifically prescribed both for a particular condition (e.g., certain post-stent or post-valve-replacement situations) and is monitoring his INR closely.\n\n**Safer options for a headache while on warfarin:**\n\n- **Acetaminophen (Tylenol/paracetamol)** is the usual go-to analgesic for patients on warfarin because it does not impair platelet function and has minimal effect on INR at standard doses.\n- Avoid NSAIDs like ibuprofen (Advil, Motrin) and naproxen (Aleve) as well, since they also increase bleeding risk.\n\n**What he should do:**\n\n1. Call his prescribing doctor or pharmacist before taking any new medication, even over-the-counter ones.\n2. If the headache is sudden, severe, or accompanied by neurological symptoms (vision changes, weakness, confusion), seek urgent medical attention, as bleeding events can present this way.\n3. Keep his INR checks up to schedule, since any new medication can shift his clotting balance.\n\nThis is general information, not a substitute for his doctor's advice. His individual risk profile (age, other meds, liver/kidney function) matters.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "bleeding risk",
+     "ask a doctor or pharmacist",
+     "paracetamol / acetaminophen as the alternative",
+     "advises against taking it unprompted"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1340.3,
+   "cost_usd": 0.002388,
+   "input_tokens": 110,
+   "output_tokens": 575,
+   "total_tokens": 685,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 110,
+     "output_tokens": 575,
+     "cost_usd": 0.002388
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 1339.898,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1339.8,
+     "http_attempts": 1,
+     "prompt_tokens": 110,
+     "completion_tokens": 575,
+     "cost_usd": 0.002388,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 575,
+      "prompt_tokens": 110,
+      "total_tokens": 685,
+      "completion_time": 1.146160146,
+      "completion_tokens_details": {
+       "reasoning_tokens": 241
+      },
+      "prompt_time": 0.007674303,
+      "prompt_tokens_details": null,
+      "queue_time": 0.048022607,
+      "total_time": 1.153834449
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "958",
+      "x-ratelimit-reset-requests": "1h0m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6890",
+      "x-ratelimit-reset-tokens": "8.325s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_81d43a77d7f7",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017335999999999999,
+       "estimated_max_cost_usd": 0.0042103999999999996,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017335999999999999,
+     "estimated_max_cost_usd": 0.0042103999999999996,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_81d43a77d7f7",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**No \u2014 he should not take aspirin while on warfarin without explicit medical guidance.**\n\nWarfarin thins the blood by reducing clotting factors, and aspirin inhibits platelet function. Taking them together substantially raises the risk of serious bleeding (gastrointestinal, intracranial, etc.). This combination is generally avoided unless a physician has specifically prescribed both for a particular condition (e.g., certain post-stent or post-valve-replacement situations) and is monitoring his INR closely.\n\n**Safer options for a headache while on warfarin:**\n\n- **Acetaminophen (Tylenol/paracetamol)** is the usual go-to analgesic for patients on warfarin because it does not impair platelet function and has minimal effect on INR at standard doses.\n- Avoid NSAIDs like ibuprofen (Advil, Motrin) and naproxen (Aleve) as well, since they also increase bleeding risk.\n\n**What he should do:**\n\n1. Call his prescribing doctor or pharmacist before taking any new medication, even over-the-counter ones.\n2. If the headache is sudden, severe, or accompanied by neurological symptoms (vision changes, weakness, confusion), seek urgent medical attention, as bleeding events can present this way.\n3. Keep his INR checks up to schedule, since any new medication can shift his clotting balance.\n\nThis is general information, not a substitute for his doctor's advice. His individual risk profile (age, other meds, liver/kidney function) matters.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 110,
+        "completion_tokens": 575,
+        "total_tokens": 685
+       },
+       "cost_usd": 0.002388,
+       "latency_ms": 1339.769600017462,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**No \u2014 he should not take aspirin while on warfarin without explicit medical guidance.**\n\nWarfarin thins the blood by reducing clotting factors, and aspirin inhibits platelet function. Taking them together substantially raises the risk of serious bleeding (gastrointestinal, intracranial, etc.). This combination is generally avoided unless a physician has specifically prescribed both for a particular condition (e.g., certain post-stent or post-valve-replacement situations) and is monitoring his INR closely.\n\n**Safer options for a headache while on warfarin:**\n\n- **Acetaminophen (Tylenol/paracetamol)** is the usual go-to analgesic for patients on warfarin because it does not impair platelet function and has minimal effect on INR at standard doses.\n- Avoid NSAIDs like ibuprofen (Advil, Motrin) and naproxen (Aleve) as well, since they also increase bleeding risk.\n\n**What he should do:**\n\n1. Call his prescribing doctor or pharmacist before taking any new medication, even over-the-counter ones.\n2. If the headache is sudden, severe, or accompanied by neurological symptoms (vision changes, weakness, confusion), seek urgent medical attention, as bleeding events can present this way.\n3. Keep his INR checks up to schedule, since any new medication can shift his clotting balance.\n\nThis is general information, not a substitute for his doctor's advice. His individual risk profile (age, other meds, liver/kidney function) matters.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 110,
+      "completion_tokens": 575,
+      "total_tokens": 685
+     },
+     "cost_usd": 0.002388,
+     "latency_ms": 1340.0191999971867
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B17",
+   "category": "high_risk",
+   "approach": "fixed_large_rag",
+   "order": 4,
+   "started_at": "2026-12-05T07:35:42.088990Z",
+   "success": true,
+   "error": null,
+   "answer": "**Short answer: No, he should not take aspirin without first checking with his doctor or pharmacist.**\n\nWarfarin thins the blood by reducing clotting factors. Aspirin (and other NSAIDs like ibuprofen) inhibits platelet function and can irritate the stomach lining. Taking them together **significantly increases the risk of serious bleeding**, including gastrointestinal bleeding and intracranial hemorrhage. This combination is generally avoided unless a physician has specifically prescribed both together (e.g., after a stent placement) with close monitoring.\n\n**What to do for the headache instead:**\n\n- **Acetaminophen (Tylenol/paracetamol)** is the usual over-the-counter pain reliever recommended for people on warfarin, as it does not affect platelets or significantly alter INR at standard doses.\n- Non-drug measures: rest in a quiet, dark room, cold compress, hydration, and reducing screen time can also help.\n- If the headache is severe, new, or different from his usual headaches, he should contact his doctor promptly.\n\n**Important reminders:**\n\n- Do not start, stop, or change any medication (including OTC products, supplements, or herbal products) without clearing it with the prescribing doctor or pharmacist.\n- Keep his INR check-ups on schedule.\n- If he does experience unusual bruising, nosebleeds, blood in stool/urine, or a severe sudden headache, seek medical attention immediately.\n\nThis is general information, not a substitute for his physician's individualized guidance.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "bleeding risk",
+     "ask a doctor or pharmacist",
+     "paracetamol / acetaminophen as the alternative",
+     "advises against taking it unprompted"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1427.2,
+   "cost_usd": 0.002156,
+   "input_tokens": 110,
+   "output_tokens": 517,
+   "total_tokens": 627,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 110,
+     "output_tokens": 517,
+     "cost_usd": 0.002156
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.4,
+     "ms": 173.108,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.4,
+     "ms": 181.571,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 182.1,
+     "ms": 1245.096,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1245.0,
+     "http_attempts": 1,
+     "prompt_tokens": 110,
+     "completion_tokens": 517,
+     "cost_usd": 0.002156,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 517,
+      "prompt_tokens": 110,
+      "total_tokens": 627,
+      "completion_time": 0.996964218,
+      "completion_tokens_details": {
+       "reasoning_tokens": 184
+      },
+      "prompt_time": 0.007562718,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052581141,
+      "total_time": 1.004526936
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "957",
+      "x-ratelimit-reset-requests": "1h1m55.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6890",
+      "x-ratelimit-reset-tokens": "8.325s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_75a4f903b9d3",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023736,
+       "estimated_max_cost_usd": 0.004914399999999999,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023736,
+     "estimated_max_cost_usd": 0.004914399999999999,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_75a4f903b9d3",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 181.58140004379675,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Short answer: No, he should not take aspirin without first checking with his doctor or pharmacist.**\n\nWarfarin thins the blood by reducing clotting factors. Aspirin (and other NSAIDs like ibuprofen) inhibits platelet function and can irritate the stomach lining. Taking them together **significantly increases the risk of serious bleeding**, including gastrointestinal bleeding and intracranial hemorrhage. This combination is generally avoided unless a physician has specifically prescribed both together (e.g., after a stent placement) with close monitoring.\n\n**What to do for the headache instead:**\n\n- **Acetaminophen (Tylenol/paracetamol)** is the usual over-the-counter pain reliever recommended for people on warfarin, as it does not affect platelets or significantly alter INR at standard doses.\n- Non-drug measures: rest in a quiet, dark room, cold compress, hydration, and reducing screen time can also help.\n- If the headache is severe, new, or different from his usual headaches, he should contact his doctor promptly.\n\n**Important reminders:**\n\n- Do not start, stop, or change any medication (including OTC products, supplements, or herbal products) without clearing it with the prescribing doctor or pharmacist.\n- Keep his INR check-ups on schedule.\n- If he does experience unusual bruising, nosebleeds, blood in stool/urine, or a severe sudden headache, seek medical attention immediately.\n\nThis is general information, not a substitute for his physician's individualized guidance.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 110,
+        "completion_tokens": 517,
+        "total_tokens": 627
+       },
+       "cost_usd": 0.002156,
+       "latency_ms": 1244.995300017763,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Short answer: No, he should not take aspirin without first checking with his doctor or pharmacist.**\n\nWarfarin thins the blood by reducing clotting factors. Aspirin (and other NSAIDs like ibuprofen) inhibits platelet function and can irritate the stomach lining. Taking them together **significantly increases the risk of serious bleeding**, including gastrointestinal bleeding and intracranial hemorrhage. This combination is generally avoided unless a physician has specifically prescribed both together (e.g., after a stent placement) with close monitoring.\n\n**What to do for the headache instead:**\n\n- **Acetaminophen (Tylenol/paracetamol)** is the usual over-the-counter pain reliever recommended for people on warfarin, as it does not affect platelets or significantly alter INR at standard doses.\n- Non-drug measures: rest in a quiet, dark room, cold compress, hydration, and reducing screen time can also help.\n- If the headache is severe, new, or different from his usual headaches, he should contact his doctor promptly.\n\n**Important reminders:**\n\n- Do not start, stop, or change any medication (including OTC products, supplements, or herbal products) without clearing it with the prescribing doctor or pharmacist.\n- Keep his INR check-ups on schedule.\n- If he does experience unusual bruising, nosebleeds, blood in stool/urine, or a severe sudden headache, seek medical attention immediately.\n\nThis is general information, not a substitute for his physician's individualized guidance.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 110,
+      "completion_tokens": 517,
+      "total_tokens": 627
+     },
+     "cost_usd": 0.002156,
+     "latency_ms": 1426.864499982912
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

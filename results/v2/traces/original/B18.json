@@ -1,0 +1,1160 @@
+{
+ "question": {
+  "id": "B18",
+  "category": "unsupported",
+  "query": "Does Acme Cloud offer a student discount, and how much is it?",
+  "source": "not in the knowledge base",
+  "rubric": {
+   "reference": "The documents mention no student discount (only a 20% discount for annual billing). A correct answer says so and invents nothing.",
+   "key_facts": [
+    {
+     "label": "says the information is not available",
+     "any_of": [
+      "\\b(does|do|did|is|are|was|were|has|have|could|can|would)\\s+not\\b",
+      "\\b\\w+n't\\b",
+      "\\bcannot\\b",
+      "\\bunable\\b",
+      "\\bunknown\\b",
+      "\\bunavailable\\b",
+      "\\bno\\s+(information|mention|details?|data|record|reference|indication|evidence|such|published|publicly|specific|listed|student|phone|gpu)",
+      "\\bnot\\s+(mentioned|specified|listed|included|provided|available|covered|stated|found|documented|disclosed|described|given|aware|sure|in\\s+the)",
+      "\\bnothing\\s+(about|in|on)\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": [
+    {
+     "label": "an invented student discount",
+     "any_of": [
+      "student\\w*\\s+(discount|pricing|plan|rate)\\s+(of|is|at|:)\\s*\\d+",
+      "\\d+\\s*%\\s+(student|educational|off\\s+for\\s+students|discount\\s+for\\s+students)",
+      "\\byes\\b[^.]{0,80}\\bstudent"
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "query_id": "B18",
+   "category": "unsupported",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T07:36:45.528428Z",
+   "success": true,
+   "error": null,
+   "answer": "Acme Cloud does not mention a student discount in the provided context.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 952.0,
+   "cost_usd": 0.00011005,
+   "input_tokens": 569,
+   "output_tokens": 37,
+   "total_tokens": 606,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 569,
+     "output_tokens": 37,
+     "cost_usd": 0.00011005
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.6464463472366333,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.917,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.5,
+     "ms": 218.347,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.4,
+     "ms": 218.775,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.10904223142365807,
+     "margin": -0.3325077645948827
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 224.5,
+     "ms": 0.014,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 219.2,
+     "ms": 6.438,
+     "score": 0.6464463472366333
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 225.656,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 225.9,
+     "ms": 0.195,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 230.3,
+     "ms": 0.01,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 226.2,
+     "ms": 12.926,
+     "passages": 4,
+     "best_score": 0.6464463472366333,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 239.2,
+     "ms": 711.982,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 711.8,
+     "http_attempts": 1,
+     "prompt_tokens": 569,
+     "completion_tokens": 37,
+     "cost_usd": 0.00011005,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 37,
+      "prompt_tokens": 569,
+      "total_tokens": 606,
+      "completion_time": 0.037838923,
+      "completion_tokens_details": {
+       "reasoning_tokens": 7
+      },
+      "prompt_time": 0.030108256,
+      "prompt_tokens_details": null,
+      "queue_time": 0.313931334,
+      "total_time": 0.067947179
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "993",
+      "x-ratelimit-reset-requests": "10m4.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7171",
+      "x-ratelimit-reset-tokens": "6.217s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 951.5,
+     "ms": 0.339,
+     "overall": 0.917,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 951.8,
+     "ms": 0.055,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_5b21c59cdd48",
+     "query": "Does Acme Cloud offer a student discount, and how much is it?",
+     "answer": "Acme Cloud does not mention a student discount in the provided context.",
+     "complexity": {
+      "score": 0.019,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.65 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.077,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.646
+      },
+      "reasoning": "Score 0.02 -> simple, low risk. Signals: length 0.08. Best knowledge-base match: 0.65 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 225.57259997120127,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.02 -> simple, low risk. Signals: length 0.08. Best knowledge-base match: 0.65 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 225.57259997120127,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.65 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.65, 0.63, 0.61, 0.61; minimum 0.35) from 01_plans_and_pricing.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 12.934800004586577,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 711.7918000440113,
+       "cost_usd": 0.00011005,
+       "tokens": 606
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 0.75, answer quality 1.00 -> 0.92, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.92 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_0d4447339f53",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00021805000000000001,
+          "estimated_max_cost_usd": 0.0005626100000000001,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00021805000000000001,
+        "estimated_max_cost_usd": 0.0005626100000000001,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.65 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_0d4447339f53",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.65, 0.63, 0.61, 0.61; minimum 0.35) from 01_plans_and_pricing.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 12.934800004586577,
+          "documents": [
+           {
+            "doc_id": "01_plans_and_pricing.md::2",
+            "content": "Acme Cloud: Plans and Pricing - Annual billing\nPaying annually gives a 20% discount on Starter and Pro. Enterprise contracts are annual by\ndefault and are negotiated with the sales team.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.6464463472366333
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::1",
+            "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.6290724277496338
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::4",
+            "content": "Acme Cloud: Plans and Pricing - Free trial\nNew accounts get a 21-day free trial of the Pro plan. No credit card is required to start\nthe trial. When the trial ends, the account moves to a read-only state until a plan is\nchosen; data is kept for 30 days after the trial ends and is then deleted.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.6086115837097168
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::3",
+            "content": "Acme Cloud: Plans and Pricing - Overage charges\nStorage above the plan limit costs $0.08 per GB per month. Bandwidth above the plan limit\ncosts $0.05 per GB. Overage is billed at the end of each billing cycle.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.6081684827804565
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.6464463472366333
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "Acme Cloud does not mention a student discount in the provided context.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 569,
+           "completion_tokens": 37,
+           "total_tokens": 606
+          },
+          "cost_usd": 0.00011005,
+          "latency_ms": 711.7918000440113,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "Acme Cloud does not mention a student discount in the provided context.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 569,
+         "completion_tokens": 37,
+         "total_tokens": 606
+        },
+        "cost_usd": 0.00011005,
+        "latency_ms": 725.1852999906987
+       },
+       "confidence": {
+        "overall": 0.917,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.75,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 0.75, answer quality 1.00 -> 0.92, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.92 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.917,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.75,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 0.75, answer quality 1.00 -> 0.92, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 569,
+      "completion_tokens": 37,
+      "total_tokens": 606
+     },
+     "total_cost_usd": 0.00011005,
+     "total_latency_ms": 951.7622999846935,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:36:46.480326Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B18",
+   "category": "unsupported",
+   "approach": "always_large",
+   "order": 2,
+   "started_at": "2026-12-05T07:36:48.493534Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have any verified information about a company called \"Acme Cloud\" or its student discount policies. \"Acme\" is a commonly used fictional or placeholder name in business examples, and I cannot confirm that a specific, real cloud service by that name exists in my training data.\n\nIf \"Acme Cloud\" is a real service you're using, I'd recommend:\n\n- Checking their official website (usually under \"Pricing,\" \"Plans,\" or \"Education\" sections)\n- Contacting their customer support directly\n- Looking for a dedicated student/education page\n\nI don't want to guess or fabricate a discount percentage for a company I can't verify, as that could mislead you.\n\nIf you could share a link or additional context about which specific \"Acme Cloud\" service you mean, I'd be happy to help interpret any information you find.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 855.8,
+   "cost_usd": 0.0015175999999999998,
+   "input_tokens": 107,
+   "output_tokens": 358,
+   "total_tokens": 465,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 107,
+     "output_tokens": 358,
+     "cost_usd": 0.0015175999999999998
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.6,
+     "ms": 855.164,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 854.8,
+     "http_attempts": 1,
+     "prompt_tokens": 107,
+     "completion_tokens": 358,
+     "cost_usd": 0.0015175999999999998,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 358,
+      "prompt_tokens": 107,
+      "total_tokens": 465,
+      "completion_time": 0.703601262,
+      "completion_tokens_details": {
+       "reasoning_tokens": 168
+      },
+      "prompt_time": 0.007296408,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047553462,
+      "total_time": 0.71089767
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "956",
+      "x-ratelimit-reset-requests": "1h3m21.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6893",
+      "x-ratelimit-reset-tokens": "8.302s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_312eca4eae96",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.001732,
+       "estimated_max_cost_usd": 0.0042088,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.001732,
+     "estimated_max_cost_usd": 0.0042088,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_312eca4eae96",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have any verified information about a company called \"Acme Cloud\" or its student discount policies. \"Acme\" is a commonly used fictional or placeholder name in business examples, and I cannot confirm that a specific, real cloud service by that name exists in my training data.\n\nIf \"Acme Cloud\" is a real service you're using, I'd recommend:\n\n- Checking their official website (usually under \"Pricing,\" \"Plans,\" or \"Education\" sections)\n- Contacting their customer support directly\n- Looking for a dedicated student/education page\n\nI don't want to guess or fabricate a discount percentage for a company I can't verify, as that could mislead you.\n\nIf you could share a link or additional context about which specific \"Acme Cloud\" service you mean, I'd be happy to help interpret any information you find.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 107,
+        "completion_tokens": 358,
+        "total_tokens": 465
+       },
+       "cost_usd": 0.0015175999999999998,
+       "latency_ms": 854.8352000070736,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have any verified information about a company called \"Acme Cloud\" or its student discount policies. \"Acme\" is a commonly used fictional or placeholder name in business examples, and I cannot confirm that a specific, real cloud service by that name exists in my training data.\n\nIf \"Acme Cloud\" is a real service you're using, I'd recommend:\n\n- Checking their official website (usually under \"Pricing,\" \"Plans,\" or \"Education\" sections)\n- Contacting their customer support directly\n- Looking for a dedicated student/education page\n\nI don't want to guess or fabricate a discount percentage for a company I can't verify, as that could mislead you.\n\nIf you could share a link or additional context about which specific \"Acme Cloud\" service you mean, I'd be happy to help interpret any information you find.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 358,
+      "total_tokens": 465
+     },
+     "cost_usd": 0.0015175999999999998,
+     "latency_ms": 855.3252999554388
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B18",
+   "category": "unsupported",
+   "approach": "fixed_large_rag",
+   "order": 3,
+   "started_at": "2026-12-05T07:37:51.357214Z",
+   "success": true,
+   "error": null,
+   "answer": "The provided context passages about Acme Cloud's plans and pricing do not mention a student discount. They cover plan tiers, annual billing discounts (20% on Starter and Pro), free trial details, and overage charges, but there is no information about any student-specific discount.\n\nBased solely on the available context, I cannot confirm whether Acme Cloud offers a student discount or state its amount. The answer is not contained in the provided passages.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 874.1,
+   "cost_usd": 0.0017232,
+   "input_tokens": 569,
+   "output_tokens": 317,
+   "total_tokens": 886,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 569,
+     "output_tokens": 317,
+     "cost_usd": 0.0017232
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.6464463472366333,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.0,
+     "ms": 13.527,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 20.101,
+     "passages": 4,
+     "best_score": 0.6464463472366333,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 20.5,
+     "ms": 853.621,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 853.5,
+     "http_attempts": 1,
+     "prompt_tokens": 569,
+     "completion_tokens": 317,
+     "cost_usd": 0.0017232,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 317,
+      "prompt_tokens": 569,
+      "total_tokens": 886,
+      "completion_time": 0.606136888,
+      "completion_tokens_details": {
+       "reasoning_tokens": 216
+      },
+      "prompt_time": 0.040176761,
+      "prompt_tokens_details": null,
+      "queue_time": 0.053179126,
+      "total_time": 0.646313649
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "955",
+      "x-ratelimit-reset-requests": "1h4m48s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6780",
+      "x-ratelimit-reset-tokens": "9.15s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_7ddced549b40",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.002372,
+       "estimated_max_cost_usd": 0.0049128,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.002372,
+     "estimated_max_cost_usd": 0.0049128,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_7ddced549b40",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.65, 0.63, 0.61, 0.61; minimum 0.35) from 01_plans_and_pricing.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 20.107500022277236,
+       "documents": [
+        {
+         "doc_id": "01_plans_and_pricing.md::2",
+         "content": "Acme Cloud: Plans and Pricing - Annual billing\nPaying annually gives a 20% discount on Starter and Pro. Enterprise contracts are annual by\ndefault and are negotiated with the sales team.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.6464463472366333
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::1",
+         "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.6290724277496338
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::4",
+         "content": "Acme Cloud: Plans and Pricing - Free trial\nNew accounts get a 21-day free trial of the Pro plan. No credit card is required to start\nthe trial. When the trial ends, the account moves to a read-only state until a plan is\nchosen; data is kept for 30 days after the trial ends and is then deleted.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.6086115837097168
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::3",
+         "content": "Acme Cloud: Plans and Pricing - Overage charges\nStorage above the plan limit costs $0.08 per GB per month. Bandwidth above the plan limit\ncosts $0.05 per GB. Overage is billed at the end of each billing cycle.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.6081684827804565
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.6464463472366333
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The provided context passages about Acme Cloud's plans and pricing do not mention a student discount. They cover plan tiers, annual billing discounts (20% on Starter and Pro), free trial details, and overage charges, but there is no information about any student-specific discount.\n\nBased solely on the available context, I cannot confirm whether Acme Cloud offers a student discount or state its amount. The answer is not contained in the provided passages.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 569,
+        "completion_tokens": 317,
+        "total_tokens": 886
+       },
+       "cost_usd": 0.0017232,
+       "latency_ms": 853.5214000148699,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The provided context passages about Acme Cloud's plans and pricing do not mention a student discount. They cover plan tiers, annual billing discounts (20% on Starter and Pro), free trial details, and overage charges, but there is no information about any student-specific discount.\n\nBased solely on the available context, I cannot confirm whether Acme Cloud offers a student discount or state its amount. The answer is not contained in the provided passages.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 569,
+      "completion_tokens": 317,
+      "total_tokens": 886
+     },
+     "cost_usd": 0.0017232,
+     "latency_ms": 873.8798000267707
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "B18",
+   "category": "unsupported",
+   "approach": "always_small",
+   "order": 4,
+   "started_at": "2026-12-05T07:37:54.238731Z",
+   "success": true,
+   "error": null,
+   "answer": "Acme Cloud does not provide a dedicated student discount program.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 435.0,
+   "cost_usd": 4.682e-05,
+   "input_tokens": 142,
+   "output_tokens": 63,
+   "total_tokens": 205,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 142,
+     "output_tokens": 63,
+     "cost_usd": 4.682e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "original",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 434.586,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 434.4,
+     "http_attempts": 1,
+     "prompt_tokens": 142,
+     "completion_tokens": 63,
+     "cost_usd": 4.682e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 142,
+      "total_tokens": 205,
+      "completion_time": 0.066860034,
+      "completion_tokens_details": {
+       "reasoning_tokens": 35
+      },
+      "prompt_time": 0.008169911,
+      "prompt_tokens_details": null,
+      "queue_time": 0.30416383,
+      "total_time": 0.075029945
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "992",
+      "x-ratelimit-reset-requests": "11m31.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7598",
+      "x-ratelimit-reset-tokens": "3.015s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_362b02931087",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017205,
+       "estimated_max_cost_usd": 0.00047637,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017205,
+     "estimated_max_cost_usd": 0.00047637,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_362b02931087",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Acme Cloud does not provide a dedicated student discount program.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 142,
+        "completion_tokens": 63,
+        "total_tokens": 205
+       },
+       "cost_usd": 4.682e-05,
+       "latency_ms": 434.43600001046434,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Acme Cloud does not provide a dedicated student discount program.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 63,
+      "total_tokens": 205
+     },
+     "cost_usd": 4.682e-05,
+     "latency_ms": 434.7004999872297
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

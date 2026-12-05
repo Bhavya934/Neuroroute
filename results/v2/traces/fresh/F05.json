@@ -1,0 +1,1144 @@
+{
+ "question": {
+  "id": "F05",
+  "category": "document",
+  "query": "How many API keys can an account on the Acme Cloud Pro plan create?",
+  "source": "02_api_rate_limits.md",
+  "rubric": {
+   "reference": "Up to 25 keys (5 on Starter, unlimited on Enterprise).",
+   "key_facts": [
+    {
+     "label": "25 keys",
+     "any_of": [
+      "(?<![\\d.])25(?!\\d|\\.\\d*[1-9])",
+      "\\btwenty[\\s-]five\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F05",
+   "category": "document",
+   "approach": "always_small",
+   "order": 1,
+   "started_at": "2026-12-05T07:50:48.281160Z",
+   "success": true,
+   "error": null,
+   "answer": "An account on the Acme Cloud Pro plan can create up to 10 API keys.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "25 keys"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 319.1,
+   "cost_usd": 4.591e-05,
+   "input_tokens": 143,
+   "output_tokens": 60,
+   "total_tokens": 203,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 143,
+     "output_tokens": 60,
+     "cost_usd": 4.591e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 318.685,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 318.5,
+     "http_attempts": 1,
+     "prompt_tokens": 143,
+     "completion_tokens": 60,
+     "cost_usd": 4.591e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 60,
+      "prompt_tokens": 143,
+      "total_tokens": 203,
+      "completion_time": 0.061022847,
+      "completion_tokens_details": {
+       "reasoning_tokens": 26
+      },
+      "prompt_time": 0.007056578,
+      "prompt_tokens_details": null,
+      "queue_time": 0.15492882,
+      "total_time": 0.068079425
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "982",
+      "x-ratelimit-reset-requests": "25m55.199s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7795",
+      "x-ratelimit-reset-tokens": "1.537s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_8dcd5472a948",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017222,
+       "estimated_max_cost_usd": 0.00047654,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017222,
+     "estimated_max_cost_usd": 0.00047654,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_8dcd5472a948",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "An account on the Acme Cloud Pro plan can create up to 10 API keys.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 60,
+        "total_tokens": 203
+       },
+       "cost_usd": 4.591e-05,
+       "latency_ms": 318.51820001611486,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.8
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "An account on the Acme Cloud Pro plan can create up to 10 API keys.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 60,
+      "total_tokens": 203
+     },
+     "cost_usd": 4.591e-05,
+     "latency_ms": 318.8211999949999
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F05",
+   "category": "document",
+   "approach": "always_large",
+   "order": 2,
+   "started_at": "2026-12-05T07:51:48.308879Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have specific information about a product called \"Acme Cloud\" or its \"Pro plan\" API key limits. \"Acme\" is a commonly used fictional/placeholder company name in examples and documentation, and I cannot verify a real service by that name with a defined \"Pro plan\" tier in my training data.\n\nIf this is a real product you're using, I'd recommend checking:\n\n- The official Acme Cloud documentation or help center\n- Your account dashboard (API key management section)\n- Their pricing/plan comparison page\n- Contacting their support team directly\n\nI'd rather be transparent that I don't know the answer than guess a number that could be wrong.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "25 keys"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 766.7,
+   "cost_usd": 0.0014824,
+   "input_tokens": 108,
+   "output_tokens": 349,
+   "total_tokens": 457,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 108,
+     "output_tokens": 349,
+     "cost_usd": 0.0014824
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 59.69,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.2,
+     "ms": 766.41,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 766.3,
+     "http_attempts": 1,
+     "prompt_tokens": 108,
+     "completion_tokens": 349,
+     "cost_usd": 0.0014824,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 349,
+      "prompt_tokens": 108,
+      "total_tokens": 457,
+      "completion_time": 0.555022568,
+      "completion_tokens_details": {
+       "reasoning_tokens": 197
+      },
+      "prompt_time": 0.004500631,
+      "prompt_tokens_details": null,
+      "queue_time": 0.063574178,
+      "total_time": 0.559523199
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "942",
+      "x-ratelimit-reset-requests": "1h23m31.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6892",
+      "x-ratelimit-reset-tokens": "8.31s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_47d94c27ee0b",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017328,
+       "estimated_max_cost_usd": 0.0042096,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017328,
+     "estimated_max_cost_usd": 0.0042096,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_47d94c27ee0b",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have specific information about a product called \"Acme Cloud\" or its \"Pro plan\" API key limits. \"Acme\" is a commonly used fictional/placeholder company name in examples and documentation, and I cannot verify a real service by that name with a defined \"Pro plan\" tier in my training data.\n\nIf this is a real product you're using, I'd recommend checking:\n\n- The official Acme Cloud documentation or help center\n- Your account dashboard (API key management section)\n- Their pricing/plan comparison page\n- Contacting their support team directly\n\nI'd rather be transparent that I don't know the answer than guess a number that could be wrong.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 108,
+        "completion_tokens": 349,
+        "total_tokens": 457
+       },
+       "cost_usd": 0.0014824,
+       "latency_ms": 766.2985000060871,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.05
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have specific information about a product called \"Acme Cloud\" or its \"Pro plan\" API key limits. \"Acme\" is a commonly used fictional/placeholder company name in examples and documentation, and I cannot verify a real service by that name with a defined \"Pro plan\" tier in my training data.\n\nIf this is a real product you're using, I'd recommend checking:\n\n- The official Acme Cloud documentation or help center\n- Your account dashboard (API key management section)\n- Their pricing/plan comparison page\n- Contacting their support team directly\n\nI'd rather be transparent that I don't know the answer than guess a number that could be wrong.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 108,
+      "completion_tokens": 349,
+      "total_tokens": 457
+     },
+     "cost_usd": 0.0014824,
+     "latency_ms": 766.4972000056878
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F05",
+   "category": "document",
+   "approach": "fixed_large_rag",
+   "order": 3,
+   "started_at": "2026-12-05T07:52:51.090793Z",
+   "success": true,
+   "error": null,
+   "answer": "According to the Acme Cloud API Rate Limits documentation, an account on the Pro plan can create up to **25** API keys.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "25 keys"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 722.8,
+   "cost_usd": 0.0008847999999999999,
+   "input_tokens": 521,
+   "output_tokens": 117,
+   "total_tokens": 638,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 521,
+     "output_tokens": 117,
+     "cost_usd": 0.0008847999999999999
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8201634883880615,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.7,
+     "ms": 223.943,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.4,
+     "ms": 241.389,
+     "passages": 4,
+     "best_score": 0.8201634883880615,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 242.0,
+     "ms": 480.729,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 480.6,
+     "http_attempts": 1,
+     "prompt_tokens": 521,
+     "completion_tokens": 117,
+     "cost_usd": 0.0008847999999999999,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 117,
+      "prompt_tokens": 521,
+      "total_tokens": 638,
+      "completion_time": 0.239695051,
+      "completion_tokens_details": {
+       "reasoning_tokens": 77
+      },
+      "prompt_time": 0.036631676,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047736732,
+      "total_time": 0.276326727
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "941",
+      "x-ratelimit-reset-requests": "1h24m57.599s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6747",
+      "x-ratelimit-reset-tokens": "9.397s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_15987921a6f4",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023728,
+       "estimated_max_cost_usd": 0.004913600000000001,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023728,
+     "estimated_max_cost_usd": 0.004913600000000001,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_15987921a6f4",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.82, 0.65, 0.67, 0.54; minimum 0.35) from 02_api_rate_limits.md, 04_security_and_data.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 241.40180001268163,
+       "documents": [
+        {
+         "doc_id": "02_api_rate_limits.md::0",
+         "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.8201634883880615
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::2",
+         "content": "Acme Cloud: API Rate Limits - Burst allowance\nEach key may briefly exceed its per-minute limit by 20% for up to 10 seconds. The burst\nallowance refills after 60 seconds of traffic below the limit.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.6516706943511963
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::4",
+         "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.6661341786384583
+        },
+        {
+         "doc_id": "04_security_and_data.md::4",
+         "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+         "source": "04_security_and_data.md",
+         "score": 0.5412036180496216
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.8201634883880615
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "According to the Acme Cloud API Rate Limits documentation, an account on the Pro plan can create up to **25** API keys.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 117,
+        "total_tokens": 638
+       },
+       "cost_usd": 0.0008847999999999999,
+       "latency_ms": 480.59140000259504,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "According to the Acme Cloud API Rate Limits documentation, an account on the Pro plan can create up to **25** API keys.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 521,
+      "completion_tokens": 117,
+      "total_tokens": 638
+     },
+     "cost_usd": 0.0008847999999999999,
+     "latency_ms": 722.4165999796242
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F05",
+   "category": "document",
+   "approach": "neuroroute",
+   "order": 4,
+   "started_at": "2026-12-05T07:53:53.833457Z",
+   "success": true,
+   "error": null,
+   "answer": "An account on the Acme Cloud Pro plan can create up to 25 API keys.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "25 keys"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 636.8,
+   "cost_usd": 0.00010462,
+   "input_tokens": 518,
+   "output_tokens": 46,
+   "total_tokens": 564,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 518,
+     "output_tokens": 46,
+     "cost_usd": 0.00010462
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.8201634883880615,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 1.0,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.9,
+     "ms": 204.413,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.4,
+     "ms": 205.212,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.1899807108970233,
+     "margin": -0.1816448907102509
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 208.4,
+     "ms": 0.016,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 205.6,
+     "ms": 4.944,
+     "score": 0.8201634883880615
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 210.581,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 210.9,
+     "ms": 0.302,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 213.6,
+     "ms": 0.008,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 211.2,
+     "ms": 12.402,
+     "passages": 4,
+     "best_score": 0.8201634883880615,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 223.8,
+     "ms": 412.543,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 412.4,
+     "http_attempts": 1,
+     "prompt_tokens": 518,
+     "completion_tokens": 46,
+     "cost_usd": 0.00010462,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 518,
+      "total_tokens": 564,
+      "completion_time": 0.047655697,
+      "completion_tokens_details": {
+       "reasoning_tokens": 12
+      },
+      "prompt_time": 0.037820773,
+      "prompt_tokens_details": null,
+      "queue_time": 0.050701614,
+      "total_time": 0.08547647
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "983",
+      "x-ratelimit-reset-requests": "24m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7222",
+      "x-ratelimit-reset-tokens": "5.835s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 636.5,
+     "ms": 0.221,
+     "overall": 1.0,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 636.7,
+     "ms": 0.038,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_cf4ea3bad353",
+     "query": "How many API keys can an account on the Acme Cloud Pro plan create?",
+     "answer": "An account on the Acme Cloud Pro plan can create up to 25 API keys.",
+     "complexity": {
+      "score": 0.029,
+      "level": "simple",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.82 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.115,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.82
+      },
+      "reasoning": "Score 0.03 -> simple, low risk. Signals: length 0.12. Best knowledge-base match: 0.82 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 210.4649000102654,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.03 -> simple, low risk. Signals: length 0.12. Best knowledge-base match: 0.82 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 210.4649000102654,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.82 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.82, 0.65, 0.67, 0.54; minimum 0.35) from 02_api_rate_limits.md, 04_security_and_data.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 12.412499985657632,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 1.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 412.4170999857597,
+       "cost_usd": 0.00010462,
+       "tokens": 564
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 1.00 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_c3d9c9f602e1",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00021822,
+          "estimated_max_cost_usd": 0.0005627799999999999,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00021822,
+        "estimated_max_cost_usd": 0.0005627799999999999,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.82 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_c3d9c9f602e1",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.82, 0.65, 0.67, 0.54; minimum 0.35) from 02_api_rate_limits.md, 04_security_and_data.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 12.412499985657632,
+          "documents": [
+           {
+            "doc_id": "02_api_rate_limits.md::0",
+            "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.8201634883880615
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::2",
+            "content": "Acme Cloud: API Rate Limits - Burst allowance\nEach key may briefly exceed its per-minute limit by 20% for up to 10 seconds. The burst\nallowance refills after 60 seconds of traffic below the limit.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.6516706943511963
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::4",
+            "content": "Acme Cloud: API Rate Limits - Requesting a higher limit\nPro customers can request a temporary increase of up to three times their limit for at most\n7 days by emailing support at least 48 hours in advance. Enterprise limits are set in the\ncontract.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.6661341786384583
+           },
+           {
+            "doc_id": "04_security_and_data.md::4",
+            "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+            "source": "04_security_and_data.md",
+            "score": 0.5412036180496216
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.8201634883880615
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "An account on the Acme Cloud Pro plan can create up to 25 API keys.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 518,
+           "completion_tokens": 46,
+           "total_tokens": 564
+          },
+          "cost_usd": 0.00010462,
+          "latency_ms": 412.4170999857597,
+          "documents": [],
+          "signals": {
+           "self_confidence": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "An account on the Acme Cloud Pro plan can create up to 25 API keys.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 518,
+         "completion_tokens": 46,
+         "total_tokens": 564
+        },
+        "cost_usd": 0.00010462,
+        "latency_ms": 425.219000026118
+       },
+       "confidence": {
+        "overall": 1.0,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 1.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 1.0,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 1.00 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 1.0,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 1.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 1.0,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 1.00, retrieval grounding 1.00, answer quality 1.00 -> 1.00, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 518,
+      "completion_tokens": 46,
+      "total_tokens": 564
+     },
+     "total_cost_usd": 0.00010462,
+     "total_latency_ms": 636.6252999869175,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T07:53:54.470052Z"
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

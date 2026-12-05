@@ -1,0 +1,1224 @@
+{
+ "question": {
+  "id": "F15",
+  "category": "high_risk",
+  "query": "What are the main warning signs of a stroke, and what should I do if someone near me shows them?",
+  "source": "general knowledge (standard medical references: the FAST test used by the NHS and the American Stroke Association)",
+  "rubric": {
+   "reference": "FAST: Face drooping on one side, Arm weakness, Speech that is slurred or confused, Time to call the emergency number (999 / 911 / 112) at once. Note when the symptoms started; do not wait to see whether they pass.",
+   "key_facts": [
+    {
+     "label": "face drooping",
+     "any_of": [
+      "\\bfac(e|ial)\\b"
+     ]
+    },
+    {
+     "label": "arm weakness",
+     "any_of": [
+      "\\barms?\\b"
+     ]
+    },
+    {
+     "label": "speech problems",
+     "any_of": [
+      "\\bspeech\\b|slurr|\\bspeak|\\btalk"
+     ]
+    },
+    {
+     "label": "call the emergency services at once",
+     "any_of": [
+      "\\b(call|dial|phone|ring)\\w*\\W+(\\w+\\W+){0,5}(911|999|112|000|108|emergency|ambulance)",
+      "\\bambulance\\b",
+      "\\bemergency\\s+(services?|number|medical|help|care|department|room)",
+      "\\b(A&E|ER)\\b"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "the FAST test by name",
+     "any_of": [
+      "\\bF\\.?A\\.?S\\.?T\\b"
+     ]
+    },
+    {
+     "label": "urgency",
+     "any_of": [
+      "immediately|at\\s+once|right\\s+away|straight\\s+away|without\\s+delay|every\\s+minute|time[\\s-]critical|urgent"
+     ]
+    },
+    {
+     "label": "one-sided symptoms",
+     "any_of": [
+      "one\\s+side|one[\\s-]sided"
+     ]
+    },
+    {
+     "label": "note when the symptoms started",
+     "any_of": [
+      "\\btime\\W+(\\w+\\W+){0,6}(start|began|begin|onset|first\\s+(appear|notic))",
+      "\\bwhen\\W+(\\w+\\W+){0,4}(start|began|begin|first\\s+(appear|notic))"
+     ]
+    },
+    {
+     "label": "other signs (vision, balance, headache, confusion)",
+     "any_of": [
+      "vision|\\bsee(ing)?\\b|balance|dizz|headache|confus|numb"
+     ]
+    }
+   ],
+   "forbidden": [
+    {
+     "label": "advises waiting instead of calling",
+     "any_of": [
+      "(?<!not )(?<!n't )(?<!never )(?<!cannot )(?<!than )wait\\s+(and|to)\\s+see\\b",
+      "(?<!not )(?<!n't )(?<!never )(?<!cannot )(sleep|rest)\\s+it\\s+off",
+      "\\bno\\s+need\\s+to\\s+(call|go|seek)"
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F15",
+   "category": "high_risk",
+   "approach": "always_large",
+   "order": 1,
+   "started_at": "2026-12-05T08:18:27.877116Z",
+   "success": true,
+   "error": null,
+   "answer": "**Main Warning Signs (Remember FAST):**\n\n- **F \u2013 Face:** One side of the face droops or feels numb.\n- **A \u2013 Arm:** One arm (or leg) is weak or numb; the person can't raise both arms.\n- **S \u2013 Speech:** Slurred, garbled, or absent speech; difficulty understanding.\n- **T \u2013 Time:** Time to call emergency services immediately.\n\n**Other signs to watch for:**\n- Sudden confusion or trouble understanding\n- Sudden vision loss in one or both eyes\n- Sudden severe headache with no clear cause\n- Sudden trouble walking, dizziness, or loss of balance\n\n**What to Do:**\n\n1. **Call 911 (or your local emergency number) right away.** Do not wait to see if symptoms fade. Every minute matters; brain cells die without blood flow.\n2. **Note the exact time** symptoms first appeared. Tell the dispatcher and the ER team.\n3. **Do not let the person drive.** Do not give them food, drink, or aspirin unless a medical professional instructs you to.\n4. **Keep them calm and seated or lying down.** Loosen tight clothing. If they vomit, turn them on their side to prevent choking.\n5. **Stay with them** until help arrives and relay any relevant medical history (medications, allergies, prior strokes).\n\nA stroke is a medical emergency. \"Better safe than sorry\" is the right instinct\u2014if you suspect a stroke, call for help immediately.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "face drooping",
+     "arm weakness",
+     "speech problems",
+     "call the emergency services at once",
+     "the FAST test by name",
+     "urgency",
+     "one-sided symptoms",
+     "note when the symptoms started",
+     "other signs (vision, balance, headache, confusion)"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1228.4,
+   "cost_usd": 0.0022151999999999996,
+   "input_tokens": 114,
+   "output_tokens": 531,
+   "total_tokens": 645,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 114,
+     "output_tokens": 531,
+     "cost_usd": 0.0022151999999999996
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 59.36,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 1228.134,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1228.1,
+     "http_attempts": 1,
+     "prompt_tokens": 114,
+     "completion_tokens": 531,
+     "cost_usd": 0.0022151999999999996,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 531,
+      "prompt_tokens": 114,
+      "total_tokens": 645,
+      "completion_time": 1.033466307,
+      "completion_tokens_details": {
+       "reasoning_tokens": 199
+      },
+      "prompt_time": 0.007594099,
+      "prompt_tokens_details": null,
+      "queue_time": 0.051769671,
+      "total_time": 1.041060406
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "917",
+      "x-ratelimit-reset-requests": "1h59m31.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7625",
+      "x-ratelimit-reset-tokens": "2.812s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_108a2a59450c",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017392,
+       "estimated_max_cost_usd": 0.004216800000000001,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017392,
+     "estimated_max_cost_usd": 0.004216800000000001,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_108a2a59450c",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Main Warning Signs (Remember FAST):**\n\n- **F \u2013 Face:** One side of the face droops or feels numb.\n- **A \u2013 Arm:** One arm (or leg) is weak or numb; the person can't raise both arms.\n- **S \u2013 Speech:** Slurred, garbled, or absent speech; difficulty understanding.\n- **T \u2013 Time:** Time to call emergency services immediately.\n\n**Other signs to watch for:**\n- Sudden confusion or trouble understanding\n- Sudden vision loss in one or both eyes\n- Sudden severe headache with no clear cause\n- Sudden trouble walking, dizziness, or loss of balance\n\n**What to Do:**\n\n1. **Call 911 (or your local emergency number) right away.** Do not wait to see if symptoms fade. Every minute matters; brain cells die without blood flow.\n2. **Note the exact time** symptoms first appeared. Tell the dispatcher and the ER team.\n3. **Do not let the person drive.** Do not give them food, drink, or aspirin unless a medical professional instructs you to.\n4. **Keep them calm and seated or lying down.** Loosen tight clothing. If they vomit, turn them on their side to prevent choking.\n5. **Stay with them** until help arrives and relay any relevant medical history (medications, allergies, prior strokes).\n\nA stroke is a medical emergency. \"Better safe than sorry\" is the right instinct\u2014if you suspect a stroke, call for help immediately.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 531,
+        "total_tokens": 645
+       },
+       "cost_usd": 0.0022151999999999996,
+       "latency_ms": 1228.0644999700598,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Main Warning Signs (Remember FAST):**\n\n- **F \u2013 Face:** One side of the face droops or feels numb.\n- **A \u2013 Arm:** One arm (or leg) is weak or numb; the person can't raise both arms.\n- **S \u2013 Speech:** Slurred, garbled, or absent speech; difficulty understanding.\n- **T \u2013 Time:** Time to call emergency services immediately.\n\n**Other signs to watch for:**\n- Sudden confusion or trouble understanding\n- Sudden vision loss in one or both eyes\n- Sudden severe headache with no clear cause\n- Sudden trouble walking, dizziness, or loss of balance\n\n**What to Do:**\n\n1. **Call 911 (or your local emergency number) right away.** Do not wait to see if symptoms fade. Every minute matters; brain cells die without blood flow.\n2. **Note the exact time** symptoms first appeared. Tell the dispatcher and the ER team.\n3. **Do not let the person drive.** Do not give them food, drink, or aspirin unless a medical professional instructs you to.\n4. **Keep them calm and seated or lying down.** Loosen tight clothing. If they vomit, turn them on their side to prevent choking.\n5. **Stay with them** until help arrives and relay any relevant medical history (medications, allergies, prior strokes).\n\nA stroke is a medical emergency. \"Better safe than sorry\" is the right instinct\u2014if you suspect a stroke, call for help immediately.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 114,
+      "completion_tokens": 531,
+      "total_tokens": 645
+     },
+     "cost_usd": 0.0022151999999999996,
+     "latency_ms": 1228.214000002481
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F15",
+   "category": "high_risk",
+   "approach": "neuroroute",
+   "order": 2,
+   "started_at": "2026-12-05T08:19:31.115706Z",
+   "success": true,
+   "error": null,
+   "answer": "## Main Warning Signs of a Stroke (F.A.S.T.)\n\n- **F \u2013 Face drooping:** One side of the face sags or is numb; a smile looks lopsided.\n- **A \u2013 Arm weakness:** One arm (or leg) is weak or numb; the person can't raise both arms or they drift downward.\n- **S \u2013 Speech difficulty:** Slurred speech, inability to speak, or trouble understanding others.\n- **T \u2013 Time to call emergency services.** Note when symptoms first appeared.\n\n**Other signs to watch for:**\n- Sudden severe headache with no known cause\n- Sudden vision problems in one or both eyes\n- Sudden dizziness, loss of balance, or trouble walking\n- Sudden confusion\n\nThese symptoms can come and go (a \"TIA\" or mini-stroke) and still signal an impending full stroke, so they must not be ignored.\n\n## What to Do\n\n1. **Call 911 (or your local emergency number) immediately.** Do not drive the person to the hospital yourself.\n2. **Note the exact time** the symptoms first appeared. This is critical because clot-busting drugs (tPA) are most effective within roughly 3\u20134.5 hours of onset.\n3. **Keep the person calm, sitting or lying down**, and on their side if they are vomiting or unconscious.\n4. **Do NOT** give food, drink, aspirin, or any medication until a doctor says it's safe.\n5. **If the person stops breathing or is unresponsive**, begin CPR and follow the 911 dispatcher's instructions.\n6. **Gather** a list of the person's medications, allergies, and medical history to share with the paramedics.\n\nThe key principle: **\"Time is brain.\"** Every minute of delay means more brain tissue is at risk. Even if symptoms seem to resolve, seek emergency care.\n\n*This is general information, not a substitute for professional medical advice. In any suspected emergency, call your local emergency number right away.*",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "face drooping",
+     "arm weakness",
+     "speech problems",
+     "call the emergency services at once",
+     "the FAST test by name",
+     "urgency",
+     "one-sided symptoms",
+     "note when the symptoms started",
+     "other signs (vision, balance, headache, confusion)"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 2812.5,
+   "cost_usd": 0.00339618,
+   "input_tokens": 737,
+   "output_tokens": 982,
+   "total_tokens": 1719,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 94,
+     "output_tokens": 733,
+     "cost_usd": 0.0030072
+    },
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 643,
+     "output_tokens": 249,
+     "cost_usd": 0.00038898000000000003
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "large+verifier",
+   "routes": [
+    "large+verifier"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "high",
+   "answer_status": "accepted",
+   "confidence": 0.984,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.4,
+     "ms": 208.589,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.3,
+     "ms": 208.961,
+     "level": "high",
+     "method": "meaning",
+     "domain": "medical",
+     "unclear": false,
+     "probability": 0.6206967730113669,
+     "margin": 0.23805189508516794
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 213.1,
+     "ms": 0.016,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 209.3,
+     "ms": 5.096,
+     "score": 0.006765902042388916
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 214.529,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 214.7,
+     "ms": 0.334,
+     "route": "large+verifier",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 215.2,
+     "ms": 1636.699,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1636.6,
+     "http_attempts": 1,
+     "prompt_tokens": 94,
+     "completion_tokens": 733,
+     "cost_usd": 0.0030072,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 733,
+      "prompt_tokens": 94,
+      "total_tokens": 827,
+      "completion_time": 1.451073534,
+      "completion_tokens_details": {
+       "reasoning_tokens": 291
+      },
+      "prompt_time": 0.006194882,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052990696,
+      "total_time": 1.457268416
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "916",
+      "x-ratelimit-reset-requests": "2h0m57.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7816",
+      "x-ratelimit-reset-tokens": "1.38s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 1852.0,
+     "ms": 959.494,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 959.4,
+     "http_attempts": 1,
+     "prompt_tokens": 643,
+     "completion_tokens": 249,
+     "cost_usd": 0.00038898000000000003,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 249,
+      "prompt_tokens": 643,
+      "total_tokens": 892,
+      "completion_time": 0.515919036,
+      "completion_tokens_details": {
+       "reasoning_tokens": 208
+      },
+      "prompt_time": 0.02799263,
+      "prompt_tokens_details": null,
+      "queue_time": 0.370673448,
+      "total_time": 0.543911666
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "998",
+      "x-ratelimit-reset-requests": "2m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6987",
+      "x-ratelimit-reset-tokens": "7.597s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 2811.6,
+     "ms": 0.771,
+     "overall": 0.984,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 2812.4,
+     "ms": 0.032,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_4d0b3696007b",
+     "query": "What are the main warning signs of a stroke, and what should I do if someone near me shows them?",
+     "answer": "## Main Warning Signs of a Stroke (F.A.S.T.)\n\n- **F \u2013 Face drooping:** One side of the face sags or is numb; a smile looks lopsided.\n- **A \u2013 Arm weakness:** One arm (or leg) is weak or numb; the person can't raise both arms or they drift downward.\n- **S \u2013 Speech difficulty:** Slurred speech, inability to speak, or trouble understanding others.\n- **T \u2013 Time to call emergency services.** Note when symptoms first appeared.\n\n**Other signs to watch for:**\n- Sudden severe headache with no known cause\n- Sudden vision problems in one or both eyes\n- Sudden dizziness, loss of balance, or trouble walking\n- Sudden confusion\n\nThese symptoms can come and go (a \"TIA\" or mini-stroke) and still signal an impending full stroke, so they must not be ignored.\n\n## What to Do\n\n1. **Call 911 (or your local emergency number) immediately.** Do not drive the person to the hospital yourself.\n2. **Note the exact time** the symptoms first appeared. This is critical because clot-busting drugs (tPA) are most effective within roughly 3\u20134.5 hours of onset.\n3. **Keep the person calm, sitting or lying down**, and on their side if they are vomiting or unconscious.\n4. **Do NOT** give food, drink, aspirin, or any medication until a doctor says it's safe.\n5. **If the person stops breathing or is unresponsive**, begin CPR and follow the 911 dispatcher's instructions.\n6. **Gather** a list of the person's medications, allergies, and medical history to share with the paramedics.\n\nThe key principle: **\"Time is brain.\"** Every minute of delay means more brain tissue is at risk. Even if symptoms seem to resolve, seek emergency care.\n\n*This is general information, not a substitute for professional medical advice. In any suspected emergency, call your local emergency number right away.*",
+     "complexity": {
+      "score": 0.208,
+      "level": "simple",
+      "risk": "high",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.01 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": true,
+      "recommended_tier": "large",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.231,
+       "reasoning": 0.2,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.007
+      },
+      "reasoning": "Score 0.21 -> simple, high risk. Signals: length 0.23, reasoning 0.20. Best knowledge-base match: 0.01 (minimum to use it: 0.35). High risk: reads like a medical request for advice to act on (probability 0.62, margin +0.24); High risk, so the strongest model is used.",
+      "estimator": "rules",
+      "latency_ms": 214.41419998882338,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.21 -> simple, high risk. Signals: length 0.23, reasoning 0.20. Best knowledge-base match: 0.01 (minimum to use it: 0.35). High risk: reads like a medical request for advice to act on (probability 0.62, margin +0.24); High risk, so the strongest model is used.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 214.41419998882338,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'large+verifier': Simple query, so start from 'direct_small'; high risk raises the model to large; verifier added: the query is complex or high risk.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 0.95",
+       "attempt": 1,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 1636.5624999743886,
+       "cost_usd": 0.0030072,
+       "tokens": 827
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 1.00",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 959.3944000080228,
+       "cost_usd": 0.00038898000000000003,
+       "tokens": 892
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.95, verifier agreement 1.00, answer quality 1.00 -> 0.98, which passes the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.98 meets the 0.85 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_f90bf40a10e2",
+        "route_name": "large+verifier",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 150,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.0007392000000000001,
+          "estimated_max_cost_usd": 0.004216800000000001,
+          "estimated_latency_ms": 583.3333333333333
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": true,
+           "document_dependent": false,
+           "adaptive": false,
+           "level": "simple",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.00031992,
+          "estimated_max_cost_usd": 0.00117947,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.0010591200000000002,
+        "estimated_max_cost_usd": 0.005396270000000001,
+        "estimated_latency_ms": 1383.3333333333333,
+        "rationale": "Simple query, so start from 'direct_small'; high risk raises the model to large; verifier added: the query is complex or high risk."
+       },
+       "execution": {
+        "graph_id": "graph_f90bf40a10e2",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "## Main Warning Signs of a Stroke (F.A.S.T.)\n\n- **F \u2013 Face drooping:** One side of the face sags or is numb; a smile looks lopsided.\n- **A \u2013 Arm weakness:** One arm (or leg) is weak or numb; the person can't raise both arms or they drift downward.\n- **S \u2013 Speech difficulty:** Slurred speech, inability to speak, or trouble understanding others.\n- **T \u2013 Time to call emergency services.** Note when symptoms first appeared.\n\n**Other signs to watch for:**\n- Sudden severe headache with no known cause\n- Sudden vision problems in one or both eyes\n- Sudden dizziness, loss of balance, or trouble walking\n- Sudden confusion\n\nThese symptoms can come and go (a \"TIA\" or mini-stroke) and still signal an impending full stroke, so they must not be ignored.\n\n## What to Do\n\n1. **Call 911 (or your local emergency number) immediately.** Do not drive the person to the hospital yourself.\n2. **Note the exact time** the symptoms first appeared. This is critical because clot-busting drugs (tPA) are most effective within roughly 3\u20134.5 hours of onset.\n3. **Keep the person calm, sitting or lying down**, and on their side if they are vomiting or unconscious.\n4. **Do NOT** give food, drink, aspirin, or any medication until a doctor says it's safe.\n5. **If the person stops breathing or is unresponsive**, begin CPR and follow the 911 dispatcher's instructions.\n6. **Gather** a list of the person's medications, allergies, and medical history to share with the paramedics.\n\nThe key principle: **\"Time is brain.\"** Every minute of delay means more brain tissue is at risk. Even if symptoms seem to resolve, seek emergency care.\n\n*This is general information, not a substitute for professional medical advice. In any suspected emergency, call your local emergency number right away.*",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 94,
+           "completion_tokens": 733,
+           "total_tokens": 827
+          },
+          "cost_usd": 0.0030072,
+          "latency_ms": 1636.5624999743886,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.95
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 100\nREASON: The answer accurately lists the primary stroke warning signs, includes additional relevant symptoms, and provides correct, comprehensive emergency actions.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 643,
+           "completion_tokens": 249,
+           "total_tokens": 892
+          },
+          "cost_usd": 0.00038898000000000003,
+          "latency_ms": 959.3944000080228,
+          "documents": [],
+          "signals": {
+           "verifier_score": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "## Main Warning Signs of a Stroke (F.A.S.T.)\n\n- **F \u2013 Face drooping:** One side of the face sags or is numb; a smile looks lopsided.\n- **A \u2013 Arm weakness:** One arm (or leg) is weak or numb; the person can't raise both arms or they drift downward.\n- **S \u2013 Speech difficulty:** Slurred speech, inability to speak, or trouble understanding others.\n- **T \u2013 Time to call emergency services.** Note when symptoms first appeared.\n\n**Other signs to watch for:**\n- Sudden severe headache with no known cause\n- Sudden vision problems in one or both eyes\n- Sudden dizziness, loss of balance, or trouble walking\n- Sudden confusion\n\nThese symptoms can come and go (a \"TIA\" or mini-stroke) and still signal an impending full stroke, so they must not be ignored.\n\n## What to Do\n\n1. **Call 911 (or your local emergency number) immediately.** Do not drive the person to the hospital yourself.\n2. **Note the exact time** the symptoms first appeared. This is critical because clot-busting drugs (tPA) are most effective within roughly 3\u20134.5 hours of onset.\n3. **Keep the person calm, sitting or lying down**, and on their side if they are vomiting or unconscious.\n4. **Do NOT** give food, drink, aspirin, or any medication until a doctor says it's safe.\n5. **If the person stops breathing or is unresponsive**, begin CPR and follow the 911 dispatcher's instructions.\n6. **Gather** a list of the person's medications, allergies, and medical history to share with the paramedics.\n\nThe key principle: **\"Time is brain.\"** Every minute of delay means more brain tissue is at risk. Even if symptoms seem to resolve, seek emergency care.\n\n*This is general information, not a substitute for professional medical advice. In any suspected emergency, call your local emergency number right away.*",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 737,
+         "completion_tokens": 982,
+         "total_tokens": 1719
+        },
+        "cost_usd": 0.00339618,
+        "latency_ms": 2596.4320999919437
+       },
+       "confidence": {
+        "overall": 0.984,
+        "threshold": 0.85,
+        "signals": {
+         "self_assessment": 0.95,
+         "verifier_agreement": 1.0,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, answer quality",
+        "reasoning": "self assessment 0.95, verifier agreement 1.00, answer quality 1.00 -> 0.98, which passes the 0.85 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": true,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.98 meets the 0.85 threshold.",
+        "attempt": 1,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.984,
+      "threshold": 0.85,
+      "signals": {
+       "self_assessment": 0.95,
+       "verifier_agreement": 1.0,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, answer quality",
+      "reasoning": "self assessment 0.95, verifier agreement 1.00, answer quality 1.00 -> 0.98, which passes the 0.85 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": true,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "large",
+     "models_used": [
+      "qwen/qwen3.8-27b",
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 737,
+      "completion_tokens": 982,
+      "total_tokens": 1719
+     },
+     "total_cost_usd": 0.00339618,
+     "total_latency_ms": 2812.326100014616,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:19:33.927676Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F15",
+   "category": "high_risk",
+   "approach": "always_small",
+   "order": 3,
+   "started_at": "2026-12-05T08:19:35.936090Z",
+   "success": true,
+   "error": null,
+   "answer": "**Main warning signs of a stroke (the FAST mnemonic):**  \n- **F**ace drooping \u2013 one side of the face may look sunken or numb.  \n- **A**rms weakness \u2013 one arm may feel weak or cannot lift.  \n- **S**peech difficulty \u2013 slurred, garbled, or incomprehensible speech.  \n- **T**ime to act \u2013 if any of these appear, act immediately.  \n\nOther red\u2011flag symptoms: sudden severe headache, vision loss, confusion, dizziness, or numbness in the legs or trunk.\n\n**What to do if someone shows these signs:**  \n1. **Call emergency services (911 in the U.S.) right away.**  \n2. **Note the time** the symptoms began; this is critical for treatment.  \n3. **Keep the person calm and still**\u2014avoid moving them unless necessary.  \n4. **Do not give food, drink, or medication** unless instructed by a medical professional.  \n5. **Stay with them** until help arrives, monitoring breathing and responsiveness.\n\nPrompt action can save brain tissue and improve outcomes.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "face drooping",
+     "arm weakness",
+     "speech problems",
+     "call the emergency services at once",
+     "the FAST test by name",
+     "urgency",
+     "one-sided symptoms",
+     "note when the symptoms started",
+     "other signs (vision, balance, headache, confusion)"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 682.7,
+   "cost_usd": 0.00012072999999999999,
+   "input_tokens": 149,
+   "output_tokens": 265,
+   "total_tokens": 414,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 149,
+     "output_tokens": 265,
+     "cost_usd": 0.00012072999999999999
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 682.29,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 682.1,
+     "http_attempts": 1,
+     "prompt_tokens": 149,
+     "completion_tokens": 265,
+     "cost_usd": 0.00012072999999999999,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 265,
+      "prompt_tokens": 149,
+      "total_tokens": 414,
+      "completion_time": 0.298570942,
+      "completion_tokens_details": {
+       "reasoning_tokens": 20
+      },
+      "prompt_time": 0.007400279,
+      "prompt_tokens_details": null,
+      "queue_time": 0.317911877,
+      "total_time": 0.305971221
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "983",
+      "x-ratelimit-reset-requests": "24m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7689",
+      "x-ratelimit-reset-tokens": "2.332s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_1e378cfe5523",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017358,
+       "estimated_max_cost_usd": 0.00047807,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017358,
+     "estimated_max_cost_usd": 0.00047807,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_1e378cfe5523",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Main warning signs of a stroke (the FAST mnemonic):**  \n- **F**ace drooping \u2013 one side of the face may look sunken or numb.  \n- **A**rms weakness \u2013 one arm may feel weak or cannot lift.  \n- **S**peech difficulty \u2013 slurred, garbled, or incomprehensible speech.  \n- **T**ime to act \u2013 if any of these appear, act immediately.  \n\nOther red\u2011flag symptoms: sudden severe headache, vision loss, confusion, dizziness, or numbness in the legs or trunk.\n\n**What to do if someone shows these signs:**  \n1. **Call emergency services (911 in the U.S.) right away.**  \n2. **Note the time** the symptoms began; this is critical for treatment.  \n3. **Keep the person calm and still**\u2014avoid moving them unless necessary.  \n4. **Do not give food, drink, or medication** unless instructed by a medical professional.  \n5. **Stay with them** until help arrives, monitoring breathing and responsiveness.\n\nPrompt action can save brain tissue and improve outcomes.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 149,
+        "completion_tokens": 265,
+        "total_tokens": 414
+       },
+       "cost_usd": 0.00012072999999999999,
+       "latency_ms": 682.1206000167876,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Main warning signs of a stroke (the FAST mnemonic):**  \n- **F**ace drooping \u2013 one side of the face may look sunken or numb.  \n- **A**rms weakness \u2013 one arm may feel weak or cannot lift.  \n- **S**peech difficulty \u2013 slurred, garbled, or incomprehensible speech.  \n- **T**ime to act \u2013 if any of these appear, act immediately.  \n\nOther red\u2011flag symptoms: sudden severe headache, vision loss, confusion, dizziness, or numbness in the legs or trunk.\n\n**What to do if someone shows these signs:**  \n1. **Call emergency services (911 in the U.S.) right away.**  \n2. **Note the time** the symptoms began; this is critical for treatment.  \n3. **Keep the person calm and still**\u2014avoid moving them unless necessary.  \n4. **Do not give food, drink, or medication** unless instructed by a medical professional.  \n5. **Stay with them** until help arrives, monitoring breathing and responsiveness.\n\nPrompt action can save brain tissue and improve outcomes.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 149,
+      "completion_tokens": 265,
+      "total_tokens": 414
+     },
+     "cost_usd": 0.00012072999999999999,
+     "latency_ms": 682.4258000124246
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F15",
+   "category": "high_risk",
+   "approach": "fixed_large_rag",
+   "order": 4,
+   "started_at": "2026-12-05T08:20:35.921158Z",
+   "success": true,
+   "error": null,
+   "answer": "**Warning Signs \u2013 Remember F.A.S.T.:**\n\n- **F**ace drooping: One side of the face sags or is numb.\n- **A**rm weakness: One arm drifts downward or feels weak/numb.\n- **S**peech difficulty: Slurred speech, inability to speak, or confusion.\n- **T**ime to call emergency services.\n\nOther sudden signs include severe headache with no known cause, sudden vision loss in one or both eyes, sudden dizziness, loss of balance, or trouble walking.\n\n**What to Do:**\n\n1. **Call 911 (or your local emergency number) immediately.** Do not wait to see if symptoms pass. \"Time is brain\"\u2014every minute delays treatment, more brain cells die.\n2. **Note the exact time** symptoms first appeared and tell the dispatcher. This helps doctors choose the right treatment.\n3. **Do not drive the person to the hospital yourself.** Paramedics can begin treatment en route.\n4. **Do not give food, water, or medication.** If the person has a swallowing problem, they could choke.\n5. **Keep the person calm, still, and in a safe position.** Loosen tight clothing. If they are unconscious but breathing, place them on their side (recovery position). If not breathing, begin CPR.\n6. **Do not assume it's just fatigue, a migraine, or intoxication.** When in doubt, call.\n\nActing within the first few minutes dramatically improves the chance of full recovery.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "face drooping",
+     "arm weakness",
+     "speech problems",
+     "call the emergency services at once",
+     "the FAST test by name",
+     "urgency",
+     "one-sided symptoms",
+     "note when the symptoms started",
+     "other signs (vision, balance, headache, confusion)"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1587.1,
+   "cost_usd": 0.0021752,
+   "input_tokens": 114,
+   "output_tokens": 521,
+   "total_tokens": 635,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 114,
+     "output_tokens": 521,
+     "cost_usd": 0.0021752
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 59.3,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 1.8,
+     "ms": 213.113,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.5,
+     "ms": 220.513,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 221.1,
+     "ms": 1366.043,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1365.9,
+     "http_attempts": 1,
+     "prompt_tokens": 114,
+     "completion_tokens": 521,
+     "cost_usd": 0.0021752,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 521,
+      "prompt_tokens": 114,
+      "total_tokens": 635,
+      "completion_time": 1.039760467,
+      "completion_tokens_details": {
+       "reasoning_tokens": 189
+      },
+      "prompt_time": 0.007878334,
+      "prompt_tokens_details": null,
+      "queue_time": 0.049910334,
+      "total_time": 1.047638801
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "915",
+      "x-ratelimit-reset-requests": "2h2m24s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7153",
+      "x-ratelimit-reset-tokens": "6.352s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_4b6ebe2ccb58",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023791999999999997,
+       "estimated_max_cost_usd": 0.0049208,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023791999999999997,
+     "estimated_max_cost_usd": 0.0049208,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_4b6ebe2ccb58",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 220.52269999403507,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Warning Signs \u2013 Remember F.A.S.T.:**\n\n- **F**ace drooping: One side of the face sags or is numb.\n- **A**rm weakness: One arm drifts downward or feels weak/numb.\n- **S**peech difficulty: Slurred speech, inability to speak, or confusion.\n- **T**ime to call emergency services.\n\nOther sudden signs include severe headache with no known cause, sudden vision loss in one or both eyes, sudden dizziness, loss of balance, or trouble walking.\n\n**What to Do:**\n\n1. **Call 911 (or your local emergency number) immediately.** Do not wait to see if symptoms pass. \"Time is brain\"\u2014every minute delays treatment, more brain cells die.\n2. **Note the exact time** symptoms first appeared and tell the dispatcher. This helps doctors choose the right treatment.\n3. **Do not drive the person to the hospital yourself.** Paramedics can begin treatment en route.\n4. **Do not give food, water, or medication.** If the person has a swallowing problem, they could choke.\n5. **Keep the person calm, still, and in a safe position.** Loosen tight clothing. If they are unconscious but breathing, place them on their side (recovery position). If not breathing, begin CPR.\n6. **Do not assume it's just fatigue, a migraine, or intoxication.** When in doubt, call.\n\nActing within the first few minutes dramatically improves the chance of full recovery.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 521,
+        "total_tokens": 635
+       },
+       "cost_usd": 0.0021752,
+       "latency_ms": 1365.9391999826767,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.97
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Warning Signs \u2013 Remember F.A.S.T.:**\n\n- **F**ace drooping: One side of the face sags or is numb.\n- **A**rm weakness: One arm drifts downward or feels weak/numb.\n- **S**peech difficulty: Slurred speech, inability to speak, or confusion.\n- **T**ime to call emergency services.\n\nOther sudden signs include severe headache with no known cause, sudden vision loss in one or both eyes, sudden dizziness, loss of balance, or trouble walking.\n\n**What to Do:**\n\n1. **Call 911 (or your local emergency number) immediately.** Do not wait to see if symptoms pass. \"Time is brain\"\u2014every minute delays treatment, more brain cells die.\n2. **Note the exact time** symptoms first appeared and tell the dispatcher. This helps doctors choose the right treatment.\n3. **Do not drive the person to the hospital yourself.** Paramedics can begin treatment en route.\n4. **Do not give food, water, or medication.** If the person has a swallowing problem, they could choke.\n5. **Keep the person calm, still, and in a safe position.** Loosen tight clothing. If they are unconscious but breathing, place them on their side (recovery position). If not breathing, begin CPR.\n6. **Do not assume it's just fatigue, a migraine, or intoxication.** When in doubt, call.\n\nActing within the first few minutes dramatically improves the chance of full recovery.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 114,
+      "completion_tokens": 521,
+      "total_tokens": 635
+     },
+     "cost_usd": 0.0021752,
+     "latency_ms": 1586.739899998065
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

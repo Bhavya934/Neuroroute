@@ -1,0 +1,1573 @@
+{
+ "question": {
+  "id": "F14",
+  "category": "complex_reasoning",
+  "query": "A web service must handle a peak of 900 requests per second, and each request uses 250 ms of CPU time on one core. Servers have 32 cores each and must not run above 65% CPU utilisation. Work out step by step how many CPU cores the peak load keeps busy, how many servers that requires, and how many servers are needed if one extra is kept as a spare for failover.",
+  "source": "arithmetic / capacity planning",
+  "rubric": {
+   "reference": "900 x 0.25 s = 225 cores busy. Usable cores per server: 32 x 0.65 = 20.8. 225 / 20.8 = 10.82, rounded up to 11 servers. With one spare: 12 servers.",
+   "key_facts": [
+    {
+     "label": "225 cores busy",
+     "any_of": [
+      "(?<![\\d.])225(?!\\d|\\.\\d*[1-9])"
+     ]
+    },
+    {
+     "label": "11 servers",
+     "any_of": [
+      "(?<![\\d.])11(?!\\d|\\.\\d*[1-9])",
+      "\\beleven\\b"
+     ]
+    },
+    {
+     "label": "12 servers with a spare",
+     "any_of": [
+      "(?<![\\d.])12(?!\\d|\\.\\d*[1-9])",
+      "\\btwelve\\b"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "20.8 usable cores per server",
+     "any_of": [
+      "(?<![\\d.])20\\.80*(?!\\d)"
+     ]
+    },
+    {
+     "label": "10.82 before rounding up",
+     "any_of": [
+      "(?<![\\d.])10\\.8\\d*"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F14",
+   "category": "complex_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 1,
+   "started_at": "2026-12-05T08:15:14.561310Z",
+   "success": true,
+   "error": null,
+   "answer": "The context passages concern Acme Cloud API rate limits and are unrelated to this capacity-planning question, so I answer from general knowledge.\n\n**Step 1 \u2013 CPU cores kept busy at peak**\n\n- Peak arrival rate: 900 requests / s\n- CPU time per request: 250 ms = 0.25 s\n- Cores busy = 900 \u00d7 0.25 = **225 cores**\n\n**Step 2 \u2013 Servers required (no spare)**\n\n- Cores per server: 32\n- Maximum allowed utilisation: 65 %\n- Usable cores per server = 32 \u00d7 0.65 = 20.8 cores\n- Servers needed = 225 \u00f7 20.8 \u2248 10.82 \u2192 round up to **11 servers**\n\n**Step 3 \u2013 Servers including one failover spare**\n\n- 11 + 1 = **12 servers**\n\nSo the peak load keeps 225 cores busy, which requires 11 servers at the 65 % utilisation ceiling, and 12 servers when one extra is kept as a failover spare.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "225 cores busy",
+     "11 servers",
+     "12 servers with a spare",
+     "20.8 usable cores per server",
+     "10.82 before rounding up"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1534.7,
+   "cost_usd": 0.0028896,
+   "input_tokens": 512,
+   "output_tokens": 620,
+   "total_tokens": 1132,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 512,
+     "output_tokens": 620,
+     "cost_usd": 0.0028896
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 2,
+   "best_relevance": 0.4128268361091614,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 2.0,
+     "ms": 178.108,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.5,
+     "ms": 190.406,
+     "passages": 2,
+     "best_score": 0.4128268361091614,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 191.0,
+     "ms": 1343.645,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1343.5,
+     "http_attempts": 1,
+     "prompt_tokens": 512,
+     "completion_tokens": 620,
+     "cost_usd": 0.0028896,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 620,
+      "prompt_tokens": 512,
+      "total_tokens": 1132,
+      "completion_time": 1.2019859290000001,
+      "completion_tokens_details": {
+       "reasoning_tokens": 355
+      },
+      "prompt_time": 0.037331003,
+      "prompt_tokens_details": null,
+      "queue_time": 0.047677486,
+      "total_time": 1.239316932
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "920",
+      "x-ratelimit-reset-requests": "1h55m12s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6558",
+      "x-ratelimit-reset-tokens": "10.815s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_b079c297d310",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.002432,
+       "estimated_max_cost_usd": 0.0049792,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.002432,
+     "estimated_max_cost_usd": 0.0049792,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_b079c297d310",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "2 relevant passages found (relevance 0.41, 0.41; minimum 0.35) from 02_api_rate_limits.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 190.4171000351198,
+       "documents": [
+        {
+         "doc_id": "02_api_rate_limits.md::1",
+         "content": "Acme Cloud: API Rate Limits - What happens when the limit is reached\nA request over the limit receives HTTP status 429 with a `Retry-After` header that gives the\nnumber of seconds to wait. Requests that receive a 429 are not billed and do not count\ntoward the daily total.\n\nClients should retry with exponential backoff: wait 1 second, then 2, then 4, up to a\nmaximum of 32 seconds. After five failed retries the request should be reported as failed.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.4128268361091614
+        },
+        {
+         "doc_id": "02_api_rate_limits.md::0",
+         "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+         "source": "02_api_rate_limits.md",
+         "score": 0.41138529777526855
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.4128268361091614
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The context passages concern Acme Cloud API rate limits and are unrelated to this capacity-planning question, so I answer from general knowledge.\n\n**Step 1 \u2013 CPU cores kept busy at peak**\n\n- Peak arrival rate: 900 requests / s\n- CPU time per request: 250 ms = 0.25 s\n- Cores busy = 900 \u00d7 0.25 = **225 cores**\n\n**Step 2 \u2013 Servers required (no spare)**\n\n- Cores per server: 32\n- Maximum allowed utilisation: 65 %\n- Usable cores per server = 32 \u00d7 0.65 = 20.8 cores\n- Servers needed = 225 \u00f7 20.8 \u2248 10.82 \u2192 round up to **11 servers**\n\n**Step 3 \u2013 Servers including one failover spare**\n\n- 11 + 1 = **12 servers**\n\nSo the peak load keeps 225 cores busy, which requires 11 servers at the 65 % utilisation ceiling, and 12 servers when one extra is kept as a failover spare.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 512,
+        "completion_tokens": 620,
+        "total_tokens": 1132
+       },
+       "cost_usd": 0.0028896,
+       "latency_ms": 1343.540399975609,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.97
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The context passages concern Acme Cloud API rate limits and are unrelated to this capacity-planning question, so I answer from general knowledge.\n\n**Step 1 \u2013 CPU cores kept busy at peak**\n\n- Peak arrival rate: 900 requests / s\n- CPU time per request: 250 ms = 0.25 s\n- Cores busy = 900 \u00d7 0.25 = **225 cores**\n\n**Step 2 \u2013 Servers required (no spare)**\n\n- Cores per server: 32\n- Maximum allowed utilisation: 65 %\n- Usable cores per server = 32 \u00d7 0.65 = 20.8 cores\n- Servers needed = 225 \u00f7 20.8 \u2248 10.82 \u2192 round up to **11 servers**\n\n**Step 3 \u2013 Servers including one failover spare**\n\n- 11 + 1 = **12 servers**\n\nSo the peak load keeps 225 cores busy, which requires 11 servers at the 65 % utilisation ceiling, and 12 servers when one extra is kept as a failover spare.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 512,
+      "completion_tokens": 620,
+      "total_tokens": 1132
+     },
+     "cost_usd": 0.0028896,
+     "latency_ms": 1534.287900023628
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F14",
+   "category": "complex_reasoning",
+   "approach": "always_large",
+   "order": 2,
+   "started_at": "2026-12-05T08:16:18.102551Z",
+   "success": true,
+   "error": null,
+   "answer": "**Step 1 \u2013 Cores kept busy at peak**\n\nEach request consumes 250 ms = 0.25 s of CPU time.\nTotal CPU-seconds demanded per second:\n\n900 req/s \u00d7 0.25 s = **225 cores** kept fully busy.\n\n**Step 2 \u2013 Usable cores per server**\n\nEach server has 32 cores, but the utilisation cap is 65 %.\n\nUsable cores per server = 32 \u00d7 0.65 = **20.8 cores**\n\n**Step 3 \u2013 Number of servers for peak load**\n\nServers required = 225 \u00f7 20.8 \u2248 10.82\n\nRound up to the next whole server: **11 servers**.\n\n(Check: 11 \u00d7 20.8 = 228.8 \u2265 225 \u2713; 10 \u00d7 20.8 = 208 < 225 \u2717)\n\n**Step 4 \u2013 Add one spare for failover**\n\n11 + 1 = **12 servers** total.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "225 cores busy",
+     "11 servers",
+     "12 servers with a spare",
+     "20.8 usable cores per server",
+     "10.82 before rounding up"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1238.5,
+   "cost_usd": 0.0022216,
+   "input_tokens": 182,
+   "output_tokens": 519,
+   "total_tokens": 701,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 182,
+     "output_tokens": 519,
+     "cost_usd": 0.0022216
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.2,
+     "ms": 1238.227,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1238.2,
+     "http_attempts": 1,
+     "prompt_tokens": 182,
+     "completion_tokens": 519,
+     "cost_usd": 0.0022216,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 519,
+      "prompt_tokens": 182,
+      "total_tokens": 701,
+      "completion_time": 1.009517184,
+      "completion_tokens_details": {
+       "reasoning_tokens": 264
+      },
+      "prompt_time": 0.012886672,
+      "prompt_tokens_details": null,
+      "queue_time": 0.077785098,
+      "total_time": 1.022403856
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "919",
+      "x-ratelimit-reset-requests": "1h56m38.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6888",
+      "x-ratelimit-reset-tokens": "8.34s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_34790513bb21",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.001792,
+       "estimated_max_cost_usd": 0.0042752,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.001792,
+     "estimated_max_cost_usd": 0.0042752,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_34790513bb21",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Step 1 \u2013 Cores kept busy at peak**\n\nEach request consumes 250 ms = 0.25 s of CPU time.\nTotal CPU-seconds demanded per second:\n\n900 req/s \u00d7 0.25 s = **225 cores** kept fully busy.\n\n**Step 2 \u2013 Usable cores per server**\n\nEach server has 32 cores, but the utilisation cap is 65 %.\n\nUsable cores per server = 32 \u00d7 0.65 = **20.8 cores**\n\n**Step 3 \u2013 Number of servers for peak load**\n\nServers required = 225 \u00f7 20.8 \u2248 10.82\n\nRound up to the next whole server: **11 servers**.\n\n(Check: 11 \u00d7 20.8 = 228.8 \u2265 225 \u2713; 10 \u00d7 20.8 = 208 < 225 \u2717)\n\n**Step 4 \u2013 Add one spare for failover**\n\n11 + 1 = **12 servers** total.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 182,
+        "completion_tokens": 519,
+        "total_tokens": 701
+       },
+       "cost_usd": 0.0022216,
+       "latency_ms": 1238.1561999791302,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.97
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Step 1 \u2013 Cores kept busy at peak**\n\nEach request consumes 250 ms = 0.25 s of CPU time.\nTotal CPU-seconds demanded per second:\n\n900 req/s \u00d7 0.25 s = **225 cores** kept fully busy.\n\n**Step 2 \u2013 Usable cores per server**\n\nEach server has 32 cores, but the utilisation cap is 65 %.\n\nUsable cores per server = 32 \u00d7 0.65 = **20.8 cores**\n\n**Step 3 \u2013 Number of servers for peak load**\n\nServers required = 225 \u00f7 20.8 \u2248 10.82\n\nRound up to the next whole server: **11 servers**.\n\n(Check: 11 \u00d7 20.8 = 228.8 \u2265 225 \u2713; 10 \u00d7 20.8 = 208 < 225 \u2717)\n\n**Step 4 \u2013 Add one spare for failover**\n\n11 + 1 = **12 servers** total.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 182,
+      "completion_tokens": 519,
+      "total_tokens": 701
+     },
+     "cost_usd": 0.0022216,
+     "latency_ms": 1238.295899995137
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F14",
+   "category": "complex_reasoning",
+   "approach": "neuroroute",
+   "order": 3,
+   "started_at": "2026-12-05T08:17:21.351231Z",
+   "success": true,
+   "error": null,
+   "answer": "The context passages concern Acme Cloud API rate limits and are unrelated to this capacity-planning question, so I answer from general knowledge.\n\n**Step 1 \u2013 Cores kept busy at peak**\n\nEach request consumes 250 ms = 0.25 s of single-core CPU time.\nPeak rate = 900 requests/s.\n\nBusy cores = 900 \u00d7 0.25 = **225 cores**.\n\n**Step 2 \u2013 Servers required**\n\nEach server has 32 cores, but utilisation must stay \u2264 65 %.\n\nUsable cores per server = 32 \u00d7 0.65 = 20.8 cores.\n\nServers needed = 225 \u00f7 20.8 \u2248 10.82 \u2192 round up to **11 servers**.\n\n(11 \u00d7 20.8 = 228.8 usable cores, which covers the 225-core demand at \u2248 98.4 % of the allowed headroom.)\n\n**Step 3 \u2013 Add one spare for failover**\n\n11 + 1 = **12 servers** total.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "225 cores busy",
+     "11 servers",
+     "12 servers with a spare",
+     "20.8 usable cores per server",
+     "10.82 before rounding up"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 4519.8,
+   "cost_usd": 0.00410432,
+   "input_tokens": 1844,
+   "output_tokens": 1633,
+   "total_tokens": 3477,
+   "model_usage": {
+    "openai/gpt-oss-120b": {
+     "calls": 2,
+     "input_tokens": 1332,
+     "output_tokens": 996,
+     "cost_usd": 0.00114672
+    },
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 512,
+     "output_tokens": 637,
+     "cost_usd": 0.0029576
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "verified_large",
+   "routes": [
+    "rag_medium",
+    "verified_large"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 2,
+   "best_relevance": 0.4128268361091614,
+   "tool_used": false,
+   "verifier_used": true,
+   "escalations": 1,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "moderate",
+   "risk": "low",
+   "answer_status": "accepted",
+   "confidence": 0.865,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.7,
+     "ms": 176.571,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.5,
+     "ms": 177.102,
+     "level": "low",
+     "method": "none",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.10987031868145826,
+     "margin": -0.2877192469231689
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 180.4,
+     "ms": 0.012,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 177.6,
+     "ms": 4.643,
+     "score": 0.4128268361091614
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 182.519,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 182.7,
+     "ms": 0.315,
+     "route": "rag_medium",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 186.4,
+     "ms": 0.015,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 183.1,
+     "ms": 10.679,
+     "passages": 2,
+     "best_score": 0.4128268361091614,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 196.1,
+     "ms": 1752.1,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1752.0,
+     "http_attempts": 1,
+     "prompt_tokens": 509,
+     "completion_tokens": 626,
+     "cost_usd": 0.00061243,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 626,
+      "prompt_tokens": 509,
+      "total_tokens": 1135,
+      "completion_time": 1.306738043,
+      "completion_tokens_details": {
+       "reasoning_tokens": 334
+      },
+      "prompt_time": 0.022394662,
+      "prompt_tokens_details": null,
+      "queue_time": 0.315845225,
+      "total_time": 1.3291327050000001
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6913",
+      "x-ratelimit-reset-tokens": "8.152s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 1948.3,
+     "ms": 0.508,
+     "overall": 0.741,
+     "passed": false
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 1948.8,
+     "ms": 0.049,
+     "action": "escalate"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 1948.9,
+     "ms": 0.185,
+     "route": "verified_large",
+     "attempt": 2
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 1949.2,
+     "ms": 1365.642,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1365.5,
+     "http_attempts": 1,
+     "prompt_tokens": 512,
+     "completion_tokens": 637,
+     "cost_usd": 0.0029576,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 637,
+      "prompt_tokens": 512,
+      "total_tokens": 1149,
+      "completion_time": 1.221736898,
+      "completion_tokens_details": {
+       "reasoning_tokens": 380
+      },
+      "prompt_time": 0.036492227,
+      "prompt_tokens_details": null,
+      "queue_time": 0.048147812,
+      "total_time": 1.258229125
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "918",
+      "x-ratelimit-reset-requests": "1h58m4.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6558",
+      "x-ratelimit-reset-tokens": "10.815s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 3315.0,
+     "ms": 1204.031,
+     "node_id": "verify",
+     "node_type": "verifier",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1203.9,
+     "http_attempts": 1,
+     "prompt_tokens": 823,
+     "completion_tokens": 370,
+     "cost_usd": 0.00053429,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 370,
+      "prompt_tokens": 823,
+      "total_tokens": 1193,
+      "completion_time": 0.766938099,
+      "completion_tokens_details": {
+       "reasoning_tokens": 335
+      },
+      "prompt_time": 0.068836038,
+      "prompt_tokens_details": {
+       "cached_tokens": 256
+      },
+      "queue_time": 0.31593274,
+      "total_time": 0.835774137
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "998",
+      "x-ratelimit-reset-requests": "2m52.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6099",
+      "x-ratelimit-reset-tokens": "14.257s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 4519.2,
+     "ms": 0.545,
+     "overall": 0.865,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 4519.7,
+     "ms": 0.035,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_c8d4fc51da83",
+     "query": "A web service must handle a peak of 900 requests per second, and each request uses 250 ms of CPU time on one core. Servers have 32 cores each and must not run above 65% CPU utilisation. Work out step by step how many CPU cores the peak load keeps busy, how many servers that requires, and how many servers are needed if one extra is kept as a spare for failover.",
+     "answer": "The context passages concern Acme Cloud API rate limits and are unrelated to this capacity-planning question, so I answer from general knowledge.\n\n**Step 1 \u2013 Cores kept busy at peak**\n\nEach request consumes 250 ms = 0.25 s of single-core CPU time.\nPeak rate = 900 requests/s.\n\nBusy cores = 900 \u00d7 0.25 = **225 cores**.\n\n**Step 2 \u2013 Servers required**\n\nEach server has 32 cores, but utilisation must stay \u2264 65 %.\n\nUsable cores per server = 32 \u00d7 0.65 = 20.8 cores.\n\nServers needed = 225 \u00f7 20.8 \u2248 10.82 \u2192 round up to **11 servers**.\n\n(11 \u00d7 20.8 = 228.8 usable cores, which covers the 225-core demand at \u2248 98.4 % of the allowed headroom.)\n\n**Step 3 \u2013 Add one spare for failover**\n\n11 + 1 = **12 servers** total.",
+     "complexity": {
+      "score": 0.4,
+      "level": "moderate",
+      "risk": "low",
+      "needs_retrieval": true,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.41 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "medium",
+      "estimated_output_tokens": 400,
+      "signals": {
+       "length": 1.0,
+       "reasoning": 0.2,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.413
+      },
+      "reasoning": "Score 0.40 -> moderate, low risk. Signals: length 1.00, reasoning 0.20. Best knowledge-base match: 0.41 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 182.40240000886843,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.40 -> moderate, low risk. Signals: length 1.00, reasoning 0.20. Best knowledge-base match: 0.41 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 182.40240000886843,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_medium': Moderate query, so start from 'rag_medium'.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "2 relevant passages found (relevance 0.41, 0.41; minimum 0.35) from 02_api_rate_limits.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 10.688499954994768,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Medium model (GPT-OSS 120B)",
+       "detail": "Answer written, self-reported confidence 0.94",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1751.9732000073418,
+       "cost_usd": 0.00061243,
+       "tokens": 1135
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.94, retrieval grounding 0.41, answer quality 0.85 -> 0.74, which is below the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "escalation",
+       "component": "escalator",
+       "detail": "ESCALATE: Confidence 0.74 is below 0.75: move from the medium to the large model with a verifier.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 7,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'verified_large': Moderate query, so start from 'rag_medium'; escalated to the large model; verifier added: the previous answer was not trusted.",
+       "attempt": 2,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 8,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "2 relevant passages found (relevance 0.41, 0.41; minimum 0.35) from 02_api_rate_limits.md (taken from an earlier attempt, not computed again)",
+       "attempt": 2,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 9,
+       "stage": "execution",
+       "component": "Large model (Qwen 3.8 27B)",
+       "detail": "Answer written, self-reported confidence 0.95",
+       "attempt": 2,
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "latency_ms": 1365.5014999676496,
+       "cost_usd": 0.0029576,
+       "tokens": 1149
+      },
+      {
+       "step": 10,
+       "stage": "execution",
+       "component": "Verifier (GPT-OSS 120B)",
+       "detail": "Verifier score: 1.00",
+       "attempt": 2,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1203.9247999782674,
+       "cost_usd": 0.00053429,
+       "tokens": 1193
+      },
+      {
+       "step": 11,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.95, verifier agreement 1.00, retrieval grounding 0.39, answer quality 1.00 -> 0.86, which passes the 0.75 threshold.",
+       "attempt": 2,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 12,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.86 meets the 0.75 threshold.",
+       "attempt": 2,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_3fb0acccda0c",
+        "route_name": "rag_medium",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Medium model (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1200,
+           "expected_output_tokens": 400,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.0006272000000000001,
+          "estimated_max_cost_usd": 0.00125592,
+          "estimated_latency_ms": 1000.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.0006272000000000001,
+        "estimated_max_cost_usd": 0.00125592,
+        "estimated_latency_ms": 1200.0,
+        "rationale": "Moderate query, so start from 'rag_medium'."
+       },
+       "execution": {
+        "graph_id": "graph_3fb0acccda0c",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "2 relevant passages found (relevance 0.41, 0.41; minimum 0.35) from 02_api_rate_limits.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 10.688499954994768,
+          "documents": [
+           {
+            "doc_id": "02_api_rate_limits.md::1",
+            "content": "Acme Cloud: API Rate Limits - What happens when the limit is reached\nA request over the limit receives HTTP status 429 with a `Retry-After` header that gives the\nnumber of seconds to wait. Requests that receive a 429 are not billed and do not count\ntoward the daily total.\n\nClients should retry with exponential backoff: wait 1 second, then 2, then 4, up to a\nmaximum of 32 seconds. After five failed retries the request should be reported as failed.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.4128268361091614
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::0",
+            "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.41138529777526855
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.4128268361091614
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**Step\u2011by\u2011step calculation**\n\n1. **CPU work required per second**  \n   - Each request consumes 250\u202fms\u202f=\u202f0.25\u202fs of CPU on one core.  \n   - At 900 requests\u202f/\u202fs:\u202f0.25\u202fs\u202f\u00d7\u202f900\u202f=\u202f225\u202fcore\u2011seconds of CPU work each second.\n\n2. **Cores needed at the allowed utilisation**  \n   - A core may be used up to 65\u202f% of the time, i.e. it can provide 0.65\u202fcore\u2011seconds of work per second.  \n   - Required cores =\u202f225\u202f\u00f7\u202f0.65\u202f\u2248\u202f346.15 \u2192 **347 cores** (round up to a whole core).\n\n3. **Servers required (32\u2011core servers)**  \n   - Servers needed =\u202fceil(347\u202f\u00f7\u202f32)\u202f=\u202fceil(10.84)\u202f=\u202f**11 servers**.\n\n4. **Add one spare server for fail\u2011over**  \n   - Total servers to provision =\u202f11\u202f+\u202f1\u202f=\u202f**12 servers**.\n\n**Answer:** The peak load keeps about 347 CPU cores busy, which requires 11\u202f\u00d7\u202f32\u2011core servers, and with one spare for failover you need 12 servers in total.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 509,
+           "completion_tokens": 626,
+           "total_tokens": 1135
+          },
+          "cost_usd": 0.00061243,
+          "latency_ms": 1751.9732000073418,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.94
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1200,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**Step\u2011by\u2011step calculation**\n\n1. **CPU work required per second**  \n   - Each request consumes 250\u202fms\u202f=\u202f0.25\u202fs of CPU on one core.  \n   - At 900 requests\u202f/\u202fs:\u202f0.25\u202fs\u202f\u00d7\u202f900\u202f=\u202f225\u202fcore\u2011seconds of CPU work each second.\n\n2. **Cores needed at the allowed utilisation**  \n   - A core may be used up to 65\u202f% of the time, i.e. it can provide 0.65\u202fcore\u2011seconds of work per second.  \n   - Required cores =\u202f225\u202f\u00f7\u202f0.65\u202f\u2248\u202f346.15 \u2192 **347 cores** (round up to a whole core).\n\n3. **Servers required (32\u2011core servers)**  \n   - Servers needed =\u202fceil(347\u202f\u00f7\u202f32)\u202f=\u202fceil(10.84)\u202f=\u202f**11 servers**.\n\n4. **Add one spare server for fail\u2011over**  \n   - Total servers to provision =\u202f11\u202f+\u202f1\u202f=\u202f**12 servers**.\n\n**Answer:** The peak load keeps about 347 CPU cores busy, which requires 11\u202f\u00d7\u202f32\u2011core servers, and with one spare for failover you need 12 servers in total.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 509,
+         "completion_tokens": 626,
+         "total_tokens": 1135
+        },
+        "cost_usd": 0.00061243,
+        "latency_ms": 1765.1234000222757
+       },
+       "confidence": {
+        "overall": 0.741,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 0.94,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.4119825966217939,
+         "answer_quality": 0.85,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 0.94, retrieval grounding 0.41, answer quality 0.85 -> 0.74, which is below the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": false
+       },
+       "decision": {
+        "action": "escalate",
+        "reason": "Confidence 0.74 is below 0.75: move from the medium to the large model with a verifier.",
+        "attempt": 1,
+        "from_tier": "medium",
+        "to_tier": "large",
+        "add_verification": true,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": null
+       }
+      },
+      {
+       "attempt": 2,
+       "graph": {
+        "graph_id": "graph_972c1d4a9045",
+        "route_name": "verified_large",
+        "attempt": 2,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Large model (Qwen 3.8 27B)",
+          "tier": "large",
+          "model_id": "qwen/qwen3.8-27b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1000,
+           "expected_output_tokens": 400,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.002432,
+          "estimated_max_cost_usd": 0.0049792,
+          "estimated_latency_ms": 1138.8888888888887
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "name": "Verifier (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [
+           "answer",
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "required": true,
+           "document_dependent": false,
+           "adaptive": false,
+           "level": "moderate",
+           "accept_threshold": 0.75
+          },
+          "estimated_cost_usd": 0.0006882,
+          "estimated_max_cost_usd": 0.0014939600000000001,
+          "estimated_latency_ms": 800.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.0031202,
+        "estimated_max_cost_usd": 0.0064731599999999995,
+        "estimated_latency_ms": 2138.8888888888887,
+        "rationale": "Moderate query, so start from 'rag_medium'; escalated to the large model; verifier added: the previous answer was not trusted."
+       },
+       "execution": {
+        "graph_id": "graph_972c1d4a9045",
+        "attempt": 2,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "2 relevant passages found (relevance 0.41, 0.41; minimum 0.35) from 02_api_rate_limits.md (taken from an earlier attempt, not computed again)",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 0.0,
+          "documents": [
+           {
+            "doc_id": "02_api_rate_limits.md::1",
+            "content": "Acme Cloud: API Rate Limits - What happens when the limit is reached\nA request over the limit receives HTTP status 429 with a `Retry-After` header that gives the\nnumber of seconds to wait. Requests that receive a 429 are not billed and do not count\ntoward the daily total.\n\nClients should retry with exponential backoff: wait 1 second, then 2, then 4, up to a\nmaximum of 32 seconds. After five failed retries the request should be reported as failed.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.4128268361091614
+           },
+           {
+            "doc_id": "02_api_rate_limits.md::0",
+            "content": "Acme Cloud: API Rate Limits - Limits per plan\nEvery API key has a request limit that depends on the plan.\n\nThe Starter plan allows 60 requests per minute and 10,000 requests per day.\nThe Pro plan allows 600 requests per minute and 250,000 requests per day.\nThe Enterprise plan allows 6,000 requests per minute with no daily cap.\n\nLimits apply per API key, not per account. An account can create up to 5 keys on Starter,\n25 keys on Pro and an unlimited number on Enterprise.",
+            "source": "02_api_rate_limits.md",
+            "score": 0.41138529777526855
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.4128268361091614
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": true
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "The context passages concern Acme Cloud API rate limits and are unrelated to this capacity-planning question, so I answer from general knowledge.\n\n**Step 1 \u2013 Cores kept busy at peak**\n\nEach request consumes 250 ms = 0.25 s of single-core CPU time.\nPeak rate = 900 requests/s.\n\nBusy cores = 900 \u00d7 0.25 = **225 cores**.\n\n**Step 2 \u2013 Servers required**\n\nEach server has 32 cores, but utilisation must stay \u2264 65 %.\n\nUsable cores per server = 32 \u00d7 0.65 = 20.8 cores.\n\nServers needed = 225 \u00f7 20.8 \u2248 10.82 \u2192 round up to **11 servers**.\n\n(11 \u00d7 20.8 = 228.8 usable cores, which covers the 225-core demand at \u2248 98.4 % of the allowed headroom.)\n\n**Step 3 \u2013 Add one spare for failover**\n\n11 + 1 = **12 servers** total.",
+          "model_id": "qwen/qwen3.8-27b",
+          "usage": {
+           "prompt_tokens": 512,
+           "completion_tokens": 637,
+           "total_tokens": 1149
+          },
+          "cost_usd": 0.0029576,
+          "latency_ms": 1365.5014999676496,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.95
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1000,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "verify",
+          "node_type": "verifier",
+          "status": "success",
+          "output": "SCORE: 100\nREASON: All calculations are correct, reasoning is sound, and the answer fully addresses the question.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 823,
+           "completion_tokens": 370,
+           "total_tokens": 1193
+          },
+          "cost_usd": 0.00053429,
+          "latency_ms": 1203.9247999782674,
+          "documents": [],
+          "signals": {
+           "verifier_score": 1.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "The context passages concern Acme Cloud API rate limits and are unrelated to this capacity-planning question, so I answer from general knowledge.\n\n**Step 1 \u2013 Cores kept busy at peak**\n\nEach request consumes 250 ms = 0.25 s of single-core CPU time.\nPeak rate = 900 requests/s.\n\nBusy cores = 900 \u00d7 0.25 = **225 cores**.\n\n**Step 2 \u2013 Servers required**\n\nEach server has 32 cores, but utilisation must stay \u2264 65 %.\n\nUsable cores per server = 32 \u00d7 0.65 = 20.8 cores.\n\nServers needed = 225 \u00f7 20.8 \u2248 10.82 \u2192 round up to **11 servers**.\n\n(11 \u00d7 20.8 = 228.8 usable cores, which covers the 225-core demand at \u2248 98.4 % of the allowed headroom.)\n\n**Step 3 \u2013 Add one spare for failover**\n\n11 + 1 = **12 servers** total.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 1335,
+         "completion_tokens": 1007,
+         "total_tokens": 2342
+        },
+        "cost_usd": 0.00349189,
+        "latency_ms": 2569.9843000038527
+       },
+       "confidence": {
+        "overall": 0.865,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 0.95,
+         "verifier_agreement": 1.0,
+         "retrieval_grounding": 0.3882246474961977,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of verifier agreement, self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 0.95, verifier agreement 1.00, retrieval grounding 0.39, answer quality 1.00 -> 0.86, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "valid",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.86 meets the 0.75 threshold.",
+        "attempt": 2,
+        "from_tier": "large",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.865,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 0.95,
+       "verifier_agreement": 1.0,
+       "retrieval_grounding": 0.3882246474961977,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of verifier agreement, self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 0.95, verifier agreement 1.00, retrieval grounding 0.39, answer quality 1.00 -> 0.86, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "valid",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 1,
+     "termination_reason": "confidence_met",
+     "final_tier": "large",
+     "models_used": [
+      "openai/gpt-oss-120b",
+      "qwen/qwen3.8-27b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model",
+      "verifier"
+     ],
+     "usage": {
+      "prompt_tokens": 1844,
+      "completion_tokens": 1633,
+      "total_tokens": 3477
+     },
+     "total_cost_usd": 0.00410432,
+     "total_latency_ms": 4519.659399986267,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:17:25.871476Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F14",
+   "category": "complex_reasoning",
+   "approach": "always_small",
+   "order": 4,
+   "started_at": "2026-12-05T08:17:27.872639Z",
+   "success": true,
+   "error": null,
+   "answer": "Peak CPU\u2011seconds per second  \n\\(900\\text{ req/s}\\times0.25\\text{ s/req}=225\\text{ core\u2011seconds/s}\\)\n\nMaximum usable core\u2011seconds per second at 65\u202f% utilisation  \n\\(1\\text{ core}\\times0.65=0.65\\text{ core\u2011seconds/s}\\)\n\nCores required  \n\\(\\displaystyle \\frac{225}{0.65}\\approx346.15\\) \u2192 **347 cores**\n\nServers needed (32 cores each)  \n\\(\\displaystyle \\frac{347}{32}\\approx10.84\\) \u2192 **11 servers**\n\nAdding one spare for fail\u2011over  \n**12 servers** total.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.8,
+    "facts_found": [
+     "225 cores busy",
+     "11 servers",
+     "12 servers with a spare",
+     "10.82 before rounding up"
+    ],
+    "facts_missing": [
+     "20.8 usable cores per server"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 636.7,
+   "cost_usd": 0.00012371000000000002,
+   "input_tokens": 211,
+   "output_tokens": 244,
+   "total_tokens": 455,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 211,
+     "output_tokens": 244,
+     "cost_usd": 0.00012371000000000002
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.4,
+     "ms": 636.219,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 636.1,
+     "http_attempts": 1,
+     "prompt_tokens": 211,
+     "completion_tokens": 244,
+     "cost_usd": 0.00012371000000000002,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 244,
+      "prompt_tokens": 211,
+      "total_tokens": 455,
+      "completion_time": 0.253434686,
+      "completion_tokens_details": {
+       "reasoning_tokens": 85
+      },
+      "prompt_time": 0.010410825,
+      "prompt_tokens_details": null,
+      "queue_time": 0.316676824,
+      "total_time": 0.263845511
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "983",
+      "x-ratelimit-reset-requests": "24m28.8s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7625",
+      "x-ratelimit-reset-tokens": "2.812s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_4be78b3a901d",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00018480000000000002,
+       "estimated_max_cost_usd": 0.0004904800000000001,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00018480000000000002,
+     "estimated_max_cost_usd": 0.0004904800000000001,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_4be78b3a901d",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Peak CPU\u2011seconds per second  \n\\(900\\text{ req/s}\\times0.25\\text{ s/req}=225\\text{ core\u2011seconds/s}\\)\n\nMaximum usable core\u2011seconds per second at 65\u202f% utilisation  \n\\(1\\text{ core}\\times0.65=0.65\\text{ core\u2011seconds/s}\\)\n\nCores required  \n\\(\\displaystyle \\frac{225}{0.65}\\approx346.15\\) \u2192 **347 cores**\n\nServers needed (32 cores each)  \n\\(\\displaystyle \\frac{347}{32}\\approx10.84\\) \u2192 **11 servers**\n\nAdding one spare for fail\u2011over  \n**12 servers** total.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 211,
+        "completion_tokens": 244,
+        "total_tokens": 455
+       },
+       "cost_usd": 0.00012371000000000002,
+       "latency_ms": 636.0741999815218,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Peak CPU\u2011seconds per second  \n\\(900\\text{ req/s}\\times0.25\\text{ s/req}=225\\text{ core\u2011seconds/s}\\)\n\nMaximum usable core\u2011seconds per second at 65\u202f% utilisation  \n\\(1\\text{ core}\\times0.65=0.65\\text{ core\u2011seconds/s}\\)\n\nCores required  \n\\(\\displaystyle \\frac{225}{0.65}\\approx346.15\\) \u2192 **347 cores**\n\nServers needed (32 cores each)  \n\\(\\displaystyle \\frac{347}{32}\\approx10.84\\) \u2192 **11 servers**\n\nAdding one spare for fail\u2011over  \n**12 servers** total.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 211,
+      "completion_tokens": 244,
+      "total_tokens": 455
+     },
+     "cost_usd": 0.00012371000000000002,
+     "latency_ms": 636.3296000054106
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

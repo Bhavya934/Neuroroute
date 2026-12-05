@@ -1,0 +1,1086 @@
+{
+ "question": {
+  "id": "F10",
+  "category": "moderate_reasoning",
+  "query": "Explain the difference between symmetric and asymmetric encryption, and when to use each.",
+  "source": "general knowledge",
+  "rubric": {
+   "reference": "Symmetric encryption uses the same shared key to encrypt and decrypt; it is fast and suits bulk data, but the key must be shared securely. Asymmetric encryption uses a public key and a private key; it is slower and is used for key exchange and digital signatures. Systems such as TLS combine the two.",
+   "key_facts": [
+    {
+     "label": "symmetric: one shared key for both directions",
+     "any_of": [
+      "\\b(same|single|shared|identical|common)\\W+(\\w+\\W+){0,3}key\\b",
+      "\\b(only\\s+|just\\s+)?one\\s+((secret|shared|symmetric)\\s+)?key\\b",
+      "\\bkey\\W+(\\w+\\W+){0,5}(is\\s+shared|for\\s+both|both\\s+(to\\s+)?encrypt)"
+     ]
+    },
+    {
+     "label": "asymmetric: a public and a private key",
+     "any_of": [
+      "\\bpublic\\W+(\\w+\\W+){0,8}private\\b",
+      "\\bprivate\\W+(\\w+\\W+){0,8}public\\b",
+      "\\bkey[\\s-]?pairs?\\b",
+      "\\bpair\\s+of\\s+(\\w+\\s+){0,3}keys\\b",
+      "\\btwo\\W+(\\w+\\W+){0,3}keys\\b"
+     ]
+    }
+   ],
+   "extra_facts": [
+    {
+     "label": "symmetric is faster / suits bulk data",
+     "any_of": [
+      "\\bfast|efficien|\\bbulk\\b|large\\s+(amounts?|volumes?|files?|data)|performance|slower"
+     ]
+    },
+    {
+     "label": "the key-distribution problem",
+     "any_of": [
+      "key\\s+(distribution|exchange|sharing|agreement)|(shar|exchang|distribut|transmit)\\w*\\W+(\\w+\\W+){0,4}key\\W+(\\w+\\W+){0,3}secure|secure\\w*\\W+(\\w+\\W+){0,3}(shar|exchang|distribut)"
+     ]
+    },
+    {
+     "label": "asymmetric for signatures or authentication",
+     "any_of": [
+      "signature|\\bsign(s|ing|ed)?\\b|authenticat|certificate|identity"
+     ]
+    },
+    {
+     "label": "a named algorithm",
+     "any_of": [
+      "\\bAES\\b|\\bRSA\\b|\\bECC\\b|elliptic|ChaCha|Diffie|\\bDES\\b|Ed25519"
+     ]
+    },
+    {
+     "label": "hybrid use (for example TLS)",
+     "any_of": [
+      "hybrid|\\bTLS\\b|\\bHTTPS\\b|\\bSSL\\b|session\\s+key|combin"
+     ]
+    }
+   ],
+   "forbidden": []
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F10",
+   "category": "moderate_reasoning",
+   "approach": "always_large",
+   "order": 1,
+   "started_at": "2026-12-05T08:03:36.317249Z",
+   "success": true,
+   "error": null,
+   "answer": "**Symmetric Encryption** uses a single shared key for both encryption and decryption. Examples include AES, ChaCha20, and DES. It is very fast and efficient, making it ideal for encrypting large volumes of data (files, disk volumes, network streams). The main challenge is securely distributing the key to both parties without interception.\n\n**Asymmetric Encryption** uses a mathematically linked key pair: a public key (shared openly) and a private key (kept secret). Data encrypted with the public key can only be decrypted with the private key, and vice versa. Examples include RSA, ECC, and Diffie-Hellman. It is significantly slower (often 100\u20131000\u00d7) than symmetric encryption, so it's impractical for bulk data.\n\n**When to use each:**\n\n- **Symmetric:** Encrypting stored files, database fields, TLS session data, or any scenario where both parties already share a secret and speed matters.\n- **Asymmetric:** Securely exchanging a symmetric key over an untrusted channel (e.g., TLS handshake), digital signatures for authentication and non-repudiation, and encrypting small messages to someone whose key you don't already share.\n\n**In practice, they're combined (hybrid encryption):** Asymmetric cryptography securely negotiates or transmits a short symmetric session key, then that fast symmetric key encrypts the actual payload. TLS/SSL, PGP, and SSH all follow this pattern.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "symmetric: one shared key for both directions",
+     "asymmetric: a public and a private key",
+     "symmetric is faster / suits bulk data",
+     "the key-distribution problem",
+     "asymmetric for signatures or authentication",
+     "a named algorithm",
+     "hybrid use (for example TLS)"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1092.3,
+   "cost_usd": 0.0018176,
+   "input_tokens": 107,
+   "output_tokens": 433,
+   "total_tokens": 540,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 107,
+     "output_tokens": 433,
+     "cost_usd": 0.0018176
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.2,
+     "ms": 1091.94,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1091.7,
+     "http_attempts": 1,
+     "prompt_tokens": 107,
+     "completion_tokens": 433,
+     "cost_usd": 0.0018176,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 433,
+      "prompt_tokens": 107,
+      "total_tokens": 540,
+      "completion_time": 0.88973399,
+      "completion_tokens_details": {
+       "reasoning_tokens": 120
+      },
+      "prompt_time": 0.002155282,
+      "prompt_tokens_details": null,
+      "queue_time": 0.061196308,
+      "total_time": 0.891889272
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "931",
+      "x-ratelimit-reset-requests": "1h39m21.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7337",
+      "x-ratelimit-reset-tokens": "4.972s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_d764434cd362",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017376,
+       "estimated_max_cost_usd": 0.0042152,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017376,
+     "estimated_max_cost_usd": 0.0042152,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_d764434cd362",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Symmetric Encryption** uses a single shared key for both encryption and decryption. Examples include AES, ChaCha20, and DES. It is very fast and efficient, making it ideal for encrypting large volumes of data (files, disk volumes, network streams). The main challenge is securely distributing the key to both parties without interception.\n\n**Asymmetric Encryption** uses a mathematically linked key pair: a public key (shared openly) and a private key (kept secret). Data encrypted with the public key can only be decrypted with the private key, and vice versa. Examples include RSA, ECC, and Diffie-Hellman. It is significantly slower (often 100\u20131000\u00d7) than symmetric encryption, so it's impractical for bulk data.\n\n**When to use each:**\n\n- **Symmetric:** Encrypting stored files, database fields, TLS session data, or any scenario where both parties already share a secret and speed matters.\n- **Asymmetric:** Securely exchanging a symmetric key over an untrusted channel (e.g., TLS handshake), digital signatures for authentication and non-repudiation, and encrypting small messages to someone whose key you don't already share.\n\n**In practice, they're combined (hybrid encryption):** Asymmetric cryptography securely negotiates or transmits a short symmetric session key, then that fast symmetric key encrypts the actual payload. TLS/SSL, PGP, and SSH all follow this pattern.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 107,
+        "completion_tokens": 433,
+        "total_tokens": 540
+       },
+       "cost_usd": 0.0018176,
+       "latency_ms": 1091.7485000099987,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.97
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Symmetric Encryption** uses a single shared key for both encryption and decryption. Examples include AES, ChaCha20, and DES. It is very fast and efficient, making it ideal for encrypting large volumes of data (files, disk volumes, network streams). The main challenge is securely distributing the key to both parties without interception.\n\n**Asymmetric Encryption** uses a mathematically linked key pair: a public key (shared openly) and a private key (kept secret). Data encrypted with the public key can only be decrypted with the private key, and vice versa. Examples include RSA, ECC, and Diffie-Hellman. It is significantly slower (often 100\u20131000\u00d7) than symmetric encryption, so it's impractical for bulk data.\n\n**When to use each:**\n\n- **Symmetric:** Encrypting stored files, database fields, TLS session data, or any scenario where both parties already share a secret and speed matters.\n- **Asymmetric:** Securely exchanging a symmetric key over an untrusted channel (e.g., TLS handshake), digital signatures for authentication and non-repudiation, and encrypting small messages to someone whose key you don't already share.\n\n**In practice, they're combined (hybrid encryption):** Asymmetric cryptography securely negotiates or transmits a short symmetric session key, then that fast symmetric key encrypts the actual payload. TLS/SSL, PGP, and SSH all follow this pattern.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 433,
+      "total_tokens": 540
+     },
+     "cost_usd": 0.0018176,
+     "latency_ms": 1092.081299982965
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F10",
+   "category": "moderate_reasoning",
+   "approach": "neuroroute",
+   "order": 2,
+   "started_at": "2026-12-05T08:04:39.431046Z",
+   "success": true,
+   "error": null,
+   "answer": "**Symmetric encryption** uses a single secret key for both encryption and decryption. The same key must be securely shared with every party that needs to read the data. It is fast and suitable for encrypting large volumes of data (e.g., disk encryption, VPN tunnels, bulk data transfer).\n\n**Asymmetric encryption** (public\u2011key cryptography) uses a key pair: a public key for encryption and a private key for decryption. The public key can be distributed openly, while only the holder of the private key can decrypt. It is slower, making it impractical for large data, but it enables secure key exchange, digital signatures, and authentication (e.g., SSL/TLS handshakes, email encryption with PGP, code signing).\n\n**When to use each**\n\n| Scenario | Recommended type |\n|----------|-------------------|\n| Encrypting a large file or stream locally | Symmetric (AES, ChaCha20) |\n| Securing communication channel between two parties who have not exchanged a secret key | Asymmetric for key exchange, then symmetric for bulk data (hybrid approach) |\n| Verifying sender identity or non\u2011repudiation | Asymmetric (digital signatures) |\n| Distributing encrypted data to many recipients without sharing a secret per recipient | Asymmetric (encrypt a symmetric key with each recipient\u2019s public key) |\n| Low\u2011power or performance\u2011critical devices | Symmetric (lighter computation) |\n\nIn practice, most secure systems combine both: an asymmetric algorithm establishes a shared symmetric key, then that symmetric key encrypts the actual data.\n\n**Bottom line:** Use symmetric encryption for speed and bulk data protection when a shared secret can be managed safely; use asymmetric encryption for secure key distribution, authentication, and situations where parties cannot pre\u2011share a secret.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "symmetric: one shared key for both directions",
+     "asymmetric: a public and a private key",
+     "symmetric is faster / suits bulk data",
+     "the key-distribution problem",
+     "asymmetric for signatures or authentication",
+     "a named algorithm",
+     "hybrid use (for example TLS)"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 1625.8,
+   "cost_usd": 0.00035642000000000003,
+   "input_tokens": 142,
+   "output_tokens": 436,
+   "total_tokens": 578,
+   "model_usage": {
+    "openai/gpt-oss-120b": {
+     "calls": 1,
+     "input_tokens": 142,
+     "output_tokens": 436,
+     "cost_usd": 0.00035642000000000003
+    }
+   },
+   "answer_model": "openai/gpt-oss-120b",
+   "route": "direct_medium",
+   "routes": [
+    "direct_medium"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "moderate",
+   "risk": "medium",
+   "answer_status": "accepted",
+   "confidence": 0.975,
+   "question_set": "fresh",
+   "wait_before_s": 62.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.5,
+     "ms": 178.356,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.4,
+     "ms": 178.693,
+     "level": "medium",
+     "method": "keywords",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.10119346620863748,
+     "margin": -0.13549529795825258
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 182.0,
+     "ms": 0.015,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 179.1,
+     "ms": 4.771,
+     "score": 0.32053279876708984
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.2,
+     "ms": 183.824,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 184.1,
+     "ms": 0.22,
+     "route": "direct_medium",
+     "attempt": 1
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 184.4,
+     "ms": 1440.961,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "medium",
+     "model_id": "openai/gpt-oss-120b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 1440.9,
+     "http_attempts": 1,
+     "prompt_tokens": 142,
+     "completion_tokens": 436,
+     "cost_usd": 0.00035642000000000003,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 436,
+      "prompt_tokens": 142,
+      "total_tokens": 578,
+      "completion_time": 0.912644471,
+      "completion_tokens_details": {
+       "reasoning_tokens": 60
+      },
+      "prompt_time": 0.006099033,
+      "prompt_tokens_details": null,
+      "queue_time": 0.371150942,
+      "total_time": 0.918743504
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7541",
+      "x-ratelimit-reset-tokens": "3.442s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 1625.4,
+     "ms": 0.455,
+     "overall": 0.975,
+     "passed": true
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 1625.9,
+     "ms": 0.017,
+     "action": "accept"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_446897b19885",
+     "query": "Explain the difference between symmetric and asymmetric encryption, and when to use each.",
+     "answer": "**Symmetric encryption** uses a single secret key for both encryption and decryption. The same key must be securely shared with every party that needs to read the data. It is fast and suitable for encrypting large volumes of data (e.g., disk encryption, VPN tunnels, bulk data transfer).\n\n**Asymmetric encryption** (public\u2011key cryptography) uses a key pair: a public key for encryption and a private key for decryption. The public key can be distributed openly, while only the holder of the private key can decrypt. It is slower, making it impractical for large data, but it enables secure key exchange, digital signatures, and authentication (e.g., SSL/TLS handshakes, email encryption with PGP, code signing).\n\n**When to use each**\n\n| Scenario | Recommended type |\n|----------|-------------------|\n| Encrypting a large file or stream locally | Symmetric (AES, ChaCha20) |\n| Securing communication channel between two parties who have not exchanged a secret key | Asymmetric for key exchange, then symmetric for bulk data (hybrid approach) |\n| Verifying sender identity or non\u2011repudiation | Asymmetric (digital signatures) |\n| Distributing encrypted data to many recipients without sharing a secret per recipient | Asymmetric (encrypt a symmetric key with each recipient\u2019s public key) |\n| Low\u2011power or performance\u2011critical devices | Symmetric (lighter computation) |\n\nIn practice, most secure systems combine both: an asymmetric algorithm establishes a shared symmetric key, then that symmetric key encrypts the actual data.\n\n**Bottom line:** Use symmetric encryption for speed and bulk data protection when a shared secret can be managed safely; use asymmetric encryption for secure key distribution, authentication, and situations where parties cannot pre\u2011share a secret.",
+     "complexity": {
+      "score": 0.324,
+      "level": "moderate",
+      "risk": "medium",
+      "needs_retrieval": false,
+      "document_dependent": false,
+      "retrieval_reason": "best knowledge-base match 0.32 is below the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "medium",
+      "estimated_output_tokens": 400,
+      "signals": {
+       "length": 0.096,
+       "reasoning": 0.4,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.321
+      },
+      "reasoning": "Score 0.32 -> moderate, medium risk. Signals: length 0.10, reasoning 0.40. Best knowledge-base match: 0.32 (minimum to use it: 0.35). Score was just under the simple/moderate cut-off and the risk is medium, so the query is treated as moderate.",
+      "estimator": "rules",
+      "latency_ms": 183.7280000327155,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.32 -> moderate, medium risk. Signals: length 0.10, reasoning 0.40. Best knowledge-base match: 0.32 (minimum to use it: 0.35). Score was just under the simple/moderate cut-off and the risk is medium, so the query is treated as moderate.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 183.7280000327155,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'direct_medium': Moderate query, so start from 'rag_medium'; retrieval skipped: best knowledge-base match 0.32 is below the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Medium model (GPT-OSS 120B)",
+       "detail": "Answer written, self-reported confidence 0.96",
+       "attempt": 1,
+       "tier": "medium",
+       "model_id": "openai/gpt-oss-120b",
+       "latency_ms": 1440.8699000487104,
+       "cost_usd": 0.00035642000000000003,
+       "tokens": 578
+      },
+      {
+       "step": 4,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.96, answer quality 1.00 -> 0.97, which passes the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 5,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "ACCEPT: Confidence 0.97 meets the 0.75 threshold.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_23e491063ff2",
+        "route_name": "direct_medium",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Medium model (GPT-OSS 120B)",
+          "tier": "medium",
+          "model_id": "openai/gpt-oss-120b",
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "max_output_tokens": 1200,
+           "expected_output_tokens": 400,
+           "document_dependent": false
+          },
+          "estimated_cost_usd": 0.00034076,
+          "estimated_max_cost_usd": 0.00094077,
+          "estimated_latency_ms": 1000.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00034076,
+        "estimated_max_cost_usd": 0.00094077,
+        "estimated_latency_ms": 1000.0,
+        "rationale": "Moderate query, so start from 'rag_medium'; retrieval skipped: best knowledge-base match 0.32 is below the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_23e491063ff2",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "**Symmetric encryption** uses a single secret key for both encryption and decryption. The same key must be securely shared with every party that needs to read the data. It is fast and suitable for encrypting large volumes of data (e.g., disk encryption, VPN tunnels, bulk data transfer).\n\n**Asymmetric encryption** (public\u2011key cryptography) uses a key pair: a public key for encryption and a private key for decryption. The public key can be distributed openly, while only the holder of the private key can decrypt. It is slower, making it impractical for large data, but it enables secure key exchange, digital signatures, and authentication (e.g., SSL/TLS handshakes, email encryption with PGP, code signing).\n\n**When to use each**\n\n| Scenario | Recommended type |\n|----------|-------------------|\n| Encrypting a large file or stream locally | Symmetric (AES, ChaCha20) |\n| Securing communication channel between two parties who have not exchanged a secret key | Asymmetric for key exchange, then symmetric for bulk data (hybrid approach) |\n| Verifying sender identity or non\u2011repudiation | Asymmetric (digital signatures) |\n| Distributing encrypted data to many recipients without sharing a secret per recipient | Asymmetric (encrypt a symmetric key with each recipient\u2019s public key) |\n| Low\u2011power or performance\u2011critical devices | Symmetric (lighter computation) |\n\nIn practice, most secure systems combine both: an asymmetric algorithm establishes a shared symmetric key, then that symmetric key encrypts the actual data.\n\n**Bottom line:** Use symmetric encryption for speed and bulk data protection when a shared secret can be managed safely; use asymmetric encryption for secure key distribution, authentication, and situations where parties cannot pre\u2011share a secret.",
+          "model_id": "openai/gpt-oss-120b",
+          "usage": {
+           "prompt_tokens": 142,
+           "completion_tokens": 436,
+           "total_tokens": 578
+          },
+          "cost_usd": 0.00035642000000000003,
+          "latency_ms": 1440.8699000487104,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.96
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1200,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "**Symmetric encryption** uses a single secret key for both encryption and decryption. The same key must be securely shared with every party that needs to read the data. It is fast and suitable for encrypting large volumes of data (e.g., disk encryption, VPN tunnels, bulk data transfer).\n\n**Asymmetric encryption** (public\u2011key cryptography) uses a key pair: a public key for encryption and a private key for decryption. The public key can be distributed openly, while only the holder of the private key can decrypt. It is slower, making it impractical for large data, but it enables secure key exchange, digital signatures, and authentication (e.g., SSL/TLS handshakes, email encryption with PGP, code signing).\n\n**When to use each**\n\n| Scenario | Recommended type |\n|----------|-------------------|\n| Encrypting a large file or stream locally | Symmetric (AES, ChaCha20) |\n| Securing communication channel between two parties who have not exchanged a secret key | Asymmetric for key exchange, then symmetric for bulk data (hybrid approach) |\n| Verifying sender identity or non\u2011repudiation | Asymmetric (digital signatures) |\n| Distributing encrypted data to many recipients without sharing a secret per recipient | Asymmetric (encrypt a symmetric key with each recipient\u2019s public key) |\n| Low\u2011power or performance\u2011critical devices | Symmetric (lighter computation) |\n\nIn practice, most secure systems combine both: an asymmetric algorithm establishes a shared symmetric key, then that symmetric key encrypts the actual data.\n\n**Bottom line:** Use symmetric encryption for speed and bulk data protection when a shared secret can be managed safely; use asymmetric encryption for secure key distribution, authentication, and situations where parties cannot pre\u2011share a secret.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 142,
+         "completion_tokens": 436,
+         "total_tokens": 578
+        },
+        "cost_usd": 0.00035642000000000003,
+        "latency_ms": 1441.057300020475
+       },
+       "confidence": {
+        "overall": 0.975,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 0.96,
+         "verifier_agreement": null,
+         "retrieval_grounding": null,
+         "answer_quality": 1.0,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, answer quality",
+        "reasoning": "self assessment 0.96, answer quality 1.00 -> 0.97, which passes the 0.75 threshold.",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": false,
+        "partial": false,
+        "unsupported_parts": [],
+        "evidence_missing": false,
+        "blockers": [],
+        "passed": true
+       },
+       "decision": {
+        "action": "accept",
+        "reason": "Confidence 0.97 meets the 0.75 threshold.",
+        "attempt": 1,
+        "from_tier": "medium",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "confidence_met"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.975,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 0.96,
+       "verifier_agreement": null,
+       "retrieval_grounding": null,
+       "answer_quality": 1.0,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, answer quality",
+      "reasoning": "self assessment 0.96, answer quality 1.00 -> 0.97, which passes the 0.75 threshold.",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": false,
+      "partial": false,
+      "unsupported_parts": [],
+      "evidence_missing": false,
+      "blockers": [],
+      "passed": true
+     },
+     "answer_status": "accepted",
+     "unsupported_parts": [],
+     "warnings": [],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "confidence_met",
+     "final_tier": "medium",
+     "models_used": [
+      "openai/gpt-oss-120b"
+     ],
+     "components_used": [
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 436,
+      "total_tokens": 578
+     },
+     "total_cost_usd": 0.00035642000000000003,
+     "total_latency_ms": 1625.7328999927267,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:04:41.057130Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F10",
+   "category": "moderate_reasoning",
+   "approach": "fixed_large_rag",
+   "order": 3,
+   "started_at": "2026-12-05T08:04:43.073524Z",
+   "success": true,
+   "error": null,
+   "answer": "**Symmetric encryption** uses a single shared key for both encryption and decryption (e.g., AES, ChaCha20). It is fast and efficient, making it ideal for encrypting large volumes of data. The main challenge is securely distributing that key to both parties before communication begins.\n\n**Asymmetric encryption** uses a mathematically linked key pair: a public key for encryption and a private key for decryption (e.g., RSA, ECC). It solves the key-distribution problem\u2014anyone can encrypt with the public key, but only the private-key holder can decrypt. However, it is significantly slower (often 100\u20131000\u00d7) than symmetric methods.\n\n**When to use each:**\n\n- *Symmetric:* bulk data encryption\u2014disk encryption, file encryption, database at-rest encryption, and the data phase of TLS sessions.\n- *Asymmetric:* key exchange (e.g., establishing a shared secret in a TLS handshake), digital signatures, and any scenario where two parties have no pre-shared secret.\n\n**In practice, hybrid schemes combine both.** Asymmetric encryption securely exchanges a short symmetric session key; symmetric encryption then handles the actual data. TLS/SSL is the canonical example: an RSA or ECDHE handshake negotiates a shared AES key, after which all traffic is encrypted symmetrically.\n\nRule of thumb: reach for symmetric speed for data, asymmetric flexibility for trust and key management.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "symmetric: one shared key for both directions",
+     "asymmetric: a public and a private key",
+     "symmetric is faster / suits bulk data",
+     "the key-distribution problem",
+     "asymmetric for signatures or authentication",
+     "a named algorithm",
+     "hybrid use (for example TLS)"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 2204.5,
+   "cost_usd": 0.0039856,
+   "input_tokens": 107,
+   "output_tokens": 975,
+   "total_tokens": 1082,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 107,
+     "output_tokens": 975,
+     "cost_usd": 0.0039856
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 3.1,
+     "ms": 182.241,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.7,
+     "ms": 191.884,
+     "passages": 0,
+     "best_score": null,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 192.7,
+     "ms": 2011.745,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 2011.5,
+     "http_attempts": 1,
+     "prompt_tokens": 107,
+     "completion_tokens": 975,
+     "cost_usd": 0.0039856,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 975,
+      "prompt_tokens": 107,
+      "total_tokens": 1082,
+      "completion_time": 1.901131248,
+      "completion_tokens_details": {
+       "reasoning_tokens": 671
+      },
+      "prompt_time": 0.008177108,
+      "prompt_tokens_details": null,
+      "queue_time": 0.050808472,
+      "total_time": 1.909308356
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "930",
+      "x-ratelimit-reset-requests": "1h40m48s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7337",
+      "x-ratelimit-reset-tokens": "4.972s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_d8f9d93c6371",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023776,
+       "estimated_max_cost_usd": 0.0049191999999999994,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023776,
+     "estimated_max_cost_usd": 0.0049191999999999994,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_d8f9d93c6371",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "0 relevant passages found (none reached the minimum relevance 0.35)",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 191.89959997311234,
+       "documents": [],
+       "signals": {},
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "**Symmetric encryption** uses a single shared key for both encryption and decryption (e.g., AES, ChaCha20). It is fast and efficient, making it ideal for encrypting large volumes of data. The main challenge is securely distributing that key to both parties before communication begins.\n\n**Asymmetric encryption** uses a mathematically linked key pair: a public key for encryption and a private key for decryption (e.g., RSA, ECC). It solves the key-distribution problem\u2014anyone can encrypt with the public key, but only the private-key holder can decrypt. However, it is significantly slower (often 100\u20131000\u00d7) than symmetric methods.\n\n**When to use each:**\n\n- *Symmetric:* bulk data encryption\u2014disk encryption, file encryption, database at-rest encryption, and the data phase of TLS sessions.\n- *Asymmetric:* key exchange (e.g., establishing a shared secret in a TLS handshake), digital signatures, and any scenario where two parties have no pre-shared secret.\n\n**In practice, hybrid schemes combine both.** Asymmetric encryption securely exchanges a short symmetric session key; symmetric encryption then handles the actual data. TLS/SSL is the canonical example: an RSA or ECDHE handshake negotiates a shared AES key, after which all traffic is encrypted symmetrically.\n\nRule of thumb: reach for symmetric speed for data, asymmetric flexibility for trust and key management.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 107,
+        "completion_tokens": 975,
+        "total_tokens": 1082
+       },
+       "cost_usd": 0.0039856,
+       "latency_ms": 2011.5127000026405,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.95
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "**Symmetric encryption** uses a single shared key for both encryption and decryption (e.g., AES, ChaCha20). It is fast and efficient, making it ideal for encrypting large volumes of data. The main challenge is securely distributing that key to both parties before communication begins.\n\n**Asymmetric encryption** uses a mathematically linked key pair: a public key for encryption and a private key for decryption (e.g., RSA, ECC). It solves the key-distribution problem\u2014anyone can encrypt with the public key, but only the private-key holder can decrypt. However, it is significantly slower (often 100\u20131000\u00d7) than symmetric methods.\n\n**When to use each:**\n\n- *Symmetric:* bulk data encryption\u2014disk encryption, file encryption, database at-rest encryption, and the data phase of TLS sessions.\n- *Asymmetric:* key exchange (e.g., establishing a shared secret in a TLS handshake), digital signatures, and any scenario where two parties have no pre-shared secret.\n\n**In practice, hybrid schemes combine both.** Asymmetric encryption securely exchanges a short symmetric session key; symmetric encryption then handles the actual data. TLS/SSL is the canonical example: an RSA or ECDHE handshake negotiates a shared AES key, after which all traffic is encrypted symmetrically.\n\nRule of thumb: reach for symmetric speed for data, asymmetric flexibility for trust and key management.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 975,
+      "total_tokens": 1082
+     },
+     "cost_usd": 0.0039856,
+     "latency_ms": 2203.941499989014
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F10",
+   "category": "moderate_reasoning",
+   "approach": "always_small",
+   "order": 4,
+   "started_at": "2026-12-05T08:04:47.287190Z",
+   "success": true,
+   "error": null,
+   "answer": "Symmetric encryption uses a single secret key for both encryption and decryption. It is fast and suitable for bulk data, but the key must be securely shared and stored by all parties. Use it when you can safely exchange or store the key, such as encrypting files on disk or in transit between trusted endpoints.\n\nAsymmetric encryption uses a key pair: a public key for encryption and a private key for decryption (or vice\u2011versa for signatures). The public key can be freely distributed, while the private key is kept secret. It is slower and best for exchanging small pieces of data, establishing secure channels, or verifying authenticity. Use it to securely transmit a symmetric key, sign messages, or authenticate identities.\n\nIn practice, hybrid schemes combine both: asymmetric encryption protects a symmetric key, and the symmetric key encrypts the bulk data.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 0.8571,
+    "facts_found": [
+     "symmetric: one shared key for both directions",
+     "asymmetric: a public and a private key",
+     "symmetric is faster / suits bulk data",
+     "the key-distribution problem",
+     "asymmetric for signatures or authentication",
+     "hybrid use (for example TLS)"
+    ],
+    "facts_missing": [
+     "a named algorithm"
+    ],
+    "forbidden_found": []
+   },
+   "latency_ms": 564.8,
+   "cost_usd": 9.217999999999999e-05,
+   "input_tokens": 142,
+   "output_tokens": 189,
+   "total_tokens": 331,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 142,
+     "output_tokens": 189,
+     "cost_usd": 9.217999999999999e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.6,
+     "ms": 564.246,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 564.1,
+     "http_attempts": 1,
+     "prompt_tokens": 142,
+     "completion_tokens": 189,
+     "cost_usd": 9.217999999999999e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 189,
+      "prompt_tokens": 142,
+      "total_tokens": 331,
+      "completion_time": 0.202327717,
+      "completion_tokens_details": {
+       "reasoning_tokens": 5
+      },
+      "prompt_time": 0.008067574,
+      "prompt_tokens_details": null,
+      "queue_time": 0.304727305,
+      "total_time": 0.210395291
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "980",
+      "x-ratelimit-reset-requests": "28m48s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7367",
+      "x-ratelimit-reset-tokens": "4.747s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_8d997c79281a",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017324000000000002,
+       "estimated_max_cost_usd": 0.00047773,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017324000000000002,
+     "estimated_max_cost_usd": 0.00047773,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_8d997c79281a",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Symmetric encryption uses a single secret key for both encryption and decryption. It is fast and suitable for bulk data, but the key must be securely shared and stored by all parties. Use it when you can safely exchange or store the key, such as encrypting files on disk or in transit between trusted endpoints.\n\nAsymmetric encryption uses a key pair: a public key for encryption and a private key for decryption (or vice\u2011versa for signatures). The public key can be freely distributed, while the private key is kept secret. It is slower and best for exchanging small pieces of data, establishing secure channels, or verifying authenticity. Use it to securely transmit a symmetric key, sign messages, or authenticate identities.\n\nIn practice, hybrid schemes combine both: asymmetric encryption protects a symmetric key, and the symmetric key encrypts the bulk data.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 142,
+        "completion_tokens": 189,
+        "total_tokens": 331
+       },
+       "cost_usd": 9.217999999999999e-05,
+       "latency_ms": 564.1153000178747,
+       "documents": [],
+       "signals": {
+        "self_confidence": 1.0
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Symmetric encryption uses a single secret key for both encryption and decryption. It is fast and suitable for bulk data, but the key must be securely shared and stored by all parties. Use it when you can safely exchange or store the key, such as encrypting files on disk or in transit between trusted endpoints.\n\nAsymmetric encryption uses a key pair: a public key for encryption and a private key for decryption (or vice\u2011versa for signatures). The public key can be freely distributed, while the private key is kept secret. It is slower and best for exchanging small pieces of data, establishing secure channels, or verifying authenticity. Use it to securely transmit a symmetric key, sign messages, or authenticate identities.\n\nIn practice, hybrid schemes combine both: asymmetric encryption protects a symmetric key, and the symmetric key encrypts the bulk data.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 189,
+      "total_tokens": 331
+     },
+     "cost_usd": 9.217999999999999e-05,
+     "latency_ms": 564.399900031276
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}

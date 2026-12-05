@@ -1,0 +1,11 @@
+# What the public Streamlit demo needs (used by render.yaml). Same pins as
+# requirements.txt, without the API server (fastapi, uvicorn) and the tests.
+# For local development and the test suite use requirements.txt.
+
+streamlit==1.65.0
+groq==1.7.0
+chromadb==1.5.9
+pypdf==7.2.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+rich==15.0.0

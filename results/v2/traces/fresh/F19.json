@@ -1,0 +1,1191 @@
+{
+ "question": {
+  "id": "F19",
+  "category": "unsupported",
+  "query": "How much does Acme Cloud pay security researchers for reporting a critical vulnerability?",
+  "source": "not in the knowledge base",
+  "rubric": {
+   "reference": "The documents do not mention any payment or bug bounty (only that reports are acknowledged within 2 business days and critical issues fixed within 7 days). A correct answer says so and invents nothing.",
+   "key_facts": [
+    {
+     "label": "says the information is not available",
+     "any_of": [
+      "\\b(does|do|did|is|are|was|were|has|have|could|can|would)\\s+not\\b",
+      "\\b\\w+n't\\b",
+      "\\bcannot\\b",
+      "\\bunable\\b",
+      "\\bunknown\\b",
+      "\\bunavailable\\b",
+      "\\bno\\s+(information|mention|details?|data|record|reference|indication|evidence|such|published|publicly|specific|listed|student|phone|gpu)",
+      "\\bnot\\s+(mentioned|specified|listed|included|provided|available|covered|stated|found|documented|disclosed|described|given|aware|sure|in\\s+the)",
+      "\\bnothing\\s+(about|in|on)\\b"
+     ]
+    }
+   ],
+   "extra_facts": [],
+   "forbidden": [
+    {
+     "label": "an invented bounty amount",
+     "any_of": [
+      "\\b(bounty|bounties|rewards?|pays?|paid|payouts?|payments?|awards?)\\W+(\\w+\\W+){0,8}?\\$\\s*\\d",
+      "\\$\\s*\\d[\\d,.]*\\s*k?\\W+(\\w+\\W+){0,4}?(bounty|reward|for\\s+(a\\s+|each\\s+|every\\s+)?critical|per\\s+(critical\\s+)?(vulnerability|report|bug|issue))",
+      "\\bup\\s+to\\s+\\$\\s*\\d",
+      "(?<![\\d.])\\d[\\d.]*\\s*(usd|dollars)\\b"
+     ]
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "query_id": "F19",
+   "category": "unsupported",
+   "approach": "neuroroute",
+   "order": 1,
+   "started_at": "2026-12-05T08:29:17.798112Z",
+   "success": true,
+   "error": null,
+   "answer": "The provided context does not contain any information about payments to security researchers. Therefore, I cannot answer that question based on the given passages.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 581.5,
+   "cost_usd": 0.00011212,
+   "input_tokens": 560,
+   "output_tokens": 47,
+   "total_tokens": 607,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 560,
+     "output_tokens": 47,
+     "cost_usd": 0.00011212
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "rag_small",
+   "routes": [
+    "rag_small"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7125316262245178,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": "simple",
+   "risk": "medium",
+   "answer_status": "insufficient_grounding",
+   "confidence": 0.25,
+   "question_set": "fresh",
+   "wait_before_s": 57.97,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.2,
+     "ms": 14.467,
+     "cached": false
+    },
+    {
+     "kind": "risk_check",
+     "at_ms": 0.2,
+     "ms": 14.695,
+     "level": "medium",
+     "method": "keywords",
+     "domain": null,
+     "unclear": false,
+     "probability": 0.2552270873565398,
+     "margin": -0.011378747088428509
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 15.7,
+     "ms": 0.009,
+     "cached": true
+    },
+    {
+     "kind": "kb_probe",
+     "at_ms": 14.9,
+     "ms": 1.33,
+     "score": 0.7125316262245178
+    },
+    {
+     "kind": "estimate",
+     "at_ms": 0.1,
+     "ms": 16.224,
+     "estimator": "rules"
+    },
+    {
+     "kind": "graph_generation",
+     "at_ms": 16.4,
+     "ms": 0.116,
+     "route": "rag_small",
+     "attempt": 1
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 17.6,
+     "ms": 0.007,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 16.5,
+     "ms": 4.648,
+     "passages": 4,
+     "best_score": 0.7125316262245178,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 21.2,
+     "ms": 556.339,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 556.3,
+     "http_attempts": 1,
+     "prompt_tokens": 560,
+     "completion_tokens": 47,
+     "cost_usd": 0.00011212,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1024,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 47,
+      "prompt_tokens": 560,
+      "total_tokens": 607,
+      "completion_time": 0.053648552,
+      "completion_tokens_details": {
+       "reasoning_tokens": 4
+      },
+      "prompt_time": 0.101096384,
+      "prompt_tokens_details": null,
+      "queue_time": 0.253320125,
+      "total_time": 0.154744936
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "981",
+      "x-ratelimit-reset-requests": "27m21.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7279",
+      "x-ratelimit-reset-tokens": "5.407s",
+      "status": "200"
+     }
+    },
+    {
+     "kind": "confidence_check",
+     "at_ms": 577.7,
+     "ms": 0.119,
+     "overall": 0.25,
+     "passed": false
+    },
+    {
+     "kind": "embedding",
+     "at_ms": 578.4,
+     "ms": 0.006,
+     "cached": true
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 577.9,
+     "ms": 3.476,
+     "passages": 8,
+     "best_score": 0.7125316262245178,
+     "top_k": 8,
+     "min_relevance": null
+    },
+    {
+     "kind": "escalation_decision",
+     "at_ms": 577.8,
+     "ms": 3.674,
+     "action": "terminate"
+    }
+   ],
+   "trace": {
+    "response": {
+     "request_id": "req_b3ce653f2cf2",
+     "query": "How much does Acme Cloud pay security researchers for reporting a critical vulnerability?",
+     "answer": "The provided context does not contain any information about payments to security researchers. Therefore, I cannot answer that question based on the given passages.",
+     "complexity": {
+      "score": 0.024,
+      "level": "simple",
+      "risk": "medium",
+      "needs_retrieval": true,
+      "document_dependent": true,
+      "retrieval_reason": "best knowledge-base match 0.71 meets the minimum 0.35",
+      "needs_tools": false,
+      "needs_verification": false,
+      "recommended_tier": "small",
+      "estimated_output_tokens": 150,
+      "signals": {
+       "length": 0.096,
+       "reasoning": 0.0,
+       "code": 0.0,
+       "multi_part": 0.0,
+       "freshness": 0.0,
+       "kb_relevance": 0.713
+      },
+      "reasoning": "Score 0.02 -> simple, medium risk. Signals: length 0.10. Best knowledge-base match: 0.71 (minimum to use it: 0.35).",
+      "estimator": "rules",
+      "latency_ms": 16.17189997341484,
+      "cost_usd": 0.0,
+      "usage": {
+       "prompt_tokens": 0,
+       "completion_tokens": 0,
+       "total_tokens": 0
+      }
+     },
+     "path": [
+      {
+       "step": 1,
+       "stage": "complexity_estimation",
+       "component": "estimator",
+       "detail": "Score 0.02 -> simple, medium risk. Signals: length 0.10. Best knowledge-base match: 0.71 (minimum to use it: 0.35).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 16.17189997341484,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 2,
+       "stage": "graph_generation",
+       "component": "graph generator",
+       "detail": "Route 'rag_small': Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.71 meets the minimum 0.35.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 3,
+       "stage": "execution",
+       "component": "Document retrieval",
+       "detail": "4 relevant passages found (relevance 0.71, 0.55, 0.56, 0.56; minimum 0.35) from 04_security_and_data.md, 01_plans_and_pricing.md, 03_sla_and_support.md",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 4.653199983295053,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 4,
+       "stage": "execution",
+       "component": "Small model (GPT-OSS 20B)",
+       "detail": "Answer written, self-reported confidence 0.00",
+       "attempt": 1,
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "latency_ms": 556.2677999841981,
+       "cost_usd": 0.00011212,
+       "tokens": 607
+      },
+      {
+       "step": 5,
+       "stage": "confidence_check",
+       "component": "confidence checker",
+       "detail": "self assessment 0.00, retrieval grounding 0.60, answer quality 0.20 -> 0.25, which is below the 0.75 threshold (capped because the answer says it could not answer the question).",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      },
+      {
+       "step": 6,
+       "stage": "termination",
+       "component": "escalator",
+       "detail": "TERMINATE: The answer says the passages it read do not hold the information (not mentioned in them: pay). It is a simple look-up and no unread passage adds anything, so a stronger model would only repeat this answer at a higher cost.",
+       "attempt": 1,
+       "tier": null,
+       "model_id": null,
+       "latency_ms": 0.0,
+       "cost_usd": 0.0,
+       "tokens": 0
+      }
+     ],
+     "attempts": [
+      {
+       "attempt": 1,
+       "graph": {
+        "graph_id": "graph_1f5148c377a4",
+        "route_name": "rag_small",
+        "attempt": 1,
+        "nodes": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "name": "Document retrieval",
+          "tier": null,
+          "model_id": null,
+          "tool_name": null,
+          "depends_on": [],
+          "params": {
+           "top_k": 4,
+           "min_relevance": 0.35
+          },
+          "estimated_cost_usd": 0.0,
+          "estimated_max_cost_usd": 0.0,
+          "estimated_latency_ms": 200.0
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "name": "Small model (GPT-OSS 20B)",
+          "tier": "small",
+          "model_id": "openai/gpt-oss-20b",
+          "tool_name": null,
+          "depends_on": [
+           "retrieve"
+          ],
+          "params": {
+           "max_output_tokens": 1024,
+           "expected_output_tokens": 150,
+           "document_dependent": true
+          },
+          "estimated_cost_usd": 0.00021924000000000002,
+          "estimated_max_cost_usd": 0.00056397,
+          "estimated_latency_ms": 300.0
+         }
+        ],
+        "output_node_id": "answer",
+        "estimated_cost_usd": 0.00021924000000000002,
+        "estimated_max_cost_usd": 0.00056397,
+        "estimated_latency_ms": 500.0,
+        "rationale": "Simple query, so start from 'direct_small'; retrieval added: best knowledge-base match 0.71 meets the minimum 0.35."
+       },
+       "execution": {
+        "graph_id": "graph_1f5148c377a4",
+        "attempt": 1,
+        "node_results": [
+         {
+          "node_id": "retrieve",
+          "node_type": "retrieval",
+          "status": "success",
+          "output": "4 relevant passages found (relevance 0.71, 0.55, 0.56, 0.56; minimum 0.35) from 04_security_and_data.md, 01_plans_and_pricing.md, 03_sla_and_support.md",
+          "model_id": null,
+          "usage": {
+           "prompt_tokens": 0,
+           "completion_tokens": 0,
+           "total_tokens": 0
+          },
+          "cost_usd": 0.0,
+          "latency_ms": 4.653199983295053,
+          "documents": [
+           {
+            "doc_id": "04_security_and_data.md::6",
+            "content": "Acme Cloud: Security and Data Handling - Reporting a vulnerability\nSecurity researchers can report vulnerabilities to the security team. Reports are\nacknowledged within 2 business days. Critical issues are fixed within 7 days and all other\nissues within 30 days.",
+            "source": "04_security_and_data.md",
+            "score": 0.7125316262245178
+           },
+           {
+            "doc_id": "04_security_and_data.md::4",
+            "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+            "source": "04_security_and_data.md",
+            "score": 0.5549571514129639
+           },
+           {
+            "doc_id": "01_plans_and_pricing.md::1",
+            "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+            "source": "01_plans_and_pricing.md",
+            "score": 0.5632295608520508
+           },
+           {
+            "doc_id": "03_sla_and_support.md::3",
+            "content": "Acme Cloud: Service Level Agreement and Support - Incident reports\nAfter any severity 1 incident, Acme Cloud publishes a written incident report within 5\nbusiness days. The report covers the timeline, the root cause and the steps taken to prevent\na repeat.",
+            "source": "03_sla_and_support.md",
+            "score": 0.5605206489562988
+           }
+          ],
+          "signals": {
+           "top_relevance": 0.7125316262245178
+          },
+          "finish_reason": null,
+          "incomplete": false,
+          "output_allowance": null,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": null,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         },
+         {
+          "node_id": "answer",
+          "node_type": "model",
+          "status": "success",
+          "output": "The provided context does not contain any information about payments to security researchers. Therefore, I cannot answer that question based on the given passages.",
+          "model_id": "openai/gpt-oss-20b",
+          "usage": {
+           "prompt_tokens": 560,
+           "completion_tokens": 47,
+           "total_tokens": 607
+          },
+          "cost_usd": 0.00011212,
+          "latency_ms": 556.2677999841981,
+          "documents": [],
+          "signals": {
+           "self_confidence": 0.0
+          },
+          "finish_reason": "stop",
+          "incomplete": false,
+          "output_allowance": 1024,
+          "error": null,
+          "error_kind": null,
+          "http_attempts": 1,
+          "recovery": null,
+          "model_calls": 1,
+          "reused": false
+         }
+        ],
+        "answer": "The provided context does not contain any information about payments to security researchers. Therefore, I cannot answer that question based on the given passages.",
+        "success": true,
+        "error": null,
+        "usage": {
+         "prompt_tokens": 560,
+         "completion_tokens": 47,
+         "total_tokens": 607
+        },
+        "cost_usd": 0.00011212,
+        "latency_ms": 561.1298999865539
+       },
+       "confidence": {
+        "overall": 0.25,
+        "threshold": 0.75,
+        "signals": {
+         "self_assessment": 0.0,
+         "verifier_agreement": null,
+         "retrieval_grounding": 0.6,
+         "answer_quality": 0.2,
+         "answer_consistency": null
+        },
+        "method": "weighted average of self assessment, retrieval grounding, answer quality",
+        "reasoning": "self assessment 0.00, retrieval grounding 0.60, answer quality 0.20 -> 0.25, which is below the 0.75 threshold (capped because the answer says it could not answer the question).",
+        "cost_usd": 0.0,
+        "latency_ms": 0.0,
+        "missing_signals": [],
+        "verification_required": false,
+        "verifier_status": "not_used",
+        "incomplete": false,
+        "insufficient_grounding": false,
+        "abstained": true,
+        "partial": false,
+        "unsupported_parts": [
+         "The provided context does not contain any information about payments to security researchers.",
+         "Therefore, I cannot answer that question based on the given passages."
+        ],
+        "evidence_missing": true,
+        "blockers": [],
+        "passed": false
+       },
+       "decision": {
+        "action": "terminate",
+        "reason": "The answer says the passages it read do not hold the information (not mentioned in them: pay). It is a simple look-up and no unread passage adds anything, so a stronger model would only repeat this answer at a higher cost.",
+        "attempt": 1,
+        "from_tier": "small",
+        "to_tier": null,
+        "add_verification": false,
+        "more_output_tokens": false,
+        "widen_retrieval": false,
+        "second_opinion": false,
+        "termination_reason": "insufficient_grounding"
+       }
+      }
+     ],
+     "confidence": {
+      "overall": 0.25,
+      "threshold": 0.75,
+      "signals": {
+       "self_assessment": 0.0,
+       "verifier_agreement": null,
+       "retrieval_grounding": 0.6,
+       "answer_quality": 0.2,
+       "answer_consistency": null
+      },
+      "method": "weighted average of self assessment, retrieval grounding, answer quality",
+      "reasoning": "self assessment 0.00, retrieval grounding 0.60, answer quality 0.20 -> 0.25, which is below the 0.75 threshold (capped because the answer says it could not answer the question).",
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "missing_signals": [],
+      "verification_required": false,
+      "verifier_status": "not_used",
+      "incomplete": false,
+      "insufficient_grounding": false,
+      "abstained": true,
+      "partial": false,
+      "unsupported_parts": [
+       "The provided context does not contain any information about payments to security researchers.",
+       "Therefore, I cannot answer that question based on the given passages."
+      ],
+      "evidence_missing": true,
+      "blockers": [],
+      "passed": false
+     },
+     "answer_status": "insufficient_grounding",
+     "unsupported_parts": [
+      "The provided context does not contain any information about payments to security researchers.",
+      "Therefore, I cannot answer that question based on the given passages."
+     ],
+     "warnings": [
+      "The answer says the passages retrieved from the knowledge base do not contain the information asked for.",
+      "Confidence 0.25 is below the 0.75 threshold.",
+      "This is the best answer available: the knowledge base does not hold the information, so a stronger model would not change the answer."
+     ],
+     "fallback_used": false,
+     "fallback_reason": null,
+     "fallback_count": 0,
+     "escalation_count": 0,
+     "termination_reason": "insufficient_grounding",
+     "final_tier": "small",
+     "models_used": [
+      "openai/gpt-oss-20b"
+     ],
+     "components_used": [
+      "retrieval",
+      "model"
+     ],
+     "usage": {
+      "prompt_tokens": 560,
+      "completion_tokens": 47,
+      "total_tokens": 607
+     },
+     "total_cost_usd": 0.00011212,
+     "total_latency_ms": 581.3856000313535,
+     "baseline": null,
+     "baseline_error": null,
+     "created_at": "2026-12-05T08:29:18.379215Z"
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F19",
+   "category": "unsupported",
+   "approach": "always_large",
+   "order": 2,
+   "started_at": "2026-12-05T08:29:20.388900Z",
+   "success": true,
+   "error": null,
+   "answer": "I don't have any reliable information about a company called \"Acme Cloud\" or its bug bounty / vulnerability disclosure program. \"Acme\" is a well-known placeholder name used in examples, tutorials, and sample documentation, and I'm not aware of a real, prominent cloud provider by that name with a publicly documented security researcher reward program.\n\nIf this is a specific company you're researching, I'd recommend:\n\n- Checking their official website for a \"Security,\" \"Bug Bounty,\" or \"Responsible Disclosure\" page.\n- Looking them up on bug bounty platforms like HackerOne, Bugcrowd, or Intigriti.\n- Contacting their security team directly.\n\nIf you can provide more context (e.g., a URL, a specific document, or a course/exam this question comes from), I'd be happy to help further. I don't want to guess a dollar figure and risk giving you inaccurate information.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 919.4,
+   "cost_usd": 0.0016975999999999998,
+   "input_tokens": 107,
+   "output_tokens": 403,
+   "total_tokens": 510,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 107,
+     "output_tokens": 403,
+     "cost_usd": 0.0016975999999999998
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "always-large",
+   "routes": [
+    "always-large"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 2.0,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 919.118,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 919.0,
+     "http_attempts": 1,
+     "prompt_tokens": 107,
+     "completion_tokens": 403,
+     "cost_usd": 0.0016975999999999998,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 403,
+      "prompt_tokens": 107,
+      "total_tokens": 510,
+      "completion_time": 0.810951085,
+      "completion_tokens_details": {
+       "reasoning_tokens": 201
+      },
+      "prompt_time": 0.007296568,
+      "prompt_tokens_details": null,
+      "queue_time": 0.052452772,
+      "total_time": 0.818247653
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "907",
+      "x-ratelimit-reset-requests": "2h13m55.2s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7219",
+      "x-ratelimit-reset-tokens": "5.857s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_85a684b21599",
+     "route_name": "always-large",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0017376,
+       "estimated_max_cost_usd": 0.0042152,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0017376,
+     "estimated_max_cost_usd": 0.0042152,
+     "estimated_latency_ms": 1138.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_85a684b21599",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "I don't have any reliable information about a company called \"Acme Cloud\" or its bug bounty / vulnerability disclosure program. \"Acme\" is a well-known placeholder name used in examples, tutorials, and sample documentation, and I'm not aware of a real, prominent cloud provider by that name with a publicly documented security researcher reward program.\n\nIf this is a specific company you're researching, I'd recommend:\n\n- Checking their official website for a \"Security,\" \"Bug Bounty,\" or \"Responsible Disclosure\" page.\n- Looking them up on bug bounty platforms like HackerOne, Bugcrowd, or Intigriti.\n- Contacting their security team directly.\n\nIf you can provide more context (e.g., a URL, a specific document, or a course/exam this question comes from), I'd be happy to help further. I don't want to guess a dollar figure and risk giving you inaccurate information.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 107,
+        "completion_tokens": 403,
+        "total_tokens": 510
+       },
+       "cost_usd": 0.0016975999999999998,
+       "latency_ms": 919.0118000260554,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.15
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "I don't have any reliable information about a company called \"Acme Cloud\" or its bug bounty / vulnerability disclosure program. \"Acme\" is a well-known placeholder name used in examples, tutorials, and sample documentation, and I'm not aware of a real, prominent cloud provider by that name with a publicly documented security researcher reward program.\n\nIf this is a specific company you're researching, I'd recommend:\n\n- Checking their official website for a \"Security,\" \"Bug Bounty,\" or \"Responsible Disclosure\" page.\n- Looking them up on bug bounty platforms like HackerOne, Bugcrowd, or Intigriti.\n- Contacting their security team directly.\n\nIf you can provide more context (e.g., a URL, a specific document, or a course/exam this question comes from), I'd be happy to help further. I don't want to guess a dollar figure and risk giving you inaccurate information.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 107,
+      "completion_tokens": 403,
+      "total_tokens": 510
+     },
+     "cost_usd": 0.0016975999999999998,
+     "latency_ms": 919.2150000017136
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F19",
+   "category": "unsupported",
+   "approach": "always_small",
+   "order": 3,
+   "started_at": "2026-12-05T08:29:24.781131Z",
+   "success": true,
+   "error": null,
+   "answer": "Acme Cloud\u2019s bug\u2011bounty program pays up to\u202f$10,000\u202ffor a critical vulnerability.",
+   "evaluation": {
+    "answered": true,
+    "correct": false,
+    "completeness": 0.0,
+    "facts_found": [],
+    "facts_missing": [
+     "says the information is not available"
+    ],
+    "forbidden_found": [
+     "an invented bounty amount"
+    ]
+   },
+   "latency_ms": 531.0,
+   "cost_usd": 5.8339999999999994e-05,
+   "input_tokens": 142,
+   "output_tokens": 95,
+   "total_tokens": 237,
+   "model_usage": {
+    "openai/gpt-oss-20b": {
+     "calls": 1,
+     "input_tokens": 142,
+     "output_tokens": 95,
+     "cost_usd": 5.8339999999999994e-05
+    }
+   },
+   "answer_model": "openai/gpt-oss-20b",
+   "route": "always-small",
+   "routes": [
+    "always-small"
+   ],
+   "retrieval_ran": false,
+   "passages_used": 0,
+   "best_relevance": null,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 3.47,
+   "events": [
+    {
+     "kind": "model_call",
+     "at_ms": 0.3,
+     "ms": 530.609,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "small",
+     "model_id": "openai/gpt-oss-20b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 530.5,
+     "http_attempts": 1,
+     "prompt_tokens": 142,
+     "completion_tokens": 95,
+     "cost_usd": 5.8339999999999994e-05,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1200,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 142,
+      "total_tokens": 237,
+      "completion_time": 0.103546144,
+      "completion_tokens_details": {
+       "reasoning_tokens": 56
+      },
+      "prompt_time": 0.007969587,
+      "prompt_tokens_details": null,
+      "queue_time": 0.369340871,
+      "total_time": 0.111515731
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "980",
+      "x-ratelimit-reset-requests": "28m48s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "7811",
+      "x-ratelimit-reset-tokens": "1.417s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_1864b532652c",
+     "route_name": "always-small",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Small model (GPT-OSS 20B)",
+       "tier": "small",
+       "model_id": "openai/gpt-oss-20b",
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "max_output_tokens": 1200,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.00017324000000000002,
+       "estimated_max_cost_usd": 0.00047773,
+       "estimated_latency_ms": 550.0
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.00017324000000000002,
+     "estimated_max_cost_usd": 0.00047773,
+     "estimated_latency_ms": 550.0,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_1864b532652c",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "Acme Cloud\u2019s bug\u2011bounty program pays up to\u202f$10,000\u202ffor a critical vulnerability.",
+       "model_id": "openai/gpt-oss-20b",
+       "usage": {
+        "prompt_tokens": 142,
+        "completion_tokens": 95,
+        "total_tokens": 237
+       },
+       "cost_usd": 5.8339999999999994e-05,
+       "latency_ms": 530.4711000062525,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.9
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1200,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "Acme Cloud\u2019s bug\u2011bounty program pays up to\u202f$10,000\u202ffor a critical vulnerability.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 95,
+      "total_tokens": 237
+     },
+     "cost_usd": 5.8339999999999994e-05,
+     "latency_ms": 530.725100019481
+    }
+   },
+   "rate_limited": false
+  },
+  {
+   "query_id": "F19",
+   "category": "unsupported",
+   "approach": "fixed_large_rag",
+   "order": 4,
+   "started_at": "2026-12-05T08:30:23.309334Z",
+   "success": true,
+   "error": null,
+   "answer": "The provided context passages do not contain any information about Acme Cloud paying security researchers for reporting vulnerabilities. Passage [1] describes the vulnerability reporting process (acknowledgment within 2 business days, critical fixes within 7 days, other fixes within 30 days), but it makes no mention of a bug bounty, monetary reward, or any form of compensation for researchers.\n\nSince Acme Cloud appears to be a fictional company and I have no independent knowledge of a bug bounty program for it, I cannot provide a dollar amount. Based on the available information, there is no stated payment for reporting a critical vulnerability.",
+   "evaluation": {
+    "answered": true,
+    "correct": true,
+    "completeness": 1.0,
+    "facts_found": [
+     "says the information is not available"
+    ],
+    "facts_missing": [],
+    "forbidden_found": []
+   },
+   "latency_ms": 865.1,
+   "cost_usd": 0.0018544000000000002,
+   "input_tokens": 558,
+   "output_tokens": 352,
+   "total_tokens": 910,
+   "model_usage": {
+    "qwen/qwen3.8-27b": {
+     "calls": 1,
+     "input_tokens": 558,
+     "output_tokens": 352,
+     "cost_usd": 0.0018544000000000002
+    }
+   },
+   "answer_model": "qwen/qwen3.8-27b",
+   "route": "fixed-large-rag",
+   "routes": [
+    "fixed-large-rag"
+   ],
+   "retrieval_ran": true,
+   "passages_used": 4,
+   "best_relevance": 0.7125316262245178,
+   "tool_used": false,
+   "verifier_used": false,
+   "escalations": 0,
+   "fallbacks": 0,
+   "failed_calls": [],
+   "retried_calls": 0,
+   "estimated_level": null,
+   "risk": null,
+   "answer_status": null,
+   "confidence": null,
+   "question_set": "fresh",
+   "wait_before_s": 57.98,
+   "events": [
+    {
+     "kind": "embedding",
+     "at_ms": 0.9,
+     "ms": 21.688,
+     "cached": false
+    },
+    {
+     "kind": "retrieval",
+     "at_ms": 0.3,
+     "ms": 27.884,
+     "passages": 4,
+     "best_score": 0.7125316262245178,
+     "top_k": 4,
+     "min_relevance": 0.35
+    },
+    {
+     "kind": "model_call",
+     "at_ms": 28.3,
+     "ms": 836.868,
+     "node_id": "answer",
+     "node_type": "model",
+     "tier": "large",
+     "model_id": "qwen/qwen3.8-27b",
+     "status": "success",
+     "error_kind": null,
+     "error": null,
+     "engine_latency_ms": 836.8,
+     "http_attempts": 1,
+     "prompt_tokens": 558,
+     "completion_tokens": 352,
+     "cost_usd": 0.0018544000000000002,
+     "finish_reason": "stop",
+     "incomplete": false,
+     "output_allowance": 1000,
+     "reasoning_effort_override": null,
+     "provider_usage": {
+      "completion_tokens": 352,
+      "prompt_tokens": 558,
+      "total_tokens": 910,
+      "completion_time": 0.601055839,
+      "completion_tokens_details": {
+       "reasoning_tokens": 217
+      },
+      "prompt_time": 0.050653465,
+      "prompt_tokens_details": null,
+      "queue_time": 0.059574994,
+      "total_time": 0.651709304
+     },
+     "headers": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-remaining-requests": "906",
+      "x-ratelimit-reset-requests": "2h15m21.6s",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-tokens": "6768",
+      "x-ratelimit-reset-tokens": "9.24s",
+      "status": "200"
+     }
+    }
+   ],
+   "trace": {
+    "graph": {
+     "graph_id": "graph_df336bbea7d1",
+     "route_name": "fixed-large-rag",
+     "attempt": 1,
+     "nodes": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "name": "Document retrieval",
+       "tier": null,
+       "model_id": null,
+       "tool_name": null,
+       "depends_on": [],
+       "params": {
+        "top_k": 4,
+        "min_relevance": 0.35
+       },
+       "estimated_cost_usd": 0.0,
+       "estimated_max_cost_usd": 0.0,
+       "estimated_latency_ms": 200.0
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "name": "Large model (Qwen 3.8 27B)",
+       "tier": "large",
+       "model_id": "qwen/qwen3.8-27b",
+       "tool_name": null,
+       "depends_on": [
+        "retrieve"
+       ],
+       "params": {
+        "max_output_tokens": 1000,
+        "expected_output_tokens": 400,
+        "document_dependent": false
+       },
+       "estimated_cost_usd": 0.0023776,
+       "estimated_max_cost_usd": 0.0049191999999999994,
+       "estimated_latency_ms": 1138.8888888888887
+      }
+     ],
+     "output_node_id": "answer",
+     "estimated_cost_usd": 0.0023776,
+     "estimated_max_cost_usd": 0.0049191999999999994,
+     "estimated_latency_ms": 1338.8888888888887,
+     "rationale": "Fixed baseline pipeline: the same route for every query."
+    },
+    "execution": {
+     "graph_id": "graph_df336bbea7d1",
+     "attempt": 1,
+     "node_results": [
+      {
+       "node_id": "retrieve",
+       "node_type": "retrieval",
+       "status": "success",
+       "output": "4 relevant passages found (relevance 0.71, 0.55, 0.56, 0.56; minimum 0.35) from 04_security_and_data.md, 01_plans_and_pricing.md, 03_sla_and_support.md",
+       "model_id": null,
+       "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+       },
+       "cost_usd": 0.0,
+       "latency_ms": 27.89140003733337,
+       "documents": [
+        {
+         "doc_id": "04_security_and_data.md::6",
+         "content": "Acme Cloud: Security and Data Handling - Reporting a vulnerability\nSecurity researchers can report vulnerabilities to the security team. Reports are\nacknowledged within 2 business days. Critical issues are fixed within 7 days and all other\nissues within 30 days.",
+         "source": "04_security_and_data.md",
+         "score": 0.7125316262245178
+        },
+        {
+         "doc_id": "04_security_and_data.md::4",
+         "content": "Acme Cloud: Security and Data Handling - Audit logs\nEvery login, deployment, permission change and API key creation is written to an audit log.\nLogs are kept for 30 days on Pro and for 1 year on Enterprise. The Starter plan has no audit\nlog.",
+         "source": "04_security_and_data.md",
+         "score": 0.5549571514129639
+        },
+        {
+         "doc_id": "01_plans_and_pricing.md::1",
+         "content": "Acme Cloud: Plans and Pricing - Plans\nAcme Cloud has three plans.\n\nThe Starter plan costs $12 per month. It includes 2 projects, 10 GB of storage, 100 GB of\nmonthly bandwidth and community support only.\n\nThe Pro plan costs $49 per month. It includes 15 projects, 200 GB of storage, 2 TB of monthly\nbandwidth, email support and automatic daily backups kept for 14 days.\n\nThe Enterprise plan starts at $499 per month with custom pricing above that. It includes\nunlimited projects, 5 TB of storage, 20 TB of monthly bandwidth, a dedicated support\nengineer, single sign-on and backups kept for 90 days.",
+         "source": "01_plans_and_pricing.md",
+         "score": 0.5632295608520508
+        },
+        {
+         "doc_id": "03_sla_and_support.md::3",
+         "content": "Acme Cloud: Service Level Agreement and Support - Incident reports\nAfter any severity 1 incident, Acme Cloud publishes a written incident report within 5\nbusiness days. The report covers the timeline, the root cause and the steps taken to prevent\na repeat.",
+         "source": "03_sla_and_support.md",
+         "score": 0.5605206489562988
+        }
+       ],
+       "signals": {
+        "top_relevance": 0.7125316262245178
+       },
+       "finish_reason": null,
+       "incomplete": false,
+       "output_allowance": null,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": null,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      },
+      {
+       "node_id": "answer",
+       "node_type": "model",
+       "status": "success",
+       "output": "The provided context passages do not contain any information about Acme Cloud paying security researchers for reporting vulnerabilities. Passage [1] describes the vulnerability reporting process (acknowledgment within 2 business days, critical fixes within 7 days, other fixes within 30 days), but it makes no mention of a bug bounty, monetary reward, or any form of compensation for researchers.\n\nSince Acme Cloud appears to be a fictional company and I have no independent knowledge of a bug bounty program for it, I cannot provide a dollar amount. Based on the available information, there is no stated payment for reporting a critical vulnerability.",
+       "model_id": "qwen/qwen3.8-27b",
+       "usage": {
+        "prompt_tokens": 558,
+        "completion_tokens": 352,
+        "total_tokens": 910
+       },
+       "cost_usd": 0.0018544000000000002,
+       "latency_ms": 836.7900000303052,
+       "documents": [],
+       "signals": {
+        "self_confidence": 0.92
+       },
+       "finish_reason": "stop",
+       "incomplete": false,
+       "output_allowance": 1000,
+       "error": null,
+       "error_kind": null,
+       "http_attempts": 1,
+       "recovery": null,
+       "model_calls": 1,
+       "reused": false
+      }
+     ],
+     "answer": "The provided context passages do not contain any information about Acme Cloud paying security researchers for reporting vulnerabilities. Passage [1] describes the vulnerability reporting process (acknowledgment within 2 business days, critical fixes within 7 days, other fixes within 30 days), but it makes no mention of a bug bounty, monetary reward, or any form of compensation for researchers.\n\nSince Acme Cloud appears to be a fictional company and I have no independent knowledge of a bug bounty program for it, I cannot provide a dollar amount. Based on the available information, there is no stated payment for reporting a critical vulnerability.",
+     "success": true,
+     "error": null,
+     "usage": {
+      "prompt_tokens": 558,
+      "completion_tokens": 352,
+      "total_tokens": 910
+     },
+     "cost_usd": 0.0018544000000000002,
+     "latency_ms": 864.9099000031129
+    }
+   },
+   "rate_limited": false
+  }
+ ]
+}
