@@ -161,3 +161,32 @@ def test_a_feedback_driven_decision_is_shown_as_one_and_the_history_can_be_reset
     assert "Optimization history cleared." in said(page, "caption")
     state = router.feedback.snapshot()
     assert state.observations == 0 and state.adjustments == 0
+
+
+def tables(page: Any) -> list:
+    return [element.value for element in page.dataframe]
+
+
+def test_the_optimization_tab_shows_preferences_and_policy_changes_from_runtime_state(
+    page: Any, router: NeuroRouter, models: Models
+) -> None:
+    switch_on(page)
+    assert "**Active routing preferences**" in said(page)
+    assert "None: every kind of query starts on the model the rules choose." in said(page)
+    assert "No policy change yet." in said(page)
+    assert "Learning from past queries: **on** for this session" in said(page)
+
+    models.small_is_unsure = True
+    for _ in range(9):
+        ask(page)
+
+    state = router.feedback.snapshot()
+    assert len(state.preferences) == 1  # the page shows what the optimizer holds
+    preferences = next(table for table in tables(page) if "Preferred start" in table.columns)
+    assert preferences["Rule-based start"].tolist() == ["small model"]
+    assert preferences["Preferred start"].tolist() == ["medium model"]
+    assert preferences["Status"].tolist() == ["in force"]
+    changes = next(table for table in tables(page) if "Change" in table.columns)
+    assert changes["Change"].tolist() == ["Preference started"]
+    assert changes["Reason"].tolist() == [state.events[0].reason]
+    assert LOOKUP_Q not in " ".join(str(table.to_dict()) for table in tables(page) if "Change" in table.columns)

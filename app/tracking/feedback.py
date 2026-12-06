@@ -32,8 +32,17 @@ Two kinds of quality signal are kept apart:
 
 * *Heuristic*: the router's own confidence score and whether its confidence
   check accepted the answer. These drive routing, and they can be wrong.
+  The first attempt is recorded apart from the final answer: whether a
+  cheaper starting model is enough is judged on its first attempts only.
 * *Verified*: answers a person marked correct or wrong (``record_verdict``).
   These are counted separately and can only veto a weaker starting model.
+
+Records whose route was forced by a failing model (a model set aside, a
+starting model whose call failed at the provider, or a fallback) are kept for
+diagnostics but never used to compare starting models: they describe an
+outage, not a choice. A running preference is judged on the most recent
+re-checks of the rule-based route only. Every change to the policy is logged
+(``FeedbackState.events``, bounded, labels and numbers only).
 
 The layer is off by default (``Settings.feedback.enabled``). When it is off,
 nothing is recorded and no decision is touched.
@@ -88,6 +97,17 @@ KIND_START = "start_model"
 KIND_DEPRIORITIZED = "deprioritized_model"
 KIND_LATENCY = "latency_estimate"
 KIND_EXPLORATION = "exploration"
+#: Kinds of policy-change event (``PolicyEvent.kind``).
+EVENT_PREFERENCE_STARTED = "preference_started"
+#: Recent re-checks show the rule-based model copes again (recovery).
+EVENT_PREFERENCE_RETIRED = "preference_retired"
+#: The evidence no longer supports the preference.
+EVENT_PREFERENCE_ENDED = "preference_ended"
+#: Too few fresh observations remain to keep the preference.
+EVENT_PREFERENCE_EXPIRED = "preference_expired"
+EVENT_MODEL_SET_ASIDE = "model_set_aside"
+EVENT_MODEL_RESTORED = "model_restored"
+EVENT_SAFETY_REJECTED = "safety_rejected"
 #: How many recent requests can still be given a verdict.
 _VERDICT_MEMORY = 500
 #: z-value of the conservative end of a rate (about a 90% one-sided bound).
@@ -165,6 +185,15 @@ class Observation:
     failed_calls: int = 0
     #: Set only when a person marked the answer correct or wrong.
     verified: Optional[bool] = None
+    #: The first attempt passed the confidence check without a retry, and its
+    #: score (heuristics). ``None`` when not recorded (history saved by an
+    #: older version); such observations are never counted as either.
+    first_accepted: Optional[bool] = None
+    first_reliability: Optional[float] = None
+    #: The starting model was not a free choice: a model set aside as failing,
+    #: or a provider failure during this request, forced the route. Kept for
+    #: diagnostics, never used to compare starting models.
+    forced: bool = False
 
     def to_json(self) -> Dict[str, Any]:
         return dict(self.__dict__)
@@ -184,9 +213,22 @@ class StrategyStats(NeuroRouteModel):
     accept_rate: float = 0.0
     accept_rate_low: float = Field(default=0.0, description="Conservative end of accept_rate.")
     avg_reliability: float = 0.0
+    # --- First attempt only (heuristic; None = not recorded) ---
+    first_accept_samples: int = Field(default=0, description="Observations that record the first attempt.")
+    first_accept_rate: Optional[float] = Field(
+        default=None, description="First attempts accepted without a retry."
+    )
+    first_accept_rate_low: Optional[float] = Field(
+        default=None, description="Conservative end of first_accept_rate."
+    )
+    avg_first_reliability: Optional[float] = None
     # --- Verified quality (answers a person marked) ---
     verified_total: int = 0
     verified_correct: int = 0
+    #: Observations whose starting model was forced by a failing model. In the
+    #: history table they are included above; in a routing comparison they are
+    #: left out, and this counts how many were.
+    forced_samples: int = 0
     # --- What happened ---
     escalation_rate: float = 0.0
     escalation_rate_low: float = 0.0
@@ -213,6 +255,44 @@ class TierState(NeuroRouteModel):
     reason: str = ""
 
 
+class PreferenceState(NeuroRouteModel):
+    """A starting-model preference that is in force now, for one kind of query."""
+
+    scope: str = SHARED_SCOPE
+    category: str
+    complexity: str
+    risk: str
+    rule_tier: ModelTier = Field(description="Starting model the rules choose.")
+    preferred_tier: ModelTier = Field(description="Starting model history prefers.")
+    reason: str = ""
+    started_at: float = Field(description="When the preference began (seconds since the epoch).")
+    active_for_s: float = 0.0
+    #: Fresh, unforced observations behind it now (not a copy from when it began).
+    preferred_observations: int = 0
+    rule_observations: int = 0
+    rechecks: int = Field(default=0, description="Rule-based re-checks since the preference began.")
+    #: The evidence that set it up has aged out: the next query of this kind
+    #: re-evaluates it and will most likely end it.
+    stale: bool = False
+
+
+class PolicyEvent(NeuroRouteModel):
+    """One change to the routing policy, newest first in ``FeedbackState.events``."""
+
+    at: float = Field(description="Seconds since the epoch.")
+    seconds_ago: float = 0.0
+    kind: str = Field(
+        description="preference_started, preference_retired, preference_ended, preference_expired, "
+        "model_set_aside, model_restored or safety_rejected."
+    )
+    scope: str = SHARED_SCOPE
+    subject: str = Field(description='What changed, e.g. "simple general queries (low risk)".')
+    from_tier: Optional[ModelTier] = None
+    to_tier: Optional[ModelTier] = None
+    reason: str = ""
+    samples: int = 0
+
+
 class FeedbackState(NeuroRouteModel):
     """A readable copy of the optimization history."""
 
@@ -222,6 +302,8 @@ class FeedbackState(NeuroRouteModel):
     adjustments: int = Field(default=0, description="Queries whose first route it changed.")
     strategies: List[StrategyStats] = Field(default_factory=list)
     tiers: List[TierState] = Field(default_factory=list)
+    preferences: List[PreferenceState] = Field(default_factory=list)
+    events: List[PolicyEvent] = Field(default_factory=list, description="Newest first, bounded.")
 
 
 def summarise(key: StrategyKey, observations: Sequence[Observation], scope: str = SHARED_SCOPE) -> StrategyStats:
@@ -246,6 +328,16 @@ def summarise(key: StrategyKey, observations: Sequence[Observation], scope: str 
     stats.avg_reliability = sum(item.reliability for item in observations) / count
     stats.verified_total = len(verified)
     stats.verified_correct = sum(1 for value in verified if value)
+    firsts = [item.first_accepted for item in observations if item.first_accepted is not None]
+    stats.first_accept_samples = len(firsts)
+    if firsts:
+        first_ok = sum(1 for value in firsts if value)
+        stats.first_accept_rate = first_ok / len(firsts)
+        stats.first_accept_rate_low = wilson_low(first_ok, len(firsts))
+    first_scores = [item.first_reliability for item in observations if item.first_reliability is not None]
+    if first_scores:
+        stats.avg_first_reliability = sum(first_scores) / len(first_scores)
+    stats.forced_samples = sum(1 for item in observations if item.forced)
     stats.escalation_rate = escalated / count
     stats.escalation_rate_low = wilson_low(escalated, count)
     stats.failure_rate = sum(1 for item in observations if not item.answered) / count
@@ -285,15 +377,18 @@ class _TierHealth:
     cooldown_until: float = 0.0
     pause_s: float = 0.0
 
-    def record(self, call: _Call, settings: FeedbackSettings) -> None:
+    def record(self, call: _Call, settings: FeedbackSettings) -> Optional[str]:
+        """Add one call. Returns ``EVENT_MODEL_SET_ASIDE`` or ``EVENT_MODEL_RESTORED``
+        when this call changed the model's status, else ``None``."""
         self.calls.append(call)
         now = call.at
         if call.ok:
             # The model works: forget the failures and any pause.
+            restored = self.trips > 0
             self.streak, self.trips, self.cooldown_until = 0, 0, 0.0
-            return
+            return EVENT_MODEL_RESTORED if restored else None
         if call.kind not in AVAILABILITY_ERRORS:
-            return  # the request was the problem, not the model
+            return None  # the request was the problem, not the model
         if self.streak and now - self.last_failure_at > settings.failure_window_s:
             self.streak = 0  # too long ago to count together
         if self.trips and now - self.cooldown_until > settings.max_age_s:
@@ -301,7 +396,7 @@ class _TierHealth:
         self.streak += 1
         self.last_failure_at, self.last_kind = now, call.kind or "unknown"
         if now < self.cooldown_until:
-            return  # already set aside (a high-risk query may still have tried it)
+            return None  # already set aside (a high-risk query may still have tried it)
         failed_after_pause = self.trips > 0
         if self.streak >= settings.failure_threshold or failed_after_pause:
             self.trips += 1
@@ -309,6 +404,8 @@ class _TierHealth:
                 settings.max_cooldown_s, settings.cooldown_s * 2 ** (self.trips - 1)
             )
             self.cooldown_until = now + self.pause_s
+            return EVENT_MODEL_SET_ASIDE
+        return None
 
     def cooling(self, now: float) -> bool:
         return now < self.cooldown_until
@@ -348,6 +445,23 @@ class _Preference:
     since: float = 0.0
     since_recheck: int = 0
     explore_counter: int = 0
+    #: For display: the rule-based model it replaces and why it began.
+    rule_tier: Optional[ModelTier] = None
+    reason: str = ""
+
+
+@dataclass
+class _Event:
+    """One policy change, as recorded (``scope`` is the internal scope key)."""
+
+    at: float
+    kind: str
+    scope: str
+    subject: str
+    reason: str
+    from_tier: Optional[ModelTier] = None
+    to_tier: Optional[ModelTier] = None
+    samples: int = 0
 
 
 @dataclass
@@ -473,6 +587,7 @@ class FeedbackOptimizer:
         self._health: Dict[ModelTier, _TierHealth] = {tier: _TierHealth() for tier in TIER_ORDER}
         self._preferences: Dict[Tuple[str, str, str, str], _Preference] = {}
         self._recent: "OrderedDict[str, Observation]" = OrderedDict()
+        self._events: Deque[_Event] = deque(maxlen=self.config.event_log_size)
         self._decisions = 0
         self._adjustments = 0
         self._last_saved = 0.0
@@ -603,7 +718,15 @@ class FeedbackOptimizer:
         if preference.active is not None:
             # A preference is running: judge the rule-based route on what it
             # has done since, once there is enough of that.
-            rechecks = self._tier_stats(advice, rule_tier, now, since=preference.since)
+            # Only the most recent re-checks: older ones were made while the
+            # condition that created the preference may still have held.
+            rechecks = self._tier_stats(
+                advice,
+                rule_tier,
+                now,
+                since=preference.since,
+                last=max(config.recheck_window, config.recheck_min_samples),
+            )
             if rechecks.samples >= config.recheck_min_samples:
                 rule, on_rechecks = rechecks, True
         advice.evidence.append(self._evidence(rule, kind))
@@ -612,11 +735,21 @@ class FeedbackOptimizer:
                 f"The {rule.samples} re-checks of the rule-based route since the preference began."
             )
         if rule.samples < config.min_samples and not on_rechecks:
-            preference.active = None
             advice.kept_reason = (
                 f"Only {rule.samples} of the {config.min_samples} recent observations needed "
                 f"exist for {kind}, so the rule-based route is kept."
             )
+            if preference.active is not None:
+                self._log(
+                    EVENT_PREFERENCE_EXPIRED,
+                    advice.scope,
+                    kind,
+                    "The evidence behind the preference is no longer fresh. " + advice.kept_reason,
+                    from_tier=preference.active,
+                    to_tier=rule_tier,
+                    samples=rule.samples,
+                )
+            preference.active = None
             return
 
         index = tier_rank(rule_tier)
@@ -635,6 +768,9 @@ class FeedbackOptimizer:
             stats = self._tier_stats(advice, neighbour, now)
             if stats.samples < config.min_samples:
                 unknown[neighbour] = stats
+                if stats.forced_samples:
+                    # Shown so a reader can see what was left out and why.
+                    advice.evidence.append(self._evidence(stats, kind))
                 continue
             advice.evidence.append(self._evidence(stats, kind))
             problem = self._unreliable(stats, rule, weaker=tier_rank(neighbour) < index)
@@ -707,18 +843,38 @@ class FeedbackOptimizer:
                     f"Recent re-checks show the {rule_tier.value} model handles {kind} again, "
                     "so the earlier preference has ended.",
                 )
-            preference.active = None
-            preference.since_recheck = 0
             advice.kept_reason = " ".join(notes) or (
                 f"History of {kind} ({rule.samples} recent observations) shows no clearly "
                 "more efficient starting model, so the rule-based route is kept."
             )
+            if preference.active is not None:
+                self._log(
+                    EVENT_PREFERENCE_RETIRED if on_rechecks else EVENT_PREFERENCE_ENDED,
+                    advice.scope,
+                    kind,
+                    advice.kept_reason,
+                    from_tier=preference.active,
+                    to_tier=rule_tier,
+                    samples=rule.samples,
+                )
+            preference.active = None
+            preference.since_recheck = 0
             return
 
         tier, start_kind, reason = choice
         if preference.active is not tier:
             preference.since = now
             preference.since_recheck = 0
+            preference.rule_tier, preference.reason = rule_tier, reason
+            self._log(
+                EVENT_PREFERENCE_STARTED,
+                advice.scope,
+                kind,
+                reason,
+                from_tier=rule_tier,
+                to_tier=tier,
+                samples=rule.samples,
+            )
         preference.active = tier
         preference.since_recheck += 1
         if config.recheck_every and preference.since_recheck >= config.recheck_every:
@@ -747,12 +903,24 @@ class FeedbackOptimizer:
                 f"only {stats.verified_correct} of {stats.verified_total} answers that were "
                 "checked by a person were correct"
             )
-        if weaker and stats.accept_rate_low < config.min_accept_rate:
-            return (
-                f"too few of its answers were accepted to rely on it ({stats.accept_rate:.0%} "
-                f"of {stats.samples}; the cautious estimate {stats.accept_rate_low:.0%} is "
-                f"below {config.min_accept_rate:.0%})"
-            )
+        if weaker:
+            # Is the cheaper model enough on its own? Judged on its first
+            # attempts: a final answer accepted after an escalation came from a
+            # stronger model. Observations that do not record the first attempt
+            # (older history) are not counted either way.
+            if stats.first_accept_samples < config.min_samples:
+                return (
+                    f"whether its first attempts were accepted is recorded for only "
+                    f"{stats.first_accept_samples} of the {config.min_samples} observations needed"
+                )
+            first_rate = stats.first_accept_rate or 0.0
+            first_low = stats.first_accept_rate_low or 0.0
+            if first_low < config.min_accept_rate:
+                return (
+                    f"too few of its first attempts were accepted to rely on it ({first_rate:.0%} "
+                    f"of {stats.first_accept_samples}; the cautious estimate {first_low:.0%} is "
+                    f"below {config.min_accept_rate:.0%})"
+                )
         if stats.accept_rate < rule.accept_rate - 0.05:
             return (
                 f"fewer of its answers were accepted ({stats.accept_rate:.0%} against "
@@ -827,6 +995,15 @@ class FeedbackOptimizer:
                 + " and ".join(problems)
                 + ". The rule-based route is kept."
             )
+            with self._lock:
+                self._log(
+                    EVENT_SAFETY_REJECTED,
+                    advice.scope,
+                    f"{advice.complexity} {advice.category} queries ({advice.risk.value} risk)",
+                    decision.reason,
+                    from_tier=before.tier,
+                    to_tier=after.tier,
+                )
             return original, decision
 
         changed = (
@@ -894,6 +1071,23 @@ class FeedbackOptimizer:
                     tier=metrics.start_tier.value,
                     strategy=metrics.routes[0],
                 )
+                decision = response.feedback
+                # The route was forced rather than chosen: a model set aside as
+                # failing moved it, the starting model's answer call failed at the
+                # provider (so a retry ran on another model), or the router fell
+                # back to a weaker model. Such a record describes an outage, not
+                # how well that model suits this kind of query.
+                first_call_unavailable = bool(response.attempts) and any(
+                    result.node_type is NodeType.MODEL
+                    and result.status is NodeStatus.FAILED
+                    and result.error_kind in AVAILABILITY_ERRORS
+                    for result in response.attempts[0].execution.node_results
+                )
+                forced = (
+                    metrics.fallbacks > 0
+                    or first_call_unavailable
+                    or bool(decision is not None and KIND_DEPRIORITIZED in decision.kinds)
+                )
                 observation = Observation(
                     at=now,
                     cost_usd=metrics.cost_usd,
@@ -905,6 +1099,9 @@ class FeedbackOptimizer:
                     escalations=metrics.escalations,
                     fallbacks=metrics.fallbacks,
                     failed_calls=metrics.failed_calls,
+                    first_accepted=metrics.first_attempt_accepted,
+                    first_reliability=metrics.first_attempt_reliability,
+                    forced=forced,
                 )
                 self._group(self.scope_of(request), key).append(observation)
                 self._recent[request.request_id] = observation
@@ -925,10 +1122,30 @@ class FeedbackOptimizer:
                         result.usage.completion_tokens
                     )
                     ratio = result.latency_ms / expected if expected > 0 and result.latency_ms > 0 else None
-                    self._health[tier].record(_Call(now, True, ratio=ratio), self.config)
+                    change = self._health[tier].record(_Call(now, True, ratio=ratio), self.config)
                 elif result.status is NodeStatus.FAILED and result.model_id and result.error_kind != "budget":
-                    self._health[tier].record(
+                    change = self._health[tier].record(
                         _Call(now, False, kind=result.error_kind or "unknown"), self.config
+                    )
+                else:
+                    continue
+                if change == EVENT_MODEL_SET_ASIDE:
+                    reason = self._health[tier].reason(tier, now)
+                    self._log(
+                        change,
+                        SHARED_SCOPE,
+                        f"the {tier.value} model",
+                        reason[0].upper() + reason[1:] + ".",
+                        from_tier=tier,
+                    )
+                elif change == EVENT_MODEL_RESTORED:
+                    self._log(
+                        change,
+                        SHARED_SCOPE,
+                        f"the {tier.value} model",
+                        f"A call to the {tier.value} model succeeded after it had been set aside, "
+                        "so it is used again.",
+                        to_tier=tier,
                     )
 
     def record_verdict(self, request_id: str, correct: bool) -> bool:
@@ -984,7 +1201,55 @@ class FeedbackOptimizer:
                 adjustments=self._adjustments,
                 strategies=strategies,
                 tiers=tiers,
+                preferences=self._preference_states(scopes, now),
+                events=[
+                    PolicyEvent(
+                        at=event.at,
+                        seconds_ago=max(0.0, now - event.at),
+                        kind=event.kind,
+                        scope=SHARED_SCOPE if event.scope == SHARED_SCOPE else "session",
+                        subject=event.subject,
+                        from_tier=event.from_tier,
+                        to_tier=event.to_tier,
+                        reason=event.reason,
+                        samples=event.samples,
+                    )
+                    for event in reversed(self._events)
+                    if event.scope in scopes
+                ],
             )
+
+    def _preference_states(self, scopes: Sequence[str], now: float) -> List[PreferenceState]:
+        """Preferences in force for these scopes, with the evidence behind them now."""
+        config = self.config
+        states: List[PreferenceState] = []
+        for (scope, category, complexity, risk), preference in self._preferences.items():
+            if scope not in scopes or preference.active is None or preference.rule_tier is None:
+                continue
+            context = (scope, category, complexity, risk)
+            preferred = self._context_stats(*context, preference.active, now)
+            rule = self._context_stats(*context, preference.rule_tier, now)
+            rechecks = self._context_stats(*context, preference.rule_tier, now, since=preference.since)
+            states.append(
+                PreferenceState(
+                    scope=SHARED_SCOPE if scope == SHARED_SCOPE else "session",
+                    category=category,
+                    complexity=complexity,
+                    risk=risk,
+                    rule_tier=preference.rule_tier,
+                    preferred_tier=preference.active,
+                    reason=preference.reason,
+                    started_at=preference.since,
+                    active_for_s=max(0.0, now - preference.since),
+                    preferred_observations=preferred.samples,
+                    rule_observations=rule.samples,
+                    rechecks=rechecks.samples,
+                    stale=rule.samples < config.min_samples
+                    and rechecks.samples < config.recheck_min_samples,
+                )
+            )
+        states.sort(key=lambda item: (item.scope, item.category, item.complexity, item.risk))
+        return states
 
     def reset(self) -> None:
         """Forget everything: every history, every pause and every preference."""
@@ -993,6 +1258,7 @@ class FeedbackOptimizer:
             self._health = {tier: _TierHealth() for tier in TIER_ORDER}
             self._preferences.clear()
             self._recent.clear()
+            self._events.clear()
             self._decisions = self._adjustments = 0
             path = self.config.state_file
             if path is not None:
@@ -1009,6 +1275,9 @@ class FeedbackOptimizer:
             self._strategies.pop(scope, None)
             for context in [key for key in self._preferences if key[0] == scope]:
                 del self._preferences[context]
+            kept = [event for event in self._events if event.scope != scope]
+            self._events.clear()
+            self._events.extend(kept)
 
     # ------------------------------------------------------------------ #
     # Internals
@@ -1033,12 +1302,34 @@ class FeedbackOptimizer:
 
     def _groups(self, advice: FeedbackAdvice, tier: ModelTier) -> List[Deque[Observation]]:
         """Every group of this kind of query that started with ``tier`` (one per route)."""
-        wanted = (advice.category, advice.complexity, advice.risk.value, tier.value)
+        return self._context_groups(
+            advice.scope, advice.category, advice.complexity, advice.risk.value, tier
+        )
+
+    def _context_groups(
+        self, scope: str, category: str, complexity: str, risk: str, tier: ModelTier
+    ) -> List[Deque[Observation]]:
+        wanted = (category, complexity, risk, tier.value)
         return [
             group
-            for key, group in self._strategies.get(advice.scope, {}).items()
+            for key, group in self._strategies.get(scope, {}).items()
             if (key.category, key.complexity, key.risk, key.tier) == wanted
         ]
+
+    def _log(
+        self,
+        kind: str,
+        scope: str,
+        subject: str,
+        reason: str,
+        from_tier: Optional[ModelTier] = None,
+        to_tier: Optional[ModelTier] = None,
+        samples: int = 0,
+    ) -> None:
+        """Record a policy change (labels and numbers only). Call with the lock held."""
+        self._events.append(
+            _Event(self._now(), kind, scope, subject, reason, from_tier, to_tier, samples)
+        )
 
     def _retire(self, advice: FeedbackAdvice, tier: ModelTier, before: float) -> None:
         """Drop observations of ``tier`` on this kind of query made before a moment."""
@@ -1048,22 +1339,64 @@ class FeedbackOptimizer:
             group.extend(kept)
 
     def _tier_stats(
-        self, advice: FeedbackAdvice, tier: ModelTier, now: float, since: float = 0.0
+        self,
+        advice: FeedbackAdvice,
+        tier: ModelTier,
+        now: float,
+        since: float = 0.0,
+        last: Optional[int] = None,
     ) -> StrategyStats:
         """Recent queries of this kind that started with ``tier``, over all its routes."""
+        return self._context_stats(
+            advice.scope, advice.category, advice.complexity, advice.risk.value, tier, now, since, last
+        )
+
+    def _context_stats(
+        self,
+        scope: str,
+        category: str,
+        complexity: str,
+        risk: str,
+        tier: ModelTier,
+        now: float,
+        since: float = 0.0,
+        last: Optional[int] = None,
+    ) -> StrategyStats:
+        """Fresh, unforced observations of one starting model on one kind of query.
+
+        Observations whose starting model was forced by a failing model are
+        left out (and counted in ``forced_samples``): they describe an outage,
+        not a choice. ``last`` keeps only the most recent observations
+        (default: the configured window).
+        """
         observations: List[Observation] = []
-        for group in self._groups(advice, tier):
-            observations.extend(item for item in self._fresh(group, now) if item.at >= since)
+        forced = 0
+        for group in self._context_groups(scope, category, complexity, risk, tier):
+            for item in self._fresh(group, now):
+                if item.at < since:
+                    continue
+                if item.forced:
+                    forced += 1
+                    continue
+                observations.append(item)
         observations.sort(key=lambda item: item.at)
-        merged = StrategyKey(advice.category, advice.complexity, advice.risk.value, tier.value, "")
-        return summarise(merged, observations[-self.config.window :])
+        merged = StrategyKey(category, complexity, risk, tier.value, "")
+        stats = summarise(merged, observations[-(last or self.config.window) :])
+        stats.forced_samples = forced
+        return stats
 
     @staticmethod
     def _evidence(stats: StrategyStats, kind: str) -> FeedbackEvidence:
         if not stats.samples:
             return FeedbackEvidence(
                 subject=f"starting {kind} with the {stats.tier.value} model",
-                note="No recent observations.",
+                forced_excluded=stats.forced_samples,
+                note=(
+                    f"No recent observations of a free choice ({stats.forced_samples} forced by a "
+                    "failing model are left out)."
+                    if stats.forced_samples
+                    else "No recent observations."
+                ),
             )
         return FeedbackEvidence(
             subject=f"starting {kind} with the {stats.tier.value} model",
@@ -1076,6 +1409,8 @@ class FeedbackOptimizer:
             avg_reliability=stats.avg_reliability,
             verified_total=stats.verified_total,
             verified_correct=stats.verified_correct,
+            first_accept_rate=stats.first_accept_rate,
+            forced_excluded=stats.forced_samples,
         )
 
     @staticmethod

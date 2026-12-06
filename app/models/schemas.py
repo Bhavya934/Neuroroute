@@ -627,6 +627,11 @@ class FeedbackEvidence(NeuroRouteModel):
     avg_reliability: Optional[float] = Field(default=None, ge=0, le=1)
     verified_total: int = Field(default=0, ge=0)
     verified_correct: int = Field(default=0, ge=0)
+    #: First attempts accepted without a retry (heuristic), over the
+    #: observations that record it. ``None`` = not recorded.
+    first_accept_rate: Optional[float] = Field(default=None, ge=0, le=1)
+    #: Observations left out because a failing model forced their starting model.
+    forced_excluded: int = Field(default=0, ge=0)
     note: str = ""
 
 

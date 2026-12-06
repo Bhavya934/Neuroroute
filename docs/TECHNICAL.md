@@ -243,7 +243,9 @@ produces (`RequestMetrics`).
 | Heuristic or verified | "Accepted" and "reliability" are the router's own confidence check, a heuristic. "Verified" counts only answers a person marked right or wrong (dashboard buttons, `POST /feedback/verdict`). The two are stored and shown apart, and verified wrong answers veto a cheaper starting model |
 | Change 1: a failing model | Three rate-limit, timeout or server errors in a row within two minutes set a model aside for 60 s (doubling up to 10 minutes if it fails again right after). Then it is tried again, and one success clears it |
 | Change 2: latency estimates | When a model's recent calls ran clearly slower or faster than the planner assumes (median of at least 5 calls from the last 5 minutes, limited to 4x), the planner's latency estimates are corrected. Routes change only through the existing latency-budget rules |
-| Change 3: starting model | For one kind of query, start one model higher when at least 5 of the first 8 (7 of the last 12) first attempts were escalated; or start on a neighbouring model whose record is reliable and at least 15% better on cost and latency combined. Every 5th such query still takes the rule-based route, and the preference ends when those re-checks stop supporting it |
+| Change 3: starting model | For one kind of query, start one model higher when at least 5 of the first 8 (7 of the last 12) first attempts were escalated; or start on a neighbouring model whose record is reliable and at least 15% better on cost and latency combined. A cheaper model must have its *first attempts* accepted (cautious estimate at least 70%): an answer accepted only after an escalation came from a stronger model. Every 5th such query still takes the rule-based route, and the preference ends when the most recent of those re-checks (the last 4, at least 3) stop supporting it |
+| Forced records | A query whose route was forced by a failing model (a model set aside, a starting model whose call failed at the provider, or a fallback) is recorded and shown, but never used to compare starting models, so an outage cannot steer routes after the model recovers |
+| Policy log | `GET /feedback` and the **Self-optimization** tab list the preferences in force (rule-based and preferred starting model, reason, observations, re-checks, whether the evidence has aged out) and a bounded log of policy changes: preferences started, retired after recovery, ended or expired, models set aside and restored, and suggestions rejected by the safety gate |
 | Not enough evidence | Fewer than 8 recent observations (30 minutes) of a kind of query: the rule-based route is used, and the response says so |
 | Never changed | Retrieval and grounding, the confidence thresholds, budgets, risk classification and the mandatory verifier. A high-risk query never gets a different starting model, and a failing model is not avoided for it if the replacement would be weaker. Every adjusted route is checked against these rules before it runs; if the check fails, the rule-based route runs |
 | Explainability | Every response carries `feedback`: whether history changed the route, the rule-based route, the route used, the reason and the observations behind it. The path shows a "feedback optimizer" step that begins "Rule-based decision." or "Feedback-driven decision.". The dashboard shows the same under **Historical feedback** |
@@ -265,6 +267,12 @@ the five seeds, feedback against static:
 | Small model gets worse for 100 queries, then recovers | -0.5% | -2.7% | escalations 52.8 to 29.4 | 65 |
 | Noisy confidence signals, nothing really changes | +0.2% | +0.2% | | 2 |
 | Medium model becomes expensive (exploration switched on) | -7.8% | -4.3% | | 22 |
+
+The table above is the saved run from before the forced-record, first-attempt and re-check
+changes. The same scenarios, seeds and settings re-run on the current code are in
+`results/feedback_sim_phase1/` (`comparison.md` sets both side by side, per phase, and explains each
+difference): outage -2.2% cost / -17.7% latency, slowdown -1.2% / -23.3%, small-model drift
+-0.7% / -3.1%, noisy +0.2% / +0.2%, expensive medium -6.4% / -2.2%, control unchanged.
 
 Simulated correctness (the simulator's own ground truth) stayed within 0.3 points in every
 scenario. The layer took about 0.4 ms of real time per query (largest single value about

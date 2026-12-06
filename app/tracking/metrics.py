@@ -29,6 +29,7 @@ from app.config import ModelTier
 from app.models.schemas import (
     ComplexityEstimate,
     ComplexityLevel,
+    EscalationAction,
     FinalResponse,
     NeuroRouteModel,
     NodeStatus,
@@ -126,6 +127,18 @@ class RequestMetrics(NeuroRouteModel):
     confidence_threshold: float
     accepted: bool = Field(description="True when the answer passed the confidence check (score and blockers).")
     termination_reason: TerminationReason
+    # The first attempt on its own. ``accepted`` above is the final answer, which
+    # may come from a stronger model after an escalation. Both are the router's
+    # own (heuristic) confidence check, not verified correctness. ``None`` when
+    # the response has no attempt (nothing is guessed).
+    first_attempt_accepted: Optional[bool] = Field(
+        default=None,
+        description="The first attempt passed the confidence check and was accepted without a retry.",
+    )
+    first_attempt_reliability: Optional[float] = Field(
+        default=None, description="The confidence check's score for the first attempt."
+    )
+    escalated: bool = Field(default=False, description="At least one escalation to a stronger route.")
 
     # What it cost.
     cost_usd: float
@@ -148,6 +161,7 @@ class RequestMetrics(NeuroRouteModel):
     def from_response(cls, response: FinalResponse) -> "RequestMetrics":
         """Reduce a full response to the numbers worth keeping."""
         baseline = response.baseline
+        first = response.attempts[0] if response.attempts else None
         return cls(
             request_id=response.request_id,
             query=response.query,
@@ -174,6 +188,13 @@ class RequestMetrics(NeuroRouteModel):
             confidence_threshold=response.confidence.threshold,
             accepted=response.confidence.passed,
             termination_reason=response.termination_reason,
+            first_attempt_accepted=(
+                None
+                if first is None
+                else bool(first.confidence.passed and first.decision.action is EscalationAction.ACCEPT)
+            ),
+            first_attempt_reliability=None if first is None else first.confidence.overall,
+            escalated=response.escalation_count > 0,
             cost_usd=response.total_cost_usd,
             latency_ms=response.total_latency_ms,
             tokens=response.usage.total_tokens,
