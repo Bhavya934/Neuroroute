@@ -1,0 +1,143 @@
+{
+ "core_345_runs": {
+  "scenarios": {
+   "S1_stable": {
+    "runs": 57,
+    "calls": {
+     "small": 39,
+     "medium": 33,
+     "large": 18
+    },
+    "tokens": 68142,
+    "tokens_by_model": {
+     "small": 16146,
+     "medium": 38478,
+     "large": 13518
+    },
+    "cost_usd": 0.0614,
+    "minutes_upper": 22.7,
+    "large_call_runs": 18
+   },
+   "S2_S4_outage_recovery": {
+    "runs": 120,
+    "calls": {
+     "small": 96,
+     "medium": 71,
+     "large": 3
+    },
+    "tokens": 124783,
+    "tokens_by_model": {
+     "small": 39744,
+     "medium": 82786,
+     "large": 2253
+    },
+    "cost_usd": 0.0569,
+    "minutes_upper": 10.0,
+    "large_call_runs": 3
+   },
+   "S5_preference": {
+    "runs": 72,
+    "calls": {
+     "small": 81,
+     "medium": 13,
+     "large": 1
+    },
+    "tokens": 49443,
+    "tokens_by_model": {
+     "small": 33534,
+     "medium": 15158,
+     "large": 751
+    },
+    "cost_usd": 0.0179,
+    "minutes_upper": 4.7,
+    "large_call_runs": 1
+   },
+   "S3b_medium_slowdown": {
+    "runs": 72,
+    "calls": {
+     "small": 21,
+     "medium": 79,
+     "large": 16
+    },
+    "tokens": 112824,
+    "tokens_by_model": {
+     "small": 8694,
+     "medium": 92114,
+     "large": 12016
+    },
+    "cost_usd": 0.0815,
+    "minutes_upper": 23.4,
+    "large_call_runs": 16
+   },
+   "S3_small_slowdown_check": {
+    "runs": 24,
+    "calls": {
+     "small": 26,
+     "medium": 0,
+     "large": 0
+    },
+    "tokens": 10764,
+    "tokens_by_model": {
+     "small": 10764,
+     "medium": 0,
+     "large": 0
+    },
+    "cost_usd": 0.0027,
+    "minutes_upper": 2.1,
+    "large_call_runs": 0
+   }
+  },
+  "total": {
+   "runs": 345,
+   "tokens": 365956,
+   "large_runs": 38,
+   "calls_small": 263,
+   "calls_medium": 196,
+   "calls_large": 38,
+   "tok_small": 108882,
+   "tok_medium": 228536,
+   "tok_large": 28538,
+   "usd_x1e6": 220458,
+   "secs": 3776,
+   "cost_usd": 0.220458,
+   "minutes_upper": 62.9
+  }
+ },
+ "S5_if_small_escalates_often": {
+  "scenarios": {
+   "S5_preference": {
+    "runs": 72,
+    "calls": {
+     "small": 81,
+     "medium": 63,
+     "large": 3
+    },
+    "tokens": 109245,
+    "tokens_by_model": {
+     "small": 33534,
+     "medium": 73458,
+     "large": 2253
+    },
+    "cost_usd": 0.0508,
+    "minutes_upper": 8.1,
+    "large_call_runs": 3
+   }
+  },
+  "total": {
+   "runs": 72,
+   "tokens": 109245,
+   "large_runs": 3,
+   "calls_small": 81,
+   "calls_medium": 63,
+   "calls_large": 3,
+   "tok_small": 33534,
+   "tok_medium": 73458,
+   "tok_large": 2253,
+   "usd_x1e6": 50778,
+   "secs": 484,
+   "cost_usd": 0.050778,
+   "minutes_upper": 8.1
+  }
+ },
+ "method": "Model calls per tier from the revision-2 mocked dry run (real estimator, planner and escalation logic; mocked answers) times V2's live per-call averages (tokens in/out, latency). Runtime upper bound adds the injected waits, 2 s between runs and a 62 s wait after every run that used the large model (V2 pacing). Not a result."
+}

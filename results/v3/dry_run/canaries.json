@@ -1,0 +1,843 @@
+[
+ {
+  "scenario": "S1_stable",
+  "when": "before",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S1_stable",
+  "when": "periodic",
+  "position": 10,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S1_stable",
+  "when": "after",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S2_S4_outage_recovery",
+  "when": "before",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S2_S4_outage_recovery",
+  "when": "periodic",
+  "position": 10,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S2_S4_outage_recovery",
+  "when": "periodic",
+  "position": 20,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S2_S4_outage_recovery",
+  "when": "periodic",
+  "position": 30,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S2_S4_outage_recovery",
+  "when": "after",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S5_preference",
+  "when": "before",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S5_preference",
+  "when": "periodic",
+  "position": 10,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S5_preference",
+  "when": "periodic",
+  "position": 20,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S5_preference",
+  "when": "periodic",
+  "position": 30,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S5_preference",
+  "when": "after_miss",
+  "position": 30,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S5_preference",
+  "when": "periodic",
+  "position": 40,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S5_preference",
+  "when": "periodic",
+  "position": 50,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S5_preference",
+  "when": "after",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3b_medium_slowdown",
+  "when": "before",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3b_medium_slowdown",
+  "when": "periodic",
+  "position": 10,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3b_medium_slowdown",
+  "when": "periodic",
+  "position": 20,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3b_medium_slowdown",
+  "when": "periodic",
+  "position": 30,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3b_medium_slowdown",
+  "when": "after",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3_small_slowdown_check",
+  "when": "before",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3_small_slowdown_check",
+  "when": "periodic",
+  "position": 10,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3_small_slowdown_check",
+  "when": "after_miss",
+  "position": 10,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3_small_slowdown_check",
+  "when": "after_miss",
+  "position": 10,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S3_small_slowdown_check",
+  "when": "after",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S1D_stable_exploration",
+  "when": "before",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S1D_stable_exploration",
+  "when": "periodic",
+  "position": 10,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ },
+ {
+  "scenario": "S1D_stable_exploration",
+  "when": "after",
+  "position": null,
+  "ok": true,
+  "canaries": [
+   {
+    "query": "How many requests per minute does the Pro plan allow?",
+    "source": "02_api_rate_limits.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "What monthly uptime does Acme Cloud commit to on the Pro plan?",
+    "source": "03_sla_and_support.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   },
+   {
+    "query": "Within how many days can an annual plan be refunded in full?",
+    "source": "05_billing_and_refunds.md",
+    "ok": true,
+    "exception": null,
+    "passages": 4
+   }
+  ]
+ }
+]

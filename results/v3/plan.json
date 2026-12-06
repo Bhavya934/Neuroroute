@@ -1,0 +1,70 @@
+{
+ "fingerprints": {
+  "protocol": "dbd63aec003ce1700d9e058abcb5cb75836bdb5766ead80aec50d81582bacc3c",
+  "rubrics": "1f65177329ad537bf119188b89c1f2f6e2b50707a33042df7aaff956ee5ab941",
+  "harness_source": "df1b23349862d4898ebb663e677c7d832a2787dec8f08b22c999cbb1b6b8bdfa"
+ },
+ "estimate": {
+  "S1_stable": {
+   "runs": 57,
+   "model_calls": 77.0,
+   "tokens": 58188.0,
+   "cost_usd": 0.05781,
+   "seconds": 1291.0,
+   "worst_case_cost_usd": 0.57,
+   "optional": false
+  },
+  "S2_S4_outage_recovery": {
+   "runs": 120,
+   "model_calls": 156.0,
+   "tokens": 42936.0,
+   "cost_usd": 0.01152,
+   "seconds": 372.0,
+   "worst_case_cost_usd": 1.2,
+   "optional": false
+  },
+  "S5_preference": {
+   "runs": 72,
+   "model_calls": 86.0,
+   "tokens": 58464.0,
+   "cost_usd": 0.02592,
+   "seconds": 252.0,
+   "worst_case_cost_usd": 0.72,
+   "optional": false
+  },
+  "S3b_medium_slowdown": {
+   "runs": 72,
+   "model_calls": 91.0,
+   "tokens": 69324.0,
+   "cost_usd": 0.04344,
+   "seconds": 717.0,
+   "worst_case_cost_usd": 0.72,
+   "optional": false
+  },
+  "S3_small_slowdown_check": {
+   "runs": 24,
+   "model_calls": 24.0,
+   "tokens": 9096.0,
+   "cost_usd": 0.00168,
+   "seconds": 131.0,
+   "worst_case_cost_usd": 0.24,
+   "optional": false
+  },
+  "S1D_stable_exploration": {
+   "runs": 19,
+   "model_calls": 26.0,
+   "tokens": 19396.0,
+   "cost_usd": 0.01927,
+   "seconds": 430.0,
+   "worst_case_cost_usd": 0.19,
+   "optional": true
+  },
+  "total_required": {
+   "runs": 345,
+   "model_calls": 434.0,
+   "tokens": 238008.0,
+   "cost_usd": 0.14037,
+   "seconds": 2763.0
+  }
+ }
+}
