@@ -1,0 +1,28 @@
+{
+ "baseline_failures": 0,
+ "option1_recovered": 0,
+ "option1_still_failing": 0,
+ "old_handle_B_ok": 0,
+ "old_handle_B_broken": 0,
+ "reopened_B_ok": 0,
+ "reopened_B_broken": 0,
+ "option2_builtin_failures": 0,
+ "option2_session_failures": 0,
+ "errors": [],
+ "old_handle_errors": [],
+ "trials": 600,
+ "seconds": 70.8,
+ "option1_recovery_s_max": null,
+ "platform": "linux",
+ "chromadb": "1.5.9",
+ "rss_increase_mib_1_client": [
+  28.8,
+  29.1,
+  29.1
+ ],
+ "rss_increase_mib_2_client": [
+  35.3,
+  35.4,
+  35.4
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "trials": 600,
+ "recoveries": 60,
+ "escaped": [
+  "builtin: InternalError: Error executing plan: Internal error: Error creating hnsw segment reader: Nothin",
+  "builtin: InternalError: Error executing plan: Internal error: Error creating hnsw segment reader: Nothin",
+  "builtin: InternalError: Error executing plan: Internal error: Error creating hnsw segment reader: Nothin",
+  "builtin: InternalError: Error executing plan: Internal error: Error creating hnsw segment reader: Nothin",
+  "builtin: InternalError: Error executing plan: Internal error: Error creating hnsw segment reader: Nothin",
+  "builtin: InternalError: Error executing plan: Internal error: Error creating hnsw segment reader: Nothin",
+  "builtin: InternalError: Error executing plan: Internal error: Error creating hnsw segment reader: Nothin"
+ ],
+ "wrong_results": 0,
+ "seconds": 170.6,
+ "platform": "win32",
+ "memory": {
+  "reopen_cycles": 40,
+  "rss_before_mib": 3179.2,
+  "rss_after_mib": 223.5,
+  "growth_per_reopen_mib": -73.89
+ },
+ "escaped_count": 7
+}

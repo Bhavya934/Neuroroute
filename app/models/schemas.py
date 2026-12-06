@@ -302,6 +302,9 @@ class ComplexityEstimate(NeuroRouteModel):
     document_dependent: bool = False
     #: Why retrieval is used or skipped, in words.
     retrieval_reason: str = ""
+    #: Set when the knowledge base could not be searched because of an error (not an empty
+    #: result): the probe failed, so the answer must not be presented as "nothing relevant".
+    retrieval_error: Optional[str] = None
     needs_tools: bool = False
     needs_verification: bool = False
     recommended_tier: ModelTier

@@ -1,0 +1,15 @@
+{
+ "trials": 600,
+ "recoveries": 0,
+ "escaped": [],
+ "wrong_results": 0,
+ "seconds": 104.9,
+ "platform": "linux",
+ "memory": {
+  "reopen_cycles": 40,
+  "rss_before_mib": 200.2,
+  "rss_after_mib": 379.8,
+  "growth_per_reopen_mib": 4.49
+ },
+ "escaped_count": 0
+}

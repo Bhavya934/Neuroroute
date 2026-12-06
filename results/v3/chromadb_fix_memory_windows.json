@@ -1,0 +1,15 @@
+{
+ "trials": 0,
+ "recoveries": 0,
+ "escaped": [],
+ "wrong_results": 0,
+ "seconds": 0.0,
+ "platform": "win32",
+ "memory": {
+  "reopen_cycles": 40,
+  "rss_before_mib": 95.6,
+  "rss_after_mib": 102.6,
+  "growth_per_reopen_mib": 0.17
+ },
+ "escaped_count": 0
+}
