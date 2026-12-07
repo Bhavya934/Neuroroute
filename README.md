@@ -3,12 +3,13 @@
 **A self-optimizing AI inference architecture.**
 
 **Live demo:** [neuroroute-ex92.onrender.com](https://neuroroute-ex92.onrender.com)
-(free hosting, so the first visit after a quiet spell can take up to a minute to load)
+(free hosting, so the first visit after a period of inactivity can take up to a minute to load)
 
-Most AI systems send every request down the same fixed path, so a simple question wastes a
-large model and a hard one gets no extra help. NeuroRoute builds a **new pathway for every
-query**: the cheapest mix of models, retrieval, tools and verification that still clears a
-confidence bar, escalating to a stronger route only when needed.
+Most AI systems send every request down the same fixed path, so simple queries consume
+unnecessary inference resources and complex queries may receive insufficient reasoning or
+verification. NeuroRoute builds a **new pathway for every query**: a cost-aware combination of
+models, retrieval, tools and verification that meets a reliability threshold, escalating to a
+stronger route only when needed.
 
 ## How it works
 
@@ -35,7 +36,7 @@ A live benchmark on Groq: four configurations, the same 40 questions, one run ea
 
 | | Always small | Always large | Fixed large + RAG | **NeuroRoute** |
 |---|---:|---:|---:|---:|
-| Marked correct (rubric) | 22 / 40 | 26 / 40 | 37 / 40 | **39 / 40** |
+| Rubric-based correctness | 22 / 40 | 26 / 40 | 37 / 40 | **39 / 40** |
 | Total cost | $0.0044 | $0.0917 | $0.0944 | **$0.0451** |
 | Median latency | 537 ms | 1,176 ms | 1,337 ms | **962 ms** |
 | Tokens | 15,499 | 27,065 | 37,737 | 44,049 |
@@ -43,30 +44,33 @@ A live benchmark on Groq: four configurations, the same 40 questions, one run ea
 
 Against retrieval + the large model on every question, NeuroRoute reached **comparable answer
 quality at about half the cost** (52% lower) and 28% lower median latency. That is not
-proof of higher accuracy: with 40 questions, one or two answers is noise. The saving comes
+proof of higher accuracy: 40 questions, run once each, are too few to establish a
+statistically significant accuracy improvement. The saving comes
 from sending most questions to cheaper models, so NeuroRoute used more tokens and model calls.
 
 ### Self-optimization under faults (V3, measured live)
 
-345 live runs on Groq (6-7 Dec 2026): the same questions at the same positions with
-feedback-driven optimization off and on, under injected faults. Small samples (12-30 paired
+345 live runs on Groq (6-7 Dec 2026), covering stable conditions, controlled fault injection
+and preference-learning experiments: the same questions at the same positions with
+feedback-driven optimization off and on. Small samples (12-30 paired
 queries per comparison); full report in [`results/v3/V3_REPORT.md`](results/v3/V3_REPORT.md).
 
 | Injected fault | Feedback off | Feedback on |
 |---|---:|---:|
-| Small model down (12 queries): failed model calls | 11 | **5** |
+| Small-model outage (12 queries): failed model calls | 11 | **5** |
 | Same: model calls / median latency | 35 / 2.3 s | **23 / 1.0 s** |
-| Same: marked correct | 12 / 12 | 12 / 12 |
-| Medium model +3 s (15 queries): over a 4 s budget | 12 | **7** |
-| Same: marked correct | 15 / 15 | 15 / 15 |
+| Same: rubric-based correctness | 12 / 12 | 12 / 12 |
+| Medium-model slowdown (+3 s, 15 queries): over a 4 s budget | 12 | **7** |
+| Same: rubric-based correctness | 15 / 15 | 15 / 15 |
 | No fault (19 questions): routes changed | - | 0 |
 
-What this shows is **operational** self-optimization: the router set aside a failing model,
-returned to it about 2 minutes after the fault cleared, and corrected its latency estimates.
-It reacts with a delay (the latency correction started 8 queries into the slowdown) and the
-recovery cost a little more (the first 6 queries after the outage still used the medium
-model). **Learning a better starting model from history is not demonstrated:** no such
-preference formed in the live run, because it learns from escalations and none occurred.
+These results demonstrate **operational** self-optimization: the router set aside a failing
+model, returned to it about 2 minutes after the fault cleared, and corrected its latency
+estimates. It reacts with a delay (the latency correction started 8 queries into the
+slowdown), and recovery introduced temporary additional inference costs (the first 6 queries
+after the outage still used the medium model). **Learning a better starting model from history
+is not demonstrated:** preferences are learned from quality-driven escalations, and none
+occurred in the live run (every V3 escalation was caused by the injected outage).
 
 ## Features
 
@@ -78,7 +82,7 @@ preference formed in the live run, because it learns from escalations and none o
   model-health adaptation, recovery and latency-driven routing measured live (V3);
   starting-model preferences not yet demonstrated live
 - Public-demo protection: usage limits per session and per day, pauses on provider limits,
-  and removal of text in uploaded files that tries to give the model instructions
+  and filtering of recognized prompt-injection patterns in uploaded documents
 
 ## Quick start
 
@@ -94,7 +98,8 @@ python run.py index               # build the document index
 python run.py dashboard           # http://localhost:8501
 ```
 
-Tests use mocked models and make no API call: `python -m pytest` (2,426 passed, 3 skipped).
+Tests use mocked models and make no API calls: `python -m pytest` (2,426 passed, 3 skipped).
+The collected suite includes about 686 product test cases and 1,743 benchmark-grader checks.
 
 ## Tech stack
 
@@ -102,7 +107,7 @@ Python · Groq · ChromaDB · Streamlit · FastAPI · Pydantic · pypdf
 
 ## Limitations
 
-- Text only. The benchmarks are small and marked by rubrics written for this project; V2 is
+- Currently supports text-based inference only. The benchmarks are small and marked by rubrics written for this project; V2 is
   single-run, and V3's comparisons cover 12-30 paired queries each.
 - The reliability score is a routing heuristic, not proof that an answer is correct: in V3,
   16 answers it accepted were marked wrong.
@@ -112,7 +117,7 @@ Python · Groq · ChromaDB · Streamlit · FastAPI · Pydantic · pypdf
   visitors who leave it off are unaffected.
 - The large model is a preview model on Groq; free-tier rate limits can pause live use.
 
-## More
+## Documentation
 
 - [Technical details](docs/TECHNICAL.md): every stage, budgets, uploads, self-optimization,
   benchmark methodology, security and deployment
