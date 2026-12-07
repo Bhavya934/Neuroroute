@@ -811,7 +811,9 @@ def test_only_a_limited_number_of_sessions_is_remembered() -> None:
 def test_no_query_answer_or_document_text_is_stored(tmp_path: Path) -> None:
     state_file = tmp_path / "history.json"
     world = World(state_file=state_file)
-    secret_query = "How many requests per minute does the Pro plan allow for patient 4471 Jane Roe?"
+    # The identifier is non-numeric on purpose: a bare number can occur by chance inside a
+    # stored latency or cost value (e.g. 1.4471... ms) and fail the check below.
+    secret_query = "How many requests per minute does the Pro plan allow for patient AX-4471 Jane Roe?"
     responses = [
         world.ask(secret_query, session_id=SESSION_A),
         world.ask(secret_query, knowledge_base=KnowledgeBase.CUSTOM, session_id=SESSION_A),
@@ -831,7 +833,7 @@ def test_no_query_answer_or_document_text_is_stored(tmp_path: Path) -> None:
             repr(list(optimizer._recent.values())),
         ]
     )
-    for forbidden in ("Jane Roe", "4471", "patient", "600 requests", "250,000", "monolith", SESSION_A):
+    for forbidden in ("Jane Roe", "AX-4471", "patient", "600 requests", "250,000", "monolith", SESSION_A):
         assert forbidden not in kept
     # What is kept: labels and numbers.
     saved = json.loads(state_file.read_text(encoding="utf-8"))

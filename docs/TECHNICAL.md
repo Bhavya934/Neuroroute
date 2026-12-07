@@ -249,7 +249,7 @@ produces (`RequestMetrics`).
 | Not enough evidence | Fewer than 8 recent observations (30 minutes) of a kind of query: the rule-based route is used, and the response says so |
 | Never changed | Retrieval and grounding, the confidence thresholds, budgets, risk classification and the mandatory verifier. A high-risk query never gets a different starting model, and a failing model is not avoided for it if the replacement would be weaker. Every adjusted route is checked against these rules before it runs; if the check fails, the rule-based route runs |
 | Explainability | Every response carries `feedback`: whether history changed the route, the rule-based route, the route used, the reason and the observations behind it. The path shows a "feedback optimizer" step that begins "Rule-based decision." or "Feedback-driven decision.". The dashboard shows the same under **Historical feedback** |
-| Isolation | Questions about uploaded documents keep their history inside the session (keyed by a hash of the session ID, forgotten with the oldest sessions beyond 200). Questions on the sample documents share one history. Model health is shared, because it is about the provider |
+| Isolation | Questions about uploaded documents keep their history inside the session (keyed by a hash of the session ID, forgotten with the oldest sessions beyond 200). Questions on the sample documents share one history. Model health is shared, because it is about the provider. **Known limitation of this release:** on the public demo, every visitor who switches **Learn from past queries** on reads and writes that shared history and model health in the one running server, so one opted-in visitor's queries can change another opted-in visitor's routes (within the bounded changes above; safety rules never change). Visitors who leave it off (the default) are never affected, and only an administrator can reset it |
 | Reset | **Reset optimization history** in the dashboard and `DELETE /feedback` (both only with `ADMIN_CONTROLS=1`), or `python run.py feedback-reset` for a saved file |
 | Storage | In memory. Set `FEEDBACK_STATE_FILE` to keep the shared history in a small JSON file across restarts (on Render's free tier the disk is temporary, so history starts again after a deploy) |
 | Exploration | Without it the router learns that a cheaper model is enough only from evidence that arrives by itself (outages, fallbacks). `FEEDBACK_EXPLORE_EVERY=N` lets every Nth low-risk query of a kind try the model below. Off by default |
@@ -282,9 +282,22 @@ What the simulations also show: the layer reacts with a delay (about 10 queries 
 outage, about 25 into a quality drop) and returns with a delay, so a short disruption can
 cost as much on the way back as it saved (in the small-model scenario: -4.8% cost while
 the model was worse, +4.6% in the 100 queries after it recovered). The thresholds were
-chosen while building these scenarios, so the table is not independent validation. **None
-of this has been measured against the live API**; a live comparison would need two runs of
-the same questions, in the same order, with the switch off and on.
+chosen while building these scenarios, so the table is not independent validation.
+
+**Measured live (V3, 6-7 Dec 2026, `results/v3/V3_REPORT.md`).** 345 live Groq runs, the same
+questions at the same positions with the switch off (A) and on (B: model health and latency
+only; C: production settings), with injected faults:
+- Small model down for 12 queries: 5 failed calls with feedback against 11 without, 23 model
+  calls against 35, median latency about 1.0 s against 2.3 s, all 12 correct in every arm;
+  routing returned to the small model about 2 minutes after the fault. The set-aside outlasted
+  the outage, so the first 6 queries afterwards ran on the medium model (higher cost).
+- Medium model slowed by 3 s, 4 s budget: 7 of 15 queries over budget with feedback against 12,
+  correctness 15/15 for both; the correction started only 8 queries into the slowdown.
+- Nothing faulty (19 questions): no route changed.
+- **Starting-model preferences (change 3) formed in no scenario.** They learn from
+  escalations, and there were none: the confidence check accepted 39 of 40 first attempts in
+  the preference scenario while 31 were correct. Preference learning is therefore not
+  demonstrated live; operational adaptation (changes 1 and 2) is.
 
 ### Route templates
 
@@ -422,7 +435,7 @@ python run.py
 | `python run.py simulate` | Offline simulation of feedback-driven routing against static routing (no API call); saves `results/feedback_sim/` |
 | `python run.py feedback-reset` | Deletes the saved optimization history, if `FEEDBACK_STATE_FILE` is set |
 | `python run.py compete` | Three-way benchmark on 20 marked questions (always-small, fixed large + RAG, NeuroRoute); saves `results/competitive_*` |
-| `python -m pytest` | Runs the tests with mocked models, no API call (828 passed, 3 skipped) |
+| `python -m pytest` | Runs the tests with mocked models, no API call (2,426 passed, 3 skipped) |
 
 ## Using the dashboard
 
