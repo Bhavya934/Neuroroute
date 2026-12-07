@@ -30,16 +30,20 @@ read; without it they read the built-in documents exactly as before.
 from __future__ import annotations
 
 import hashlib
+import logging
 import math
 import os
 import re
+import threading
 from collections import Counter
 from functools import cached_property
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple, TypeVar
 
 import chromadb
+from chromadb.api.shared_system_client import SharedSystemClient
 from chromadb.config import Settings as ChromaSettings
+from chromadb.errors import InternalError as ChromaInternalError
 from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 
 from app.components.text import TermCoverage, keyword_terms, term_coverage  # noqa: F401
@@ -62,6 +66,22 @@ _BM25_B = 0.75
 
 #: Texts embedded per ONNX run (ChromaDB's default is 32).
 _EMBED_BATCH = 8
+
+logger = logging.getLogger(__name__)
+_T = TypeVar("_T")
+
+#: ChromaDB 1.5.9 can lose a collection's HNSW segment reader inside a running process after
+#: another collection is created in the same client ("Error creating hnsw segment reader:
+#: Nothing found on disk"). The data on disk is intact and a fresh Chroma system reads it
+#: (docs/investigations/chromadb_hnsw_flake.md). Only this error is recovered from, once.
+_SEGMENT_READER_FAULT = "hnsw segment reader"
+#: Serialises opening and reopening the database client across threads.
+_CLIENT_LOCK = threading.RLock()
+
+
+def is_segment_reader_fault(exc: BaseException) -> bool:
+    """True for ChromaDB's in-process segment-reader fault (and nothing else)."""
+    return isinstance(exc, ChromaInternalError) and _SEGMENT_READER_FAULT in str(exc)
 
 
 class LeanMiniLM(ONNXMiniLM_L6_V2):
@@ -274,6 +294,14 @@ class Retriever:
         self._collection: Optional[Any] = None
         self._query_cache: Dict[str, Any] = {}
         self._keyword_index: Optional[_KeywordIndex] = None
+        #: The retriever whose database client this one uses (set for siblings).
+        self._parent: Optional["Retriever"] = None
+        #: Bumped each time the database client is reopened after the segment-reader fault
+        #: (kept on the root); a collection handle from an older client is reopened on next use.
+        self._client_generation: int = 0
+        self._collection_generation: int = -1
+        #: How many times this retriever recovered from the segment-reader fault.
+        self.recoveries: int = 0
 
     # ------------------------------------------------------------------ #
     # Public API
@@ -375,10 +403,12 @@ class Retriever:
         # Without the keyword side only the closest top_k are needed.
         pool = min(total, max(top_k * 3, rag.candidate_pool)) if hybrid else min(top_k, total)
         embedding = self._embed_query(query)
-        result = self._get_collection().query(
-            query_embeddings=[embedding],
-            n_results=pool,
-            include=["documents", "metadatas", "distances"],
+        result = self._read(
+            lambda collection: collection.query(
+                query_embeddings=[embedding],
+                n_results=pool,
+                include=["documents", "metadatas", "distances"],
+            )
         )
         # Results come back as one list per query; we sent a single query.
         candidates: Dict[str, RetrievedDocument] = {
@@ -426,8 +456,11 @@ class Retriever:
             total = self.index_documents()
         if total == 0:
             return 0.0
-        result = self._get_collection().query(
-            query_embeddings=[self._embed_query(query)], n_results=1, include=["distances"]
+        embedding = self._embed_query(query)
+        result = self._read(
+            lambda collection: collection.query(
+                query_embeddings=[embedding], n_results=1, include=["distances"]
+            )
         )
         distances = result["distances"][0]
         return self._distance_to_score(distances[0]) if distances else 0.0
@@ -454,7 +487,7 @@ class Retriever:
 
     def count(self) -> int:
         """Return how many chunks are in the index."""
-        return int(self._get_collection().count())
+        return int(self._read(lambda collection: collection.count()))
 
     # ------------------------------------------------------------------ #
     # Knowledge bases
@@ -483,7 +516,7 @@ class Retriever:
             auto_index=False,
         )
         other._embedding_name = self._embedding_name
-        other._client = self._get_client()
+        other._parent = self._root()  # the client is looked up through it, so a reopen reaches every collection
         other._query_cache = self._query_cache
         return other
 
@@ -528,7 +561,7 @@ class Retriever:
 
     def chunk_metadata(self, where: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
         """The metadata of every stored chunk (or of those matching ``where``)."""
-        stored = self._get_collection().get(where=where, include=["metadatas"])
+        stored = self._read(lambda collection: collection.get(where=where, include=["metadatas"]))
         return [dict(metadata or {}) for metadata in stored["metadatas"]]
 
     def drop(self) -> None:
@@ -582,7 +615,7 @@ class Retriever:
     def _get_keyword_index(self) -> _KeywordIndex:
         """Build the in-memory keyword index on first use (and after re-indexing)."""
         if self._keyword_index is None or len(self._keyword_index) != self.count():
-            stored = self._get_collection().get(include=["documents"])
+            stored = self._read(lambda collection: collection.get(include=["documents"]))
             self._keyword_index = _KeywordIndex(stored["ids"], stored["documents"])
         return self._keyword_index
 
@@ -590,8 +623,10 @@ class Retriever:
         """Load chunks by ID and score their relevance to the query embedding."""
         if not ids:
             return {}
-        stored = self._get_collection().get(
-            ids=list(ids), include=["documents", "metadatas", "embeddings"]
+        stored = self._read(
+            lambda collection: collection.get(
+                ids=list(ids), include=["documents", "metadatas", "embeddings"]
+            )
         )
         query_vector = [float(value) for value in query_embedding]
         query_norm = math.sqrt(sum(value * value for value in query_vector)) or 1.0
@@ -607,26 +642,75 @@ class Retriever:
             )
         return documents
 
+    def _root(self) -> "Retriever":
+        """The retriever that owns the database client (itself unless a sibling)."""
+        return self if self._parent is None else self._parent._root()
+
     def _get_client(self) -> Any:
-        """Open the on-disk ChromaDB database on first use."""
-        if self._client is None:
-            persist_dir = self.settings.rag.persist_dir
-            persist_dir.mkdir(parents=True, exist_ok=True)
-            self._client = chromadb.PersistentClient(
-                path=str(persist_dir),
-                settings=ChromaSettings(anonymized_telemetry=False),
-            )
-        return self._client
+        """Open the on-disk ChromaDB database on first use (shared by every sibling)."""
+        root = self._root()
+        if root._client is None:
+            with _CLIENT_LOCK:
+                if root._client is None:
+                    persist_dir = root.settings.rag.persist_dir
+                    persist_dir.mkdir(parents=True, exist_ok=True)
+                    root._client = chromadb.PersistentClient(
+                        path=str(persist_dir),
+                        settings=ChromaSettings(anonymized_telemetry=False),
+                    )
+        return root._client
 
     def _get_collection(self) -> Any:
-        """Open the collection, creating it (with cosine distance) if needed."""
-        if self._collection is None:
+        """Open the collection, creating it (with cosine distance) if needed.
+
+        A handle opened from a client that has since been reopened is replaced, so two
+        Chroma systems never keep working on the same collection.
+        """
+        generation = self._root()._client_generation
+        if self._collection is None or self._collection_generation != generation:
             self._collection = self._get_client().get_or_create_collection(
                 name=self._collection_name,
                 configuration={"hnsw": {"space": "cosine"}},
                 embedding_function=self._embedding_function,
             )
+            self._collection_generation = generation
         return self._collection
+
+    def _read(self, operation: Callable[[Any], _T]) -> _T:
+        """Run one read on this collection.
+
+        On ChromaDB's segment-reader fault (and only that), reopen the database client and
+        retry once. Any other error, or the same fault again, is raised to the caller.
+        """
+        generation = self._root()._client_generation
+        try:
+            return operation(self._get_collection())
+        except Exception as exc:
+            if not is_segment_reader_fault(exc):
+                raise
+            logger.warning(
+                "ChromaDB could not read collection %r (%s); reopening the database client "
+                "and retrying once.",
+                self._collection_name,
+                exc,
+            )
+            self._reopen_client(generation)
+            self.recoveries += 1
+        return operation(self._get_collection())
+
+    def _reopen_client(self, seen_generation: int) -> None:
+        """Drop Chroma's cached system and this database's client, once per fault.
+
+        If another thread has already reopened the client since ``seen_generation``, the
+        new client is simply used. Requests already running on the old client finish on it.
+        """
+        root = self._root()
+        with _CLIENT_LOCK:
+            if root._client_generation != seen_generation:
+                return
+            SharedSystemClient.clear_system_cache()
+            root._client = None
+            root._client_generation += 1
 
     def _reset_collection(self) -> None:
         """Delete the collection so the next access recreates it empty."""
@@ -635,4 +719,5 @@ class Retriever:
         if any(collection.name == name for collection in client.list_collections()):
             client.delete_collection(name)
         self._collection = None
+        self._collection_generation = -1
         self._keyword_index = None

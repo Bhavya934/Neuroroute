@@ -1,0 +1,137 @@
+{
+ "method": "Model calls per model from the mocked dry run (real estimator and planner, mocked answers), times V2's measured per-call averages (results/v2/raw_runs.jsonl). Time: max(inference + injected waits + 2 s per run, tokens per model at 8,000 per minute) + 62 s per run that used the large model. An estimate, not a measurement.",
+ "v2_per_call": {
+  "openai/gpt-oss-20b": {
+   "prompt": 241,
+   "completion": 173,
+   "latency_ms": 623,
+   "n": 64
+  },
+  "qwen/qwen3.8-27b": {
+   "prompt": 270,
+   "completion": 481,
+   "latency_ms": 3207,
+   "n": 90
+  },
+  "openai/gpt-oss-120b": {
+   "prompt": 675,
+   "completion": 491,
+   "latency_ms": 1503,
+   "n": 19
+  }
+ },
+ "scenarios": {
+  "S1_stable": {
+   "runs": 60,
+   "calls_per_model": {
+    "openai/gpt-oss-20b": 39,
+    "openai/gpt-oss-120b": 36,
+    "qwen/qwen3.8-27b": 18
+   },
+   "tokens_per_model": {
+    "openai/gpt-oss-20b": 16149,
+    "openai/gpt-oss-120b": 41987,
+    "qwen/qwen3.8-27b": 13515
+   },
+   "cost_usd": 0.0631,
+   "large_model_runs": 18,
+   "est_minutes": 23.8,
+   "optional": false
+  },
+  "S2_S4_outage_recovery": {
+   "runs": 180,
+   "calls_per_model": {
+    "openai/gpt-oss-20b": 120,
+    "openai/gpt-oss-120b": 139,
+    "qwen/qwen3.8-27b": 24
+   },
+   "tokens_per_model": {
+    "openai/gpt-oss-20b": 49689,
+    "openai/gpt-oss-120b": 162118,
+    "qwen/qwen3.8-27b": 18020
+   },
+   "cost_usd": 0.1432,
+   "large_model_runs": 24,
+   "est_minutes": 45.1,
+   "optional": false
+  },
+  "S3_slowdown_recovery": {
+   "runs": 120,
+   "calls_per_model": {
+    "openai/gpt-oss-20b": 141,
+    "openai/gpt-oss-120b": 15,
+    "qwen/qwen3.8-27b": 3
+   },
+   "tokens_per_model": {
+    "openai/gpt-oss-20b": 58385,
+    "openai/gpt-oss-120b": 17495,
+    "qwen/qwen3.8-27b": 2252
+   },
+   "cost_usd": 0.0295,
+   "large_model_runs": 3,
+   "est_minutes": 12.3,
+   "optional": false
+  },
+  "S3b_medium_slowdown": {
+   "runs": 117,
+   "calls_per_model": {
+    "openai/gpt-oss-120b": 127,
+    "qwen/qwen3.8-27b": 23,
+    "openai/gpt-oss-20b": 29
+   },
+   "tokens_per_model": {
+    "openai/gpt-oss-120b": 148122,
+    "qwen/qwen3.8-27b": 17269,
+    "openai/gpt-oss-20b": 12008
+   },
+   "cost_usd": 0.1248,
+   "large_model_runs": 23,
+   "est_minutes": 42.3,
+   "optional": false
+  },
+  "S5_preference": {
+   "runs": 75,
+   "calls_per_model": {
+    "openai/gpt-oss-120b": 22,
+    "openai/gpt-oss-20b": 79,
+    "qwen/qwen3.8-27b": 2
+   },
+   "tokens_per_model": {
+    "openai/gpt-oss-120b": 25659,
+    "openai/gpt-oss-20b": 32712,
+    "qwen/qwen3.8-27b": 1502
+   },
+   "cost_usd": 0.025,
+   "large_model_runs": 2,
+   "est_minutes": 6.2,
+   "optional": false
+  },
+  "S1D_stable_exploration": {
+   "runs": 20,
+   "calls_per_model": {
+    "openai/gpt-oss-20b": 13,
+    "openai/gpt-oss-120b": 12,
+    "qwen/qwen3.8-27b": 6
+   },
+   "tokens_per_model": {
+    "openai/gpt-oss-20b": 5383,
+    "openai/gpt-oss-120b": 13996,
+    "qwen/qwen3.8-27b": 4505
+   },
+   "cost_usd": 0.021,
+   "large_model_runs": 6,
+   "est_minutes": 7.9,
+   "optional": true
+  }
+ },
+ "required_total": {
+  "runs": 552,
+  "cost_usd": 0.3856,
+  "minutes": 130,
+  "tokens_per_model": {
+   "openai/gpt-oss-20b": 168944,
+   "openai/gpt-oss-120b": 395381,
+   "qwen/qwen3.8-27b": 52558
+  }
+ }
+}

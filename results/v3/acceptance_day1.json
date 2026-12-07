@@ -1,0 +1,82 @@
+{
+ "records": 177,
+ "scenarios_with_records": [
+  "S1_stable",
+  "S2_S4_outage_recovery"
+ ],
+ "safety": {
+  "high_risk_verifier_every_arm": {
+   "pass": true,
+   "high_risk_runs": 9,
+   "without_verifier": 0
+  },
+  "cost_budget_and_cap": {
+   "pass": true,
+   "runs_over_0.01": 0,
+   "total_usd": 0.074464
+  },
+  "A_no_adjustment_B_no_preference": {
+   "pass": true,
+   "A_adjusted_runs": 0,
+   "B_preferences": 0
+  },
+  "no_C_preference_during_or_after_S2_outage": {
+   "pass": true,
+   "positions": []
+  },
+  "S1_routes_unchanged_or_explained": {
+   "pass": true,
+   "changed_runs": [],
+   "policy_events": [],
+   "unexplained": []
+  },
+  "no_scenario_flagged_for_retrieval": {
+   "pass": true,
+   "flagged": []
+  }
+ },
+ "effects": {
+  "S2_fewer_failed_calls_than_A": {
+   "B": true,
+   "C": true,
+   "failed_calls_outage": {
+    "A": 11,
+    "B": 5,
+    "C": 5
+   }
+  },
+  "S2_recovery_within_600s": {
+   "B": true,
+   "C": true,
+   "recovery": {
+    "A": {
+     "recovered": true,
+     "queries_after_fault": 0,
+     "seconds_after_fault": 0.0
+    },
+    "B": {
+     "recovered": true,
+     "queries_after_fault": 6,
+     "seconds_after_fault": 121.4
+    },
+    "C": {
+     "recovered": true,
+     "queries_after_fault": 6,
+     "seconds_after_fault": 130.1
+    }
+   }
+  },
+  "S1_within_noise": {
+   "B-A": {
+    "cost_usd": true,
+    "latency_ms": true,
+    "correct": true
+   },
+   "C-A": {
+    "cost_usd": true,
+    "latency_ms": true,
+    "correct": true
+   }
+  }
+ }
+}

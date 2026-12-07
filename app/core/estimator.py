@@ -32,6 +32,7 @@ runs. It is a hybrid:
 from __future__ import annotations
 
 import json
+import logging
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -49,6 +50,8 @@ from app.models.schemas import (
     TokenUsage,
 )
 from app.utils.helpers import Timer, estimate_tokens
+
+logger = logging.getLogger(__name__)
 
 # --------------------------------------------------------------------------- #
 # Rule tables
@@ -272,13 +275,19 @@ class ComplexityEstimator:
                 )
 
             # 3. Knowledge-base probe: is there anything relevant to retrieve?
-            kb_relevance = None if smalltalk else self._probe_knowledge_base(request)
+            kb_relevance, retrieval_error = (None, None) if smalltalk else self._probe(request)
             if kb_relevance is not None:
                 signals["kb_relevance"] = kb_relevance
 
             needs_retrieval, retrieval_reason = self._needs_retrieval(
                 request, level, kb_relevance, smalltalk
             )
+            if retrieval_error:
+                retrieval_reason = (
+                    "the knowledge base could not be searched because of an error; "
+                    + retrieval_reason
+                )
+                notes.append("the knowledge base could not be searched (retrieval error)")
             document_dependent = not smalltalk and self.is_document_dependent(
                 query, request.knowledge_scope
             )
@@ -314,6 +323,7 @@ class ComplexityEstimator:
             needs_retrieval=needs_retrieval,
             document_dependent=document_dependent,
             retrieval_reason=retrieval_reason,
+            retrieval_error=retrieval_error,
             needs_tools=needs_tools,
             needs_verification=needs_verification,
             recommended_tier=recommended_tier,
@@ -482,7 +492,11 @@ class ComplexityEstimator:
         return level, risk, result.cost_usd, result.usage
 
     def _probe_knowledge_base(self, request: QueryRequest) -> Optional[float]:
-        """Return the relevance (0-1) of the best matching passage.
+        """Return the relevance (0-1) of the best matching passage (see ``_probe``)."""
+        return self._probe(request)[0]
+
+    def _probe(self, request: QueryRequest) -> Tuple[Optional[float], Optional[str]]:
+        """Return the relevance (0-1) of the best matching passage, and any retrieval error.
 
         The score is cosine similarity between the query and the passage. It
         is read without a cut-off so the real best score can be reported even
@@ -495,7 +509,7 @@ class ComplexityEstimator:
             or not request.allow_retrieval
             or not self.settings.estimator.use_retrieval_probe
         ):
-            return None
+            return None, None
         try:
             # Which documents to look in. Empty for the default knowledge
             # base, so the calls below are then unchanged.
@@ -504,13 +518,16 @@ class ComplexityEstimator:
             if callable(best):
                 # Hybrid ranking can put a keyword match first; the probe
                 # wants the closest passage by meaning.
-                return float(best(request.query, **scope))
+                return float(best(request.query, **scope)), None
             documents = self.retriever.retrieve(
                 request.query, top_k=1, min_relevance=0.0, **scope
             )
-        except Exception:  # noqa: BLE001 - a broken index must not stop routing
-            return None
-        return documents[0].score if documents else 0.0
+        except Exception as exc:  # noqa: BLE001 - a broken index must not stop routing
+            # Routing goes on, but the failure is logged and reported, never treated as
+            # "nothing relevant" (see ComplexityEstimate.retrieval_error).
+            logger.error("Knowledge-base probe failed: %s: %s", type(exc).__name__, exc)
+            return None, f"{type(exc).__name__}: {exc}"[:300]
+        return (documents[0].score if documents else 0.0), None
 
     def _needs_retrieval(
         self,

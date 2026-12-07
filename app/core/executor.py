@@ -36,6 +36,7 @@ fit, the call is not made and the node fails with ``error_kind="budget"``.
 
 from __future__ import annotations
 
+import logging
 import math
 import re
 from dataclasses import dataclass
@@ -66,6 +67,8 @@ from app.models.schemas import (
     TokenUsage,
 )
 from app.utils.helpers import Timer, estimate_tokens
+
+logger = logging.getLogger(__name__)
 
 # --------------------------------------------------------------------------- #
 # Prompts
@@ -502,6 +505,9 @@ class GraphExecutor:
                     **request.retrieval_scope(),
                 )
             except Exception as exc:  # noqa: BLE001 - keep going without context
+                # The answer goes on without documents, but the failure is logged and kept
+                # on the node (FAILED), and grounding reports it as a retrieval failure.
+                logger.error("Retrieval failed: %s: %s", type(exc).__name__, exc)
                 error = f"Retrieval failed: {exc}"[:300]
         # Belt and braces: nothing below the minimum reaches a prompt.
         documents = [document for document in documents if document.score >= minimum]

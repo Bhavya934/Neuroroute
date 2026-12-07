@@ -302,6 +302,9 @@ class ComplexityEstimate(NeuroRouteModel):
     document_dependent: bool = False
     #: Why retrieval is used or skipped, in words.
     retrieval_reason: str = ""
+    #: Set when the knowledge base could not be searched because of an error (not an empty
+    #: result): the probe failed, so the answer must not be presented as "nothing relevant".
+    retrieval_error: Optional[str] = None
     needs_tools: bool = False
     needs_verification: bool = False
     recommended_tier: ModelTier
@@ -627,6 +630,11 @@ class FeedbackEvidence(NeuroRouteModel):
     avg_reliability: Optional[float] = Field(default=None, ge=0, le=1)
     verified_total: int = Field(default=0, ge=0)
     verified_correct: int = Field(default=0, ge=0)
+    #: First attempts accepted without a retry (heuristic), over the
+    #: observations that record it. ``None`` = not recorded.
+    first_accept_rate: Optional[float] = Field(default=None, ge=0, le=1)
+    #: Observations left out because a failing model forced their starting model.
+    forced_excluded: int = Field(default=0, ge=0)
     note: str = ""
 
 

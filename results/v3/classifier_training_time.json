@@ -1,0 +1,82 @@
+{
+ "what": "Risk classifier (logistic regression over sentence embeddings, app/core/risk.py) trained on its 219 labelled examples (99 high-risk, 120 not). No LLM is trained or fine-tuned.",
+ "method": "results/v3/measure_risk_training.py: embeddings computed fresh (on-disk cache bypassed), 1 cold + 5 warm passes over all 219 texts; the fit (_fit_logistic, 500 gradient-descent steps) timed 20 times; time.perf_counter wall clock; CPU only.",
+ "session_1": {
+  "examples": 219,
+  "high_risk": 99,
+  "not_high_risk": 120,
+  "embedding_dim": 384,
+  "embedding_model": "all-MiniLM-L6-v2 (ONNX, chromadb ONNXMiniLM_L6_V2), CPU",
+  "embedding_first_call_s_incl_model_load": 14.246,
+  "embedding_constructor_s": 0.0655,
+  "embedding_warm_s": {
+   "median": 13.602,
+   "min": 13.334,
+   "max": 13.959,
+   "runs": 5
+  },
+  "fit_s": {
+   "median": 0.0429,
+   "min": 0.0381,
+   "max": 0.1246,
+   "runs": 20
+  },
+  "fit_method": "batch gradient descent, 500 steps, learning rate 5.0, L2 1.0 (app/core/risk.py _fit_logistic)",
+  "training_set_accuracy_sanity": 0.982,
+  "hardware": {
+   "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+   "logical_cpus": 20,
+   "ram_gib": 23.7,
+   "os": "Windows-10-10.0.26300-SP0"
+  },
+  "software": {
+   "python": "3.10.11",
+   "numpy": "2.2.6",
+   "onnxruntime": "1.23.2"
+  },
+  "timer": "time.perf_counter, wall clock, single process, machine otherwise idle"
+ },
+ "session_2": {
+  "examples": 219,
+  "high_risk": 99,
+  "not_high_risk": 120,
+  "embedding_dim": 384,
+  "embedding_model": "all-MiniLM-L6-v2 (ONNX, chromadb ONNXMiniLM_L6_V2), CPU",
+  "embedding_first_call_s_incl_model_load": 13.15,
+  "embedding_constructor_s": 0.0801,
+  "embedding_warm_s": {
+   "median": 12.189,
+   "min": 12.104,
+   "max": 12.479,
+   "runs": 5
+  },
+  "fit_s": {
+   "median": 0.0443,
+   "min": 0.0335,
+   "max": 0.1117,
+   "runs": 20
+  },
+  "fit_method": "batch gradient descent, 500 steps, learning rate 5.0, L2 1.0 (app/core/risk.py _fit_logistic)",
+  "training_set_accuracy_sanity": 0.982,
+  "hardware": {
+   "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+   "logical_cpus": 20,
+   "ram_gib": 23.7,
+   "os": "Windows-10-10.0.26300-SP0"
+  },
+  "software": {
+   "python": "3.10.11",
+   "numpy": "2.2.6",
+   "onnxruntime": "1.23.2"
+  },
+  "timer": "time.perf_counter, wall clock, single process; other light work (a file-writing agent) may have been running"
+ },
+ "app_startup_train_with_cached_embeddings_s": {
+  "median": 0.042,
+  "min": 0.038,
+  "max": 0.05,
+  "runs": 10,
+  "note": "RiskDetector._train as the app runs it: example embeddings read from the .npy cache next to the vector store, then the fit."
+ },
+ "caveat": "Session 1 ran while test loops were running in the background; session 2 with lighter background work. Both are on a laptop CPU, not a benchmark machine."
+}

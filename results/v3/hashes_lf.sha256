@@ -1,0 +1,29 @@
+# SHA-256 of the files as Git stores them (LF line endings), for checking on Linux/macOS or any LF checkout.
+# The other manifests (day1_manifest.sha256, pre_run_fingerprints.txt) and the protected V2 hashes were taken from
+# this Windows working tree, where core.autocrlf=true gives CRLF line endings. Content is identical: stripping CR
+# from each working file gives exactly these hashes (checked 2026-12-07). Nothing was re-written.
+# The harness fingerprint hashes raw bytes, so on an LF checkout --plan reports harness_source = the benchmark_v3.py line below.
+9bc81cdda8ff00955b39689a95cf45d2899f90fc514363ae7825fc1db0c6c1f4 *results/v3/runs.jsonl
+81bbe6873c6884bc716ab94fd1f075d93fb17252f1f18d94ab68893fa65ae659 *results/v3/runs_day1.jsonl
+f3ab313ce7ca4b3ce4c34f155ffaad6d07455957e506a0f9dd0d642c4c520b22 *results/v3/canaries.jsonl
+585ddf5222f8abc91929d56996f56a448cc8abfd9d743e4ddfd73ec6b224ccdf *results/v3/canaries_day1.jsonl
+d6c0c8941101840c0fb9350b288f1d6cb24a9e703aa5fbf1cb5f6c728ea7eee9 *results/v3/summary_day1.json
+96592b0e8fcf99a727a4b57f3dd91ecb9b5fb2db821198e70743143011fb50b6 *results/v3/summary_day2.json
+c8c0cee9e9a9f89937ebe44a6f9ec097ad33ec756da3ace03838e540a4c60a1a *results/v3/summary_consolidated.json
+dd9de2118ba6a299ab4819707541e60e2d59b3af5c2ec91c864421e93031f271 *results/v3/acceptance_day1.json
+fd629ce238ad41c44a15376f8e3212f544db8e6f951ce082e447cc35ceb49ee4 *results/v3/acceptance_consolidated.json
+b510a17f0536e37d4a26afae3d8217169afa13fd316af30379ac31c7c43c3de7 *results/v3/live_day1_console.txt
+4e5069721f43886327f44d1246b998303b312c36f4f20e742060f8125a8e4bff *results/v3/live_day2_console.txt
+aa12a60ba88c2ca03bd536bac659f5964054633cef45613dd4da1259b9b27c0b *results/v3/PROTOCOL.md
+ab785731b165e3048aa46b2aef3354e14f986eb965a6a3b62ee4b7e72a3c7993 *results/v3/pre_run_fingerprints.txt
+d53752cb61a2e2500fa84d6f21bdc76c85e75c651623dfb4aa06b31ad948e51d *results/v3/V3_REPORT.md
+cbc4f517ee057403e5029edb939e5fdb01ce8170afab1b2877bdbaf700addf8a *app/tracking/benchmark_v3.py
+9bf49adc2a5d60b362894caa5430677f4fef560fbc55e56db8d5fa8a32343758 *app/tracking/rubrics.py
+ac77e6c25b923301ceda3b0c39824ae5675571cfeff0924810b20be2861b1c39 *app/tracking/rubrics_fresh.py
+b2a8d2320c5218cbef062bb65fe5e55dea331fbb3814eb0d6f5b2f77b8cced66 *app/tracking/rubrics_v3.py
+2cfd18b206af1e69d594c6c3d41ec0fc9b8a2a5447bbd2e8b2d1918b99e22cc1 *app/tracking/rubrics_v3_pref.py
+bd4a9f4b8417e67f22a833f4a096109441c3b3a6524f7c2f8713a22e82733ff5 *results/v2/raw_runs.jsonl
+7d5700e2a60eac2985c6f50ae84bbd9ff448851bef7512f81100f9cf081ffaef *results/v2/summary.json
+046bdf2d39208bf6e2516a011f74ee275ff597b56859ae3c9b9082d1094f8840 *results/v2/benchmark_v2.json
+d6b7eaa64bca8b361a2546a261fdbcdd88f0f62d4858cfbd33b1bb8e5074d013 *results/feedback_sim/report.md
+23237dfc946c49ba478dbcd28483a7a57e21284022cf29cc1900c189c0238dc1 *results/feedback_sim/simulation.json

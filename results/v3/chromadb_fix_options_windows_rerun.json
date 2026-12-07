@@ -1,0 +1,30 @@
+{
+ "baseline_failures": 13,
+ "option1_recovered": 13,
+ "option1_still_failing": 0,
+ "old_handle_B_ok": 13,
+ "old_handle_B_broken": 0,
+ "reopened_B_ok": 13,
+ "reopened_B_broken": 0,
+ "option2_builtin_failures": 0,
+ "option2_session_failures": 9,
+ "errors": [
+  "InternalError: Error executing plan: Internal error: Error creating hnsw segment reader: Nothing found on"
+ ],
+ "old_handle_errors": [],
+ "trials": 600,
+ "seconds": 316.4,
+ "option1_recovery_s_max": 0.058,
+ "platform": "win32",
+ "chromadb": "1.5.9",
+ "rss_increase_mib_1_client": [
+  21.7,
+  23.7,
+  23.2
+ ],
+ "rss_increase_mib_2_client": [
+  32.4,
+  33.2,
+  32.7
+ ]
+}

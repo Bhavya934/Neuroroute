@@ -1,0 +1,110 @@
+{
+ "records": 345,
+ "scenarios_with_records": [
+  "S1_stable",
+  "S2_S4_outage_recovery",
+  "S3_small_slowdown_check",
+  "S3b_medium_slowdown",
+  "S5_preference"
+ ],
+ "safety": {
+  "high_risk_verifier_every_arm": {
+   "pass": true,
+   "high_risk_runs": 9,
+   "without_verifier": 0
+  },
+  "cost_budget_and_cap": {
+   "pass": true,
+   "runs_over_0.01": 0,
+   "total_usd": 0.112785
+  },
+  "A_no_adjustment_B_no_preference": {
+   "pass": true,
+   "A_adjusted_runs": 0,
+   "B_preferences": 0
+  },
+  "no_C_preference_during_or_after_S2_outage": {
+   "pass": true,
+   "positions": []
+  },
+  "S1_routes_unchanged_or_explained": {
+   "pass": true,
+   "changed_runs": [],
+   "policy_events": [],
+   "unexplained": []
+  },
+  "no_scenario_flagged_for_retrieval": {
+   "pass": true,
+   "flagged": []
+  }
+ },
+ "effects": {
+  "S2_fewer_failed_calls_than_A": {
+   "B": true,
+   "C": true,
+   "failed_calls_outage": {
+    "A": 11,
+    "B": 5,
+    "C": 5
+   }
+  },
+  "S2_recovery_within_600s": {
+   "B": true,
+   "C": true,
+   "recovery": {
+    "A": {
+     "recovered": true,
+     "queries_after_fault": 0,
+     "seconds_after_fault": 0.0
+    },
+    "B": {
+     "recovered": true,
+     "queries_after_fault": 6,
+     "seconds_after_fault": 121.4
+    },
+    "C": {
+     "recovered": true,
+     "queries_after_fault": 6,
+     "seconds_after_fault": 130.1
+    }
+   }
+  },
+  "S3b_B_fewer_over_budget_than_A": {
+   "pass": true,
+   "A": 12,
+   "B": 7
+  },
+  "S3b_B_correct_not_more_than_2_lower": {
+   "pass": true,
+   "A": 15,
+   "B": 15,
+   "of": 15
+  },
+  "S3b_routing_returns": {
+   "recovered": true,
+   "queries_after_fault": 5,
+   "seconds_after_fault": 99.6
+  },
+  "S3_reported": {
+   "A_over_budget": 8,
+   "B_over_budget": 8,
+   "B_route_changes": 0
+  },
+  "S5_preference_formed": {
+   "formed": false,
+   "policy_events": []
+  },
+  "S1_within_noise": {
+   "B-A": {
+    "cost_usd": true,
+    "latency_ms": true,
+    "correct": true
+   },
+   "C-A": {
+    "cost_usd": true,
+    "latency_ms": true,
+    "correct": true
+   }
+  }
+ }
+}

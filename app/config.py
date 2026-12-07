@@ -459,9 +459,10 @@ class FeedbackSettings(BaseModel):
     max_age_s: float = Field(default=1800.0, gt=0)
 
     # --- Choosing the starting model ---
-    #: A weaker starting model needs at least this acceptance rate. The
-    #: conservative end of the estimate is used, so a few lucky answers are
-    #: not enough.
+    #: A weaker starting model needs at least this acceptance rate on its
+    #: *first attempts* (an answer accepted only after an escalation came from
+    #: a stronger model). The conservative end of the estimate is used, so a
+    #: few lucky answers are not enough.
     min_accept_rate: float = Field(default=0.7, ge=0, le=1)
     #: Start one model higher when at least this share of recent first
     #: attempts was escalated (conservative end of the estimate; with the
@@ -486,6 +487,12 @@ class FeedbackSettings(BaseModel):
     #: retired. Leaving the rule-based route takes ``min_samples``
     #: observations; returning to it takes only this many.
     recheck_min_samples: int = Field(default=3, ge=1)
+    #: Only the most recent re-checks are used to judge a running preference
+    #: (never fewer than ``recheck_min_samples``). Re-checks made while the
+    #: condition that created the preference still held would otherwise keep
+    #: it alive long after the rule-based model recovered. With 4, one
+    #: dissenting re-check does not end a preference; two recent ones can.
+    recheck_window: int = Field(default=4, ge=1)
     #: Opt-in exploration: every n-th low-risk query of a kind tries the next
     #: cheaper model once the rule-based one has a good record. 0 = never,
     #: which keeps the rule-based route whenever evidence is missing.
@@ -521,6 +528,8 @@ class FeedbackSettings(BaseModel):
     # --- Housekeeping ---
     #: Sessions whose own history is kept (oldest dropped first).
     max_sessions: int = Field(default=200, ge=1)
+    #: Policy-change events kept for display (oldest dropped first).
+    event_log_size: int = Field(default=200, ge=1)
     #: Optional file the shared history is saved to. ``None`` = memory only.
     state_file: Optional[Path] = None
 

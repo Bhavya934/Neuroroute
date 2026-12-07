@@ -26,6 +26,13 @@ from app.models.schemas import (
     RiskLevel,
 )
 from app.tracking.feedback import (
+    EVENT_MODEL_RESTORED,
+    EVENT_MODEL_SET_ASIDE,
+    EVENT_PREFERENCE_ENDED,
+    EVENT_PREFERENCE_EXPIRED,
+    EVENT_PREFERENCE_RETIRED,
+    EVENT_PREFERENCE_STARTED,
+    EVENT_SAFETY_REJECTED,
     KIND_DEPRIORITIZED,
     KIND_EXPLORATION,
     KIND_LATENCY,
@@ -134,11 +141,20 @@ class World:
         escalated: int = 0,
         cost: float = 0.0004,
         latency: float = 900.0,
+        record_first: bool = True,
+        forced: bool = False,
     ) -> None:
-        """Put ``count`` observations of a starting model straight into the history."""
+        """Put ``count`` observations of a starting model straight into the history.
+
+        The first ``escalated`` observations were escalated, and the first
+        ``accepted`` ended accepted, so a first attempt was accepted when it
+        ended accepted without an escalation. ``record_first=False`` leaves the
+        first attempt unrecorded, as in history saved by an older version.
+        """
         accepted = count if accepted is None else accepted
         key = StrategyKey(category, complexity, risk, tier.value, f"seeded-{tier.value}")
         for index in range(count):
+            first_ok = index < accepted and index >= escalated
             self.optimizer._group(scope, key).append(
                 Observation(
                     at=self.clock(),
@@ -149,6 +165,9 @@ class World:
                     accepted=index < accepted,
                     answered=True,
                     escalations=1 if index < escalated else 0,
+                    first_accepted=first_ok if record_first else None,
+                    first_reliability=(0.9 if first_ok else 0.4) if record_first else None,
+                    forced=forced,
                 )
             )
 
@@ -318,7 +337,7 @@ def test_a_cheaper_model_is_preferred_only_with_a_reliable_record() -> None:
     shaky.seed(SMALL, 8, accepted=6, cost=0.0001, latency=300)
     *_, advice = shaky.advice_for(MODERATE_Q)
     assert advice.hints.start_tier is None
-    assert "too few of its answers were accepted" in advice.kept_reason
+    assert "too few of its first attempts were accepted" in advice.kept_reason
 
 
 def test_a_small_advantage_is_not_enough_to_leave_the_rule_based_route() -> None:
@@ -792,7 +811,9 @@ def test_only_a_limited_number_of_sessions_is_remembered() -> None:
 def test_no_query_answer_or_document_text_is_stored(tmp_path: Path) -> None:
     state_file = tmp_path / "history.json"
     world = World(state_file=state_file)
-    secret_query = "How many requests per minute does the Pro plan allow for patient 4471 Jane Roe?"
+    # The identifier is non-numeric on purpose: a bare number can occur by chance inside a
+    # stored latency or cost value (e.g. 1.4471... ms) and fail the check below.
+    secret_query = "How many requests per minute does the Pro plan allow for patient AX-4471 Jane Roe?"
     responses = [
         world.ask(secret_query, session_id=SESSION_A),
         world.ask(secret_query, knowledge_base=KnowledgeBase.CUSTOM, session_id=SESSION_A),
@@ -812,7 +833,7 @@ def test_no_query_answer_or_document_text_is_stored(tmp_path: Path) -> None:
             repr(list(optimizer._recent.values())),
         ]
     )
-    for forbidden in ("Jane Roe", "4471", "patient", "600 requests", "250,000", "monolith", SESSION_A):
+    for forbidden in ("Jane Roe", "AX-4471", "patient", "600 requests", "250,000", "monolith", SESSION_A):
         assert forbidden not in kept
     # What is kept: labels and numbers.
     saved = json.loads(state_file.read_text(encoding="utf-8"))
@@ -936,3 +957,358 @@ def test_feedback_settings_are_validated() -> None:
         FeedbackSettings(min_samples=0)
     with pytest.raises(ValueError):
         FeedbackSettings(min_improvement=1.5)
+    with pytest.raises(ValueError):
+        FeedbackSettings(recheck_window=0)
+    with pytest.raises(ValueError):
+        FeedbackSettings(event_log_size=0)
+
+
+# --------------------------------------------------------------------------- #
+# Forced fallbacks never steer normal starting-model comparisons
+# --------------------------------------------------------------------------- #
+
+
+def test_forced_observations_are_kept_for_diagnostics_but_never_compared() -> None:
+    control = World()
+    control.seed(MEDIUM, 8, cost=0.0004, latency=900)
+    control.seed(SMALL, 8, cost=0.0001, latency=300)
+    *_, advice = control.advice_for(MODERATE_Q)
+    assert advice.hints.start_tier is SMALL  # the same numbers, freely chosen, would move the route
+
+    world = World()
+    world.seed(MEDIUM, 8, cost=0.0004, latency=900)
+    world.seed(SMALL, 8, cost=0.0001, latency=300, forced=True)  # recorded during an outage
+    *_, advice = world.advice_for(MODERATE_Q)
+
+    assert advice.hints.start_tier is None
+    small = next(item for item in advice.evidence if "small model" in item.subject)
+    assert small.samples == 0 and small.forced_excluded == 8
+    assert "forced by a failing model are left out" in small.note
+    row = next(row for row in world.optimizer.snapshot().strategies if row.tier is SMALL)
+    assert row.samples == 8 and row.forced_samples == 8  # still shown in the history
+
+
+def test_outage_fallbacks_do_not_steer_routes_after_the_model_recovers() -> None:
+    world = World()
+    for _ in range(8):
+        assert start_tier(world.ask(COMPLEX_Q)) is LARGE
+    world.failing = {LARGE: "rate_limit"}
+    during = [world.ask(COMPLEX_Q) for _ in range(12)]
+    assert sum(KIND_DEPRIORITIZED in response.feedback.kinds for response in during) >= 8
+    assert any(response.fallback_count > 0 for response in during)
+    assert EVENT_MODEL_SET_ASIDE in [event.kind for event in world.optimizer.snapshot().events]
+
+    world.failing = {}
+    world.clock.advance(700)  # past the longest pause; the outage records are still fresh
+    *_, advice = world.advice_for(COMPLEX_Q)
+    assert advice.hints.start_tier is None
+    medium = next(item for item in advice.evidence if "medium model" in item.subject)
+    assert medium.samples == 0 and medium.forced_excluded >= 8
+
+    recovered = world.ask(COMPLEX_Q)
+    assert start_tier(recovered) is LARGE and not recovered.feedback.influenced
+    assert EVENT_MODEL_RESTORED in [event.kind for event in world.optimizer.snapshot().events]
+
+    # The same records, had they been free choices, would have moved the route:
+    # this is the contamination the tag prevents.
+    for groups in world.optimizer._strategies.values():
+        for group in groups.values():
+            for observation in group:
+                observation.forced = False
+    *_, contaminated = world.advice_for(COMPLEX_Q)
+    assert contaminated.hints.start_tier is MEDIUM
+
+
+def test_a_request_whose_first_model_was_unavailable_is_recorded_as_forced() -> None:
+    world = World()
+    world.failing = {MEDIUM: "rate_limit"}
+    response = world.ask(MODERATE_Q)  # the medium model fails; another model answers
+
+    assert response.attempts[0].execution.node_results and response.answer
+    row = world.optimizer.snapshot().strategies[0]
+    assert row.tier is MEDIUM and row.samples == 1 and row.forced_samples == 1
+    # A failure about the request itself (not availability) is a normal record.
+    world.failing = {MEDIUM: "bad_request"}
+    world.ask(MODERATE_Q)
+    row = world.optimizer.snapshot().strategies[0]
+    assert row.samples == 2 and row.forced_samples == 1
+
+
+def test_an_outage_escalation_does_not_trigger_starting_higher() -> None:
+    world = World()
+    world.failing = {SMALL: "timeout"}
+    for _ in range(10):
+        world.ask(LOOKUP_Q, gap_s=200)  # spaced out: the small model is never set aside
+    *_, advice = world.advice_for(LOOKUP_Q)
+    assert advice.hints.start_tier is None  # its failures were the provider's, not its answers
+
+    for groups in world.optimizer._strategies.values():  # untagged, they would have moved it
+        for group in groups.values():
+            for observation in group:
+                observation.forced = False
+    *_, contaminated = world.advice_for(LOOKUP_Q)
+    assert contaminated.hints.start_tier is MEDIUM
+
+
+# --------------------------------------------------------------------------- #
+# First-attempt acceptance, apart from final acceptance
+# --------------------------------------------------------------------------- #
+
+
+def test_first_attempt_and_final_acceptance_are_recorded_apart() -> None:
+    world = World()
+    world.weak = {SMALL}
+    response = world.ask(LOOKUP_Q)
+
+    assert start_tier(response) is SMALL and response.escalation_count >= 1
+    metrics = RequestMetrics.from_response(response)
+    assert metrics.accepted is True and metrics.answered is True  # final: a stronger model
+    assert metrics.first_attempt_accepted is False and metrics.escalated is True
+    assert metrics.first_attempt_reliability is not None
+    assert metrics.first_attempt_reliability < metrics.confidence
+    row = world.optimizer.snapshot().strategies[0]
+    assert row.accept_rate == 1.0 and row.first_accept_rate == 0.0 and row.first_accept_samples == 1
+
+
+def test_an_answer_accepted_on_the_first_attempt_counts_as_both() -> None:
+    metrics = RequestMetrics.from_response(World().ask(LOOKUP_Q))
+    assert metrics.accepted and metrics.first_attempt_accepted and not metrics.escalated
+    assert metrics.first_attempt_reliability == metrics.confidence
+
+
+def test_a_cheaper_model_rescued_by_escalation_is_not_preferred() -> None:
+    world = World()
+    world.seed(MEDIUM, 8, cost=0.0004, latency=900)
+    # Every answer ended accepted, but half of them only after a stronger model took over.
+    # Judged on final acceptance (the old rule) the small model would have been preferred.
+    world.seed(SMALL, 8, escalated=4, cost=0.0002, latency=500)
+
+    *_, advice = world.advice_for(MODERATE_Q)
+
+    assert advice.hints.start_tier is None
+    assert "too few of its first attempts were accepted to rely on it (50% of 8" in advice.kept_reason
+    small = next(item for item in advice.evidence if "small model" in item.subject)
+    assert small.accept_rate == 1.0 and small.first_accept_rate == 0.5
+
+
+def test_history_without_first_attempt_records_is_not_guessed(tmp_path: Path) -> None:
+    def saved(tier: str) -> dict:
+        # The format saved before first attempts were recorded.
+        record = {
+            "at": 1_000.0,
+            "cost_usd": 0.0001 if tier == "small" else 0.0004,
+            "latency_ms": 300.0 if tier == "small" else 900.0,
+            "tokens": 500,
+            "reliability": 0.9,
+            "accepted": True,
+            "answered": True,
+            "escalations": 0,
+            "fallbacks": 0,
+            "failed_calls": 0,
+            "verified": None,
+        }
+        return {
+            "category": "documents",
+            "complexity": "moderate",
+            "risk": "low",
+            "tier": tier,
+            "strategy": f"saved-{tier}",
+            "observations": [dict(record) for _ in range(8)],
+        }
+
+    path = tmp_path / "history.json"
+    path.write_text(
+        json.dumps({"version": 1, "strategies": [saved("medium"), saved("small")]}), encoding="utf-8"
+    )
+    world = World(state_file=path)
+
+    rows = {row.tier: row for row in world.optimizer.snapshot().strategies}
+    assert rows[SMALL].samples == 8 and rows[SMALL].first_accept_rate is None
+    assert rows[SMALL].first_accept_samples == 0 and rows[SMALL].forced_samples == 0
+    *_, advice = world.advice_for(MODERATE_Q)
+    assert advice.hints.start_tier is None
+    assert "recorded for only 0 of the 8 observations needed" in advice.kept_reason
+
+
+def test_metrics_saved_before_the_first_attempt_fields_still_load() -> None:
+    data = RequestMetrics.from_response(World().ask(LOOKUP_Q)).model_dump()
+    for key in ("first_attempt_accepted", "first_attempt_reliability", "escalated"):
+        data.pop(key)
+    old = RequestMetrics.model_validate(data)
+    assert old.first_attempt_accepted is None and old.first_attempt_reliability is None
+    assert old.escalated is False
+
+
+# --------------------------------------------------------------------------- #
+# Recovery: only recent re-checks judge a running preference
+# --------------------------------------------------------------------------- #
+
+
+def _queries_to_recover(recheck_window: int) -> int:
+    """A long drift (the small model fails), then recovery: queries until the preference ends."""
+    world = World(recheck_window=recheck_window)
+    world.timed = True
+    world.weak = {SMALL}
+    for _ in range(40):
+        world.ask(LOOKUP_Q)
+    assert world.optimizer.snapshot().preferences, "a preference should be in force"
+    world.weak = set()
+    for count in range(1, 101):
+        world.ask(LOOKUP_Q)
+        if not world.optimizer.snapshot().preferences:
+            return count
+    return 101
+
+
+def test_stale_rechecks_no_longer_delay_recovery() -> None:
+    recent = _queries_to_recover(recheck_window=4)  # the default
+    # A window of 12 reproduces the earlier behaviour: every re-check since the
+    # preference began, up to the observation window.
+    all_since_start = _queries_to_recover(recheck_window=12)
+    assert recent <= 15
+    assert recent < all_since_start
+
+
+def test_one_dissenting_recheck_does_not_end_a_preference() -> None:
+    world = World()
+    context = (SHARED_SCOPE, "documents", "simple", "low")
+    world.seed(SMALL, 8, complexity="simple", escalated=8)
+    *_, advice = world.advice_for(LOOKUP_Q)
+    assert advice.hints.start_tier is MEDIUM
+    world.clock.advance(1)
+    world.seed(SMALL, 3, complexity="simple", escalated=3)  # three failed re-checks...
+    world.clock.advance(1)
+    world.seed(SMALL, 1, complexity="simple", escalated=0)  # ...and one good one
+
+    *_, advice = world.advice_for(LOOKUP_Q)
+    assert world.optimizer._preferences[context].active is MEDIUM  # 3 of the last 4 escalated
+
+    world.clock.advance(1)
+    world.seed(SMALL, 1, complexity="simple", escalated=0)  # a second good one
+    *_, advice = world.advice_for(LOOKUP_Q)
+    assert advice.hints.start_tier is None
+    assert "the earlier preference has ended" in advice.kept_reason
+
+
+def test_a_stable_world_starts_no_preference() -> None:
+    world = World()
+    for _ in range(60):
+        response = world.ask(LOOKUP_Q)
+        assert not response.feedback.influenced
+    state = world.optimizer.snapshot()
+    assert state.preferences == [] and state.events == []
+
+
+def test_a_persistent_drift_does_not_make_the_route_flap() -> None:
+    world = World()
+    world.timed = True
+    world.weak = {SMALL}
+    for _ in range(80):
+        world.ask(LOOKUP_Q)
+    kinds = [event.kind for event in world.optimizer.snapshot().events]
+    assert kinds.count(EVENT_PREFERENCE_STARTED) == 1
+    assert not {EVENT_PREFERENCE_RETIRED, EVENT_PREFERENCE_ENDED, EVENT_PREFERENCE_EXPIRED} & set(kinds)
+
+
+# --------------------------------------------------------------------------- #
+# Observability: active preferences and the policy-change log
+# --------------------------------------------------------------------------- #
+
+
+def test_the_snapshot_shows_active_preferences_and_their_lifecycle() -> None:
+    world = World()
+    world.timed = True
+    world.weak = {SMALL}
+    for _ in range(10):
+        world.ask(LOOKUP_Q)
+
+    state = world.optimizer.snapshot()
+    assert len(state.preferences) == 1
+    preference = state.preferences[0]
+    assert (preference.rule_tier, preference.preferred_tier) == (SMALL, MEDIUM)
+    assert (preference.category, preference.complexity, preference.risk) == ("documents", "simple", "low")
+    assert "were escalated after starting with the small model" in preference.reason
+    assert preference.rule_observations >= 8 and preference.stale is False
+    started = [event for event in state.events if event.kind == EVENT_PREFERENCE_STARTED]
+    assert len(started) == 1
+    assert (started[0].from_tier, started[0].to_tier) == (SMALL, MEDIUM) and started[0].samples >= 8
+
+    world.weak = set()
+    for _ in range(20):
+        world.ask(LOOKUP_Q)
+    state = world.optimizer.snapshot()
+    assert state.preferences == []
+    assert state.events[0].kind == EVENT_PREFERENCE_RETIRED  # newest first
+    assert (state.events[0].from_tier, state.events[0].to_tier) == (MEDIUM, SMALL)
+
+
+def test_an_idle_preference_is_shown_as_stale_and_then_expires() -> None:
+    world = World()
+    world.seed(SMALL, 8, complexity="simple", escalated=8)
+    world.advice_for(LOOKUP_Q)
+    assert world.optimizer.snapshot().preferences[0].stale is False
+
+    world.clock.advance(world.settings.feedback.max_age_s + 1)
+    assert world.optimizer.snapshot().preferences[0].stale is True
+    *_, advice = world.advice_for(LOOKUP_Q)
+    assert advice.hints.start_tier is None
+    state = world.optimizer.snapshot()
+    assert state.preferences == [] and state.events[0].kind == EVENT_PREFERENCE_EXPIRED
+
+
+def test_a_safety_rejection_is_logged() -> None:
+    world = World()
+    request = QueryRequest(query=HIGH_RISK_Q)
+    estimate = world.router.estimator.estimate(request)
+    original = world.router.generator.generate(request, estimate)
+    advice = world.optimizer.advise(request, estimate, original)
+    advice.hints.start_tier = SMALL  # something the optimizer itself would never suggest
+    world.optimizer.decide(advice, original, world.router.generator.fixed_route(request, SMALL))
+
+    event = world.optimizer.snapshot().events[0]
+    assert event.kind == EVENT_SAFETY_REJECTED and event.to_tier is SMALL
+    assert "a high-risk query would get a weaker model" in event.reason
+
+
+def test_preferences_and_events_stay_inside_their_session() -> None:
+    world = World()
+    own_a = QueryRequest(query=LOOKUP_Q, knowledge_base=KnowledgeBase.CUSTOM, session_id=SESSION_A)
+    world.seed(SMALL, 8, complexity="simple", escalated=8, scope=world.optimizer.scope_of(own_a))
+    estimate = world.router.estimator.estimate(QueryRequest(query=LOOKUP_Q))
+    world.optimizer.advise(own_a, estimate, world.router.generator.generate(own_a, estimate))
+
+    mine = world.optimizer.snapshot(SESSION_A)
+    assert [item.scope for item in mine.preferences] == ["session"]
+    assert [item.scope for item in mine.events] == ["session"]
+    for other in (world.optimizer.snapshot(SESSION_B), world.optimizer.snapshot()):
+        assert other.preferences == [] and other.events == []
+
+    world.optimizer.reset_session(SESSION_A)
+    assert world.optimizer.snapshot(SESSION_A).events == []
+
+
+def test_the_log_holds_no_text_and_is_bounded() -> None:
+    world = World(event_log_size=3)
+    world.timed = True
+    for weak in ({SMALL}, set(), {SMALL}, set()):
+        world.weak = weak
+        for _ in range(20):
+            world.ask(LOOKUP_Q)
+    state = world.optimizer.snapshot()
+    assert 0 < len(state.events) <= 3
+    dumped = state.model_dump_json()
+    assert LOOKUP_Q not in dumped and "Pro plan" not in dumped
+    world.optimizer.reset()
+    assert world.optimizer.snapshot().events == []
+
+
+def test_the_api_shows_preferences_and_events(client: TestClient) -> None:
+    state = client.get("/feedback").json()
+    assert state["preferences"] == [] and state["events"] == []
+    for _ in range(3):
+        client.post("/route", json={"query": LOOKUP_Q, "feedback_optimization": True})
+    state = client.get("/feedback").json()
+    # Existing fields are unchanged; the new ones sit alongside them.
+    assert {"enabled_by_default", "observations", "decisions", "adjustments", "strategies", "tiers"} <= set(state)
+    assert state["preferences"] == []  # the scripted models are good: nothing to prefer
+    assert {"first_accept_rate", "forced_samples"} <= set(state["strategies"][0])

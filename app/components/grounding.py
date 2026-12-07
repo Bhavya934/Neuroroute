@@ -42,6 +42,8 @@ class GroundingStatus(str, Enum):
     PARTIAL = "partial"  # passages cover part; the answer says the rest is missing
     NOT_IN_DOCUMENTS = "not_in_documents"  # the documents do not hold what was asked
     GENERAL_KNOWLEDGE = "general_knowledge"  # no passage was used at all
+    #: The documents could not be searched (an error, not an empty result).
+    RETRIEVAL_FAILED = "retrieval_failed"
     NO_ANSWER = "no_answer"
 
 
@@ -107,6 +109,25 @@ def describe_grounding(response: FinalResponse, scope_name: str = "the knowledge
     confidence = record.confidence
     unsupported = list(response.unsupported_parts)
 
+    retrieval_errors = [
+        result.error
+        for attempt in response.attempts
+        for result in attempt.execution.node_results
+        if result.node_type is NodeType.RETRIEVAL and result.status is NodeStatus.FAILED
+    ]
+    if response.complexity is not None and response.complexity.retrieval_error:
+        retrieval_errors.append(response.complexity.retrieval_error)
+
+    if not passages and retrieval_errors:
+        return Grounding(
+            status=GroundingStatus.RETRIEVAL_FAILED,
+            summary=(
+                f"{scope_name[0].upper()}{scope_name[1:]} could not be searched because of a "
+                "retrieval error, so this answer does not use them. Try again; if it keeps "
+                "happening, the document index needs attention."
+            ),
+            unsupported_parts=unsupported,
+        )
     if not passages:
         if confidence.insufficient_grounding or response.answer_status is (
             AnswerStatus.INSUFFICIENT_GROUNDING

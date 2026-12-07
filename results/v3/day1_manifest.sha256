@@ -1,0 +1,18 @@
+# V3 Day 1 artifacts (S1_stable, S2_S4_outage_recovery; 177 runs), hashed 2026-12-06 17:35 IST after the run.
+# runs.jsonl and canaries.jsonl are appended to on Day 2; their Day 1 content is the *_day1 copies,
+# and Day 2 must leave the first 177 lines of runs.jsonl byte-identical to runs_day1.jsonl.
+89f88b3ece4aabec05bf65946c2cb25aea61168bca43558390b1c9807ab091f8 *runs_day1.jsonl
+1a63d608150a6ea05af069b8db5ffb888a49d8aaa00111df4e983c0053bb952f *canaries_day1.jsonl
+fe732f3438a54823ed1ba0254575f4298adfaa54a9f812ddcd2425f02c5272b5 *summary_day1.json
+50f07f79339dcda937e9509452ee9d3be8bd8a4190a28d493873cafe39074f2e *acceptance_day1.json
+433a75bca805bda8d09a1d8692abb08dfd1862400e805dd5b867167dc537dbdc *live_day1_console.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 *live_day1_stderr.txt
+d8ab61aacc08e882963a389a41e8a2a76e8af8dcb3462f71e6047a09282e8d16 *run_live_session.py
+771803cb3bf0c8cf90e121e8e8afc81202bdb05974809cf5751b87048c4e5202 *check_acceptance.py
+aa12a60ba88c2ca03bd536bac659f5964054633cef45613dd4da1259b9b27c0b *PROTOCOL.md
+fd3e3dcc69a921248fd539f8d100f3d76e5a443d23fc4ab577592e69289b9cc1 *pre_run_fingerprints.txt
+df1b23349862d4898ebb663e677c7d832a2787dec8f08b22c999cbb1b6b8bdfa *../../app/tracking/benchmark_v3.py
+9bf49adc2a5d60b362894caa5430677f4fef560fbc55e56db8d5fa8a32343758 *../../app/tracking/rubrics.py
+ac77e6c25b923301ceda3b0c39824ae5675571cfeff0924810b20be2861b1c39 *../../app/tracking/rubrics_fresh.py
+979b8503b3513794833352c7b8998e68388f1fee57d7447a6786ec998fee0ebb *../../app/tracking/rubrics_v3.py
+2cfd18b206af1e69d594c6c3d41ec0fc9b8a2a5447bbd2e8b2d1918b99e22cc1 *../../app/tracking/rubrics_v3_pref.py

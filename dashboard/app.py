@@ -1037,8 +1037,10 @@ def render_feedback(response: FinalResponse) -> None:
                     "What was observed": item.subject,
                     "Observations": item.samples,
                     "Accepted (heuristic)": fmt_rate(item.accept_rate),
+                    "First attempt accepted (heuristic)": fmt_rate(item.first_accept_rate),
                     "Escalated": fmt_rate(item.escalation_rate),
                     "No answer": fmt_rate(item.failure_rate),
+                    "Forced by a failing model (left out)": item.forced_excluded,
                     "Average cost": fmt_cost(item.avg_cost_usd) if item.avg_cost_usd is not None else "–",
                     "Average latency": (
                         fmt_latency(item.avg_latency_ms) if item.avg_latency_ms is not None else "–"
@@ -1080,13 +1082,41 @@ def render_feedback(response: FinalResponse) -> None:
 
 
 
-def render_history() -> None:
-    """What the feedback layer has recorded so far, for this session and shared."""
+def fmt_ago(seconds: float) -> str:
+    if seconds < 60:
+        return f"{seconds:.0f} s ago"
+    if seconds < 3600:
+        return f"{seconds / 60:.0f} min ago"
+    return f"{seconds / 3600:.1f} h ago"
+
+
+#: Plain names for the kinds of policy-change event.
+_EVENT_NAMES = {
+    "preference_started": "Preference started",
+    "preference_retired": "Preference retired (recovery)",
+    "preference_ended": "Preference ended",
+    "preference_expired": "Preference expired (old evidence)",
+    "model_set_aside": "Model set aside",
+    "model_restored": "Model restored",
+    "safety_rejected": "Rejected by the safety gate",
+}
+
+
+def render_history(enabled_here: bool = True) -> None:
+    """What the feedback layer has recorded so far, for this session and shared.
+
+    Everything shown comes from the optimizer's runtime state (``snapshot``).
+    """
     state = get_router().feedback.snapshot(get_session_id())
+    st.caption(
+        f"Learning from past queries: **{'on' if enabled_here else 'off'}** for this session · "
+        f"server default: **{'on' if state.enabled_by_default else 'off'}**."
+    )
     tiles(
         [
             ("Observations", str(state.observations), "queries recorded (numbers only)"),
             ("Routes changed", str(state.adjustments), "by history so far"),
+            ("Active preferences", str(len(state.preferences)), "starting models history prefers"),
             (
                 "Models set aside",
                 str(sum(1 for tier in state.tiers if tier.deprioritized)),
@@ -1094,6 +1124,30 @@ def render_history() -> None:
             ),
         ]
     )
+    st.markdown("**Active routing preferences**")
+    if state.preferences:
+        st.dataframe(
+            [
+                {
+                    "Kind of query": f"{item.complexity} · {item.category} · {item.risk} risk",
+                    "Rule-based start": f"{item.rule_tier.value} model",
+                    "Preferred start": f"{item.preferred_tier.value} model",
+                    "History": item.scope,
+                    "Since": fmt_ago(item.active_for_s),
+                    "Observations (rule-based / preferred)": (
+                        f"{item.rule_observations} / {item.preferred_observations}"
+                    ),
+                    "Re-checks": item.rechecks,
+                    "Status": "evidence aged out; re-evaluated next time" if item.stale else "in force",
+                    "Reason": item.reason,
+                }
+                for item in state.preferences
+            ],
+            hide_index=True,
+            width="stretch",
+        )
+    else:
+        st.caption("None: every kind of query starts on the model the rules choose.")
     if state.strategies:
         st.dataframe(
             [
@@ -1103,6 +1157,8 @@ def render_history() -> None:
                     "History": row.scope,
                     "Observations": row.samples,
                     "Accepted (heuristic)": fmt_rate(row.accept_rate),
+                    "First attempt accepted (heuristic)": fmt_rate(row.first_accept_rate),
+                    "Forced by a failing model": row.forced_samples,
                     "Reliability score (heuristic)": f"{row.avg_reliability:.2f}",
                     "Verified correct": (
                         f"{row.verified_correct} of {row.verified_total}" if row.verified_total else "–"
@@ -1137,6 +1193,27 @@ def render_history() -> None:
         hide_index=True,
         width="stretch",
     )
+    st.markdown("**Policy changes** (newest first)")
+    if state.events:
+        st.dataframe(
+            [
+                {
+                    "When": fmt_ago(event.seconds_ago),
+                    "Change": _EVENT_NAMES.get(event.kind, event.kind),
+                    "About": event.subject,
+                    "From": f"{event.from_tier.value} model" if event.from_tier else "–",
+                    "To": f"{event.to_tier.value} model" if event.to_tier else "–",
+                    "Observations": event.samples or "–",
+                    "History": event.scope,
+                    "Reason": event.reason,
+                }
+                for event in state.events
+            ],
+            hide_index=True,
+            width="stretch",
+        )
+    else:
+        st.caption("No policy change yet.")
     st.caption(
         "Only numbers and labels are kept: no question, answer or document text. History "
         "of questions over your uploaded documents is kept for your session only."
@@ -2161,7 +2238,7 @@ def render_optimization_tab(enabled: bool) -> None:
         )
         st.markdown(f"**Reason.** {as_markdown(decision.reason)}")
     if enabled:
-        render_history()
+        render_history(enabled_here=enabled)
     st.caption(
         "Reliability scores and “accepted” rates are the router's own heuristic check. Only answers "
         "a person marked correct or wrong count as verified."

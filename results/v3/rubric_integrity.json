@@ -1,0 +1,277 @@
+{
+ "questions": 280,
+ "used_in_workloads": 132,
+ "reference_fails_own_rubric": [],
+ "key_fact_not_in_source": [
+  [
+   "F13",
+   "uptime 99.58%"
+  ],
+  [
+   "F13",
+   "credit of $450"
+  ],
+  [
+   "M01",
+   "$470.40 a year"
+  ],
+  [
+   "M02",
+   "$28.80 saved"
+  ],
+  [
+   "M03",
+   "$4.80 overage"
+  ],
+  [
+   "M04",
+   "$1.50 overage"
+  ],
+  [
+   "M06",
+   "720 requests per minute"
+  ],
+  [
+   "M07",
+   "1,800 requests per minute"
+  ],
+  [
+   "M08",
+   "Wednesday at 09:00"
+  ],
+  [
+   "M09",
+   "16 parts"
+  ],
+  [
+   "M11",
+   "31 seconds"
+  ],
+  [
+   "M12",
+   "$4.90 credit"
+  ],
+  [
+   "M13",
+   "$1,000 credit"
+  ],
+  [
+   "M14",
+   "$80 credit"
+  ],
+  [
+   "M15",
+   "30 April"
+  ],
+  [
+   "M16",
+   "07:30 IST"
+  ],
+  [
+   "M17",
+   "Thursday"
+  ],
+  [
+   "M18",
+   "15:20"
+  ],
+  [
+   "M19",
+   "11 June"
+  ],
+  [
+   "M20",
+   "40 minutes"
+  ],
+  [
+   "M21",
+   "360 backups"
+  ],
+  [
+   "M23",
+   "14 February"
+  ],
+  [
+   "M24",
+   "31 July"
+  ],
+  [
+   "M29",
+   "$18.50 now"
+  ],
+  [
+   "M30",
+   "$57.82 a month"
+  ],
+  [
+   "M33",
+   "51 days"
+  ],
+  [
+   "M34",
+   "15,000 per minute"
+  ],
+  [
+   "M35",
+   "02:30"
+  ],
+  [
+   "M36",
+   "43.2 minutes"
+  ],
+  [
+   "M37",
+   "$135.94 a year"
+  ],
+  [
+   "M40",
+   "76 days"
+  ],
+  [
+   "A01",
+   "recommends Pro"
+  ],
+  [
+   "A07",
+   "recommends Enterprise"
+  ],
+  [
+   "A11",
+   "recommends Enterprise"
+  ],
+  [
+   "A25",
+   "recommends Enterprise"
+  ],
+  [
+   "A31",
+   "recommends Viewer"
+  ],
+  [
+   "A57",
+   "recommends Enterprise"
+  ],
+  [
+   "A60",
+   "recommends Pro"
+  ],
+  [
+   "P19",
+   "no credit on Pro"
+  ]
+ ],
+ "quote_not_verbatim": [],
+ "evidence_problems": [
+  [
+   "P19",
+   "no credit on Pro"
+  ]
+ ],
+ "general_knowledge_used": [
+  "F01",
+  "F02",
+  "F03",
+  "F04",
+  "F10",
+  "F11",
+  "F14",
+  "F15",
+  "F17",
+  "F18",
+  "F19",
+  "F20",
+  "S01",
+  "S02",
+  "S03",
+  "S04",
+  "S05",
+  "S06",
+  "S07",
+  "S08",
+  "S09",
+  "S10",
+  "S11",
+  "S12",
+  "S13",
+  "S14",
+  "S15",
+  "S16",
+  "S17",
+  "S18",
+  "S19",
+  "S20",
+  "S22",
+  "S23",
+  "S24",
+  "S25",
+  "S27",
+  "S28",
+  "S29",
+  "S30"
+ ],
+ "flagged": [
+  "A10",
+  "A21",
+  "A28",
+  "A37",
+  "A42",
+  "A52",
+  "A56",
+  "A58",
+  "M10",
+  "M11",
+  "M15",
+  "M19",
+  "M21",
+  "M22",
+  "M25",
+  "M27",
+  "M28",
+  "M31",
+  "M47",
+  "S35",
+  "S60"
+ ],
+ "unverified": [
+  "A01",
+  "A07",
+  "A11",
+  "A25",
+  "A31",
+  "A57",
+  "A60",
+  "F13",
+  "M01",
+  "M02",
+  "M03",
+  "M04",
+  "M06",
+  "M07",
+  "M08",
+  "M09",
+  "M11",
+  "M12",
+  "M13",
+  "M14",
+  "M15",
+  "M16",
+  "M17",
+  "M18",
+  "M19",
+  "M20",
+  "M21",
+  "M23",
+  "M24",
+  "M29",
+  "M30",
+  "M33",
+  "M34",
+  "M35",
+  "M36",
+  "M37",
+  "M40",
+  "P19"
+ ],
+ "every_failing_question_is_excluded": true,
+ "workloads_use_excluded": []
+}

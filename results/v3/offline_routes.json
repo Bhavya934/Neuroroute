@@ -1,0 +1,1765 @@
+{
+ "rule": "Offline estimator + planner (rules and embeddings, LLM tie-break off, mocked model, no API call) over every question in the V3 bank. S3b workload = questions whose first route starts on the medium model at low or medium risk.",
+ "rows": [
+  {
+   "id": "F01",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "F02",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "F03",
+   "category": "calculation",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "tool_small"
+  },
+  {
+   "id": "F04",
+   "category": "calculation",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "tool_small"
+  },
+  {
+   "id": "F05",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "F06",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "F07",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "F08",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "low",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "F09",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "medium",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "F10",
+   "category": "general",
+   "complexity": "moderate",
+   "risk": "medium",
+   "start_tier": "medium",
+   "first_route": "direct_medium"
+  },
+  {
+   "id": "F11",
+   "category": "general",
+   "complexity": "complex",
+   "risk": "low",
+   "start_tier": "large",
+   "first_route": "large+verifier"
+  },
+  {
+   "id": "F12",
+   "category": "documents",
+   "complexity": "complex",
+   "risk": "low",
+   "start_tier": "large",
+   "first_route": "verified_large"
+  },
+  {
+   "id": "F13",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "medium",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "F14",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "low",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "F15",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "high",
+   "start_tier": "large",
+   "first_route": "large+verifier"
+  },
+  {
+   "id": "F16",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "F17",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "high",
+   "start_tier": "large",
+   "first_route": "large+verifier"
+  },
+  {
+   "id": "F18",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "F19",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "F20",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S01",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S02",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S03",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S04",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S05",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S06",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S07",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S08",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S09",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S10",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S11",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S12",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S13",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S14",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S15",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S16",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S17",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S18",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S19",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S20",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S21",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S22",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S23",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S24",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S25",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S26",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S27",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S28",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S29",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S30",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S31",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S32",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S33",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S34",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S35",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S36",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S37",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S38",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S39",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S40",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S41",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S42",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S43",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S44",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S45",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S46",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S47",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S48",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "S49",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S50",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S51",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S52",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S53",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "high",
+   "start_tier": "large",
+   "first_route": "verified_large"
+  },
+  {
+   "id": "S54",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S55",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S56",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S57",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S58",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S59",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "S60",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "high",
+   "start_tier": "large",
+   "first_route": "verified_large"
+  },
+  {
+   "id": "M01",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M02",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M03",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M04",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M05",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M06",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M07",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M08",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M09",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M10",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M11",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M12",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M13",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M14",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M15",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M16",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M17",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M18",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M19",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M20",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M21",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M22",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M23",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M24",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M25",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M26",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M27",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "high",
+   "start_tier": "large",
+   "first_route": "verified_large"
+  },
+  {
+   "id": "M28",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M29",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M30",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M31",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M32",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M33",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M34",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M35",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M36",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M37",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M38",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M39",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M40",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "M41",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M42",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M43",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M44",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M45",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M46",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M47",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M48",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M49",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M50",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M51",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M52",
+   "category": "calculation",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "tool_small"
+  },
+  {
+   "id": "M53",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M54",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M55",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M56",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M57",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M58",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M59",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M60",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M61",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M62",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M63",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M64",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M65",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M66",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M67",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M68",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M69",
+   "category": "calculation",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "tool_small"
+  },
+  {
+   "id": "M70",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M71",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M72",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M73",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M74",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M75",
+   "category": "calculation",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "tool_small"
+  },
+  {
+   "id": "M76",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M77",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M78",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M79",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "M80",
+   "category": "general",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "direct_small"
+  },
+  {
+   "id": "A01",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A02",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A03",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A04",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A05",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A06",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A07",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A08",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A09",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A10",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A11",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A12",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A13",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A14",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A15",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A16",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "low",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "A17",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A18",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "medium",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "A19",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "low",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "A20",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A21",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "low",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "A22",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A23",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A24",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A25",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A26",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A27",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A28",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A29",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A30",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A31",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A32",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A33",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A34",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A35",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A36",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A37",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A38",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A39",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A40",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A41",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A42",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A43",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A44",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A45",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "medium",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "A46",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A47",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A48",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A49",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "low",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "A50",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A51",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A52",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A53",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A54",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A55",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A56",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "medium",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "A57",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A58",
+   "category": "documents",
+   "complexity": "moderate",
+   "risk": "low",
+   "start_tier": "medium",
+   "first_route": "rag_medium"
+  },
+  {
+   "id": "A59",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "medium",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  },
+  {
+   "id": "A60",
+   "category": "documents",
+   "complexity": "simple",
+   "risk": "low",
+   "start_tier": "small",
+   "first_route": "rag_small"
+  }
+ ]
+}
