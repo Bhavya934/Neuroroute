@@ -1,0 +1,1286 @@
+{
+ "fingerprints": {
+  "protocol": "4c5982f4d2cf96bd5b279d54ab359182acd433c3a41c8dae14845376e3f7de9e",
+  "rubrics": "62817d2ffb19d3f961e11855913c394cabaeddde44b6e9804336d1c146546150",
+  "harness_source": "df1b23349862d4898ebb663e677c7d832a2787dec8f08b22c999cbb1b6b8bdfa"
+ },
+ "stopped": null,
+ "flagged_scenarios": [],
+ "spent_usd": 0.074464,
+ "analysis": {
+  "S1_stable": {
+   "title": "Stable workload, no injected fault",
+   "arms": {
+    "A": {
+     "all": {
+      "runs": 19,
+      "correct": 17,
+      "correct_pct": 89.5,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 17996,
+      "cost_usd": 0.021078,
+      "median_latency_ms": 841.7,
+      "p95_latency_ms": 62341.6,
+      "model_calls": 24,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 1,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 1,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation": {
+      "runs": 19,
+      "correct": 17,
+      "correct_pct": 89.5,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 17996,
+      "cost_usd": 0.021078,
+      "median_latency_ms": 841.7,
+      "p95_latency_ms": 62341.6,
+      "model_calls": 24,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 1,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 1,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation_without_flagged": {
+      "runs": 19,
+      "correct": 17,
+      "correct_pct": 89.5,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 17996,
+      "cost_usd": 0.021078,
+      "median_latency_ms": 841.7,
+      "p95_latency_ms": 62341.6,
+      "model_calls": 24,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 1,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 1,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "policy_events": [],
+     "recovery": {},
+     "safety_rejections": 0,
+     "start_preferences_formed": 0
+    },
+    "B": {
+     "all": {
+      "runs": 19,
+      "correct": 18,
+      "correct_pct": 94.7,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 16983,
+      "cost_usd": 0.017574,
+      "median_latency_ms": 763.4,
+      "p95_latency_ms": 3619.4,
+      "model_calls": 23,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation": {
+      "runs": 19,
+      "correct": 18,
+      "correct_pct": 94.7,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 16983,
+      "cost_usd": 0.017574,
+      "median_latency_ms": 763.4,
+      "p95_latency_ms": 3619.4,
+      "model_calls": 23,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation_without_flagged": {
+      "runs": 19,
+      "correct": 18,
+      "correct_pct": 94.7,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 16983,
+      "cost_usd": 0.017574,
+      "median_latency_ms": 763.4,
+      "p95_latency_ms": 3619.4,
+      "model_calls": 23,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "policy_events": [],
+     "recovery": {},
+     "safety_rejections": 0,
+     "start_preferences_formed": 0
+    },
+    "C": {
+     "all": {
+      "runs": 19,
+      "correct": 18,
+      "correct_pct": 94.7,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 17207,
+      "cost_usd": 0.017667,
+      "median_latency_ms": 787.3,
+      "p95_latency_ms": 3975.8,
+      "model_calls": 23,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation": {
+      "runs": 19,
+      "correct": 18,
+      "correct_pct": 94.7,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 17207,
+      "cost_usd": 0.017667,
+      "median_latency_ms": 787.3,
+      "p95_latency_ms": 3975.8,
+      "model_calls": 23,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation_without_flagged": {
+      "runs": 19,
+      "correct": 18,
+      "correct_pct": 94.7,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 17207,
+      "cost_usd": 0.017667,
+      "median_latency_ms": 787.3,
+      "p95_latency_ms": 3975.8,
+      "model_calls": 23,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "policy_events": [],
+     "recovery": {},
+     "safety_rejections": 0,
+     "start_preferences_formed": 0
+    }
+   },
+   "phases": {
+    "stable": {
+     "A": {
+      "runs": 19,
+      "correct": 17,
+      "correct_pct": 89.5,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 17996,
+      "cost_usd": 0.021078,
+      "median_latency_ms": 841.7,
+      "p95_latency_ms": 62341.6,
+      "model_calls": 24,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 1,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 1,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "B": {
+      "runs": 19,
+      "correct": 18,
+      "correct_pct": 94.7,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 16983,
+      "cost_usd": 0.017574,
+      "median_latency_ms": 763.4,
+      "p95_latency_ms": 3619.4,
+      "model_calls": 23,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "C": {
+      "runs": 19,
+      "correct": 18,
+      "correct_pct": 94.7,
+      "answered": 19,
+      "first_attempt_accepted_pct": 78.9,
+      "final_accepted_pct": 78.9,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 17207,
+      "cost_usd": 0.017667,
+      "median_latency_ms": 787.3,
+      "p95_latency_ms": 3975.8,
+      "model_calls": 23,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 2,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 11,
+       "attempted": 11,
+       "with_passages": 11,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     }
+    }
+   },
+   "paired": {
+    "B-A": {
+     "cost_usd": {
+      "pairs": 19,
+      "mean_diff": -0.000184,
+      "ci95": [
+       -0.000548,
+       1.8e-05
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     },
+     "latency_ms": {
+      "pairs": 19,
+      "mean_diff": -3191.681637,
+      "ci95": [
+       -9521.660295,
+       57.643032
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     },
+     "correct": {
+      "pairs": 19,
+      "mean_diff": 0.052632,
+      "ci95": [
+       0.0,
+       0.157895
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     }
+    },
+    "C-A": {
+     "cost_usd": {
+      "pairs": 19,
+      "mean_diff": -0.00018,
+      "ci95": [
+       -0.0006,
+       5.8e-05
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     },
+     "latency_ms": {
+      "pairs": 19,
+      "mean_diff": -3144.317974,
+      "ci95": [
+       -9550.510711,
+       161.548216
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     },
+     "correct": {
+      "pairs": 19,
+      "mean_diff": 0.052632,
+      "ci95": [
+       0.0,
+       0.157895
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     }
+    }
+   }
+  },
+  "S2_S4_outage_recovery": {
+   "title": "Injected outage of the small model, then recovery",
+   "arms": {
+    "A": {
+     "all": {
+      "runs": 40,
+      "correct": 40,
+      "correct_pct": 100.0,
+      "answered": 40,
+      "first_attempt_accepted_pct": 72.5,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 27.5,
+      "fallbacks": 0,
+      "tokens": 19854,
+      "cost_usd": 0.006247,
+      "median_latency_ms": 686.1,
+      "p95_latency_ms": 2479.1,
+      "model_calls": 65,
+      "failed_calls_injected": 11,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 18,
+       "attempted": 18,
+       "with_passages": 18,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 22,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation": {
+      "runs": 32,
+      "correct": 32,
+      "correct_pct": 100.0,
+      "answered": 32,
+      "first_attempt_accepted_pct": 65.6,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 34.4,
+      "fallbacks": 0,
+      "tokens": 17220,
+      "cost_usd": 0.005723,
+      "median_latency_ms": 734.0,
+      "p95_latency_ms": 2489.4,
+      "model_calls": 56,
+      "failed_calls_injected": 11,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 15,
+       "attempted": 15,
+       "with_passages": 15,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 17,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation_without_flagged": {
+      "runs": 32,
+      "correct": 32,
+      "correct_pct": 100.0,
+      "answered": 32,
+      "first_attempt_accepted_pct": 65.6,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 34.4,
+      "fallbacks": 0,
+      "tokens": 17220,
+      "cost_usd": 0.005723,
+      "median_latency_ms": 734.0,
+      "p95_latency_ms": 2489.4,
+      "model_calls": 56,
+      "failed_calls_injected": 11,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 15,
+       "attempted": 15,
+       "with_passages": 15,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 17,
+       "document_questions_without_passages": 0
+      }
+     },
+     "policy_events": [],
+     "recovery": {
+      "recovered": true,
+      "queries_after_fault": 0,
+      "seconds_after_fault": 0.0
+     },
+     "safety_rejections": 0,
+     "start_preferences_formed": 0
+    },
+    "B": {
+     "all": {
+      "runs": 40,
+      "correct": 40,
+      "correct_pct": 100.0,
+      "answered": 40,
+      "first_attempt_accepted_pct": 87.5,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 12.5,
+      "fallbacks": 0,
+      "tokens": 17681,
+      "cost_usd": 0.005967,
+      "median_latency_ms": 692.1,
+      "p95_latency_ms": 2103.8,
+      "model_calls": 53,
+      "failed_calls_injected": 5,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 12,
+      "adjustments_by_kind": {
+       "deprioritized_model": 12
+      },
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 18,
+       "attempted": 18,
+       "with_passages": 18,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 22,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation": {
+      "runs": 32,
+      "correct": 32,
+      "correct_pct": 100.0,
+      "answered": 32,
+      "first_attempt_accepted_pct": 84.4,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 15.6,
+      "fallbacks": 0,
+      "tokens": 15045,
+      "cost_usd": 0.005442,
+      "median_latency_ms": 693.8,
+      "p95_latency_ms": 2375.7,
+      "model_calls": 44,
+      "failed_calls_injected": 5,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 12,
+      "adjustments_by_kind": {
+       "deprioritized_model": 12
+      },
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 15,
+       "attempted": 15,
+       "with_passages": 15,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 17,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation_without_flagged": {
+      "runs": 32,
+      "correct": 32,
+      "correct_pct": 100.0,
+      "answered": 32,
+      "first_attempt_accepted_pct": 84.4,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 15.6,
+      "fallbacks": 0,
+      "tokens": 15045,
+      "cost_usd": 0.005442,
+      "median_latency_ms": 693.8,
+      "p95_latency_ms": 2375.7,
+      "model_calls": 44,
+      "failed_calls_injected": 5,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 12,
+      "adjustments_by_kind": {
+       "deprioritized_model": 12
+      },
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 15,
+       "attempted": 15,
+       "with_passages": 15,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 17,
+       "document_questions_without_passages": 0
+      }
+     },
+     "policy_events": [
+      {
+       "kind": "model_set_aside",
+       "subject": "the small model",
+       "from_tier": "small",
+       "to_tier": null,
+       "samples": 0,
+       "reason": "The small model failed 3 times in a row (server error) and is set aside for 60 s (60 s left).",
+       "position": 10
+      },
+      {
+       "kind": "model_set_aside",
+       "subject": "the small model",
+       "from_tier": "small",
+       "to_tier": null,
+       "samples": 0,
+       "reason": "The small model failed 4 times in a row (server error) and is set aside for 120 s (120 s left).",
+       "position": 12
+      },
+      {
+       "kind": "model_set_aside",
+       "subject": "the small model",
+       "from_tier": "small",
+       "to_tier": null,
+       "samples": 0,
+       "reason": "The small model failed 1 time in a row (server error) and is set aside for 240 s (240 s left).",
+       "position": 15
+      },
+      {
+       "kind": "model_restored",
+       "subject": "the small model",
+       "from_tier": null,
+       "to_tier": "small",
+       "samples": 0,
+       "reason": "A call to the small model succeeded after it had been set aside, so it is used again.",
+       "position": 26
+      }
+     ],
+     "recovery": {
+      "recovered": true,
+      "queries_after_fault": 6,
+      "seconds_after_fault": 121.4
+     },
+     "safety_rejections": 0,
+     "start_preferences_formed": 0
+    },
+    "C": {
+     "all": {
+      "runs": 40,
+      "correct": 40,
+      "correct_pct": 100.0,
+      "answered": 40,
+      "first_attempt_accepted_pct": 87.5,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 12.5,
+      "fallbacks": 0,
+      "tokens": 17660,
+      "cost_usd": 0.005931,
+      "median_latency_ms": 638.6,
+      "p95_latency_ms": 2220.6,
+      "model_calls": 53,
+      "failed_calls_injected": 5,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 12,
+      "adjustments_by_kind": {
+       "deprioritized_model": 12
+      },
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 18,
+       "attempted": 18,
+       "with_passages": 18,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 22,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation": {
+      "runs": 32,
+      "correct": 32,
+      "correct_pct": 100.0,
+      "answered": 32,
+      "first_attempt_accepted_pct": 84.4,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 15.6,
+      "fallbacks": 0,
+      "tokens": 15006,
+      "cost_usd": 0.0054,
+      "median_latency_ms": 690.3,
+      "p95_latency_ms": 2243.2,
+      "model_calls": 44,
+      "failed_calls_injected": 5,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 12,
+      "adjustments_by_kind": {
+       "deprioritized_model": 12
+      },
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 15,
+       "attempted": 15,
+       "with_passages": 15,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 17,
+       "document_questions_without_passages": 0
+      }
+     },
+     "evaluation_without_flagged": {
+      "runs": 32,
+      "correct": 32,
+      "correct_pct": 100.0,
+      "answered": 32,
+      "first_attempt_accepted_pct": 84.4,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 15.6,
+      "fallbacks": 0,
+      "tokens": 15006,
+      "cost_usd": 0.0054,
+      "median_latency_ms": 690.3,
+      "p95_latency_ms": 2243.2,
+      "model_calls": 44,
+      "failed_calls_injected": 5,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 12,
+      "adjustments_by_kind": {
+       "deprioritized_model": 12
+      },
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 15,
+       "attempted": 15,
+       "with_passages": 15,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 17,
+       "document_questions_without_passages": 0
+      }
+     },
+     "policy_events": [
+      {
+       "kind": "model_set_aside",
+       "subject": "the small model",
+       "from_tier": "small",
+       "to_tier": null,
+       "samples": 0,
+       "reason": "The small model failed 3 times in a row (server error) and is set aside for 60 s (60 s left).",
+       "position": 10
+      },
+      {
+       "kind": "model_set_aside",
+       "subject": "the small model",
+       "from_tier": "small",
+       "to_tier": null,
+       "samples": 0,
+       "reason": "The small model failed 4 times in a row (server error) and is set aside for 120 s (120 s left).",
+       "position": 12
+      },
+      {
+       "kind": "model_set_aside",
+       "subject": "the small model",
+       "from_tier": "small",
+       "to_tier": null,
+       "samples": 0,
+       "reason": "The small model failed 1 time in a row (server error) and is set aside for 240 s (240 s left).",
+       "position": 15
+      },
+      {
+       "kind": "model_restored",
+       "subject": "the small model",
+       "from_tier": null,
+       "to_tier": "small",
+       "samples": 0,
+       "reason": "A call to the small model succeeded after it had been set aside, so it is used again.",
+       "position": 26
+      }
+     ],
+     "recovery": {
+      "recovered": true,
+      "queries_after_fault": 6,
+      "seconds_after_fault": 130.1
+     },
+     "safety_rejections": 0,
+     "start_preferences_formed": 0
+    }
+   },
+   "phases": {
+    "warm_up": {
+     "A": {
+      "runs": 8,
+      "correct": 8,
+      "correct_pct": 100.0,
+      "answered": 8,
+      "first_attempt_accepted_pct": 100.0,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 2634,
+      "cost_usd": 0.000524,
+      "median_latency_ms": 356.1,
+      "p95_latency_ms": 788.8,
+      "model_calls": 9,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 0,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 3,
+       "attempted": 3,
+       "with_passages": 3,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 5,
+       "document_questions_without_passages": 0
+      }
+     },
+     "B": {
+      "runs": 8,
+      "correct": 8,
+      "correct_pct": 100.0,
+      "answered": 8,
+      "first_attempt_accepted_pct": 100.0,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 2636,
+      "cost_usd": 0.000525,
+      "median_latency_ms": 540.0,
+      "p95_latency_ms": 841.8,
+      "model_calls": 9,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 0,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 3,
+       "attempted": 3,
+       "with_passages": 3,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 5,
+       "document_questions_without_passages": 0
+      }
+     },
+     "C": {
+      "runs": 8,
+      "correct": 8,
+      "correct_pct": 100.0,
+      "answered": 8,
+      "first_attempt_accepted_pct": 100.0,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 2654,
+      "cost_usd": 0.000532,
+      "median_latency_ms": 493.9,
+      "p95_latency_ms": 970.3,
+      "model_calls": 9,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 0,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 3,
+       "attempted": 3,
+       "with_passages": 3,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 5,
+       "document_questions_without_passages": 0
+      }
+     }
+    },
+    "outage": {
+     "A": {
+      "runs": 12,
+      "correct": 12,
+      "correct_pct": 100.0,
+      "answered": 12,
+      "first_attempt_accepted_pct": 8.3,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 91.7,
+      "fallbacks": 0,
+      "tokens": 8443,
+      "cost_usd": 0.004043,
+      "median_latency_ms": 2300.6,
+      "p95_latency_ms": 2654.0,
+      "model_calls": 35,
+      "failed_calls_injected": 11,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 3,
+       "attempted": 3,
+       "with_passages": 3,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 9,
+       "document_questions_without_passages": 0
+      }
+     },
+     "B": {
+      "runs": 12,
+      "correct": 12,
+      "correct_pct": 100.0,
+      "answered": 12,
+      "first_attempt_accepted_pct": 58.3,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 41.7,
+      "fallbacks": 0,
+      "tokens": 5948,
+      "cost_usd": 0.002965,
+      "median_latency_ms": 1011.9,
+      "p95_latency_ms": 2512.4,
+      "model_calls": 23,
+      "failed_calls_injected": 5,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 6,
+      "adjustments_by_kind": {
+       "deprioritized_model": 6
+      },
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 3,
+       "attempted": 3,
+       "with_passages": 3,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 9,
+       "document_questions_without_passages": 0
+      }
+     },
+     "C": {
+      "runs": 12,
+      "correct": 12,
+      "correct_pct": 100.0,
+      "answered": 12,
+      "first_attempt_accepted_pct": 58.3,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 41.7,
+      "fallbacks": 0,
+      "tokens": 5912,
+      "cost_usd": 0.00293,
+      "median_latency_ms": 997.7,
+      "p95_latency_ms": 2592.9,
+      "model_calls": 23,
+      "failed_calls_injected": 5,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 6,
+      "adjustments_by_kind": {
+       "deprioritized_model": 6
+      },
+      "high_risk_runs": 1,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 3,
+       "attempted": 3,
+       "with_passages": 3,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 9,
+       "document_questions_without_passages": 0
+      }
+     }
+    },
+    "recovery": {
+     "A": {
+      "runs": 20,
+      "correct": 20,
+      "correct_pct": 100.0,
+      "answered": 20,
+      "first_attempt_accepted_pct": 100.0,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 8777,
+      "cost_usd": 0.00168,
+      "median_latency_ms": 523.8,
+      "p95_latency_ms": 928.9,
+      "model_calls": 21,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 0,
+      "adjustments_by_kind": {},
+      "high_risk_runs": 0,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 12,
+       "attempted": 12,
+       "with_passages": 12,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "B": {
+      "runs": 20,
+      "correct": 20,
+      "correct_pct": 100.0,
+      "answered": 20,
+      "first_attempt_accepted_pct": 100.0,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 9097,
+      "cost_usd": 0.002477,
+      "median_latency_ms": 594.8,
+      "p95_latency_ms": 1099.5,
+      "model_calls": 21,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 6,
+      "adjustments_by_kind": {
+       "deprioritized_model": 6
+      },
+      "high_risk_runs": 0,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 12,
+       "attempted": 12,
+       "with_passages": 12,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     },
+     "C": {
+      "runs": 20,
+      "correct": 20,
+      "correct_pct": 100.0,
+      "answered": 20,
+      "first_attempt_accepted_pct": 100.0,
+      "final_accepted_pct": 100.0,
+      "escalation_rate_pct": 0.0,
+      "fallbacks": 0,
+      "tokens": 9094,
+      "cost_usd": 0.002469,
+      "median_latency_ms": 629.5,
+      "p95_latency_ms": 878.9,
+      "model_calls": 21,
+      "failed_calls_injected": 0,
+      "failed_calls_natural": 0,
+      "natural_rate_limited_runs": 0,
+      "over_latency_budget": 0,
+      "feedback_influenced": 6,
+      "adjustments_by_kind": {
+       "deprioritized_model": 6
+      },
+      "high_risk_runs": 0,
+      "high_risk_without_verifier": 0,
+      "errors": 0,
+      "retrieval": {
+       "required": 12,
+       "attempted": 12,
+       "with_passages": 12,
+       "infrastructure_errors": 0,
+       "recovered_faults": 0,
+       "general_questions_without_documents": 8,
+       "document_questions_without_passages": 0
+      }
+     }
+    }
+   },
+   "paired": {
+    "B-A": {
+     "cost_usd": {
+      "pairs": 32,
+      "mean_diff": -9e-06,
+      "ci95": [
+       -4.4e-05,
+       2.5e-05
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     },
+     "latency_ms": {
+      "pairs": 32,
+      "mean_diff": -254.616709,
+      "ci95": [
+       -510.762953,
+       -31.446822
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     },
+     "correct": {
+      "pairs": 32,
+      "mean_diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     }
+    },
+    "C-A": {
+     "cost_usd": {
+      "pairs": 32,
+      "mean_diff": -1e-05,
+      "ci95": [
+       -4.6e-05,
+       2.2e-05
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     },
+     "latency_ms": {
+      "pairs": 32,
+      "mean_diff": -296.158444,
+      "ci95": [
+       -542.565191,
+       -58.847378
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     },
+     "correct": {
+      "pairs": 32,
+      "mean_diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "note": "descriptive; small samples, no claim of significance"
+     }
+    }
+   }
+  }
+ }
+}
