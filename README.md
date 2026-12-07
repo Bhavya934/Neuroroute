@@ -1,6 +1,6 @@
 # NeuroRoute
 
-**A self-optimizing AI inference architecture.** A personal project.
+**A self-optimizing AI inference architecture.**
 
 **Live demo:** [neuroroute-ex92.onrender.com](https://neuroroute-ex92.onrender.com)
 (free hosting, so the first visit after a quiet spell can take up to a minute to load)
